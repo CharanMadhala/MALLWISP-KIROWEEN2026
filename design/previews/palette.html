@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MallWisp · Palette (proposed)</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/mallwisp.css" />
+<style>
+  .sw { display: grid; gap: var(--s-md); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .sw__chip { height: 72px; border: 2px solid var(--ink); border-radius: 10px; }
+  .pairs { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  .pairs th, .pairs td { text-align: left; padding: .6em .7em; border-bottom: 1px solid var(--hairline); vertical-align: middle; }
+  .pairs .demo { padding: .45em .8em; border-radius: 8px; font-weight: 600; border: 1px solid var(--hairline); display: inline-block; }
+  .pass { color: var(--success); font-weight: 700; }
+  .fail { color: var(--error); font-weight: 700; }
+</style>
+</head>
+<body data-step="0" data-states="normal:Palette">
+<div class="shell">
+  <div id="app-header"></div>
+  <main class="main gutter">
+    <div class="stack-sm">
+      <span class="eyebrow eyebrow--chip" style="align-self:flex-start">Proposed · needs your approval</span>
+      <h1 class="h1">MallWisp palette</h1>
+      <p class="lede">Plinth neutrals are locked. The colours replacing Plinth's coral, the midnight tokens and the map tokens are proposals. Contrast ratios below are calculated live (WCAG 2.2).</p>
+    </div>
+    <section class="stack"><h2 class="h2">Neutrals (locked)</h2><div class="sw" id="neutrals"></div></section>
+    <section class="stack"><h2 class="h2">MallWisp colours (proposed)</h2><div class="sw" id="brand"></div></section>
+    <section class="stack"><h2 class="h2">Midnight tokens (proposed)</h2><div class="sw" id="night"></div></section>
+    <section class="stack"><h2 class="h2">Map and store categories (proposed)</h2><div class="sw" id="map"></div></section>
+    <section class="stack">
+      <h2 class="h2">Contrast checks</h2>
+      <p class="body-sm">Body text needs 4.5:1. Large text and UI parts (borders, focus ring, icons) need 3:1.</p>
+      <div class="card"><div class="card__face" style="overflow-x:auto"><table class="pairs" id="pairs"><thead><tr><th>Sample</th><th>Foreground</th><th>Background</th><th>Ratio</th><th>Needs</th><th>Result</th></tr></thead><tbody></tbody></table></div></div>
+    </section>
+  </main>
+  <div id="app-footer"></div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/app.js"></script>
+<script>
+  const groups = {
+    neutrals: [["canvas", "#FFFFFF", "Page and outside the column"], ["paper", "#FAF7F2", "Button and tile faces"], ["ink", "#111111", "Text, outlines, press base"], ["mute", "#5A5A5A", "Secondary text"], ["hairline", "#EBE6DD", "Dividers"]],
+    brand: [["primary", "#B7A4F5", "Primary action face, checked, focus on midnight"], ["primary-soft", "#E6DEFF", "Tints, accent tiles, badges"], ["bix-violet", "#5F4679", "Brand tone, focus ring on light"], ["accent", "#FF9F4A", "Halloween accent, selected store"], ["route", "#2FD6E6", "Route line, position ring"], ["cream", "#F3DDB0", "Warm highlight"], ["error", "#C0392B", "Errors"]],
+    night: [["night", "#1B1533", "Midnight surfaces"], ["night-raised", "#2B1F47", "Panels on midnight"], ["night-base", "#0B0816", "Press base on midnight"], ["night-line", "#8C7AAA", "Outline around the press base"], ["night-text", "#F4F0FF", "Text on midnight"], ["night-text-muted", "#C9BEEA", "Secondary text on midnight"]],
+    map: [["map-corridor", "#E7C3A5", "Corridor floor"], ["map-shop-floor", "#F6EBD3", "Shop interior"], ["map-atrium", "#9CC58A", "Atrium garden"], ["cat-fashion", "#E8A0BF", "Fashion"], ["cat-footwear", "#7FB3E6", "Footwear and sports"], ["cat-beauty", "#F4B183", "Beauty"], ["cat-electronics", "#8E9BEF", "Electronics"], ["cat-home", "#E6C86E", "Home and gifts"], ["cat-food", "#F08A6C", "Food and drink"], ["cat-entertainment", "#B99AF0", "Entertainment"], ["cat-services", "#9ED2C6", "Services"]],
+  };
+  for (const [id, list] of Object.entries(groups)) {
+    document.getElementById(id).innerHTML = list.map(([n, h, r]) => `<div class="stack-sm"><div class="sw__chip" style="background:${h}"></div><b>${n}</b><code>${h}</code><span class="body-sm">${r}</span></div>`).join("");
+  }
+  function lum(hex) { const c = [1, 3, 5].map((i) => parseInt(hex.substr(i, 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4))); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function ratio(a, b) { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); }
+  const pairs = [
+    ["Body text", "#111111", "#FFFFFF", 4.5], ["Secondary text", "#5A5A5A", "#FFFFFF", 4.5], ["Secondary text on paper", "#5A5A5A", "#FAF7F2", 4.5],
+    ["Ink on primary button", "#111111", "#B7A4F5", 4.5], ["Ink on primary-soft", "#111111", "#E6DEFF", 4.5],
+    ["Focus ring on light (bix-violet)", "#5F4679", "#FFFFFF", 3], ["Old idea: lilac focus on white", "#B7A4F5", "#FFFFFF", 3],
+    ["Text on midnight", "#F4F0FF", "#1B1533", 4.5], ["Muted text on midnight", "#C9BEEA", "#1B1533", 4.5], ["Press outline on midnight", "#8C7AAA", "#1B1533", 3], ["Focus ring on midnight (primary)", "#B7A4F5", "#1B1533", 3],
+    ["Route line on map corridor", "#2FD6E6", "#E7C3A5", 3], ["Route line on midnight", "#2FD6E6", "#1B1533", 3], ["Error text", "#C0392B", "#FFFFFF", 4.5], ["Ink on accent", "#111111", "#FF9F4A", 4.5],
+  ];
+  document.querySelector("#pairs tbody").innerHTML = pairs.map(([n, f, b, need]) => {
+    const r = ratio(f, b); const ok = r >= need;
+    return `<tr><td><span class="demo" style="color:${f};background:${b}">${n}</span></td><td><code>${f}</code></td><td><code>${b}</code></td><td><b>${r.toFixed(2)}:1</b></td><td>${need}:1</td><td class="${ok ? "pass" : "fail"}">${ok ? "Pass" : "Fail"}</td></tr>`;
+  }).join("");
+</script>
+</body>
+</html>

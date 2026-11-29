@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MallWisp · Design previews</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/mallwisp.css" />
+</head>
+<body data-step="0" data-states="normal:Index">
+<div class="shell">
+  <div id="app-header"></div>
+  <main class="main gutter">
+    <div class="stack-sm">
+      <span class="eyebrow eyebrow--chip" style="align-self:flex-start">Design review · not locked yet</span>
+      <h1 class="h1">MallWisp website previews</h1>
+      <p class="lede">Static previews with mock data. Click through the journey screen by screen, try each state with the preview toolbar (bottom right), then tell Kiro what to change. Complex areas are labelled placeholders.</p>
+      <div class="row"><button class="btn btn--primary btn--lg" data-go="01-welcome.html"><span class="btn__face"><i data-lucide="play"></i>Start the clickable journey</span></button></div>
+    </div>
+
+    <section class="stack">
+      <h2 class="h2">Journey order</h2>
+      <div class="grid grid--3">
+        <a class="card card--interactive" href="01-welcome.html"><span class="card__face"><span class="eyebrow">Screen 1</span><b>Welcome</b><span class="body-sm">Start shopping or try the demo list</span></span></a>
+        <a class="card card--interactive" href="02-assistant.html"><span class="card__face"><span class="eyebrow">Screen 2</span><b>Shopping assistant</b><span class="body-sm">Free text, examples, manual entry, clarification</span></span></a>
+        <a class="card card--interactive" href="03-list.html"><span class="card__face"><span class="eyebrow">Screen 3</span><b>Editable list</b><span class="body-sm">Check and fix items before searching</span></span></a>
+        <a class="card card--interactive" href="04-discover.html"><span class="card__face"><span class="eyebrow">Screen 4</span><b>Discovery and selection</b><span class="body-sm">Compare products, choose destinations</span></span></a>
+        <a class="card card--interactive" href="07-start.html"><span class="card__face"><span class="eyebrow">Screen 7</span><b>Starting location</b><span class="body-sm">Describe where you are, confirm on the map</span></span></a>
+        <a class="card card--interactive" href="05-planning.html"><span class="card__face"><span class="eyebrow">Screen 5</span><b>Route planning</b><span class="body-sm">Progress-linked planning scene</span></span></a>
+        <a class="card card--interactive" href="08-route.html"><span class="card__face"><span class="eyebrow">Screen 8</span><b>Route summary</b><span class="body-sm">Order, totals, floor preference</span></span></a>
+        <a class="card card--interactive" href="09-navigate.html"><span class="card__face"><span class="eyebrow">Screens 9 + 10</span><b>Navigation and in-journey controls</b><span class="body-sm">Map, instructions, steps list, more actions</span></span></a>
+        <a class="card card--interactive" href="11-store.html"><span class="card__face"><span class="eyebrow">Screen 11</span><b>Store arrival</b><span class="body-sm">Checklist and what's next</span></span></a>
+        <a class="card card--interactive" href="12-done.html"><span class="card__face"><span class="eyebrow">Screen 12</span><b>Journey complete</b><span class="body-sm">Summary and remaining items</span></span></a>
+      </div>
+      <p class="body-sm">Screen numbers follow the master plan. Screen 5 (planning) runs after Screen 7 (start location). Screen 6 does not exist.</p>
+    </section>
+
+    <section class="stack">
+      <h2 class="h2">Design system</h2>
+      <div class="grid grid--3">
+        <a class="card card--interactive" href="components.html"><span class="card__face"><b>Component library</b><span class="body-sm">All shared components and states</span></span></a>
+        <a class="card card--interactive" href="palette.html"><span class="card__face"><b>Palette and contrast</b><span class="body-sm">Proposed colours with live contrast checks</span></span></a>
+        <a class="card card--interactive" href="../wireframes/layout-frame.html"><span class="card__face"><b>Layout frame (locked)</b><span class="body-sm">Option C: centred 1180px column on white</span></span></a>
+      </div>
+    </section>
+
+    <div class="notice notice--info"><i data-lucide="info"></i><div><p class="notice__title">How to review</p><p>Open the pages on a laptop and on your phone (or narrow the browser window). Note changes per screen, for example "Screen 4: show 3 cards per row on laptop". Fonts and icons load from the internet.</p></div></div>
+  </main>
+  <div id="app-footer"></div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

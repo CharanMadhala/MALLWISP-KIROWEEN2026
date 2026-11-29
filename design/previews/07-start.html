@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MallWisp · 7 Starting location</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/mallwisp.css" />
+<style>
+  .loc { display: grid; gap: var(--s-lg); grid-template-columns: 1fr; }
+  @media (min-width: 821px) { .loc { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .mapprev { min-height: 340px; padding: var(--s-md); display: flex; flex-direction: column; gap: var(--s-sm); }
+  .mapprev .wf { flex: 1; min-height: 260px; }
+</style>
+</head>
+<body data-step="4" data-states="normal:Ask,resolving:Resolving,found:Exact match,candidates:Several matches,detail:Needs detail,manual:Choose from list,error:AI unavailable">
+<div class="shell">
+  <div id="app-header"></div>
+  <main class="main gutter">
+    <div class="stack-sm">
+      <span class="eyebrow">Screen 7 · Starting location</span>
+      <h1 class="h1">Where are you in the mall right now?</h1>
+      <p class="lede">Mention a floor, a store, a pillar number, a lift or anything you can see. Bix will match it and ask you to confirm.</p>
+    </div>
+
+    <div class="loc">
+      <div class="stack">
+        <div class="card"><div class="card__face">
+          <label class="field">
+            <span class="field__label">Describe where you are</span>
+            <span class="shell-field"><i data-lucide="map-pin"></i><input class="input" id="where" value="I'm in the basement near pillar B12" /></span>
+            <span class="field__hint">Examples: "outside Nike on the first floor", "near the lift beside the food court".</span>
+          </label>
+          <div class="row">
+            <button class="btn btn--primary" type="button" onclick="mwSetState('resolving');setTimeout(()=>mwSetState('found'),1100)"><span class="btn__face">Find me <i data-lucide="arrow-right"></i></span></button>
+            <button class="btn" type="button" onclick="mwSetState('manual')"><span class="btn__face"><i data-lucide="list"></i>Choose from a list</span></button>
+          </div>
+          <div class="row" data-when="resolving" aria-live="polite"><span class="loader" role="status" aria-label="Matching"><span></span><span></span><span></span></span><span>Matching your description to mall landmarks…</span></div>
+        </div></div>
+
+        <!-- Exact match -->
+        <div class="card card--accent" data-when="found"><div class="card__face">
+          <span class="badge badge--ok" style="align-self:flex-start"><i data-lucide="check"></i>Exact match</span>
+          <h2 class="h2">Pillar B12 · Lower Ground</h2>
+          <p class="body-sm" style="color:var(--ink)">Near the west entrance lobby, beside the electronics store.</p>
+          <div class="row">
+            <button class="btn btn--primary" data-go="05-planning.html"><span class="btn__face"><i data-lucide="check"></i>Yes, this is me</span></button>
+            <button class="btn btn--ghost" onclick="mwSetState('normal')"><span class="btn__face">Not right</span></button>
+          </div>
+        </div></div>
+
+        <!-- Several candidates -->
+        <fieldset class="stack" data-when="candidates" style="border:0;padding:0;margin:0">
+          <legend class="title" style="margin-bottom:8px">Which lift do you mean?</legend>
+          <label class="radio-card"><input type="radio" name="cand" checked /><span class="card"><span class="card__face"><i data-lucide="arrow-up-down"></i><span class="stack-sm"><b>Lift beside the food court</b><span class="body-sm">Third Floor · west lift lobby</span></span></span></span></label>
+          <label class="radio-card"><input type="radio" name="cand" /><span class="card"><span class="card__face"><i data-lucide="arrow-up-down"></i><span class="stack-sm"><b>Lift near the cinema lobby</b><span class="body-sm">Third Floor · east lift lobby</span></span></span></span></label>
+          <label class="radio-card"><input type="radio" name="cand" /><span class="card"><span class="card__face"><i data-lucide="arrow-up-down"></i><span class="stack-sm"><b>Lift near parking</b><span class="body-sm">Upper Ground · west lift lobby</span></span></span></span></label>
+          <button class="btn btn--primary" style="align-self:flex-start" onclick="mwSetState('found')"><span class="btn__face">Use this place</span></button>
+        </fieldset>
+
+        <div class="notice notice--warn" data-when="detail"><i data-lucide="circle-help"></i><div><p class="notice__title">I couldn't match that to a place</p><p>Can you name a store, floor or pillar number you can see? Or choose from the list.</p></div></div>
+        <div class="notice notice--error" data-when="error"><i data-lucide="triangle-alert"></i><div><p class="notice__title">The assistant is unavailable</p><p>Choose your place from the list or tap the map instead.</p></div></div>
+
+        <!-- Manual list -->
+        <div class="card" data-when="manual error detail"><div class="card__face">
+          <div class="row row--between"><h2 class="title">Choose a nearby landmark</h2>
+            <div class="tabs" role="tablist" aria-label="Floor" data-group="floors"><button class="tab" role="tab" aria-selected="true">LGF</button><button class="tab" role="tab" aria-selected="false">UGF</button><button class="tab" role="tab" aria-selected="false">FF</button><button class="tab" role="tab" aria-selected="false">SF</button><button class="tab" role="tab" aria-selected="false">TF</button></div></div>
+          <fieldset class="radio-group">
+            <legend class="sr-only">Landmarks on Lower Ground</legend>
+            <label class="radio"><input class="radio__input" type="radio" name="lm" /><span class="radio__disc"></span>West entrance lobby</label>
+            <label class="radio"><input class="radio__input" type="radio" name="lm" /><span class="radio__disc"></span>Pillar B12</label>
+            <label class="radio"><input class="radio__input" type="radio" name="lm" /><span class="radio__disc"></span>Central atrium escalators</label>
+            <label class="radio"><input class="radio__input" type="radio" name="lm" /><span class="radio__disc"></span>Hypermarket entrance</label>
+          </fieldset>
+          <button class="btn btn--primary" style="align-self:flex-start" onclick="mwSetState('found')"><span class="btn__face">Use this place</span></button>
+        </div></div>
+      </div>
+
+      <div class="night night-panel mapprev" aria-label="Map preview">
+        <div class="row row--between"><span class="badge"><i data-lucide="layers"></i>Lower Ground</span><span class="badge">Schematic map</span></div>
+        <div class="wf"><div><b>Floor map preview (three-quarter view)</b>Highlights the matched landmark with a pin; tap anywhere to choose an approximate spot (snaps to the nearest walkable point)<small>3D map arrives with task I-05</small></div></div>
+        <div class="row"><div class="bix" style="width:64px;height:70px">Bix<br>pointing</div><span class="body-sm" data-when="found">"Found you! Is this right?"</span><span class="body-sm" data-when="normal manual resolving candidates detail error">"Tell me what you can see."</span></div>
+      </div>
+    </div>
+  </main>
+  <div class="actionbar gutter">
+    <span class="body-sm">You'll confirm your start before any route is planned.</span>
+    <div class="row"><button class="btn btn--ghost" data-go="04-discover.html"><span class="btn__face"><i data-lucide="arrow-left"></i>Back</span></button></div>
+  </div>
+  <div id="app-footer"></div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

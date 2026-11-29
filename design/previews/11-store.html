@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MallWisp · 11 Store arrival</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/mallwisp.css" />
+<style>
+  .arrive { display: grid; gap: var(--s-lg); grid-template-columns: 1fr; }
+  @media (min-width: 821px) { .arrive { grid-template-columns: 1.1fr .9fr; align-items: start; } }
+  .arrive__head .card__face { flex-direction: row; align-items: center; gap: var(--s-lg); flex-wrap: wrap; }
+</style>
+</head>
+<body data-step="6" data-states="normal:Arrived,partial:Item bought,done:Store complete">
+<div class="shell">
+  <div id="app-header"></div>
+  <main class="main gutter">
+    <span class="eyebrow">Screen 11 · Store arrival and checklist</span>
+    <div class="arrive">
+      <div class="stack">
+        <div class="card card--accent arrive__head"><div class="card__face">
+          <div class="sticker" id="sticker"><div class="sticker__sign" id="stickerName">Nike</div><div class="sticker__front"><span></span><span></span><span></span></div><div class="sticker__base"></div></div>
+          <div class="stack-sm">
+            <span class="badge badge--ok" style="align-self:flex-start"><i data-lucide="flag"></i>You've arrived</span>
+            <h1 class="h1" id="storeName">Nike</h1>
+            <p class="body-sm" style="color:var(--ink)" id="storeFloor">First Floor · stop 1 of 3</p>
+          </div>
+        </div></div>
+
+        <div class="card"><div class="card__face">
+          <h2 class="title">Your list for this store</h2>
+          <div class="stack-sm" id="items"></div>
+          <p class="body-sm">Reaching a store doesn't mark anything as bought. Tick items only when you've bought them.</p>
+          <div class="notice notice--ok" data-when="done"><i data-lucide="check"></i><div><p class="notice__title">Store visit complete</p><p>Nice one! Ready for the next stop?</p></div></div>
+          <button class="btn" type="button" style="align-self:flex-start" onclick="mwSetState('done')" data-when="normal partial"><span class="btn__face"><i data-lucide="check-check"></i>Store visit complete</span></button>
+        </div></div>
+      </div>
+
+      <aside class="stack">
+        <div class="row" style="gap:var(--s-md);align-items:flex-end">
+          <div class="bix" style="width:120px;height:130px" data-when="normal">Bix<br>friendly wave</div>
+          <div class="bix" style="width:120px;height:130px" data-when="partial done">Bix<br>celebrating</div>
+          <div class="bubble" data-when="normal">Here we are! Take your time.</div>
+          <div class="bubble" data-when="partial done">Got it! One more thing off your list.</div>
+        </div>
+        <div class="card card--paper"><div class="card__face">
+          <h2 class="title">What next?</h2>
+          <button class="btn btn--primary btn--block" type="button" id="nextBtn"><span class="btn__face">Next destination <i data-lucide="arrow-right"></i></span></button>
+          <button class="btn btn--block" type="button" data-go="08-route.html"><span class="btn__face"><i data-lucide="arrow-left-right"></i>Choose another store</span></button>
+          <button class="btn btn--block" type="button" data-go="09-navigate.html"><span class="btn__face"><i data-lucide="coffee"></i>Add refreshments stop</span></button>
+          <button class="btn btn--ghost btn--block" type="button" data-go="09-navigate.html?state=paused"><span class="btn__face"><i data-lucide="pause"></i>Pause journey</span></button>
+        </div></div>
+      </aside>
+    </div>
+  </main>
+  <div id="app-footer"></div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/app.js"></script>
+<script>
+  const STORES = {
+    nike: { name: "Nike", floor: "First Floor · stop 1 of 3", cat: "--cat-footwear", items: [["Running shoes", "Nike Revolution 7 · ₹3,695 demo price"]] },
+    vanheusen: { name: "Van Heusen", floor: "First Floor · stop 2 of 3", cat: "--cat-fashion", items: [["Formal shirt", "Slim-fit cotton office shirt · ₹2,299 demo price"]] },
+    gift: { name: "Gift Gallery", floor: "Second Floor · stop 3 of 3", cat: "--cat-home", items: [["Birthday gift", "Scented candle set · ₹1,499 demo price"], ["Birthday card", "Added for the same store"]] },
+  };
+  const p = new URLSearchParams(location.search);
+  const key = STORES[p.get("s")] ? p.get("s") : "nike";
+  const st = STORES[key];
+  const nextI = Number(p.get("i") || 3);
+  document.getElementById("storeName").textContent = st.name;
+  document.getElementById("stickerName").textContent = st.name;
+  document.getElementById("storeFloor").textContent = st.floor;
+  document.getElementById("sticker").style.setProperty("--cat", `var(${st.cat})`);
+  document.getElementById("items").innerHTML = st.items.map(([a, b]) => `<label class="check"><input class="check__input" type="checkbox" data-buy /><span class="check__box"></span><span><b>${a}</b><br><span class="body-sm">${b}</span></span></label>`).join("");
+  document.addEventListener("change", (e) => { if (e.target.matches("[data-buy]") && e.target.checked && document.body.dataset.state === "normal") mwSetState("partial"); });
+  const last = key === "gift";
+  const nb = document.getElementById("nextBtn");
+  if (last) nb.querySelector(".btn__face").innerHTML = 'Finish journey <i data-lucide="party-popper"></i>';
+  nb.onclick = () => (location.href = last ? "12-done.html" : `09-navigate.html?i=${nextI}`);
+  mwIcons();
+</script>
+</body>
+</html>

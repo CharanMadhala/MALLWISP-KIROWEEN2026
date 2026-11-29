@@ -23,11 +23,13 @@ src/
 data/               mall/hollow-moon/ (layout/, *.json), schemas/, fixtures/valid/, fixtures/invalid/
 netlify/functions/  thin wrappers around server handlers
 scripts/            generate-graph/, validate-data/, bix-cutout/
-design/             wireframes/, previews/ (static, not part of the app build)
+design/             wireframes/, previews/ (static, not part of the app build; the visual target, copied into src/, never imported)
 docs/               roadmap.md, decisions/, architecture/, api/, data/, setup/, testing/
 ```
 
 Folders are created when needed. Features own their UI, state and tests; shared code moves to `ui/` or `domain/` only when two features use it.
+
+**Building from the previews (decision 0007).** Each screen and shared component is rebuilt from its approved preview in `design/previews/`: port the tokens from `design/previews/assets/mallwisp.css` into `src/ui/` tokens, and rebuild markup and styles as React components with CSS Modules. Never import, link or load files from `design/` in `src/`, `index.html`, Vite config or tests. Compare the result against the preview at 390px and 1280px before calling a UI task done.
 
 ## 2. Architecture details
 

@@ -53,6 +53,7 @@ For genuine minor fixes use the lightweight path in section F rather than a full
 2. Refer to `design-system*.md`, `product.md` and `bix.md`.
 3. Present economical alternatives if the design is not locked; use static frontends with mock data where useful.
 4. Get approval, then implement. Do not repeat alternatives for locked designs.
+5. **Locked screens are implemented from `design/previews/`** (decision 0007): the real UI must match the preview. Copy and rebuild it as React components and CSS Modules in `src/`; never import, link or load files from `design/`. Name the preview files a UI sprint implements in its `design.md`, and check the result against them at 390px and 1280px during validation.
 
 ## E. Development and delivery
 

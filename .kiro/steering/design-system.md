@@ -8,7 +8,11 @@ The single source of truth for MallWisp's visual language. This always-on file h
 
 ## 1. Reference priority and fidelity
 
-1. **First priority:** everything in `raw_references/website_design/`: `root/DESIGN.md` (the Plinth system), `css/system.css`, `html/cover.html` and `html/preview.html`, `components/` (button, card, tooltip, radio group, search field, checkbox, switch, loader), `screenshots/`, `color palette/`, `fonts.txt`, `icon pack/` (Lucide).
+**The approved previews are the visual target (decision 0007).** `design/previews/` (with `design/wireframes/` and the decision records) is the approved MallWisp version of Plinth. The real website must look and behave the same as these previews: layout, spacing, colours, type, components, states and responsive behaviour. For anything the previews show, they win over the raw references below; for anything they do not show, use the list below.
+
+**Copy, never link.** The app rebuilds the previews as React components and CSS Modules inside `src/` (tokens in `src/ui/`). Code in `src/` never imports, links to or loads anything from `design/` (no relative paths into `design/`, no shared stylesheet). Differences on purpose: fonts are self-hosted (the previews use Google Fonts); Lucide comes from the npm package (the previews use a CDN); mock data is replaced by the real `data/` repository; the preview toolbar (State and Design option switchers) and wireframe placeholders are never rebuilt. `design/` stays where it is, unchanged except through an approved design change, which also updates the matching preview.
+
+1. **First priority among raw references:** everything in `raw_references/website_design/`: `root/DESIGN.md` (the Plinth system), `css/system.css`, `html/cover.html` and `html/preview.html`, `components/` (button, card, tooltip, radio group, search field, checkbox, switch, loader), `screenshots/`, `color palette/`, `fonts.txt`, `icon pack/` (Lucide).
 2. Locked MallWisp adaptations: `raw_references/locked_decisions/02-design-direction.md`.
 3. Mall visuals: `raw_references/mall_layout/3D_mall_references/`.
 4. Mood only, never shipped: `image_references/anime_styled_component_websites/` and `image_references/welcome screen/`. Third-party designs.
@@ -85,7 +89,9 @@ Never set display text in Inter or body text in Space Grotesk. Paragraph measure
 
 ## 7. Spacing, shape and layout
 
-Spacing: 2xs 0.25rem, xs 0.5, sm 0.75, md 1, lg 1.5, xl 2, 2xl 3, 3xl 4.5. Layout max 1180px, gutter 1.5rem. Radius: sm 6px (checkbox, small chips), md 12px (primary), lg 18px, xl 24px, full 999px (badges, switches, radios). Borders: 2px strong ink, 1px hairline, 3px focus. Grids of 2-4 columns above 820px, two columns at or below 820px for 3-4 column grids, one column at or below 560px. Medium-low density; tap targets at least 44px via padding.
+Spacing: 2xs 0.25rem, xs 0.5, sm 0.75, md 1, lg 1.5, xl 2, 2xl 3, 3xl 4.5. Gutter 1.5rem (1rem at 560px and below).
+
+**Page frame (LOCKED, option C, decision 0003):** the whole site lives in one centred column with a **max-width of 1180px**. On screens wider than 1180px the space on both sides is plain **white** (`#FFFFFF`) with no decoration. The header, footer, content and the navigation map all stay inside this column; nothing spans the full window width. Midnight areas (Welcome, Planning, Navigation map, Location map) are dark panels inside the column, so the sides stay white on every screen. Below 1180px the column is the full width. Reference: `design/wireframes/layout-frame.html`. Radius: sm 6px (checkbox, small chips), md 12px (primary), lg 18px, xl 24px, full 999px (badges, switches, radios). Borders: 2px strong ink, 1px hairline, 3px focus. Grids of 2-4 columns above 820px, two columns at or below 820px for 3-4 column grids, one column at or below 560px. Medium-low density; tap targets at least 44px via padding.
 
 ## 8. Iconography
 
@@ -121,5 +127,6 @@ Review checklist for any UI change: tokens used; press motif intact; fonts and i
 | `web-architect.md` | Website structure and wireframe workflow |
 | `engineering-standards.md` | How tokens and components are implemented |
 | `documentation-governance.md` | Where design decisions are recorded |
-| `raw_references/website_design/` | Primary visual source |
+| `design/previews/`, `design/wireframes/` | Approved visual target for the real website (copy, never link; decision 0007) |
+| `raw_references/website_design/` | Primary raw visual source (Plinth) |
 | `raw_references/locked_decisions/02-design-direction.md` | Locked adaptations |

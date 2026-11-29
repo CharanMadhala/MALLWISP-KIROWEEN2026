@@ -1,0 +1,81 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MallWisp · 12 Journey complete</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/mallwisp.css" />
+<style>
+  .done-hero { display: grid; gap: var(--s-lg); grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 821px) { .done-hero { grid-template-columns: 1fr 220px; } }
+  .lower { display: flex; flex-direction: column; gap: var(--s-lg); }
+
+  /* ===== Summary tiles (LOCKED: soft rainbow colours + sticker style) ===== */
+  .stats { gap: var(--s-xl); padding: 6px; }
+  .stats .tile { background: transparent; --tb: var(--paper); --ti: var(--canvas); }
+  .stats .tile:nth-child(1) { --tb: var(--primary-soft); --ti: var(--primary); }
+  .stats .tile:nth-child(2) { --tb: color-mix(in srgb, var(--cream) 55%, white); --ti: var(--cream); }
+  .stats .tile:nth-child(3) { --tb: color-mix(in srgb, var(--cat-footwear) 30%, white); --ti: var(--cat-footwear); }
+  .stats .tile:nth-child(4) { --tb: color-mix(in srgb, var(--cat-services) 40%, white); --ti: var(--cat-services); }
+  .stats .tile__face { background: var(--tb); border: 4px solid #FFFFFF; box-shadow: 0 0 0 2px var(--ink), 6px 6px 0 2px var(--ink); transform: rotate(-1.5deg); }
+  .stats .tile:nth-child(even) .tile__face { transform: rotate(1.2deg); }
+  .stats .tile__icon { background: var(--ti); }
+
+  /* ===== Bought list items (LOCKED, decision 0006): ink names, a slightly darker grey border ===== */
+  .bought li, .bought li.is-done { color: var(--ink); border-color: #CFC6B8; }
+  .bought .meta { color: var(--ink); }
+</style>
+</head>
+<body data-step="7" data-states="normal:All bought,remaining:Items remaining">
+<div class="shell">
+  <div id="app-header"></div>
+  <main class="main gutter">
+    <section class="night night-panel">
+      <div class="done-hero">
+        <div class="stack">
+          <span class="eyebrow eyebrow--chip">Screen 12 · Journey complete</span>
+          <h1 class="display" style="font-size:clamp(2rem,4.4vw,3rem)" data-when="normal">Shopping <span class="hl">done!</span></h1>
+          <h1 class="display" style="font-size:clamp(2rem,4.4vw,3rem)" data-when="remaining">Nearly <span class="hl">there.</span></h1>
+          <p class="lede" data-when="normal">You visited every store on your route. Bix is very proud.</p>
+          <p class="lede" data-when="remaining">One item is still on your list. You can come back for it any time.</p>
+        </div>
+        <div class="bix" style="width:200px;height:200px;justify-self:center">Bix<br>celebrating<br>200 × 200</div>
+      </div>
+    </section>
+
+    <section class="lower" id="lower">
+      <div class="grid grid--2">
+        <div class="card"><div class="card__face">
+          <h2 class="title">Bought</h2>
+          <ul class="steps bought">
+            <li class="is-done"><span>Running shoes · Nike</span><span class="meta">FF</span></li>
+            <li class="is-done"><span>Formal shirt · Van Heusen</span><span class="meta">FF</span></li>
+            <li class="is-done"><span>Birthday gift · Gift Gallery</span><span class="meta">SF</span></li>
+            <li class="is-done" data-when="normal"><span>Birthday card · Gift Gallery</span><span class="meta">SF</span></li>
+          </ul>
+        </div></div>
+        <div class="card card--paper"><div class="card__face">
+          <h2 class="title">Still on your list</h2>
+          <p class="body-sm" data-when="normal">Nothing left. Everything is done.</p>
+          <ul class="steps" data-when="remaining"><li><span>Birthday card · Gift Gallery</span><span class="meta">SF</span></li></ul>
+          <div class="row">
+            <button class="btn" type="button" data-go="09-navigate.html"><span class="btn__face"><i data-lucide="door-open"></i>Guide me to an exit</span></button>
+            <button class="btn btn--primary" type="button" data-go="01-welcome.html"><span class="btn__face"><i data-lucide="plus"></i>Start a new list</span></button>
+          </div>
+        </div></div>
+      </div>
+      <div class="grid grid--4 stats" aria-label="Journey summary">
+        <div class="tile"><div class="tile__face"><div class="tile__head"><span class="tile__label">Stores</span><span class="tile__icon"><i data-lucide="store"></i></span></div><span class="tile__value">3</span><span class="tile__caption">of 3 visited</span></div></div>
+        <div class="tile"><div class="tile__face"><div class="tile__head"><span class="tile__label">Bought</span><span class="tile__icon"><i data-lucide="shopping-bag"></i></span></div><span class="tile__value" data-when="normal">4</span><span class="tile__value" data-when="remaining">3</span><span class="tile__caption">items</span></div></div>
+        <div class="tile"><div class="tile__face"><div class="tile__head"><span class="tile__label">Walked</span><span class="tile__icon"><i data-lucide="footprints"></i></span></div><span class="tile__value">420 m</span><span class="tile__caption">estimated</span></div></div>
+        <div class="tile"><div class="tile__face"><div class="tile__head"><span class="tile__label">Time</span><span class="tile__icon"><i data-lucide="clock"></i></span></div><span class="tile__value">48 min</span><span class="tile__caption">including shopping</span></div></div>
+      </div>
+    </section>
+  </main>
+  <div id="app-footer"></div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

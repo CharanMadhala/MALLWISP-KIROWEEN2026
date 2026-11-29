@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MallWisp · 3 Editable shopping list</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/mallwisp.css" />
+<style>
+  .item-head { display: flex; gap: var(--s-sm); align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+  .item-fields { display: grid; gap: var(--s-sm); grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .item-fields { grid-template-columns: 2fr 1fr 2fr; } }
+
+  /* List + editor (chosen) */
+  .split { display: grid; gap: var(--s-lg); grid-template-columns: 1fr; }
+  @media (min-width: 821px) { .split { grid-template-columns: 340px 1fr; align-items: start; } .split .editor-desk { position: sticky; top: 92px; } }
+  @media (max-width: 820px) { .split .editor-desk { display: none; } }
+  .pick { display: flex; flex-direction: column; gap: 10px; }
+  .pick [data-item] { all: unset; display: block; cursor: pointer; }
+  .pick [data-item]:focus-visible .card { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+  .pick .card__face { padding: var(--s-md); gap: 4px; }
+  .pick .is-active .card__face { background: var(--primary-soft); }
+</style>
+</head>
+<body data-step="2" data-states="normal:Normal,flagged:Best-effort item,invalid:Invalid budget,empty:Empty list">
+<div class="shell">
+  <div id="app-header"></div>
+  <main class="main gutter">
+    <div class="row row--between" style="align-items:flex-end">
+      <div class="stack-sm">
+        <span class="eyebrow">Screen 3 · Editable shopping list</span>
+        <h1 class="h1">Check your list</h1>
+        <p class="lede">Bix understood these items. Fix anything that's wrong before we look for products.</p>
+      </div>
+      <div class="bix" style="width:84px;height:92px">Bix<br>wave<br>84 × 92</div>
+    </div>
+
+    <div class="notice notice--info" data-when="flagged">
+      <i data-lucide="info"></i><div><p class="notice__title">Please check "Birthday gift"</p><p>Bix made a best guess after two questions. Add details if you know them.</p></div>
+    </div>
+
+    <!-- Chosen design: list + editor (decision 0004) -->
+    <div class="split" data-when="normal flagged invalid">
+      <div class="pick" role="list" aria-label="Items">
+        <button type="button" data-item="0" class="is-active" role="listitem"><span class="card"><span class="card__face"><span class="row row--between"><b>Running shoes</b><i data-lucide="chevron-right"></i></span><span class="row"><span class="badge badge--accent">₹4,000</span><span class="badge">Nike or Adidas</span></span></span></span></button>
+        <button type="button" data-item="1" role="listitem"><span class="card"><span class="card__face"><span class="row row--between"><b>Formal shirt</b><i data-lucide="chevron-right"></i></span><span class="row"><span class="badge">Office</span><span class="badge badge--warn">No budget</span></span></span></span></button>
+        <button type="button" data-item="2" role="listitem"><span class="card"><span class="card__face"><span class="row row--between"><b>Birthday gift</b><i data-lucide="chevron-right"></i></span><span class="row"><span class="badge badge--accent">₹2,000</span><span class="badge" data-when="flagged">Best guess</span></span></span></span></button>
+        <button class="btn" type="button" style="align-self:flex-start"><span class="btn__face"><i data-lucide="plus"></i>Add another item</span></button>
+      </div>
+      <div class="card editor-desk"><div class="card__face" id="editorDesk"></div></div>
+    </div>
+
+    <div class="card card--paper" data-when="empty"><div class="card__face" style="align-items:center;text-align:center">
+      <div class="bix" style="width:110px;height:120px">Bix<br>resting<br>110 × 120</div>
+      <h2 class="title">Your list is empty</h2>
+      <p class="body-sm">Add at least one item to find products.</p>
+      <div class="row" style="justify-content:center"><button class="btn btn--primary"><span class="btn__face"><i data-lucide="plus"></i>Add an item</span></button><button class="btn" data-go="02-assistant.html"><span class="btn__face">Describe again</span></button></div>
+    </div></div>
+  </main>
+  <div class="actionbar gutter">
+    <span class="body-sm" data-when="normal flagged">3 items · You can change these later</span>
+    <span class="body-sm" data-when="invalid" style="color:var(--error);font-weight:600">Fix the budget to continue</span>
+    <span class="body-sm" data-when="empty">Add an item to continue</span>
+    <div class="row">
+      <button class="btn btn--ghost" data-go="02-assistant.html"><span class="btn__face"><i data-lucide="arrow-left"></i>Back</span></button>
+      <button class="btn btn--primary" data-go="04-discover.html" data-when="normal flagged"><span class="btn__face">Confirm and continue <i data-lucide="arrow-right"></i></span></button>
+      <button class="btn btn--primary" aria-disabled="true" data-when="invalid empty"><span class="btn__face">Confirm and continue</span></button>
+    </div>
+  </div>
+  <div id="app-footer"></div>
+</div>
+
+<dialog class="sheet" id="editorSheet" aria-label="Edit item"><div class="sheet__face" id="editorPhone"></div></dialog>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/app.js"></script>
+<script>
+  const ITEMS = [
+    { name: "Running shoes", cat: "Footwear · Running", budget: "4,000", brands: "Nike, Adidas", use: "Sport" },
+    { name: "Formal shirt", cat: "Apparel · Formal shirts", budget: "", brands: "", use: "Office" },
+    { name: "Birthday gift", cat: "Gifts · Birthday", budget: "2,000", brands: "", use: "For a friend (best guess)" },
+  ];
+  function editorHTML(i, phone) {
+    const x = ITEMS[i];
+    const invalid = document.body.dataset.state === "invalid" && i === 0;
+    return `${phone ? '<span class="sheet__grab" aria-hidden="true"></span>' : ""}
+      <div class="row row--between"><div class="stack-sm"><span class="eyebrow">Item ${i + 1} · ${x.cat}</span><h2 class="h2">${x.name}</h2></div>
+      <button class="btn btn--ghost btn--sm"><span class="btn__face"><i data-lucide="trash-2"></i>Remove</span></button></div>
+      <label class="field"><span class="field__label">Item name</span><input class="input" value="${x.name}" /></label>
+      <div class="grid grid--2" style="gap:var(--s-sm)">
+        <label class="field"><span class="field__label">Budget (₹)</span><input class="input" value="${invalid ? "four k" : x.budget}" placeholder="Optional" ${invalid ? 'aria-invalid="true"' : ""} />${invalid ? '<span class="field__hint field__hint--error"><i data-lucide="triangle-alert"></i>Enter a number, like 4,000</span>' : ""}</label>
+        <label class="field"><span class="field__label">Preferred brands</span><input class="input" value="${x.brands}" placeholder="Any brand" /></label>
+      </div>
+      <label class="field"><span class="field__label">Use or occasion</span><input class="input" value="${x.use}" /></label>
+      <label class="field"><span class="field__label">Other details</span><input class="input" placeholder="Size, colour, material…" /></label>
+      ${phone ? '<div class="row"><button class="btn btn--primary" data-sheet-close><span class="btn__face">Done</span></button></div>' : ""}`;
+  }
+  let current = 0;
+  function renderEditor() { document.getElementById("editorDesk").innerHTML = editorHTML(current, false); mwIcons(); }
+  document.querySelectorAll(".pick [data-item]").forEach((b) => b.addEventListener("click", () => {
+    current = Number(b.dataset.item);
+    document.querySelectorAll(".pick [data-item]").forEach((x) => x.classList.toggle("is-active", x === b));
+    renderEditor();
+    if (window.innerWidth <= 820) { document.getElementById("editorPhone").innerHTML = editorHTML(current, true); mwIcons(); document.getElementById("editorSheet").showModal(); }
+  }));
+  document.addEventListener("mw:state", renderEditor);
+  renderEditor();
+</script>
+</body>
+</html>

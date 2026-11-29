@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MallWisp · 1 Welcome</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/mallwisp.css" />
+<style>
+  .hero { display: grid; gap: var(--s-xl); grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 821px) { .hero { grid-template-columns: 1.15fr .85fr; } }
+  .hero__art { display: flex; flex-direction: column; align-items: center; gap: var(--s-md); position: relative; }
+  .hero__backdrop { width: 100%; min-height: 150px; }
+</style>
+</head>
+<body data-step="0" data-states="normal:Normal,error:Assets failed">
+<div class="shell">
+  <div id="app-header"></div>
+  <main class="main gutter">
+    <section class="night night-panel" aria-labelledby="welcome-title">
+      <div class="hero">
+        <div class="stack" style="gap: var(--s-lg)">
+          <span class="eyebrow eyebrow--chip"><i data-lucide="moon"></i>Hollow Moon Mall · demo</span>
+          <h1 class="display" id="welcome-title">Your personal mall guide, from <span class="hl">shopping list</span> to store-by-store directions.</h1>
+          <p class="lede">Tell Bix what you need. MallWisp finds matching products across the mall, plans the shortest route across floors and guides you checkpoint by checkpoint.</p>
+          <div class="row">
+            <button class="btn btn--primary btn--lg" type="button" data-go="02-assistant.html"><span class="btn__face">Start shopping <i data-lucide="arrow-right"></i></span></button>
+            <button class="btn btn--lg" type="button" data-go="02-assistant.html?demo=1"><span class="btn__face"><i data-lucide="sparkles"></i>Try demo shopping list</span></button>
+          </div>
+          <p class="body-sm">Works best on your phone. No account needed.</p>
+        </div>
+        <div class="hero__art">
+          <div class="bubble">Hi, I'm Bix! Let's plan your shopping.</div>
+          <div class="bix" style="width: 220px; height: 240px">Bix<br>friendly wave pose<br>220 × 240</div>
+          <div class="wf hero__backdrop" data-when="normal"><div><b>Animated mall backdrop</b>Moonlit floor slabs, bats, friendly costume characters<small>Original art in Final Mode (F-02)</small></div></div>
+          <div class="notice notice--warn" data-when="error" style="width:100%"><i data-lucide="triangle-alert"></i><div><p class="notice__title">Some pictures did not load</p><p>You can still start shopping; everything works without them.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-title" class="stack">
+      <h2 class="h2" id="how-title">How it works</h2>
+      <div class="grid grid--3">
+        <div class="tile"><div class="tile__face"><div class="tile__head"><span class="tile__label">Step 1</span><span class="tile__icon"><i data-lucide="message-square-text"></i></span></div><span class="tile__value" style="font-size:1.375rem">Tell Bix your list</span><span class="tile__caption">Type it naturally, add items by hand or use the demo list.</span></div></div>
+        <div class="tile tile--accent"><div class="tile__face"><div class="tile__head"><span class="tile__label">Step 2</span><span class="tile__icon"><i data-lucide="store"></i></span></div><span class="tile__value" style="font-size:1.375rem">Compare and choose</span><span class="tile__caption">See matching products and decide which stores to visit.</span></div></div>
+        <div class="tile"><div class="tile__face"><div class="tile__head"><span class="tile__label">Step 3</span><span class="tile__icon"><i data-lucide="route"></i></span></div><span class="tile__value" style="font-size:1.375rem">Follow Bix</span><span class="tile__caption">A planned route across floors, one checkpoint at a time.</span></div></div>
+      </div>
+    </section>
+  </main>
+  <div id="app-footer"></div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

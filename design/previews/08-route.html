@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MallWisp · 8 Route summary</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/mallwisp.css" />
+<style>
+  /* Chosen layout: grouped by floor + sticky summary (decision 0004) */
+  .byfloor { display: grid; gap: var(--s-lg); grid-template-columns: 1fr; }
+  @media (min-width: 821px) { .byfloor { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; } .summary { position: sticky; top: 92px; } }
+  @media (max-width: 820px) { .summary { order: -1; } .summary .desk-only { display: none; } }
+  @media (min-width: 821px) { .mobile-bar { display: none !important; } }
+
+  .floor { position: relative; }
+  .floor__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-sm); padding: .6em .9em; border: 2px solid var(--ink); border-bottom: 0; border-radius: 12px 12px 0 0; background: var(--ink); color: var(--paper); }
+  .floor__head b { font: 600 .8125rem/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+  .floor__head span { font-size: .8125rem; color: #CFC9DD; }
+  .floor__body { border: 2px solid var(--ink); border-radius: 0 0 12px 12px; padding: var(--s-md); background: var(--paper); display: flex; flex-direction: column; gap: var(--s-sm); }
+
+  .stop .card__face { flex-direction: row; align-items: center; gap: var(--s-md); padding: var(--s-sm) var(--s-md); }
+  .stop__num { width: 34px; height: 34px; border-radius: 999px; border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 700; background: var(--primary-soft); flex: 0 0 auto; }
+  .stop__body { flex: 1 1 auto; min-width: 0; }
+  .stop__tools { display: flex; gap: 6px; }
+  @media (max-width: 560px) { .stop .sticker { display: none; } .stop .card__face { flex-wrap: wrap; } .stop__tools { width: 100%; justify-content: flex-end; } }
+
+  .start .card__face { flex-direction: row; align-items: center; gap: var(--s-md); padding: var(--s-sm) var(--s-md); }
+  .walk { display: flex; align-items: center; gap: 8px; padding-left: 18px; font-size: .875rem; color: var(--mute); }
+  .walk::before { content: ""; width: 2px; height: 18px; background: var(--ink); margin-right: 6px; }
+  .transfer { display: flex; align-items: center; gap: 10px; margin: 2px 0; padding: .55em .9em; border: 2px dashed var(--ink); border-radius: 999px; background: var(--canvas); font-weight: 600; font-size: .9375rem; align-self: flex-start; }
+  .transfer small { font-weight: 500; color: var(--mute); }
+
+  .totals { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-sm); }
+  .totals .tile__face { padding: var(--s-md); min-width: 0; gap: 6px; }
+  .totals .tile__value { font-size: 1.5rem; }
+  .mobile-bar { position: sticky; bottom: 0; z-index: 9; background: rgba(255,255,255,.97); border-top: 2px solid var(--ink); padding-block: var(--s-sm); display: flex; align-items: center; justify-content: space-between; gap: var(--s-sm); }
+
+  /* ---------- Floor track: a thin grey centre line joins the floors; floor changes sit centred on it ---------- */
+  .track { position: relative; display: flex; flex-direction: column; gap: var(--s-md); }
+  .track::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); background: #CFC6B8; z-index: 0; }
+  .track > * { position: relative; z-index: 1; }
+  .track > .transfer { align-self: center; text-align: center; justify-content: center; }
+  /* LOCKED (decision 0006): dashed pill, lilac start card, black floor headers */
+</style>
+</head>
+<body data-step="5" data-states="normal:Ready,recalc:Recalculating,disconnected:Route problem">
+<div class="shell">
+  <div id="app-header"></div>
+  <main class="main gutter">
+    <div class="stack-sm">
+      <span class="eyebrow">Screen 8 · Route summary</span>
+      <h1 class="h1">Your shopping route</h1>
+      <p class="lede">Bix grouped your stops by floor and ordered them to keep walking short. Change anything and the route is recalculated.</p>
+    </div>
+
+    <div class="row" data-when="recalc" aria-live="polite"><span class="loader" role="status" aria-label="Recalculating"><span></span><span></span><span></span></span><span>Recalculating your route…</span></div>
+    <div class="notice notice--error" data-when="disconnected"><i data-lucide="triangle-alert"></i><div><p class="notice__title">A valid route can't be generated</p><p>The Second Floor can't be reached with "Lifts" only. Allow escalators or stairs, or remove the Gift Gallery stop.</p></div></div>
+
+    <div class="byfloor">
+      <!-- Timeline grouped by floor -->
+      <section class="stack floors" id="floorsSec" aria-label="Stops grouped by floor">
+        <div class="track">
+        <div class="floor" data-floor="lgf">
+          <div class="floor__head"><b>Lower Ground</b><span>Start</span></div>
+          <div class="floor__body">
+            <div class="card card--accent start"><div class="card__face"><i data-lucide="locate-fixed"></i><div class="stop__body"><b>Start · Pillar B12</b><p class="body-sm">West entrance lobby</p></div><button class="btn btn--ghost btn--sm" data-go="07-start.html"><span class="btn__face">Change</span></button></div></div>
+            <span class="walk"><i data-lucide="footprints"></i>Walk 30 m to the atrium escalators</span>
+          </div>
+        </div>
+
+        <span class="transfer" data-to="ff"><i data-lucide="trending-up"></i>Escalator up to First Floor <small>· 1 floor · about 1 min</small></span>
+
+        <div class="floor" data-floor="ff">
+          <div class="floor__head"><b>First Floor</b><span>2 stops</span></div>
+          <div class="floor__body">
+            <span class="walk"><i data-lucide="footprints"></i>90 m</span>
+            <article class="card stop"><div class="card__face">
+              <span class="stop__num">1</span>
+              <div class="sticker sticker--sm"><div class="sticker__sign">Nike</div><div class="sticker__front"><span></span><span></span><span></span></div><div class="sticker__base"></div></div>
+              <div class="stop__body"><b>Nike</b><p class="body-sm">Running shoes</p></div>
+              <div class="stop__tools"><button class="btn btn--ghost btn--icon btn--sm" aria-label="Move Nike up" disabled><span class="btn__face"><i data-lucide="chevron-up"></i></span></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Move Nike down" onclick="recalc()"><span class="btn__face"><i data-lucide="chevron-down"></i></span></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Remove Nike" onclick="recalc()"><span class="btn__face"><i data-lucide="trash-2"></i></span></button></div>
+            </div></article>
+            <span class="walk"><i data-lucide="footprints"></i>Walk across the bridge · 60 m</span>
+            <article class="card stop"><div class="card__face">
+              <span class="stop__num">2</span>
+              <div class="sticker sticker--sm" style="--cat: var(--cat-fashion)"><div class="sticker__sign">Van Heusen</div><div class="sticker__front"><span></span><span></span><span></span></div><div class="sticker__base"></div></div>
+              <div class="stop__body"><b>Van Heusen</b><p class="body-sm">Formal shirt</p></div>
+              <div class="stop__tools"><button class="btn btn--ghost btn--icon btn--sm" aria-label="Move Van Heusen up" onclick="recalc()"><span class="btn__face"><i data-lucide="chevron-up"></i></span></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Move Van Heusen down" onclick="recalc()"><span class="btn__face"><i data-lucide="chevron-down"></i></span></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Remove Van Heusen" onclick="recalc()"><span class="btn__face"><i data-lucide="trash-2"></i></span></button></div>
+            </div></article>
+            <span class="walk"><i data-lucide="footprints"></i>Walk 50 m back to the atrium</span>
+          </div>
+        </div>
+
+        <span class="transfer" data-to="sf"><i data-lucide="trending-up"></i>Escalator up to Second Floor <small>· 1 floor · about 1 min</small></span>
+
+        <div class="floor" data-floor="sf">
+          <div class="floor__head"><b>Second Floor</b><span>1 stop</span></div>
+          <div class="floor__body">
+            <span class="walk"><i data-lucide="footprints"></i>70 m</span>
+            <article class="card stop"><div class="card__face">
+              <span class="stop__num">3</span>
+              <div class="sticker sticker--sm" style="--cat: var(--cat-home)"><div class="sticker__sign">Gift Gallery</div><div class="sticker__front"><span></span><span></span><span></span></div><div class="sticker__base"></div></div>
+              <div class="stop__body"><b>Gift Gallery</b><p class="body-sm">Birthday gift, birthday card</p></div>
+              <div class="stop__tools"><button class="btn btn--ghost btn--icon btn--sm" aria-label="Move Gift Gallery up" onclick="recalc()"><span class="btn__face"><i data-lucide="chevron-up"></i></span></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Move Gift Gallery down" disabled><span class="btn__face"><i data-lucide="chevron-down"></i></span></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Remove Gift Gallery" onclick="recalc()"><span class="btn__face"><i data-lucide="trash-2"></i></span></button></div>
+            </div></article>
+          </div>
+        </div>
+        </div><!-- /track -->
+
+        <div class="row">
+          <button class="btn btn--sm" data-go="04-discover.html"><span class="btn__face"><i data-lucide="replace"></i>Choose a different store</span></button>
+          <button class="btn btn--sm" type="button" onclick="recalc()"><span class="btn__face"><i data-lucide="coffee"></i>Add a facility stop</span></button>
+        </div>
+      </section>
+
+      <!-- Sticky summary -->
+      <aside class="summary" aria-label="Route summary">
+        <div class="card" id="summaryCard"><div class="card__face">
+          <h2 class="title">Trip summary</h2>
+          <div class="totals">
+            <div class="tile"><div class="tile__face"><span class="tile__label">Distance</span><span class="tile__value">420 m</span></div></div>
+            <div class="tile tile--accent"><div class="tile__face"><span class="tile__label">Time</span><span class="tile__value">9 min</span></div></div>
+            <div class="tile"><div class="tile__face"><span class="tile__label">Floors</span><span class="tile__value">3</span></div></div>
+            <div class="tile"><div class="tile__face"><span class="tile__label">Stops</span><span class="tile__value">3</span></div></div>
+          </div>
+          <fieldset class="radio-group radio-group--row">
+            <legend>Moving between floors</legend>
+            <label class="radio"><input class="radio__input" type="radio" name="pref" checked onchange="recalc()" /><span class="radio__disc"></span>Escalators</label>
+            <label class="radio"><input class="radio__input" type="radio" name="pref" onchange="recalc()" /><span class="radio__disc"></span>Lifts</label>
+            <label class="radio"><input class="radio__input" type="radio" name="pref" onchange="recalc()" /><span class="radio__disc"></span>Public stairs</label>
+          </fieldset>
+          <p class="body-sm">Fire stairs are never used for routes. Distances and times come from the route data.</p>
+          <div class="night night-panel desk-only" style="padding:.75rem">
+            <div class="wf" style="min-height:170px"><div><b>Mini map</b>Route across floors; hovering a floor section highlights it here<small>3D map arrives with task I-05</small></div></div>
+          </div>
+          <button class="btn btn--primary btn--lg btn--block desk-only" data-go="09-navigate.html" data-when="normal recalc"><span class="btn__face"><i data-lucide="navigation"></i>Start navigation</span></button>
+          <button class="btn btn--primary btn--lg btn--block desk-only" aria-disabled="true" data-when="disconnected"><span class="btn__face">Start navigation</span></button>
+          <button class="btn btn--ghost btn--block desk-only" data-go="07-start.html"><span class="btn__face"><i data-lucide="arrow-left"></i>Back</span></button>
+        </div></div>
+      </aside>
+    </div>
+  </main>
+  <div class="mobile-bar gutter">
+    <span class="body-sm"><b style="color:var(--ink)">420 m · 9 min</b> · 3 stops</span>
+    <button class="btn btn--primary" data-go="09-navigate.html" data-when="normal recalc"><span class="btn__face"><i data-lucide="navigation"></i>Start</span></button>
+    <button class="btn btn--primary" aria-disabled="true" data-when="disconnected"><span class="btn__face">Start</span></button>
+  </div>
+  <div id="app-footer"></div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/app.js"></script>
+<script>
+  function recalc() { mwSetState("recalc"); setTimeout(() => mwSetState("normal"), 900); }
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MallWisp · 2 Shopping assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/mallwisp.css" />
+<style>
+  .assist { display: grid; gap: var(--s-xl); grid-template-columns: 1fr; }
+  @media (min-width: 821px) { .assist { grid-template-columns: 1fr 280px; align-items: start; } }
+  .side { display: flex; flex-direction: column; align-items: center; gap: var(--s-md); }
+</style>
+</head>
+<body data-step="1" data-states="normal:Normal,empty:Empty,loading:AI working,clarify:Clarification,unmatched:Unmatched item,error:AI unavailable">
+<div class="shell">
+  <div id="app-header"></div>
+  <main class="main gutter">
+    <div class="stack-sm">
+      <span class="eyebrow">Screen 2 · Shopping assistant</span>
+      <h1 class="h1">What do you need today?</h1>
+      <p class="lede">Describe everything in one go. Mention budgets, brands, materials or who it is for.</p>
+    </div>
+
+    <div class="assist">
+      <div class="stack">
+        <!-- Clarification (state) -->
+        <div class="card card--paper" data-when="clarify">
+          <div class="card__face">
+            <div class="row"><span class="badge badge--accent"><i data-lucide="circle-help"></i>Question 1 of 2 · Birthday gift</span></div>
+            <p class="title">Who is the birthday gift for?</p>
+            <fieldset class="radio-group radio-group--row">
+              <legend class="sr-only">Gift recipient</legend>
+              <label class="radio"><input class="radio__input" type="radio" name="who" checked /><span class="radio__disc"></span>A friend</label>
+              <label class="radio"><input class="radio__input" type="radio" name="who" /><span class="radio__disc"></span>A child</label>
+              <label class="radio"><input class="radio__input" type="radio" name="who" /><span class="radio__disc"></span>Parent</label>
+              <label class="radio"><input class="radio__input" type="radio" name="who" /><span class="radio__disc"></span>Not sure, show anything</label>
+            </fieldset>
+            <div class="row"><button class="btn btn--primary" data-go="03-list.html"><span class="btn__face">Answer and continue</span></button><button class="btn btn--ghost"><span class="btn__face">Skip question</span></button></div>
+          </div>
+        </div>
+
+        <div class="notice notice--error" data-when="error">
+          <i data-lucide="triangle-alert"></i>
+          <div><p class="notice__title">Bix couldn't reach the assistant right now</p><p>Your text is safe. Try again, add items by hand, or use the demo list.</p>
+          <div class="row" style="margin-top:8px"><button class="btn btn--sm"><span class="btn__face"><i data-lucide="refresh-cw"></i>Try again</span></button><button class="btn btn--sm" data-go="03-list.html?demo=1"><span class="btn__face">Use demo list</span></button></div></div>
+        </div>
+
+        <div class="notice notice--warn" data-when="unmatched">
+          <i data-lucide="info"></i>
+          <div><p class="notice__title">One item is not in the demo catalogue</p><p>"Pet food" has no matching demonstration catalogue entry. You can keep it on your list as a note, or remove it.</p></div>
+        </div>
+
+        <div class="card">
+          <div class="card__face">
+            <label class="field">
+              <span class="field__label">Your shopping list</span>
+              <textarea class="textarea" id="prompt" placeholder="For example: running shoes under ₹4,000, a formal shirt for office and a birthday gift under ₹2,000"></textarea>
+              <span class="field__hint" data-when="normal clarify unmatched error loading">Bix will split this into items you can check on the next screen.</span>
+              <span class="field__hint" data-when="empty">Start typing, or tap an example below.</span>
+            </label>
+            <div class="stack-sm">
+              <span class="eyebrow">Examples</span>
+              <div class="row">
+                <button class="chip" type="button" data-fill="I need running shoes under ₹4,000, preferably Nike or Adidas, a formal shirt for office and a birthday gift under ₹2,000.">Demo list</button>
+                <button class="chip" type="button" data-fill="A brass Ganesha idol under ₹3,000 and a cotton kurta.">Idol and kurta</button>
+                <button class="chip" type="button" data-fill="Headphones and a phone cover.">Tech accessories</button>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <label class="switch"><input class="switch__input" type="checkbox" id="manualToggle" /><span class="switch__track"><span class="switch__thumb"></span></span>Add items one by one instead</label>
+            <div class="stack-sm" id="manual" hidden>
+              <div class="row" style="align-items:flex-end">
+                <label class="field" style="flex:2 1 200px"><span class="field__label">Item</span><input class="input" placeholder="e.g. Running shoes" /></label>
+                <label class="field" style="flex:1 1 120px"><span class="field__label">Budget (₹)</span><input class="input" inputmode="numeric" placeholder="4,000" /></label>
+                <button class="btn" type="button"><span class="btn__face"><i data-lucide="plus"></i>Add</span></button>
+              </div>
+            </div>
+            <div class="row" data-when="normal empty unmatched clarify error">
+              <button class="btn btn--primary" type="button" id="understand"><span class="btn__face">Understand my list <i data-lucide="arrow-right"></i></span></button>
+              <button class="btn" type="button" data-go="03-list.html?demo=1"><span class="btn__face"><i data-lucide="sparkles"></i>Use demo list</span></button>
+            </div>
+            <div class="row" data-when="loading" aria-live="polite">
+              <span class="loader" role="status" aria-label="Working"><span></span><span></span><span></span></span>
+              <span class="body-sm" style="font-size:1rem;color:var(--ink)">Bix is reading your list…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side" aria-label="Bix">
+        <div class="bubble" data-when="normal unmatched">I'll pick out each item, your budget and any brands you like.</div>
+        <div class="bubble" data-when="empty">Tell me what you're shopping for!</div>
+        <div class="bubble" data-when="loading">Thinking… splitting your list into items.</div>
+        <div class="bubble" data-when="clarify">One quick question so I find the right gifts.</div>
+        <div class="bubble" data-when="error">Hmm, my tablet lost signal. Your text is safe.</div>
+        <div class="bix" style="width:160px;height:180px" data-when="normal empty unmatched">Bix<br>friendly wave<br>160 × 180</div>
+        <div class="bix" style="width:160px;height:180px" data-when="loading clarify">Bix<br>thinking with tablet<br>160 × 180</div>
+        <div class="bix" style="width:160px;height:180px" data-when="error">Bix<br>confused pose<br>160 × 180</div>
+      </aside>
+    </div>
+  </main>
+  <div id="app-footer"></div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/app.js"></script>
+<script>
+  const prompt = document.getElementById("prompt");
+  const demoText = "I need running shoes under ₹4,000, preferably Nike or Adidas, a formal shirt for office and a birthday gift under ₹2,000.";
+  if (new URLSearchParams(location.search).get("demo")) prompt.value = demoText;
+  document.querySelectorAll("[data-fill]").forEach((b) => b.addEventListener("click", () => { prompt.value = b.dataset.fill; }));
+  document.getElementById("manualToggle").addEventListener("change", (e) => { document.getElementById("manual").hidden = !e.target.checked; });
+  document.addEventListener("mw:state", (e) => { if (e.detail === "empty") prompt.value = ""; else if (!prompt.value) prompt.value = demoText; });
+  document.getElementById("understand").addEventListener("click", () => {
+    window.mwSetState("loading");
+    setTimeout(() => (location.href = "03-list.html"), 1400);
+  });
+</script>
+</body>
+</html>

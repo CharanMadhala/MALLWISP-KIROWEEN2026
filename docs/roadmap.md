@@ -37,7 +37,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 
 - [ ] **I-01 Website design lock.**
   - Outcome: approved screen inventory, component inventory, whole-site wireframes (`design/wireframes/`), shared component previews with mock data (`design/previews/`), palette (including night and map tokens) with contrast checks, logo and app shell design.
-  - Priority: highest. Depends on: none. Status: Approved. Sprint: S0. Spec: n/a (uses `web-architect.md`). Verification: owner approval at each gate.
+  - Priority: highest. Depends on: none. Status: **In review**: page frame locked (option C, decision 0003); screen inventory, navigation map, component library, palette and clickable previews of all screens built in `design/`; screens 1, 3, 4, 5, 8, 9 (provisional) and 12 chosen (decisions 0004-0006); `design/` is the visual target the app copies (decision 0007). Waiting for the teammate's review and the final design lock (see `raw_references/2026-11-30_handover.md`). Sprint: S0. Spec: n/a (uses `web-architect.md`). Verification: owner approval at the design lock.
 - [ ] **I-02 Project scaffold, repository and app shell.**
   - Outcome: Git repository with `.gitignore` (already present) and MIT `LICENSE` (unless the hackathon rules say otherwise); Vite + React + TypeScript strict; tokens and shared UI components from the approved previews; app shell (header with brand mark, progress indicator, Start over; footer with honesty labels); React Router with one route per screen and guards; journey state machine skeleton; Zustand persistence with versioned, validated restore; lint, typecheck, Vitest and Playwright; `netlify.toml` with the `ci:build` gate and Node 24; `.env.example`; scripts listed in `engineering-practices.md` section 12. No deploy, no push without approval.
   - Depends on: I-01. Status: Approved. Sprint: S0.
@@ -131,6 +131,7 @@ Start only after Initial Mode is complete and the whole app is verified. Separat
 
 ## How to continue (hand-off)
 
+0. **Current hand-off: read `raw_references/2026-11-30_handover.md` first** (design review and lock by the teammate, then the sprints phase).
 1. Read `docs/kiro-setup-overview.txt`, then `.kiro/steering/product.md`, `development-workflow.md` and `docs/decisions/`.
 2. Make sure you have: Kiro signed in; the `netlify-deployment` power installed; the private reference folders (listed in `.gitignore`) at the same paths. Kiro memories are per user, so rely on the files, not memory.
 3. Pick the highest-priority eligible task (dependencies verified) with the `task-implementation` skill.

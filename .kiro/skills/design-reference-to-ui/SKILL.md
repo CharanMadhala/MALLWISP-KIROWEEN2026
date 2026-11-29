@@ -25,7 +25,7 @@ Do not activate for website-structure work (whole-site planning, screen inventor
 
 ## Steering to follow
 
-`.kiro/steering/design-system.md`, `design-system-components.md`, `design-system-screens.md`, `product.md`, `bix.md` (when the mascot appears), `documentation-governance.md`, `development-workflow.md`, `sprint-and-spec-guide.md`. Primary visual source: `raw_references/website_design/`. Hands off to `task-implementation`.
+`.kiro/steering/design-system.md`, `design-system-components.md`, `design-system-screens.md`, `product.md`, `bix.md` (when the mascot appears), `documentation-governance.md`, `development-workflow.md`, `sprint-and-spec-guide.md`. Approved visual target: `design/previews/` and `design/wireframes/` (decision 0007). Primary raw visual source: `raw_references/website_design/`. Hands off to `task-implementation`.
 
 ## Workflow
 
@@ -39,6 +39,7 @@ Do not activate for website-structure work (whole-site planning, screen inventor
 8. **Approval:** get explicit owner approval on the chosen option.
 9. **Implement** the approved design through the development workflow (spec, then functional implementation as the third level).
 10. **Document:** update the design documentation per `documentation-governance.md` without losing earlier decisions; check consistency with the rest of the app.
+11. **Keep the previews true:** when an approved change affects a screen or component that has a preview in `design/previews/`, update that preview too (remove rejected options afterwards), so the previews always show the approved design the real website copies. Never move, rename or delete `design/`.
 
 ## Reference fidelity rules
 

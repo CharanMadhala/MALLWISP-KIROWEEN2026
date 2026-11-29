@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MallWisp · Shared components</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/mallwisp.css" />
+<style>
+  .gallery { display: grid; gap: var(--s-lg); grid-template-columns: 1fr; }
+  @media (min-width: 821px) { .gallery { grid-template-columns: 1fr 1fr; } }
+  .spec { font-size: .8125rem; color: var(--mute); margin: 0; }
+  section > .card > .card__face { gap: var(--s-md); }
+</style>
+</head>
+<body data-step="0" data-states="normal:Normal,disabled:Disabled,error:Error">
+<div class="shell">
+  <div id="app-header"></div>
+  <main class="main gutter">
+    <div class="stack-sm">
+      <span class="eyebrow eyebrow--chip" style="align-self:flex-start">Shared components · static preview</span>
+      <h1 class="h1">Component library</h1>
+      <p class="lede">Every shared component, built from the Plinth references with the proposed MallWisp palette. Use the preview toolbar to see disabled and error states. Hover, press and keyboard focus work live.</p>
+    </div>
+
+    <div class="gallery">
+      <section><div class="card"><div class="card__face">
+        <h2 class="title">Buttons</h2>
+        <div class="row">
+          <button class="btn btn--primary" data-when="normal error"><span class="btn__face">Primary <i data-lucide="arrow-right"></i></span></button>
+          <button class="btn" data-when="normal error"><span class="btn__face">Secondary</span></button>
+          <button class="btn btn--ghost" data-when="normal error"><span class="btn__face">Ghost</span></button>
+          <button class="btn btn--primary" disabled data-when="disabled"><span class="btn__face">Primary</span></button>
+          <button class="btn" disabled data-when="disabled"><span class="btn__face">Secondary</span></button>
+        </div>
+        <div class="row"><button class="btn btn--sm"><span class="btn__face">Small</span></button><button class="btn btn--lg btn--primary"><span class="btn__face">Large</span></button><button class="btn btn--icon" aria-label="Icon button"><span class="btn__face"><i data-lucide="zoom-in"></i></span></button><button class="btn is-selected"><span class="btn__face"><i data-lucide="check"></i>Selected</span></button></div>
+        <p class="spec">Ink base + paper face, 2px outline, 12px radius, rest −4px, hover −6px, press 0. One primary per region.</p>
+      </div></div></section>
+
+      <section class="night night-panel"><div class="stack">
+        <h2 class="title">Buttons on midnight</h2>
+        <div class="row"><button class="btn btn--primary"><span class="btn__face">Start shopping</span></button><button class="btn"><span class="btn__face">Try demo list</span></button></div>
+        <div class="row"><span class="badge">Badge</span><button class="chip" aria-pressed="true">Chip on</button><button class="chip" aria-pressed="false">Chip off</button></div>
+        <p class="spec" style="color:var(--night-text-muted)">Press base uses night-base with a 2px night-line ring so the depth stays visible. Focus ring is primary.</p>
+      </div></section>
+
+      <section><div class="card"><div class="card__face">
+        <h2 class="title">Inputs</h2>
+        <label class="field"><span class="field__label">Item name</span><input class="input" placeholder="e.g. Running shoes" data-when="normal" /><input class="input" disabled value="Disabled" data-when="disabled" /><input class="input" aria-invalid="true" value="four k" data-when="error" /><span class="field__hint" data-when="normal disabled">Hint text sits below.</span><span class="field__hint field__hint--error" data-when="error"><i data-lucide="triangle-alert"></i>Enter a number, like 4,000</span></label>
+        <label class="field"><span class="field__label">Search field</span><span class="shell-field"><i data-lucide="search"></i><input class="input" placeholder="Where are you?" /><span class="kbd">⌘K</span></span></label>
+        <label class="field"><span class="field__label">Text area</span><textarea class="textarea" placeholder="Describe your shopping list"></textarea></label>
+      </div></div></section>
+
+      <section><div class="card"><div class="card__face">
+        <h2 class="title">Selection controls</h2>
+        <label class="check"><input class="check__input" type="checkbox" checked /><span class="check__box"></span>Bought</label>
+        <label class="check"><input class="check__input" type="checkbox" /><span class="check__box"></span>Compare</label>
+        <fieldset class="radio-group radio-group--row"><legend>Moving between floors</legend>
+          <label class="radio"><input class="radio__input" type="radio" name="r" checked /><span class="radio__disc"></span>Escalators</label>
+          <label class="radio"><input class="radio__input" type="radio" name="r" /><span class="radio__disc"></span>Lifts</label>
+          <label class="radio"><input class="radio__input" type="radio" name="r" /><span class="radio__disc"></span>Public stairs</label>
+        </fieldset>
+        <label class="switch"><input class="switch__input" type="checkbox" checked /><span class="switch__track"><span class="switch__thumb"></span></span>Show other floors</label>
+        <div class="row"><button class="chip" aria-pressed="true"><i data-lucide="arrow-up-down"></i>Lifts</button><button class="chip" aria-pressed="false"><i data-lucide="bath"></i>Washrooms</button></div>
+      </div></div></section>
+
+      <section><div class="card"><div class="card__face">
+        <h2 class="title">Tabs</h2>
+        <div class="tabs" role="tablist" aria-label="Example" data-group="ex"><button class="tab" role="tab" aria-selected="true">LGF</button><button class="tab" role="tab" aria-selected="false">UGF</button><button class="tab" role="tab" aria-selected="false">FF</button><button class="tab" role="tab" aria-selected="false">SF</button><button class="tab" role="tab" aria-selected="false">TF</button></div>
+        <p class="spec">Floor selector, item switcher, map/steps view. Arrow keys move between tabs in the real app.</p>
+        <h2 class="title">Badges</h2>
+        <div class="row"><span class="badge">Demo price</span><span class="badge badge--accent">Budget ₹4,000</span><span class="badge badge--ok">Exact match</span><span class="badge badge--warn">Approximate</span><span class="badge badge--dot">Prototype data</span></div>
+      </div></div></section>
+
+      <section><div class="card"><div class="card__face">
+        <h2 class="title">Tooltip and loader</h2>
+        <div class="row" style="padding-top:60px"><span class="tip"><button class="tip__trigger" type="button" aria-describedby="t1"><i data-lucide="info"></i>Why this match?</button><span class="tip__bubble" role="tooltip" id="t1"><span class="tip__face">Matches: Nike, running, under ₹4,000</span></span></span>
+        <span class="loader" role="status" aria-label="Loading"><span></span><span></span><span></span></span></div>
+        <p class="spec">Tooltip opens on hover, focus or tap (touch). Loader for short AI waits.</p>
+      </div></div></section>
+
+      <section><div class="stack">
+        <h2 class="title">Press tiles</h2>
+        <div class="grid grid--3">
+          <div class="tile"><div class="tile__face"><div class="tile__head"><span class="tile__label">Distance</span><span class="tile__icon"><i data-lucide="footprints"></i></span></div><span class="tile__value">420 m</span><span class="tile__caption">walking</span></div></div>
+          <div class="tile tile--accent"><div class="tile__face"><div class="tile__head"><span class="tile__label">Time</span><span class="tile__icon"><i data-lucide="clock"></i></span></div><span class="tile__value">9 min</span></div></div>
+          <div class="tile tile--inverse"><div class="tile__face"><div class="tile__head"><span class="tile__label">Stops</span><span class="tile__icon"><i data-lucide="map-pin"></i></span></div><span class="tile__value">3</span></div></div>
+        </div>
+      </div></section>
+
+      <section><div class="stack">
+        <h2 class="title">Cards</h2>
+        <div class="grid grid--2">
+          <div class="card"><div class="card__face"><b>Static card</b><p class="body-sm">Content container.</p></div></div>
+          <a class="card card--interactive" href="#"><span class="card__face"><b>Interactive card</b><span class="body-sm">Lifts on hover.</span></span></a>
+          <div class="card card--paper"><div class="card__face"><b>Paper card</b><p class="body-sm">Quiet panel.</p></div></div>
+          <div class="card card--accent"><div class="card__face"><b>Accent card</b><p class="body-sm">Highlight, selected.</p></div></div>
+        </div>
+      </div></section>
+
+      <section><div class="card"><div class="card__face">
+        <h2 class="title">Notices</h2>
+        <div class="notice notice--info"><i data-lucide="info"></i><div><p class="notice__title">Info</p><p>Using demo answers because the assistant is unavailable.</p></div></div>
+        <div class="notice notice--warn"><i data-lucide="circle-help"></i><div><p class="notice__title">Needs attention</p><p>One item is not in the demo catalogue.</p></div></div>
+        <div class="notice notice--error"><i data-lucide="triangle-alert"></i><div><p class="notice__title">Error</p><p>A valid route can't be generated.</p></div></div>
+        <div class="notice notice--ok"><i data-lucide="check"></i><div><p class="notice__title">Success</p><p>Store visit complete.</p></div></div>
+      </div></div></section>
+
+      <section><div class="card"><div class="card__face">
+        <h2 class="title">Steps list</h2>
+        <ol class="steps"><li class="is-done"><span>Walk 30 m to the atrium escalators</span><span class="meta">LGF</span></li><li class="is-current"><span>Take the escalator up to the First Floor</span><span class="meta">FF</span></li><li><span>Turn left and walk 90 m. Nike is on your right</span><span class="meta">FF</span></li></ol>
+      </div></div></section>
+
+      <section><div class="card"><div class="card__face">
+        <h2 class="title">Store stickers (reusable storefront)</h2>
+        <div class="row" style="gap:var(--s-lg)">
+          <div class="sticker"><div class="sticker__sign">Nike</div><div class="sticker__front"><span></span><span></span><span></span></div><div class="sticker__base"></div></div>
+          <div class="sticker" style="--cat:var(--cat-fashion)"><div class="sticker__sign">Van Heusen</div><div class="sticker__front"><span></span><span></span><span></span></div><div class="sticker__base"></div></div>
+          <div class="sticker sticker--sm" style="--cat:var(--cat-food)"><div class="sticker__sign">Moon Café</div><div class="sticker__front"><span></span><span></span><span></span></div><div class="sticker__base"></div></div>
+        </div>
+        <p class="spec">Driven by store name and category colour. Final illustrated style (India Circus sticker reference) comes in Final Mode (F-03).</p>
+      </div></div></section>
+
+      <section><div class="card"><div class="card__face">
+        <h2 class="title">Bix, speech bubble and complex-area placeholders</h2>
+        <div class="row" style="align-items:flex-end"><div class="bix" style="width:100px;height:110px">Bix<br>wave<br>100 × 110</div><div class="bubble">Hi, I'm Bix!</div></div>
+        <div class="wf"><div><b>Labelled placeholder</b>Used for complex areas (3D map, animated scenes, product pictures) until they are built.</div></div>
+      </div></div></section>
+
+      <section><div class="card"><div class="card__face">
+        <h2 class="title">Dialog and action sheet</h2>
+        <div class="row">
+          <button class="btn" type="button" onclick="mwConfirm({title:'Start over?',message:'This clears your list and journey on this device.',ok:'Start over'})"><span class="btn__face">Open confirm dialog</span></button>
+          <button class="btn" type="button" data-sheet-open="demoSheet"><span class="btn__face">Open action sheet</span></button>
+        </div>
+        <p class="spec">Bottom sheet on phones, centred panel on wide screens. Focus is kept inside; Esc closes.</p>
+      </div></div></section>
+    </div>
+  </main>
+  <div id="app-footer"></div>
+</div>
+<dialog class="sheet" id="demoSheet" aria-label="Example sheet"><div class="sheet__face"><span class="sheet__grab"></span><h2 class="h2">Action sheet</h2><p class="body-sm">Used for in-journey controls (Screen 10).</p><button class="btn btn--ghost" data-sheet-close><span class="btn__face">Close</span></button></div></dialog>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

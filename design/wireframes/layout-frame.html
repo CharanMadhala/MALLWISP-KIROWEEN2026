@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MallWisp - Layout frame wireframe (choose a max-width)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     SANDBOX CHROME (not part of the website)
+     ============================================================ */
+  :root {
+    --ink: #111111;
+    --paper: #FAF7F2;
+    --mute: #5A5A5A;
+    --hair: #EBE6DD;
+    --wf-line: #9C93B5;      /* wireframe line colour */
+    --wf-fill: #EFEAF8;      /* wireframe box fill */
+    --wf-text: #4B4362;      /* wireframe label text */
+    --col-tint: #F3F0FA;     /* content column tint (wireframe only) */
+    --night: #1B1533;
+    --night-line: #8C7AAA;
+    --night-text: #F4F0FF;
+    --lilac: #B7A4F5;
+    --violet: #5F4679;
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: #E4E2EA;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bar {
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    align-items: flex-end;
+    flex: 0 0 auto;
+  }
+  .bar h1 {
+    width: 100%;
+    margin: 0 0 2px;
+    font: 600 15px/1.3 var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  .bar h1 small { font: 400 12px var(--font-body); color: #BDB6CF; margin-left: 8px; }
+  .group { display: flex; flex-direction: column; gap: 6px; }
+  .group__label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #BDB6CF;
+  }
+  .seg { display: inline-flex; gap: 4px; background: #2A2A2A; padding: 3px; border-radius: 10px; flex-wrap: wrap; }
+  .seg button {
+    appearance: none; border: 2px solid transparent; background: transparent; color: #EDEDED;
+    font: 600 12.5px/1 var(--font-body); padding: 7px 10px; border-radius: 8px; cursor: pointer;
+  }
+  .seg button:hover { color: #fff; background: #3A3A3A; }
+  .seg button[aria-pressed="true"] { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+  .seg button:focus-visible { outline: 3px solid var(--lilac); outline-offset: 2px; }
+  .seg button .sub { display: block; font-weight: 500; font-size: 10.5px; opacity: .75; margin-top: 3px; }
+
+  .lock {
+    appearance: none; cursor: pointer;
+    background: var(--lilac); color: var(--ink);
+    border: 2px solid #fff; border-radius: 10px;
+    font: 600 13px/1 var(--font-body); padding: 10px 14px;
+  }
+  .lock:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+  .readout {
+    width: 100%;
+    display: flex; flex-wrap: wrap; gap: 6px 18px;
+    font-size: 12.5px; color: #DCD6EA;
+    border-top: 1px solid #333; padding-top: 8px;
+  }
+  .readout b { color: #fff; font-weight: 600; }
+  .readout .choice { color: var(--lilac); font-weight: 600; }
+
+  .stage {
+    flex: 1 1 auto;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+  }
+  .scaler { position: relative; }
+  .device {
+    position: absolute; top: 0; left: 0;
+    transform-origin: top left;
+    background: #FFFFFF;           /* white side background (locked decision) */
+    overflow: auto;
+    box-shadow: 0 0 0 1px #B9B5C6, 0 12px 30px rgba(17,17,17,.18);
+    border-radius: 6px;
+  }
+  .legend {
+    position: absolute; left: 20px; bottom: 10px;
+    font-size: 11.5px; color: var(--mute);
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+  .legend span::before {
+    content: ""; display: inline-block; width: 12px; height: 12px;
+    border: 1px solid #B9B5C6; vertical-align: -2px; margin-right: 6px; border-radius: 3px;
+  }
+  .legend .l-white::before { background: #fff; }
+  .legend .l-col::before { background: var(--col-tint); }
+  .legend .l-night::before { background: var(--night); }
+
+  /* ============================================================
+     SIMULATED WEBSITE (wireframe)
+     ============================================================ */
+  .page { min-height: 100%; display: flex; flex-direction: column; }
+  .page > .col { flex: 1 1 auto; }
+  .page.is-nav { height: 100%; }
+
+  .col {
+    container-type: inline-size;
+    container-name: col;
+    width: 100%;
+    max-width: var(--maxw, 1180px);
+    margin: 0 auto;
+    min-height: 100%;
+    background: var(--col-tint);
+    border-left: 1px dashed var(--wf-line);
+    border-right: 1px dashed var(--wf-line);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .page.is-nav .col { height: 100%; }
+
+  .gutter { padding-inline: 24px; }
+
+  /* generic wireframe box */
+  .box {
+    border: 2px dashed var(--wf-line);
+    background: var(--wf-fill);
+    border-radius: 10px;
+    color: var(--wf-text);
+    font-size: 12.5px;
+    line-height: 1.35;
+    padding: 10px 12px;
+  }
+  .box b { display: block; font-weight: 600; color: #2E2842; font-size: 13px; margin-bottom: 2px; }
+  .label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--wf-text);
+  }
+  .line { height: 9px; border-radius: 5px; background: #D9D2EA; }
+  .line.w60 { width: 60%; } .line.w40 { width: 40%; } .line.w80 { width: 80%; }
+
+  /* pressable wireframe button (keeps the Plinth press shape) */
+  .wbtn {
+    display: inline-flex; background: var(--ink); border-radius: 12px; flex: 0 0 auto;
+  }
+  .wbtn > span {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 2px solid var(--ink); border-radius: 12px; padding: 10px 14px;
+    background: var(--paper); transform: translateY(-4px);
+    font: 600 13px/1 var(--font-body); color: var(--ink); white-space: nowrap;
+    min-height: 44px;
+  }
+  .wbtn.primary > span { background: var(--lilac); }
+  .wbtn.ghost { background: transparent; }
+  .wbtn.ghost > span { transform: none; background: #fff; }
+
+  /* header */
+  .hdr {
+    display: flex; align-items: center; gap: 14px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--hair);
+    background: #FFFFFFAA;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+  .brand__mark { width: 32px; height: 32px; border: 2px dashed var(--wf-line); border-radius: 6px; background: var(--wf-fill);
+    font-size: 9px; display: grid; place-items: center; color: var(--wf-text); text-align: center; line-height: 1; }
+  .brand__word { font: 700 18px/1 var(--font-display); letter-spacing: -0.02em; }
+  .progress { flex: 1 1 auto; display: flex; justify-content: center; gap: 6px; min-width: 0; }
+  .progress .step {
+    font-size: 12px; font-weight: 600; color: var(--mute);
+    padding: 6px 9px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap;
+  }
+  .progress .step.done::before { content: "✓ "; color: var(--violet); }
+  .progress .step.current { background: #E6DEFF; color: var(--ink); border-color: var(--ink); }
+  .progress .compact { display: none; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+
+  /* content screen */
+  .main { padding-block: 24px 28px; display: flex; flex-direction: column; gap: 18px; flex: 1 1 auto; }
+  .titlebox { display: flex; flex-direction: column; gap: 8px; }
+  .titlebox .t { font: 700 30px/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .tabs { display: flex; gap: 4px; background: var(--ink); padding: 4px; border-radius: 12px; width: max-content; max-width: 100%; overflow-x: auto; }
+  .tabs span { color: var(--paper); font-size: 12.5px; font-weight: 600; padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
+  .tabs span.on { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); transform: translateY(-3px); }
+
+  .grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  .card { background: var(--ink); border-radius: 12px; }
+  .card > div {
+    height: 100%;
+    background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 14px;
+    transform: translateY(-4px); display: flex; flex-direction: column; gap: 10px;
+  }
+  .card .img { height: 120px; display: grid; place-items: center; text-align: center; }
+  .card .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .badge { font-size: 11px; font-weight: 600; border: 1px solid var(--ink); border-radius: 999px; padding: 3px 8px; background: #E6DEFF; white-space: nowrap; }
+
+  .actionbar {
+    position: sticky; bottom: 0; z-index: 2;
+    background: #FFFFFFEE; border-top: 2px solid var(--ink);
+    padding-block: 12px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  }
+  .ftr { border-top: 1px solid var(--hair); padding-block: 18px 22px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; background: #fff8; }
+  .ftr .labels { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ftr .labels span { font-size: 11px; border: 1px solid var(--wf-line); border-radius: 999px; padding: 3px 8px; color: var(--wf-text); background: #fff; }
+
+  /* container queries: respond to the simulated column width, not the real window */
+  @container col (min-width: 561px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container col (min-width: 821px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @container col (min-width: 1101px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @container col (max-width: 820px) {
+    .progress .step { display: none; }
+    .progress .compact { display: inline; }
+  }
+  @container col (max-width: 560px) {
+    .gutter { padding-inline: 16px; }
+    .titlebox .t { font-size: 24px; }
+    .brand__word { font-size: 16px; }
+  }
+
+  /* navigation screen */
+  .navbody { flex: 1 1 auto; display: flex; min-height: 0; position: relative; padding: 16px 24px 20px; gap: 16px; }
+  .map {
+    flex: 1 1 auto; min-width: 0; position: relative;
+    background: var(--night); border-radius: 12px; border: 2px solid var(--night-line);
+    color: var(--night-text); overflow: hidden;
+  }
+  .map .center {
+    position: absolute; inset: 100px 70px 100px 24px;
+    border: 2px dashed var(--night-line); border-radius: 12px;
+    display: grid; place-items: center; text-align: center; padding: 14px;
+    font-size: 13px; color: #C9BEEA;
+  }
+  .map .center b { display: block; color: var(--night-text); font-size: 15px; margin-bottom: 4px; }
+  .floors { position: absolute; top: 12px; left: 12px; display: flex; gap: 4px; background: #0B0816; border: 2px solid var(--night-line); padding: 3px; border-radius: 10px; }
+  .floors span { font-size: 11.5px; font-weight: 600; padding: 6px 8px; border-radius: 7px; color: #C9BEEA; }
+  .floors span.on { background: var(--paper); color: var(--ink); }
+  .chips { position: absolute; top: 56px; left: 12px; right: 70px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .chips span { font-size: 11px; border: 1px solid var(--night-line); border-radius: 999px; padding: 4px 9px; color: #C9BEEA; background: #2B1F47; }
+  .ctrls { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .ctrls span { width: 44px; height: 44px; border: 2px solid var(--night-line); border-radius: 10px; display: grid; place-items: center; font-size: 10px; color: #C9BEEA; background: #2B1F47; text-align: center; line-height: 1.1; }
+  .sideview { position: absolute; right: 12px; bottom: 12px; width: 120px; height: 74px; border: 2px dashed var(--night-line); border-radius: 10px; font-size: 10.5px; color: #C9BEEA; display: grid; place-items: center; text-align: center; padding: 6px; background: #2B1F4788; }
+
+  .panel {
+    flex: 0 0 360px; display: flex; flex-direction: column; gap: 12px;
+    background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 16px;
+    overflow: auto;
+  }
+  .panel .instr { font: 700 20px/1.2 var(--font-display); letter-spacing: -0.01em; }
+  .panel .meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .panel .btns { display: flex; flex-direction: column; gap: 10px; }
+  .panel .btns .wbtn > span { width: 100%; }
+  .panel .btns .wbtn { width: 100%; }
+
+  @container col (max-width: 820px) {
+    .navbody { padding: 0; gap: 0; }
+    .map { border-radius: 0; border-width: 0; }
+    .map .center { inset: 132px 64px calc(44% + 104px) 16px; }
+    .sideview { bottom: calc(44% + 14px); }
+    .panel {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 44%;
+      border-radius: 16px 16px 0 0; border-width: 2px 0 0 0; box-shadow: 0 -6px 0 #0B0816;
+    }
+    .panel::before { content: ""; width: 44px; height: 5px; border-radius: 5px; background: #CFC6B8; align-self: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar" role="region" aria-label="Sandbox controls (not part of the website)">
+  <h1>MallWisp layout frame wireframe <small>Sandbox only. Pick a max-width option, test it at each resolution, then lock one.</small></h1>
+
+  <div class="group">
+    <span class="group__label">Screen</span>
+    <div class="seg" id="screenSeg">
+      <button data-screen="content" aria-pressed="true">Content screen<span class="sub">example: Discovery</span></button>
+      <button data-screen="nav" aria-pressed="false">Navigation screen<span class="sub">map + panel</span></button>
+    </div>
+  </div>
+
+  <div class="group">
+    <span class="group__label">Max-width option</span>
+    <div class="seg" id="widthSeg">
+      <button data-w="960" data-opt="A" aria-pressed="false">A<span class="sub">960px</span></button>
+      <button data-w="1080" data-opt="B" aria-pressed="false">B<span class="sub">1080px</span></button>
+      <button data-w="1180" data-opt="C" aria-pressed="true">C<span class="sub">1180px · rec.</span></button>
+      <button data-w="1280" data-opt="D" aria-pressed="false">D<span class="sub">1280px</span></button>
+      <button data-w="1440" data-opt="E" aria-pressed="false">E<span class="sub">1440px</span></button>
+    </div>
+  </div>
+
+  <div class="group">
+    <span class="group__label">Resolution</span>
+    <div class="seg" id="resSeg">
+      <button data-vw="390" data-vh="844" aria-pressed="false">Phone<span class="sub">390×844</span></button>
+      <button data-vw="768" data-vh="1024" aria-pressed="false">Tablet<span class="sub">768×1024</span></button>
+      <button data-vw="1366" data-vh="768" aria-pressed="false">Laptop<span class="sub">1366×768</span></button>
+      <button data-vw="1920" data-vh="1080" aria-pressed="true">Desktop<span class="sub">1920×1080</span></button>
+      <button data-vw="2560" data-vh="1440" aria-pressed="false">Wide<span class="sub">2560×1440</span></button>
+    </div>
+  </div>
+
+  <div class="group">
+    <span class="group__label">Decision</span>
+    <button class="lock" id="lockBtn">Choose this option</button>
+  </div>
+
+  <div class="readout" aria-live="polite">
+    <span>Viewport <b id="rVp">1920×1080</b></span>
+    <span>Column <b id="rCol">1180px</b></span>
+    <span>Content inside gutters <b id="rIn">1132px</b></span>
+    <span>White side, each <b id="rSide">370px</b></span>
+    <span>Preview scale <b id="rScale">100%</b></span>
+    <span class="choice" id="rChoice"></span>
+  </div>
+</div>
+
+<main class="stage" id="stage">
+  <div class="scaler" id="scaler">
+    <div class="device" id="device">
+      <div class="page" id="page"></div>
+    </div>
+  </div>
+  <div class="legend">
+    <span class="l-white">White page background (outside the column)</span>
+    <span class="l-col">Content column (wireframe tint only, not the final colour)</span>
+    <span class="l-night">Midnight area (stays inside the column)</span>
+  </div>
+</main>
+
+<template id="tpl-header">
+  <header class="hdr gutter">
+    <div class="brand">
+      <div class="brand__mark">Bix mark</div>
+      <span class="brand__word">MallWisp</span>
+    </div>
+    <nav class="progress" aria-label="Journey progress">
+      <span class="step done">Describe</span>
+      <span class="step done">Review</span>
+      <span class="step current">Discover</span>
+      <span class="step">Start point</span>
+      <span class="step">Route</span>
+      <span class="step">Navigate</span>
+      <span class="step">Done</span>
+      <span class="compact">Step 3 of 7 · Discover</span>
+    </nav>
+    <span class="wbtn ghost"><span>Start over</span></span>
+  </header>
+</template>
+
+<template id="tpl-content">
+  <div class="col">
+    <!--HEADER-->
+    <section class="main gutter">
+      <div class="titlebox">
+        <span class="label">Screen 4 · Discovery (layout example)</span>
+        <span class="t">Matches for your list</span>
+        <div class="line w60"></div>
+      </div>
+      <div class="tabs" aria-hidden="true">
+        <span class="on">Running shoes</span><span>Formal shirt</span><span>Birthday gift</span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+    <div class="actionbar gutter">
+      <div class="box" style="padding:8px 10px"><b>Comparison tray</b>2 selected to compare</div>
+      <span class="wbtn primary"><span>Continue to start point</span></span>
+    </div>
+    <footer class="ftr gutter">
+      <div class="brand"><div class="brand__mark">Bix mark</div><span class="brand__word" style="font-size:14px">MallWisp</span></div>
+      <div class="labels">
+        <span>Prototype data, not affiliated with any real mall or brand</span>
+        <span>Demo prices</span>
+        <span>Schematic map</span>
+      </div>
+    </footer>
+  </div>
+</template>
+
+<template id="tpl-nav">
+  <div class="col">
+    <!--HEADER-->
+    <div class="navbody">
+      <div class="map">
+        <div class="floors" aria-hidden="true"><span>LGF</span><span class="on">UGF</span><span>FF</span><span>SF</span><span>TF</span></div>
+        <div class="chips" aria-hidden="true"><span>Lifts</span><span>Escalators</span><span>Stairs</span><span>Washrooms</span><span>Food</span><span>Seating</span><span>Fire exits</span></div>
+        <div class="ctrls" aria-hidden="true"><span>Zoom +</span><span>Zoom −</span><span>Re-centre</span><span>Other floors</span></div>
+        <div class="center"><div><b>3D mall map (three-quarter view)</b>Current floor in full colour · other floors faded · glowing route line · selected stores highlighted · Bix at the last confirmed point · facility markers</div></div>
+        <div class="sideview">Multi-floor side view</div>
+      </div>
+      <aside class="panel" aria-label="Instruction panel">
+        <span class="label">Next instruction</span>
+        <span class="instr">Walk 40 m towards the atrium, then turn left</span>
+        <div class="meta"><span class="badge">40 m to checkpoint</span><span class="badge">Next: escalator to FF</span></div>
+        <div class="btns">
+          <span class="wbtn"><span>I've completed this instruction</span></span>
+          <span class="wbtn primary"><span>I've reached the checkpoint</span></span>
+        </div>
+        <div class="box"><b>More actions</b>I'm somewhere else · Skip destination · Change next · Add facility stop · Pause</div>
+        <div class="box"><b>Steps list</b>All remaining instructions as text</div>
+        <div class="box"><b>Remaining destinations</b>Nike (FF) · Van Heusen (FF) · Gift store (SF) · 420 m · 9 min</div>
+      </aside>
+    </div>
+  </div>
+</template>
+
+<script>
+  const state = { screen: "content", maxw: 1180, opt: "C", vw: 1920, vh: 1080 };
+  const $ = (s) => document.querySelector(s);
+  const page = $("#page"), device = $("#device"), scaler = $("#scaler"), stage = $("#stage");
+
+  function cardHTML(i) {
+    const names = ["Nike running shoe", "Adidas running shoe", "Puma running shoe", "Skechers walking shoe", "Asics trainer", "Bata sports shoe", "Reebok runner", "Campus runner"];
+    return `<div class="card"><div>
+      <div class="box img"><div><b>Product picture</b>category illustration</div></div>
+      <div class="row"><b style="font-size:14px">${names[i % names.length]}</b><span class="badge">Demo price</span></div>
+      <div class="line w80"></div><div class="line w40"></div>
+      <div class="row"><span style="font-size:12px;color:#5A5A5A">Store · Floor FF</span><span class="wbtn"><span>Choose</span></span></div>
+    </div></div>`;
+  }
+
+  function render() {
+    const header = $("#tpl-header").innerHTML;
+    const tpl = state.screen === "nav" ? $("#tpl-nav") : $("#tpl-content");
+    page.innerHTML = tpl.innerHTML.replace("<!--HEADER-->", header);
+    page.classList.toggle("is-nav", state.screen === "nav");
+    page.style.setProperty("--maxw", state.maxw + "px");
+    const current = state.screen === "nav" ? 5 : 2;
+    page.querySelectorAll(".progress .step").forEach((el, i) => {
+      el.className = "step" + (i < current ? " done" : i === current ? " current" : "");
+      if (i === current) page.querySelector(".progress .compact").textContent = `Step ${i + 1} of 7 · ${el.textContent}`;
+    });
+    const grid = page.querySelector("#grid");
+    if (grid) grid.innerHTML = Array.from({ length: 8 }, (_, i) => cardHTML(i)).join("");
+    device.scrollTop = 0;
+    fit();
+  }
+
+  function fit() {
+    device.style.width = state.vw + "px";
+    device.style.height = state.vh + "px";
+    const availW = stage.clientWidth - 40;
+    const availH = stage.clientHeight - 56;
+    const s = Math.min(1, availW / state.vw, availH / state.vh);
+    device.style.transform = `scale(${s})`;
+    scaler.style.width = state.vw * s + "px";
+    scaler.style.height = state.vh * s + "px";
+
+    const col = Math.min(state.vw, state.maxw);
+    const gutter = col <= 560 ? 16 : 24;
+    $("#rVp").textContent = `${state.vw}×${state.vh}`;
+    $("#rCol").textContent = `${col}px` + (state.vw <= state.maxw ? " (full width)" : "");
+    $("#rIn").textContent = `${col - gutter * 2}px`;
+    $("#rSide").textContent = `${Math.max(0, (state.vw - col) / 2)}px`;
+    $("#rScale").textContent = `${Math.round(s * 100)}%`;
+  }
+
+  function wireSeg(id, onPick) {
+    const seg = document.getElementById(id);
+    seg.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      seg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      onPick(b.dataset);
+      render();
+    });
+  }
+  wireSeg("screenSeg", (d) => { state.screen = d.screen; });
+  wireSeg("widthSeg", (d) => { state.maxw = Number(d.w); state.opt = d.opt; $("#rChoice").textContent = ""; });
+  wireSeg("resSeg", (d) => { state.vw = Number(d.vw); state.vh = Number(d.vh); });
+
+  $("#lockBtn").addEventListener("click", () => {
+    $("#rChoice").textContent = `Your choice: option ${state.opt} (${state.maxw}px). Tell Kiro: "Lock layout option ${state.opt}".`;
+  });
+
+  // Optional URL parameters for sharing a view, e.g. ?screen=nav&opt=D&res=Phone
+  (function applyParams() {
+    const p = new URLSearchParams(location.search);
+    const press = (segId, match) => {
+      const b = [...document.querySelectorAll(`#${segId} button`)].find(match);
+      if (b) b.click();
+    };
+    if (p.get("screen")) press("screenSeg", (b) => b.dataset.screen === p.get("screen"));
+    if (p.get("opt")) press("widthSeg", (b) => b.dataset.opt === p.get("opt").toUpperCase());
+    if (p.get("res")) press("resSeg", (b) => b.textContent.toLowerCase().startsWith(p.get("res").toLowerCase()));
+  })();
+
+  window.addEventListener("resize", fit);
+  render();
+</script>
+</body>
+</html>

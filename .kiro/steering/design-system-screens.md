@@ -23,7 +23,7 @@ Companion to `design-system.md` (tokens and rules) and `design-system-components
 | 11 Store arrival | Light | Checklist card, store sticker, Bix |
 | 12 Completion | Light with a midnight hero strip | Celebration, summary tiles |
 
-On midnight surfaces the press base becomes a deep night tone, faces stay light or `primary`, outlines stay high contrast, and all text meets 4.5:1.
+On midnight surfaces the press base becomes a deep night tone, faces stay light or `primary`, outlines stay high contrast, and all text meets 4.5:1. Midnight areas are panels **inside** the locked 1180px column; the page background outside the column stays white on every screen.
 
 ## 2. Shared layout rules
 
@@ -41,21 +41,21 @@ For each screen the design phase also defines loading, empty, error, disabled, s
 
 **2 Assistant.** Prompt textarea inside a card, with example chips ("Running shoes under 4,000 rupees"), a manual-entry toggle, and a "Use demo list" secondary action. When the AI runs, show the loader and Bix thinking. Clarifications appear as chat-like cards above the input; answers are chips or radios.
 
-**3 Editable list.** Vertical stack of item cards, each with an editable name, requirement chips (budget, brand, material, style, use case), remove, and "add detail". Sticky bottom bar with "Add item" and "Confirm and continue".
+**3 Editable list (chosen: list + editor, decision 0004).** On laptop, a list of item cards on the left (name plus key badges, selected item highlighted) and an editor card on the right (name, budget, brands, use or occasion, other details, remove). On phones, tapping an item opens the editor as a bottom sheet. Sticky bottom bar with "Confirm and continue".
 
-**4 Discovery.** An item selector (tabs or a left rail) over a results area. Product cards in a responsive grid; compare checkboxes feed a sticky comparison tray; "Choose this store" is the explicit destination action with a clear selected state. Match explanations in a tooltip or an expandable line. Approximate matches carry a badge.
+**4 Discovery (chosen: minimal tile, decision 0005).** Item tabs and sort radios over a grid of minimal product tiles (2 per row on phones, 4 on laptop). Each tile shows a small picture, name, demo price, floor code and store, one match badge (exact, different brand, over budget), a "Details" toggle that unfolds attributes and the match reason, an icon-only compare toggle and a "Choose" button (the explicit destination action, with a clear chosen state). A compact sticky bar shows compare and chosen counts with Back, Compare and Continue; on phones the Back and Compare buttons become icons.
 
-**5 Planning.** Midnight scene: a horizontal lane of store stickers scrolling right to left, Bix flying along a progress path, a stage label ("Finding stores", "Arranging destinations", "Planning the route"), a progress bar made of press segments, and a lift-door transition when the route moves floors. Show actual stage progress; no fake percentages.
+**5 Planning (chosen: checklist + stops, decision 0005).** Midnight panel. Left: a checklist of the real planning stages (Finding your stores, Arranging destinations, Planning floor changes, Preparing checkpoints) with done, active and waiting states, plus a progress bar of press segments. Right: "Your stops, in order", where each chosen store (number, sticker, floor, added distance) slides into its numbered place as Bix orders them, with a small Bix thinking pose. The title changes per stage. Show actual stage progress; no fake percentages. A "Skip animation" link and the "See my route" action appear as in the other screens.
 
 **7 Location.** Text field with examples; resolved result as a "landmark card" (name, floor, description) with a highlighted marker on a small floor map; ambiguous candidates as radio cards; "Yes, this is me" and "Not right" actions; manual alternatives (choose a landmark, tap the map).
 
-**8 Route summary.** A row of press tiles (distance, time, floors, stops), an ordered list of route stop cards with reorder controls and remove, a preference radio group (lift, escalator, stairs), a mini map preview, and a primary "Start navigation". Recalculation shows an inline loader.
+**8 Route summary (chosen: grouped by floor, light theme, decisions 0004 and 0006).** The route is a vertical timeline split into floor sections (ink header band with floor name and stop count, paper body with the start card in `primary-soft` or the stop cards and walking lines). A thin grey centre line (2px, `#CFC6B8`) joins the floor sections, and floor changes sit centred on it as dashed "Escalator up to First Floor" pills. Stop cards show the order number, store sticker, store and item, and reorder and remove buttons. A sticky "Trip summary" card on laptop holds the four totals, the lift/escalator/public-stairs preference, the mini map and "Start navigation". On phones the summary moves to the top and a sticky bottom bar shows the totals and a Start button. Recalculation shows an inline loader.
 
-**9 Navigation.** See section 4. Layout: map fills the viewport; a floor tab bar and facility filter chips float on top; map controls on one side; instruction panel at the bottom (mobile) or right (desktop). The panel shows the next instruction in large type, distance to the checkpoint, floor transition callout, and the two key buttons ("I've completed this instruction", "I've reached the checkpoint"). Secondary controls (I'm somewhere else, Skip, Change next, Add facility stop, Pause) live in an overflow or action sheet with clear labels.
+**9 Navigation.** See section 4. Current choice: dark map with a light instruction panel; a light map with a dark panel is kept as an alternative to decide in the final pass after the real map exists (decision 0004). Layout: map fills the viewport; a floor tab bar floats on top with clear space below it; facility filter chips sit under the floor tabs on laptop and, on phones, are hidden behind a menu (hamburger) button at the top of the map controls that opens a "Show on map" panel; map controls on one side; instruction panel at the bottom (mobile) or right (desktop). The panel shows the next instruction in large type, distance to the checkpoint, floor transition callout, and the two key buttons ("I've completed this instruction", "I've reached the checkpoint"). Secondary controls (I'm somewhere else, Skip, Change next, Add facility stop, Pause) live in an overflow or action sheet with clear labels.
 
 **11 Store arrival.** Store sticker header, "You've arrived" callout with Bix, a checklist of items for that store with purchase checkboxes, "Store visit complete" action, and next actions.
 
-**12 Completion.** Celebration moment (Bix celebrating), press tiles for stores completed, items purchased, distance and time, a list of remaining items, and actions to start again or return to the welcome screen.
+**12 Completion (decisions 0004 and 0006).** Celebration moment (Bix celebrating) in the midnight hero, then the light "Bought" and "Still on your list" cards with the actions (Guide me to an exit, Start a new list); bought items use ink names and a `#CFC6B8` border. At the bottom, four static summary tiles (stores, items bought, distance, time) in **soft rainbow** tints (lilac, cream, footwear blue, services mint, each with an icon chip in the full colour) and the **sticker** style: 4px white ring, 2px ink outline, hard 6px ink offset shadow and a slight alternating tilt, no press base.
 
 ## 4. Mall map visual language
 
@@ -131,8 +131,8 @@ Placement and poses are defined in `bix.md`. In layouts: Bix never covers primar
 |---|---|
 | Up to 560px | One column; bottom sheet panels; sticky primary action bar; tabs scroll horizontally |
 | 561 to 820px | Two columns for grids; side-by-side comparison with horizontal scroll |
-| Above 820px | Multi-column layouts; navigation uses a side panel next to the map; larger Bix |
-| Wide desktop | Content capped at 1180px; map may extend full width |
+| Above 820px | Multi-column layouts (up to 4 cards per row above about 1100px); navigation uses a 360px side panel next to the map; larger Bix |
+| Wider than 1180px | Locked page frame: everything, including header, footer and the navigation map, stays in the centred 1180px column; white side space (see `design-system.md` section 7) |
 
 Touch targets 44px or more, no hover-only interactions, no layouts tied to one screen size.
 

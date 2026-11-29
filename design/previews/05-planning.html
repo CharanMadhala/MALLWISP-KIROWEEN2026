@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MallWisp · 5 Route planning</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/mallwisp.css" />
+<style>
+  .plan { display: flex; flex-direction: column; gap: var(--s-lg); min-height: 62vh; justify-content: center; }
+  .stagelist { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9375rem; color: var(--night-text-muted); }
+  .stagelist li.is-done { color: var(--night-text); }
+  .stagelist li.is-done::before { content: "✓ "; color: var(--primary); }
+  .stagelist li.is-active { color: var(--night-text); font-weight: 600; }
+  /* Floor-stack checklist styles reused by the chosen layout */
+  .checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .checklist li { display: flex; align-items: center; gap: 10px; padding: .7em .9em; border-radius: 10px; border: 2px solid #3A2E5C; color: var(--night-text-muted); font-weight: 500; }
+  .checklist li::before { content: ""; width: 22px; height: 22px; border-radius: 999px; border: 2px solid var(--night-line); flex: 0 0 auto; }
+  .checklist li.is-active { border-color: var(--primary); color: var(--night-text); font-weight: 600; }
+  .checklist li.is-active::before { background: conic-gradient(var(--primary) 0 50%, transparent 50%); }
+  .checklist li.is-done { color: var(--night-text); }
+  .checklist li.is-done::before { content: "\2713"; background: var(--primary); color: var(--ink); display: grid; place-items: center; font-size: .75rem; font-weight: 700; border-color: var(--primary); }
+
+  /* D: split checklist + stops arranging */
+  .sceneD { display: grid; gap: var(--s-lg); grid-template-columns: 1fr; }
+  @media (min-width: 821px) { .sceneD { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+  .sceneD > * { min-width: 0; }
+  .order { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .order li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 2px dashed var(--night-line); border-radius: 12px; opacity: .45; transition: opacity var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease); }
+  .order li.is-in { opacity: 1; border-style: solid; }
+  .order .num { width: 30px; height: 30px; border-radius: 999px; border: 2px solid var(--night-line); display: grid; place-items: center; font-weight: 700; flex: 0 0 auto; }
+  .order li.is-in .num { background: var(--primary); color: var(--ink); border-color: var(--primary); }
+  .order small { display: block; color: var(--night-text-muted); font-size: .8125rem; }
+</style>
+</head>
+<body data-step="5" data-states="running:Planning,done:Route ready,failed:No valid route">
+<div class="shell">
+  <div id="app-header"></div>
+  <main class="main gutter">
+
+    <!-- Chosen layout: checklist + stops arranging (decision 0005) -->
+    <section class="night night-panel plan" aria-live="polite">
+      <span class="eyebrow eyebrow--chip">Screen 5 · Planning your route</span>
+      <h1 class="h1 js-title">Arranging your destinations…</h1>
+      <div class="sceneD">
+        <div class="stack">
+          <ol class="checklist js-stages"><li>Finding your stores</li><li>Arranging destinations</li><li>Planning floor changes</li><li>Preparing checkpoints</li></ol>
+          <div class="segs" aria-hidden="true"><span class="seg" data-seg></span><span class="seg" data-seg></span><span class="seg" data-seg></span><span class="seg" data-seg></span></div>
+        </div>
+        <div class="stack">
+          <span class="eyebrow" style="color:var(--night-text-muted)">Your stops, in order</span>
+          <ol class="order">
+            <li data-in="1"><span class="num">1</span><div class="sticker sticker--sm"><div class="sticker__sign">Nike</div><div class="sticker__front"><span></span><span></span><span></span></div><div class="sticker__base"></div></div><div><b>Nike</b><small>First Floor · 120 m from start</small></div></li>
+            <li data-in="2"><span class="num">2</span><div class="sticker sticker--sm" style="--cat: var(--cat-fashion)"><div class="sticker__sign">Van Heusen</div><div class="sticker__front"><span></span><span></span><span></span></div><div class="sticker__base"></div></div><div><b>Van Heusen</b><small>First Floor · +60 m</small></div></li>
+            <li data-in="3"><span class="num">3</span><div class="sticker sticker--sm" style="--cat: var(--cat-home)"><div class="sticker__sign">Gift Gallery</div><div class="sticker__front"><span></span><span></span><span></span></div><div class="sticker__base"></div></div><div><b>Gift Gallery</b><small>Second Floor · +240 m</small></div></li>
+          </ol>
+          <div class="row"><div class="bix" style="width:72px;height:78px;font-size:.625rem">Bix<br>thinking</div><span class="body-sm" style="color:var(--night-text-muted)">Stops slide into place as Bix orders them.</span></div>
+        </div>
+      </div>
+      <div class="js-actions"></div>
+    </section>
+
+  </main>
+  <div id="app-footer"></div>
+</div>
+<template id="tplActions">
+  <div class="row" data-when="done"><button class="btn btn--primary btn--lg" data-go="08-route.html"><span class="btn__face">See my route <i data-lucide="arrow-right"></i></span></button></div>
+  <div class="notice notice--error" data-when="failed"><i data-lucide="triangle-alert"></i><div><p class="notice__title">A valid route can't be made</p><p>"Gift Gallery" can't be reached from your start in the demo map data. Remove it or choose another store.</p>
+    <div class="row" style="margin-top:8px"><button class="btn btn--sm" data-go="04-discover.html"><span class="btn__face">Choose another store</span></button><button class="btn btn--sm" data-go="08-route.html"><span class="btn__face">Plan without it</span></button></div></div></div>
+  <button class="btn btn--ghost btn--sm" data-when="running" data-go="08-route.html"><span class="btn__face">Skip animation</span></button>
+</template>
+<script>
+  // Shared pieces injected into every option (before app.js applies states and options)
+  const sticker = (name, cat) => `<div class="sticker"${cat ? ` style="--cat: var(${cat})"` : ""}><div class="sticker__sign">${name}</div><div class="sticker__front"><span></span><span></span><span></span></div><div class="sticker__base"></div></div>`;
+  const laneHTML = [["Nike"], ["Van Heusen", "--cat-fashion"], ["Gift Gallery", "--cat-home"], ["Moon Café", "--cat-food"]].map((s) => sticker(...s)).join("");
+  document.querySelectorAll(".js-lane").forEach((l) => (l.innerHTML = laneHTML + laneHTML));
+  document.querySelectorAll(".js-actions").forEach((a) => (a.innerHTML = document.getElementById("tplActions").innerHTML));
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/app.js"></script>
+<script>
+  const titles = ["Finding your stores…", "Arranging your destinations…", "Planning floor changes…", "Preparing checkpoints…"];
+  const status = ["Matching your chosen stores to the mall map", "Putting Nike, Van Heusen and Gift Gallery in the best order", "Escalator to First Floor, then to Second Floor", "Marking each turn and floor change"];
+  let i = 0, timer = null;
+  function paint(k) {
+    document.querySelectorAll("[data-seg]").forEach((s) => { const n = [...s.parentElement.children].indexOf(s); s.className = "seg" + (n < k ? " is-done" : n === k ? " is-active" : ""); });
+    document.querySelectorAll(".js-stages").forEach((list) => [...list.children].forEach((s, n) => { s.className = n < k ? "is-done" : n === k ? "is-active" : ""; }));
+    document.querySelectorAll(".js-title").forEach((t) => (t.textContent = k >= 4 ? "Your route is ready" : titles[k]));
+    document.querySelectorAll(".js-status").forEach((t) => (t.textContent = k >= 4 ? "3 stops · 420 m · about 9 minutes" : status[k]));
+    const here = k <= 1 ? 1 : k === 2 ? 2 : 3;
+    document.querySelectorAll("[data-band]").forEach((b) => b.classList.toggle("is-here", Number(b.dataset.band) === here));
+    document.querySelectorAll("[data-in]").forEach((li) => li.classList.toggle("is-in", k >= 1 && Number(li.dataset.in) <= Math.min(3, k + (k >= 1 ? 1 : 0))));
+  }
+  function run() { clearInterval(timer); i = 0; paint(0); timer = setInterval(() => { i++; paint(i); if (i >= 4) { clearInterval(timer); mwSetState("done"); } }, 1000); }
+  document.addEventListener("mw:state", (e) => {
+    if (e.detail === "running" && i >= 4) run();
+    if (e.detail === "done") { clearInterval(timer); i = 4; paint(4); }
+    if (e.detail === "failed") { clearInterval(timer); i = 4; paint(2); document.querySelectorAll(".js-title").forEach((t) => (t.textContent = "Something doesn't connect")); }
+  });
+  run();
+</script>
+</body>
+</html>
