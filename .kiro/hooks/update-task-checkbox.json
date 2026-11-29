@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Update task checkbox",
+      "trigger": "PostTaskExec",
+      "description": "After a spec task completes: confirm its tasks.md checkbox; when the spec's final 'Validate sprint and update roadmap' task completes with passing validation, update the roadmap entries listed in the spec's Roadmap header.",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec task was just completed. Do only the following, then stop.\n1) In the active spec's tasks.md, check that the completed task's checkbox is `- [x]`. If it is not, tick that one entry only. Do not tick parent or unrelated tasks unless they are independently verified.\n2) If the completed task is NOT the final \"Validate sprint and update roadmap\" task, do nothing else.\n3) If it IS that final task: read the `Roadmap:` line at the top of the spec's requirements.md. Confirm that sprint validation actually ran and passed in this session (tests and checks were executed and reported). If it passed, update each listed entry in docs/roadmap.md: tick its checkbox, set its status to Verified, and add the spec folder name. If validation did not run or failed, change nothing in the roadmap and say why.\n4) Never mark anything complete just because code was generated.\n5) Preserve all other text, order and formatting.\n6) If the task or roadmap entry cannot be matched confidently, edit nothing and report why."
+      }
+    }
+  ]
+}

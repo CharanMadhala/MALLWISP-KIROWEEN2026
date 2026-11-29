@@ -1,0 +1,853 @@
+# MallWisp — Complete Kiro Steering, Skills and Roadmap Setup
+
+We are establishing the development governance and specialised workflows for the MallWisp project.
+
+Your task is to inspect the existing project, understand all previously approved decisions, prepare the remaining steering files, create four specialised Skills, and establish the master roadmap.
+
+This is a documentation and workflow setup task. Do not begin implementing application features.
+
+## PHASE 1 — INSPECT AND UNDERSTAND
+
+Before creating or modifying anything:
+
+1. Inspect the complete existing workspace structure.
+2. Inspect all existing `.kiro/steering/` files.
+3. Inspect existing Skills, if any.
+4. Inspect existing project documentation and Specs.
+5. Review the approved MallWisp master project plan and existing decisions.
+6. Inspect the actual reference materials in the workspace, especially the folder named exactly `source/raw_ references`.
+7. Study the Bix reference sheet and individual Bix illustrations.
+8. Inspect existing UI screenshots, storefront illustrations, design references and other supplied visual materials.
+9. Identify existing documentation that already contains approved information.
+
+Do not assume that a file is missing simply because it is not in the proposed structure.
+
+Do not recreate, overwrite or remove existing documents unnecessarily.
+
+### Existing decisions that must be preserved
+
+MallWisp is an AI-powered shopping assistant and indoor navigation application demonstrated using Nexus Shantiniketan, Bengaluru.
+
+Its core experience includes:
+
+- Natural-language shopping requests.
+- Extraction of an editable shopping list.
+- Product and store discovery from a curated mall catalogue.
+- Product/store comparison.
+- User-selected destinations.
+- Conversational starting-location identification.
+- Deterministic multi-store route optimisation.
+- Landmark-based, checkpoint-driven indoor navigation.
+- Pause, resume, rerouting and facility stops.
+- QR/manual location fallback.
+- Completion summary.
+
+The two major engineering challenges are:
+
+1. Visual/3D representation of the entire mall.
+2. Multi-floor indoor navigation engine.
+
+These must be built and tested early.
+
+Other important boundaries:
+
+- Mall catalogue data is curated demonstration data, not live inventory.
+- Demonstration prices must be labelled accordingly.
+- AI must not invent stores, products, prices, floors, coordinates or navigation connections.
+- Navigation must not claim continuous real-time tracking.
+- AI interprets language; deterministic application logic validates IDs and calculates routes.
+- Mall-specific data must remain separate from application logic.
+- Bix is the approved friendly baby-bat mascot. Preserve its approved design and nine-expression reference sheet.
+- Rive has not been selected as the animation technology.
+- The project is a responsive web application, not an Android application.
+- Do not invent undecided technology choices.
+
+Consult the existing approved project documents for the complete product scope.
+
+## PHASE 2 — FILES TO ESTABLISH
+
+The intended structure is:
+
+`.kiro/steering/`
+
+- `development_workflow.md` — already handled separately.
+- `product.md`
+- `design-system.md`
+- `bix.md`
+- `engineering-standards.md`
+- `ai-and-data-integrity.md`
+- `documentation-governance.md`
+
+`.kiro/skills/`
+
+- `product-discovery-and-decision/SKILL.md`
+- `design-reference-to-ui/SKILL.md`
+- `task-implementation/SKILL.md`
+- `mallwisp-validation/SKILL.md`
+
+`docs/`
+
+- `roadmap.md`
+
+Use Kiro's supported Skills directory convention and valid SKILL.md metadata for the installed Kiro version. Do not invent unsupported configuration fields or invocation mechanisms.
+
+Do not create custom Spec templates as replacements for Kiro's native Spec Driven Development.
+
+## PHASE 3 — STEERING FILE REQUIREMENTS
+
+Every steering file must have:
+
+- A clear purpose and scope.
+- Explicit responsibilities.
+- Rules and instructions Kiro must follow.
+- A section called `Related files and references`.
+- A table showing every relevant file it refers to and why.
+- Valid Kiro inclusion-mode configuration.
+- Appropriate references to other steering files using Kiro's supported file-reference syntax.
+
+Do not duplicate entire documents. Each file must have one clear ownership responsibility.
+
+### 1. product.md
+
+**Inclusion mode: auto**
+
+Purpose: The single source of truth for MallWisp's product vision, requirements and approved user-facing behaviour.
+
+It must cover:
+
+- Product vision and goals.
+- Target users and use cases.
+- Complete user journeys.
+- Screen-by-screen functionality.
+- Feature requirements.
+- Expected behaviour and interactions.
+- Acceptance criteria.
+- Product scope and boundaries.
+- Approved, proposed, deferred and undecided decisions.
+- Dependencies between features.
+- Product-level non-functional requirements.
+
+#### Mandatory creation process
+
+Do not create this file based only on assumptions or a short project summary.
+
+Follow this sequence:
+
+1. Collect and study all relevant project information and reference material.
+2. Identify missing information, ambiguity and contradictions.
+3. Ask me questions until important requirements are clear.
+4. Present your complete understanding of the product.
+5. Cover all screens, features, user journeys and expected behaviour.
+6. Obtain my approval.
+7. Create `product.md`.
+8. Verify the document against the approved understanding.
+
+Before implementing, modifying or removing a user-facing feature, consult this file even if automatic inclusion did not activate.
+
+It describes what the product must do, not the technical implementation details.
+
+**Related files and references:**
+
+| File                          | Why it is referenced                    |
+| ----------------------------- | --------------------------------------- |
+| `development_workflow.md`     | Product discovery and approval workflow |
+| `design-system.md`            | Visual and interaction requirements     |
+| `bix.md`                      | Mascot usage in the product             |
+| `engineering-standards.md`    | Engineering constraints                 |
+| `ai-and-data-integrity.md`    | AI and data-related product behaviour   |
+| `documentation-governance.md` | Product documentation ownership         |
+
+### 2. design-system.md
+
+**Inclusion mode: always**
+
+Purpose: The single source of truth for MallWisp's visual identity, design principles, UI conventions and reusable components.
+
+Study all supplied design references, especially the actual images in `source/raw_ references`.
+
+Do not rely on filenames alone.
+
+Previously discussed design direction:
+
+- Premium and playful.
+- Modern mall companion.
+- Polished, friendly Halloween atmosphere, not horror.
+- Indigo, violet and cyan as primary visual directions.
+- Warm amber accents, soft lavender and white.
+- Light-first design.
+- Manrope typography.
+- Colourful miniature illustrated storefronts based on the supplied references.
+- Subtle, polished animations.
+- Reusable UI components.
+- Mobile-first responsive design, with tablet and desktop support.
+- Accessible contrast, touch targets and keyboard interactions.
+
+Treat previously proposed colour values as starting references, not final tokens unless confirmed by the existing approved documentation.
+
+The file must define:
+
+- Design principles and visual identity.
+- Colour tokens and typography.
+- Spacing, sizing, borders, shadows and radii.
+- Layout and responsive behaviour.
+- Component conventions and states.
+- Buttons, cards, inputs, navigation, dialogs and other reusable UI.
+- Interaction and animation principles.
+- Accessibility requirements.
+- Storefront illustration conventions.
+- Design consistency and review rules.
+
+#### Mandatory reference fidelity rule
+
+When I provide a visual reference for a particular design:
+
+1. Study the reference carefully.
+2. Understand its layout, spacing, proportions, typography, colour, component styling, interactions and overall aesthetic.
+3. Identify whether the reference represents an individual component or an entire screen.
+4. Reproduce its intended design principles faithfully.
+5. Adapt it to MallWisp's design system, responsiveness and functionality.
+6. Do not merely take inspiration and invent an unrelated design.
+7. If the reference conflicts with existing approved decisions, clarify before proceeding.
+
+Never invent new brand colours, typography or visual styles without approval.
+
+Reference `bix.md` for character-related design rather than duplicating Bix's complete specifications here.
+
+**Related files and references:**
+
+| File                          | Why it is referenced                        |
+| ----------------------------- | ------------------------------------------- |
+| `development_workflow.md`     | Design approval and implementation sequence |
+| `product.md`                  | Screen and interaction requirements         |
+| `bix.md`                      | Mascot appearance and usage                 |
+| `documentation-governance.md` | Design decision documentation               |
+| `source/raw_ references/`     | Actual visual source material               |
+
+### 3. bix.md
+
+**Inclusion mode: auto**
+
+Purpose: The single source of truth for Bix's character identity and visual behaviour.
+
+Study the approved Bix reference sheet and individual illustrations.
+
+Preserve the approved baby-bat design, proportions, colours, personality and nine expressions.
+
+Cover:
+
+- Character identity and personality.
+- Appearance, anatomy and proportions.
+- Approved colours and visual details.
+- Expressions and their intended meanings.
+- Poses and animation possibilities.
+- Appropriate screen placements and use cases.
+- Asset naming and organisation conventions.
+- Character consistency rules.
+- Rules for creating new expressions and poses.
+- Animation requirements and constraints.
+
+Bix should appear when useful, not as decoration on every screen.
+
+Do not redesign Bix independently or select an animation technology without approval.
+
+Keep character design independent of the technical animation implementation.
+
+**Related files and references:**
+
+| File                                  | Why it is referenced                       |
+| ------------------------------------- | ------------------------------------------ |
+| `development_workflow.md`             | Approval and development workflow          |
+| `product.md`                          | Bix's role in user journeys and screens    |
+| `design-system.md`                    | Visual consistency and UI integration      |
+| `documentation-governance.md`         | Character decision and asset documentation |
+| Bix reference sheet and illustrations | Authoritative visual references            |
+
+### 4. engineering-standards.md
+
+**Inclusion mode: always**
+
+Purpose: Define professional engineering practices for MallWisp.
+
+Use the previously approved engineering decisions:
+
+- Feature-based organisation combined with modular components and layered separation.
+- Professional code quality, SOLID where appropriate, DRY and separation of concerns.
+- Reuse with boundaries; avoid premature abstractions.
+- Strong type safety and defensive error handling.
+- Security-first but proportionate engineering.
+- Balanced automated testing.
+- Unit tests for business logic.
+- Integration tests for important workflows.
+- End-to-end tests for critical journeys.
+- Targeted verification during development and broader regression testing at milestones.
+- Performance-conscious implementation with measurable goals for critical screens.
+- Structured API and backend practices.
+- Strict validation of AI outputs.
+- Balanced documentation.
+- Professional Git practices.
+- Careful dependency management.
+- Structured configuration and environment management.
+- Extensible architecture without overengineering.
+
+#### Engineering discipline and credit efficiency
+
+Kiro must:
+
+- Avoid unnecessary architecture and abstractions.
+- Reuse existing working code where appropriate.
+- Run tests proportionate to the change.
+- Avoid full-suite tests for every tiny change.
+- Avoid unnecessary repeated planning and analysis.
+- Preserve working functionality.
+- Explain significant technical decisions.
+- Ask before costly architectural changes.
+- Prioritise quality over quantity.
+
+These standards do not require running every possible check after every file change.
+
+**Related files and references:**
+
+| File                          | Why it is referenced                 |
+| ----------------------------- | ------------------------------------ |
+| `development_workflow.md`     | Task and validation workflow         |
+| `product.md`                  | Product requirements and constraints |
+| `ai-and-data-integrity.md`    | AI validation and data safety        |
+| `documentation-governance.md` | Technical documentation standards    |
+
+### 5. ai-and-data-integrity.md
+
+**Inclusion mode: auto**
+
+Purpose: Ensure trustworthy AI behaviour, reliable mall data and correct navigation.
+
+Cover:
+
+1. AI responsibilities versus deterministic application logic.
+2. Authoritative data sources.
+3. AI output schemas and validation.
+4. Product and catalogue matching.
+5. Landmark interpretation and location integrity.
+6. Deterministic navigation and route integrity.
+7. Confidence-aware clarification.
+8. Error handling and fallback behaviour.
+9. Prompt engineering and versioning.
+10. Privacy and data protection.
+11. Testing and verification.
+
+Mandatory rules:
+
+- Never invent stores, products, prices, floors, coordinates or navigation edges.
+- Validate all generated IDs against actual mall data.
+- Label demonstration prices.
+- Never claim live inventory when using curated data.
+- Never claim continuous positioning when navigation is checkpoint-based.
+- Ask for clarification when landmark identification is uncertain.
+- Use deterministic application logic for route calculation and validation.
+- Never allow an LLM to independently invent or approve a route.
+
+**Related files and references:**
+
+| File                          | Why it is referenced                 |
+| ----------------------------- | ------------------------------------ |
+| `development_workflow.md`     | Development and review process       |
+| `product.md`                  | AI-related product behaviour         |
+| `engineering-standards.md`    | Validation, security and reliability |
+| `documentation-governance.md` | Data and AI documentation            |
+
+### 6. documentation-governance.md
+
+**Inclusion mode: always**
+
+Purpose: Keep all project documentation accurate, consistent and aligned with implementation.
+
+Cover:
+
+- Documentation structure and ownership.
+- File naming and organisation.
+- Product requirement updates.
+- Design decision records.
+- Architecture decision records.
+- API and data documentation.
+- Setup and deployment instructions.
+- Testing documentation.
+- Progress and roadmap maintenance.
+- Reference and source management.
+- Documentation quality and consistency.
+- History and maintenance.
+- Rules for updating existing documents without losing important information.
+
+Proposed documentation folders:
+
+- `docs/architecture/`
+- `docs/features/`
+- `docs/api/`
+- `docs/data/`
+- `docs/setup/`
+- `docs/testing/`
+- `docs/decisions/`
+
+Create folders only when useful content needs to be stored there.
+
+Do not overdocument. Update only affected documents and never claim that an unimplemented or unverified feature is complete.
+
+Inspect the current documentation before creating or restructuring anything.
+
+Propose any significant reorganisation and obtain my approval first.
+
+**Related files and references:**
+
+| File                       | Why it is referenced              |
+| -------------------------- | --------------------------------- |
+| `development_workflow.md`  | Workflow and progress updates     |
+| `product.md`               | Product requirements ownership    |
+| `design-system.md`         | Design documentation ownership    |
+| `bix.md`                   | Character documentation ownership |
+| `engineering-standards.md` | Engineering documentation         |
+| `ai-and-data-integrity.md` | AI and data documentation         |
+| `roadmap.md`               | Task priorities and progress      |
+| All four Skills            | Documentation update procedures   |
+
+## PHASE 4 — SKILLS
+
+Create four reusable Kiro Skills.
+
+Use valid Kiro Skill metadata and descriptions that clearly explain when each Skill should activate.
+
+Each Skill must contain:
+
+- Its purpose.
+- Clear activation conditions.
+- Inputs and expected outputs.
+- Step-by-step workflow.
+- Approval requirements.
+- Relevant steering-file references.
+- Error and ambiguity handling.
+- Rules preventing it from duplicating unrelated Skills.
+
+Skills must be progressively loaded when relevant. Do not make all specialised instructions permanently load into every conversation.
+
+Support manual invocation using Kiro's supported Skill invocation mechanism.
+
+### SKILL 1 — product-discovery-and-decision
+
+**Path:** `.kiro/skills/product-discovery-and-decision/SKILL.md`
+
+**Purpose:** Handle requirement discovery, feature explanations, project decisions and clarification of Kiro-related doubts.
+
+Activate when:
+
+- I explain a new feature.
+- I provide additional requirements.
+- I ask to clarify a project or technical decision.
+- I want to lock a requirement or decision.
+- An existing feature or design needs revision.
+
+Workflow:
+
+1. Understand what I am explaining.
+2. Identify missing information and ambiguity.
+3. Ask focused questions, preferably one at a time.
+4. Consider the complete application and existing decisions.
+5. Identify affected screens, features, Specs and documentation.
+6. Present the complete understanding for approval.
+7. Obtain approval before locking.
+8. Update the correct source-of-truth document.
+9. Preserve existing information.
+10. Check whether previously approved decisions need revision.
+11. Report all affected files and changes.
+
+Distinguish between:
+
+- Product feature discovery.
+- Technical/project decision clarification.
+- Design decision clarification.
+
+When the interaction concerns a Kiro-related doubt, explain the concept, ask whether further clarification is required, then lock the decision only after my confirmation.
+
+Do not begin implementation merely because a requirement has been clarified.
+
+**References:** `development_workflow.md`, `product.md`, `design-system.md`, `engineering-standards.md`, `ai-and-data-integrity.md`, `documentation-governance.md`.
+
+### SKILL 2 — design-reference-to-ui
+
+**Path:** `.kiro/skills/design-reference-to-ui/SKILL.md`
+
+**Purpose:** Learn from supplied visual references and design new MallWisp UI elements that align with the existing application.
+
+Activate when:
+
+- I provide an image or screenshot as a design reference.
+- I ask Kiro to design a new screen or component.
+- A new feature requires a visual design.
+- I ask to lock or revise a design.
+
+Workflow:
+
+1. Inspect the actual supplied reference.
+2. Identify the reference's intended scope.
+3. Study its layout, proportions, spacing, typography, colours, shapes, component styling, interactions and aesthetic.
+4. Read the relevant design-system and product rules.
+5. Consult Bix rules when the mascot is involved.
+6. Compare the proposed design with the existing application.
+7. Identify conflicts or missing design decisions.
+8. Ask for clarification when needed.
+9. Present economical design alternatives when choices remain open.
+10. Obtain approval.
+11. Implement the approved design through the appropriate development workflow.
+12. Update the design documentation following documentation governance.
+
+Reference fidelity is important. Do not replace a supplied design with an unrelated interpretation.
+
+A reference for one component should not automatically be treated as a reference for the entire screen.
+
+When I explicitly ask to lock a design, update the correct documentation without losing earlier decisions. Check consistency with the rest of the application.
+
+Do not implement a design merely because an image was supplied. Follow the applicable approval process.
+
+**References:** `development_workflow.md`, `product.md`, `design-system.md`, `bix.md`, `documentation-governance.md`.
+
+### SKILL 3 — task-implementation
+
+**Path:** `.kiro/skills/task-implementation/SKILL.md`
+
+**Purpose:** Coordinate the complete task-to-sprint-to-Spec-to-implementation lifecycle.
+
+Activate when:
+
+- I ask Kiro to pick or proceed with the next task.
+- Kiro is asked to select the next sprint from the master roadmap.
+- I request implementation of an approved feature or significant change.
+
+This Skill must connect the master roadmap to Kiro's native Spec Driven Development.
+
+#### A. Task selection
+
+1. Read `docs/roadmap.md`.
+2. Identify the highest-priority eligible task.
+3. Consider dependencies, blockers, effort and related tasks.
+4. Determine whether one task or multiple related tasks should form a sprint.
+5. Explain the proposed sprint scope.
+6. Obtain my approval.
+
+Do not combine unrelated tasks just to create a larger sprint.
+
+Kiro may propose priority changes when technical dependencies or blockers require them, but must explain the reason and obtain my approval before changing the approved order.
+
+#### B. Spec Driven Development
+
+Use Kiro's native Spec workflow.
+
+Create the sprint Spec with:
+
+- Requirements.
+- Design.
+- Tasks.
+
+Follow the required approval sequence:
+
+1. Present requirements and obtain approval.
+2. Prepare design and obtain approval.
+3. Prepare implementation tasks and obtain approval.
+4. Only then begin implementation.
+
+Clarify doubts instead of making assumptions.
+
+Use appropriate references to the relevant steering files and Skills in each sprint.
+
+Do not create custom substitutes for native Spec documents.
+
+#### C. Implementation modes
+
+There are two modes.
+
+**Initial Mode — functional completeness**
+
+Objective: Build the complete working application before advanced visual polish.
+
+- Implement all essential approved functionality.
+- Use consistent medium-quality design.
+- Focus on working features and integration.
+- Avoid excessive effort on decorative elements and advanced animations.
+- Ensure each sprint integrates with the existing application.
+- Preserve all previously working features.
+
+**Final Mode — refinement**
+
+Start only after Initial Mode is complete and the whole application has been verified.
+
+- Create separate refinement sprints and Specs.
+- Improve visual quality.
+- Refine interactions and transitions.
+- Add advanced animations where useful.
+- Improve responsive behaviour and overall experience.
+- Preserve all existing functionality.
+- Do not rewrite or erase the history of Initial Mode.
+
+#### D. Design approval before implementation
+
+For tasks involving new or substantially changed UI:
+
+1. Understand the feature.
+2. Check the existing application and locked design.
+3. Refer to `design-system.md`, `product.md` and `bix.md`.
+4. Present economical design alternatives.
+5. Use static frontend alternatives where useful to compare visual approaches without prematurely building expensive interactions.
+6. Obtain approval.
+7. Proceed with implementation.
+
+Do not repeatedly create alternatives when the design is already locked.
+
+#### E. Development and delivery
+
+For each sprint:
+
+1. Implement incrementally.
+2. Validate affected functionality.
+3. Test integration with existing features.
+4. Use the validation Skill when appropriate.
+5. Present completed work and known limitations.
+6. Obtain my review.
+7. Correct identified issues.
+8. Update the roadmap and relevant documentation.
+9. Mark tasks complete only after verification.
+10. Select the next eligible sprint.
+
+Every sprint should contribute to one integrated application.
+
+#### F. Minor fixes
+
+If the request is genuinely a minor fix, do not create an unnecessary full Spec.
+
+Use:
+
+Understand → targeted change → relevant test → report.
+
+If the change reveals larger architectural or product implications, stop and clarify.
+
+**References:** `development_workflow.md`, `roadmap.md`, `product.md`, `design-system.md`, `bix.md`, `engineering-standards.md`, `ai-and-data-integrity.md`, `documentation-governance.md`, `mallwisp-validation`.
+
+### SKILL 4 — mallwisp-validation
+
+**Path:** `.kiro/skills/mallwisp-validation/SKILL.md`
+
+**Purpose:** Verify that individual features, sprint deliverables and the complete application work correctly.
+
+Activate when:
+
+- A sprint implementation is complete.
+- A major feature is delivered.
+- A milestone is reached.
+- I request application-wide verification.
+- Kiro needs to verify a significant correction.
+
+Cover:
+
+1. Unit testing.
+2. Integration testing.
+3. Critical end-to-end journeys.
+4. Regression testing.
+5. Responsive UI verification.
+6. Data integrity.
+7. AI output validation.
+8. Mall floor and store representation.
+9. Multi-floor navigation.
+10. Route and checkpoint integrity.
+11. Error handling and fallback behaviour.
+
+Testing must be proportionate:
+
+- Targeted tests during individual tasks.
+- Relevant integration tests after related changes.
+- Broader regression tests at milestones.
+- Comprehensive whole-application verification before declaring Initial Mode complete.
+
+Never claim a test passed if it was not executed.
+
+Report:
+
+- What was tested.
+- What passed.
+- What failed.
+- What was not tested.
+- Known limitations.
+- Recommended corrections.
+
+The validation Skill must not automatically modify application code without following the applicable approval and implementation workflow.
+
+**References:** `development_workflow.md`, `product.md`, `engineering-standards.md`, `ai-and-data-integrity.md`, `documentation-governance.md`.
+
+## PHASE 5 — MASTER ROADMAP
+
+Create:
+
+`docs/roadmap.md`
+
+This is the authoritative master list of approved development work.
+
+It must be separate from steering files and individual Specs.
+
+Include:
+
+- Feature/task name.
+- Description and expected outcome.
+- Priority.
+- Dependencies.
+- Current status.
+- Initial Mode status.
+- Final Mode status, where applicable.
+- Sprint assignment.
+- Associated Spec reference.
+- Verification status.
+- Deferred work and add-ons.
+- Relevant decisions or notes.
+
+Use clear, consistent statuses such as:
+
+- Proposed.
+- Awaiting clarification.
+- Awaiting approval.
+- Approved.
+- Ready.
+- In progress.
+- Blocked.
+- In review.
+- Verified.
+- Complete.
+- Deferred.
+
+Do not populate the roadmap with invented requirements or arbitrary priorities.
+
+Build its initial contents from the approved product understanding and actual project materials.
+
+Prioritise the two major engineering challenges early:
+
+1. Visual/3D representation of the entire mall.
+2. Multi-floor navigation engine.
+
+Then prioritise essential features and integration before add-ons and advanced polish.
+
+Tasks can be grouped into sprints when they form coherent deliverables.
+
+Keep the roadmap updated as decisions are approved, work progresses and tasks are verified.
+
+Kiro can propose priority changes for dependencies and blockers but must obtain my approval before changing the approved order.
+
+**Related files and references:**
+
+| File                           | Why it is referenced                              |
+| ------------------------------ | ------------------------------------------------- |
+| `development_workflow.md`      | Roadmap ownership and sprint-selection rules      |
+| `product.md`                   | Approved feature scope and requirements           |
+| `engineering-standards.md`     | Technical dependencies and engineering priorities |
+| `documentation-governance.md`  | Roadmap maintenance and consistency               |
+| `task-implementation/SKILL.md` | Sprint selection and implementation workflow      |
+| Relevant native Specs          | Actual sprint requirements and task progress      |
+
+## PHASE 6 — CROSS-FILE LINKING
+
+This is mandatory.
+
+Every steering file must include a `Related files and references` table.
+
+Every Skill must identify its relevant steering files and other Skills.
+
+The development workflow must connect:
+
+- Master roadmap.
+- Product discovery Skill.
+- Design reference Skill.
+- Task implementation Skill.
+- Validation Skill.
+- Native Spec Driven Development.
+
+The task-implementation Skill must explicitly connect the roadmap, native Specs and validation Skill.
+
+Each native sprint Spec should reference only the steering files and Skills relevant to that sprint.
+
+Use Kiro's supported file-reference syntax. For steering references, use the supported steering-file reference format, such as:
+
+`#[[file:.kiro/steering/product.md]]`
+
+For Skills and other documents, use the reference mechanism supported by the installed Kiro version. Do not assume that steering-specific syntax works everywhere.
+
+Avoid circular instructions and unnecessary loading.
+
+A reference must have a clear purpose. Merely listing another file does not replace following its rules.
+
+## PHASE 7 — CONFLICT AND DOCUMENTATION MANAGEMENT
+
+Before creating any file:
+
+1. Compare it with existing documents.
+2. Identify duplicate responsibilities.
+3. Identify contradictory instructions.
+4. Identify missing information.
+5. Determine which existing decisions are authoritative.
+6. Preserve important content.
+
+When a new decision affects several files:
+
+1. Identify the source-of-truth document.
+2. Identify every affected document and Skill.
+3. Explain the required changes.
+4. Obtain approval where the decision requires it.
+5. Update all affected references consistently.
+6. Verify that no outdated contradictory instruction remains.
+
+Do not silently change locked decisions.
+
+Do not overwrite existing files without inspecting their contents and explaining the proposed changes.
+
+## PHASE 8 — APPROVAL AND CREATION
+
+Do not create all the files immediately.
+
+First present a comprehensive setup review containing:
+
+1. Your understanding of the existing project and workspace.
+2. The proposed final file structure.
+3. The responsibilities of each steering file.
+4. The inclusion mode and activation behaviour of each steering file.
+5. The purpose, description and trigger conditions of each Skill.
+6. The exact interlinking between files.
+7. The initial master roadmap structure and proposed priorities.
+8. Any existing documents that should be reused rather than recreated.
+9. Conflicts, ambiguities and missing information.
+10. Any remaining questions requiring my decision.
+
+Ask clarification questions where necessary. Prefer one focused question at a time.
+
+Do not invent answers for unresolved decisions.
+
+Wait for my approval of the complete setup before creating or modifying files.
+
+## PHASE 9 — CREATION AND VERIFICATION
+
+After approval:
+
+1. Create or update all approved remaining steering files.
+2. Create the four Skills using valid Kiro conventions.
+3. Create or update `docs/roadmap.md`.
+4. Preserve the existing `development_workflow.md`; do not recreate it unnecessarily.
+5. Ensure every file contains the required references.
+6. Ensure Skills have useful activation descriptions.
+7. Ensure inclusion modes are correct.
+8. Verify all paths and references.
+9. Check for circular or contradictory instructions.
+10. Confirm that all previously approved decisions are preserved.
+
+Provide a final report showing:
+
+- Files created.
+- Files updated.
+- Files reused.
+- Inclusion modes.
+- Skill activation descriptions.
+- Cross-file references.
+- Any unresolved decisions.
+- Verification results.
+
+Do not begin application feature implementation as part of this setup task.
+
+The objective is a clean, interconnected, credit-efficient Kiro development system for MallWisp—not unnecessary documentation or overengineering.
+

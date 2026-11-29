@@ -1,0 +1,243 @@
+# **Steering File 06 — Documentation Governance**
+
+Recommended configuration
+
+**Name:** `documentation-governance.md`
+
+**Mode:** `always`
+
+**How and when to build it:**
+
+Before creating this file, inspect the existing workspace documentation and understand how the project is organised.
+
+**Phase 1 — Inspect existing documentation**
+
+- Review the project README.
+- Inspect existing specifications and architecture documents.
+- Review API documentation, setup instructions and configuration references.
+- Identify duplicate, outdated, incomplete or contradictory documentation.
+- Identify the existing documentation folder structure.
+- Do not create duplicate documents unnecessarily.
+
+**Phase 2 — Establish documentation structure**
+
+Propose a clean documentation organisation appropriate for MallWisp.
+
+Discuss and approve the structure with the user before creating additional documentation folders or reorganising existing files.
+
+**Phase 3 — Establish documentation ownership**
+
+Identify which document is authoritative for each category of information.
+
+For example:
+
+| Document                   | Authority                            |
+| -------------------------- | ------------------------------------ |
+| `product.md`               | Product requirements                 |
+| `design-system.md`         | Visual design standards              |
+| `bix.md`                   | Bix character specifications         |
+| `engineering-standards.md` | Engineering practices                |
+| `ai-and-data-integrity.md` | AI and data integrity                |
+| Architecture documentation | Technical architecture               |
+| API documentation          | API contracts                        |
+| README                     | Project overview and getting started |
+
+Avoid maintaining multiple conflicting versions of the same information.
+
+**Phase 4 — Create the steering file**
+
+Translate the approved documentation structure and governance rules into actionable instructions.
+
+**What it should contain:**
+
+### **1. Documentation principles**
+
+- Documentation must reflect actual implementation.
+- Keep information accurate, concise and easy to understand.
+- Avoid unnecessary documentation duplication.
+- Prefer clear headings, consistent terminology and structured sections.
+- Document important decisions and reasoning.
+- Do not document assumptions as confirmed facts.
+- Distinguish implemented, planned, proposed and deferred functionality.
+
+### **2. Documentation structure**
+
+Establish a consistent project documentation organisation.
+
+A possible structure:
+
+```
+
+MallWisp/
+├── .kiro/
+│   └── steering/
+│       ├── product.md
+│       ├── design-system.md
+│       ├── bix.md
+│       ├── engineering-standards.md
+│       ├── ai-and-data-integrity.md
+│       └── documentation-governance.md
+│
+├── docs/
+│   ├── architecture/
+│   ├── features/
+│   ├── api/
+│   ├── data/
+│   ├── setup/
+│   ├── testing/
+│   └── decisions/
+│
+├── source/
+│   └── raw_ references/
+│
+└── README.md
+
+```
+
+This is a proposed organisation, not an instruction to create every folder immediately. Create documentation folders only when there is useful content to maintain.
+
+### **3. Documentation update discipline**
+
+Whenever implementation changes materially affect documented behaviour:
+
+- Identify the affected documents.
+- Update relevant documentation alongside the implementation.
+- Keep API contracts synchronised with actual endpoints.
+- Update architecture documents when architectural decisions change.
+- Update setup instructions when dependencies or environment requirements change.
+- Update feature documentation when user-visible behaviour changes.
+- Update test documentation when important testing procedures change.
+
+Do not update unrelated documents for every small code change.
+
+### **4. Product specification governance**
+
+- Treat `product.md` as the authority for approved product requirements.
+- Do not silently change product requirements through implementation.
+- Keep proposed changes separate from approved requirements.
+- If implementation reveals a product requirement that needs modification, discuss it with the user.
+- Update the product specification only after approval.
+- Ensure implemented behaviour remains consistent with the approved specification.
+
+### **5. Architecture decision records**
+
+Maintain records for significant technical decisions.
+
+Each record should include:
+
+- Decision title.
+- Date.
+- Context and problem.
+- Options considered.
+- Selected decision.
+- Reasoning and trade-offs.
+- Consequences.
+- Status: proposed, accepted, superseded or rejected.
+
+Do not create a decision record for every minor implementation choice. Reserve them for decisions that materially affect architecture, technology, security, data models or future development.
+
+### **6. API and data documentation**
+
+- Document important API endpoints.
+- Specify request and response structures.
+- Document validation rules and error responses.
+- Keep data models and schemas synchronised with implementation.
+- Document important relationships between entities.
+- Record assumptions and limitations.
+- Never document demonstration data as live production data.
+
+### **7. Setup and environment documentation**
+
+Maintain clear instructions for:
+
+- Project prerequisites.
+- Dependency installation.
+- Local development.
+- Environment variable configuration.
+- Database setup.
+- Starting frontend and backend services.
+- Running tests.
+- Building the application.
+- Deployment, where applicable.
+
+Never include actual secrets or credentials in documentation.
+
+### **8. Progress and implementation tracking**
+
+Maintain an accurate picture of development progress.
+
+- Distinguish planned, in-progress, implemented, tested and completed work.
+- Do not mark a feature complete merely because its UI has been created.
+- Record incomplete integrations and known limitations.
+- Keep important blockers visible.
+- Update progress when meaningful implementation milestones are reached.
+- Avoid repeatedly rewriting progress documentation after insignificant changes.
+
+### **9. Documentation quality and consistency**
+
+- Use consistent terminology across all documents.
+- Use descriptive filenames.
+- Avoid unexplained abbreviations.
+- Prefer practical examples where they improve understanding.
+- Keep diagrams and architecture illustrations consistent with the actual system.
+- Remove obsolete information when it is replaced.
+- Link related documents rather than copying their entire contents.
+- Avoid excessive documentation that provides no additional value.
+
+### **10. Reference and source management**
+
+- Preserve original user-provided references.
+- Do not modify raw reference materials without approval.
+- Distinguish external references from approved project decisions.
+- Maintain source attribution when using external assets, libraries or technical references where appropriate.
+- Do not treat an inspiration image as an approved design decision until the user confirms it.
+
+### **11. Change history and maintenance**
+
+- Keep significant changes traceable through Git.
+- Update relevant documentation when approved decisions change.
+- Mark superseded documentation appropriately.
+- Remove obsolete information when safe.
+- Avoid creating multiple competing master documents.
+
+**Other important instructions:**
+
+1. **Documentation must follow implementation:** Never claim that functionality exists when it has not been implemented and verified.
+2. **Avoid documentation overhead:** Do not generate lengthy reports for routine tasks.
+3. **Update only what is affected:** A small CSS fix should not trigger updates to architecture documentation.
+4. **Preserve the source of truth:** Do not create duplicate specifications that compete with the steering files.
+5. **Do not silently change decisions:** Significant product or architectural changes require user approval.
+6. **Keep documentation useful:** Every document should have a clear purpose and intended audience.
+7. **Be honest about progress:** Clearly communicate incomplete, untested and partially implemented functionality.
+8. **Maintain consistency:** Cross-check relevant documents when an important shared decision changes.
+
+**Cross-file references:**
+
+- `product.md` — product requirements and approved feature behaviour.
+- `design-system.md` — approved visual design standards.
+- `bix.md` — character specifications.
+- `engineering-standards.md` — technical development practices.
+- `ai-and-data-integrity.md` — AI and data rules.
+
+Use Kiro's file-reference syntax to reference these files rather than duplicating their contents.
+
+# **Final proposed configuration**
+
+| Property            | AI and Data Integrity                     | Documentation Governance                        |
+| ------------------- | ----------------------------------------- | ----------------------------------------------- |
+| Filename            | `ai-and-data-integrity.md`                | `documentation-governance.md`                   |
+| Mode                | `auto`                                    | `always`                                        |
+| Main responsibility | Trustworthy AI and data                   | Accurate project documentation                  |
+| Primary concern     | Prevent fabricated or invalid information | Prevent outdated or contradictory documentation |
+| Cross-references    | Product, engineering, documentation       | All other steering files                        |
+
+## **Why these modes?**
+
+`ai-and-data-integrity.md`**&#x20;—&#x20;**`auto`
+
+Its detailed instructions are particularly relevant when working on AI, catalogue data, landmark interpretation, navigation integrity and external integrations. It need not consume context for an unrelated CSS change.
+
+`documentation-governance.md`**&#x20;—&#x20;**`always`
+
+Documentation discipline applies throughout development. However, the file should remain concise and explicitly instruct Kiro to update only affected documentation, not generate documentation after every minor modification.
+

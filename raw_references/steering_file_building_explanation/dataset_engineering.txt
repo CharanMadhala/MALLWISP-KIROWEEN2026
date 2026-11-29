@@ -1,0 +1,343 @@
+# Create the Dataset Engineering Steering File for MallWisp
+
+I want you to create a new steering file named `dataset-engineering.md` inside `.kiro/steering/`.
+
+Before creating it, inspect the existing project steering files and understand their responsibilities. In particular, review:
+
+- `product.md`
+- `ai-and-data-integrity.md`
+- `engineering-standards.md`
+- `development-workflow.md`
+- `task-prioritisation.md`
+- `documentation-governance.md`
+
+Check for existing rules, dependencies and potential conflicts. The new file must complement the existing instructions rather than duplicate or contradict them.
+
+## 1. Purpose of this steering file
+
+This file must establish the standards and workflow Kiro follows whenever it needs to understand, design, generate, import, modify or validate datasets for MallWisp.
+
+The objective is to ensure that datasets are:
+
+- Derived from the complete, approved product requirements.
+- Comprehensive enough to support all approved features and user journeys.
+- Realistic, meaningful and internally consistent.
+- Properly structured and interconnected.
+- Validated before being used by the application.
+- Easy to maintain, extend and migrate as the application evolves.
+
+Do not treat dataset creation as simply generating a collection of JSON records. It is a structured data-engineering activity that must begin with understanding the product.
+
+## 2. Understand product requirements before designing datasets
+
+Before designing or generating a dataset:
+
+1. Study `product.md` thoroughly.
+2. Review relevant approved Kiro Specs and feature requirements.
+3. Understand the complete user journeys, screens, features and expected application behaviour.
+4. Identify every feature that depends on data.
+5. Identify the entities, attributes, relationships and information required by those features.
+6. Identify dependencies between datasets.
+7. Identify missing requirements, ambiguities and assumptions.
+
+Do not begin generating records based on partial understanding of the application.
+
+If important data requirements are unclear, present the questions to me before proceeding.
+
+## 3. Data discovery and modelling
+
+Before creating a dataset, identify and document:
+
+- Required entities and their purposes.
+- Attributes and their data types.
+- Primary identifiers and relationships.
+- Required and optional fields.
+- Validation constraints.
+- Relationships between entities.
+- Data dependencies.
+- Expected record counts or coverage requirements.
+- How each dataset supports specific application features.
+
+Design the data model before generating large datasets.
+
+Use stable, unique and meaningful identifiers. Maintain consistent references across related records.
+
+Avoid duplicated information where relationships or references would be more appropriate.
+
+Keep the mall-specific dataset separate from application logic so that MallWisp can support additional malls in the future without major architectural changes.
+
+## 4. MallWisp-specific dataset requirements
+
+The dataset must be designed around the actual approved product requirements. The following are important data domains to consider.
+
+### A. Mall structure
+
+Depending on approved requirements, include:
+
+- Mall information.
+- Floors and floor identifiers.
+- Zones and sections.
+- Store locations.
+- Entrances and exits.
+- Lifts and elevators.
+- Escalators and stairs.
+- Washrooms and other facilities.
+- Accessibility-related information.
+
+### B. Stores and product catalogue
+
+Consider:
+
+- Store identities and descriptions.
+- Store categories and subcategories.
+- Floor and location references.
+- Product identities and names.
+- Product descriptions and attributes.
+- Product categories.
+- Store-product relationships.
+- Demonstration prices.
+- Search keywords and alternative terms.
+- Product illustrations or asset references, where required.
+
+Ensure products are associated with valid stores and that categories and attributes support the application's search and filtering requirements.
+
+### C. Indoor navigation
+
+This is a critical MallWisp dataset.
+
+Depending on the approved navigation architecture, include:
+
+- Navigation nodes.
+- Navigation edges and connections.
+- Floors associated with navigation locations.
+- Store and facility entrance nodes.
+- Landmarks and landmark aliases.
+- Checkpoints and waypoint metadata.
+- Vertical transitions between floors.
+- Accessibility restrictions.
+- Distance, cost or other routing attributes.
+
+Ensure that navigation edges reference valid nodes and that the graph supports the approved multi-floor navigation requirements.
+
+Represent connections accurately. Never create an edge, shortcut, floor transition or reachable location without establishing that it is valid in the curated mall model.
+
+### D. Navigation and shopping scenarios
+
+Include representative scenarios required to demonstrate:
+
+- Single-store journeys.
+- Multi-store shopping journeys.
+- Different starting locations.
+- Landmark-based starting-location interpretation.
+- Routes involving multiple floors.
+- Facility detours.
+- Skipped or changed destinations.
+- Pause and resume operations.
+- Incorrect or ambiguous starting locations.
+- Unreachable destinations and alternative routes.
+
+### E. Test and demonstration data
+
+Create representative test data for:
+
+- Product discovery and catalogue matching.
+- Natural-language shopping-list extraction.
+- Missing or unavailable product scenarios.
+- Ambiguous product names.
+- Duplicate or similar store names.
+- Landmark interpretation.
+- Route calculation and optimisation.
+- Cross-floor navigation.
+- Invalid or disconnected navigation graphs.
+- Edge cases and failure handling.
+
+The dataset should demonstrate the important approved features, not merely contain a large number of records.
+
+## 5. Dataset completeness and richness
+
+A dataset is considered rich when it provides sufficient depth, variety and interconnected information to demonstrate the application's functionality.
+
+Follow these principles:
+
+- Cover all essential entities and relationships.
+- Include sufficient records to exercise realistic application scenarios.
+- Provide meaningful variation in stores, categories, products, locations and landmarks.
+- Include representative edge cases.
+- Ensure relationships are usable by actual application features.
+- Avoid arbitrary or repetitive records created only to increase dataset size.
+- Avoid generating unnecessarily large datasets that increase development and validation costs.
+- Explain any intentionally excluded data or unsupported scenarios.
+
+Determine dataset size based on feature coverage and testing requirements rather than choosing arbitrary record counts.
+
+## 6. Data realism, authenticity and provenance
+
+MallWisp initially uses curated demonstration data.
+
+Follow these rules strictly:
+
+- Never invent real mall information and present it as verified information.
+- Distinguish verified information from illustrative demonstration data.
+- Clearly label demonstration prices and fictional catalogue information.
+- Do not claim that demonstration prices represent live prices.
+- Do not claim real-time inventory availability unless a verified integration provides it.
+- Do not invent real-world store locations, floor numbers, coordinates or navigation connections.
+- Use provided references and verified information as the basis for real mall details.
+- Record the source or provenance of important data.
+- Mark assumptions explicitly and obtain my approval before using significant assumptions.
+
+If verified information is unavailable, create clearly identified demonstration data rather than presenting invented facts as authentic mall data.
+
+## 7. Data integrity and validation
+
+Every generated or modified dataset must be validated.
+
+At a minimum, check:
+
+- Schema compliance.
+- Required attributes.
+- Data types and allowed values.
+- Unique identifiers.
+- Duplicate records.
+- Broken references.
+- Invalid relationships.
+- Missing required information.
+- Contradictory attributes.
+- Invalid floor and location references.
+- Navigation graph connectivity.
+- Valid cross-floor connections.
+- Store-product relationship integrity.
+- Coverage of the relevant feature requirements.
+
+For navigation datasets, perform graph-specific validation, including reachability for supported journeys and the validity of every referenced node and edge.
+
+Create automated validation scripts or tests where appropriate. Reuse existing validation infrastructure rather than introducing duplicate systems.
+
+Do not consider a dataset complete merely because the files were generated successfully.
+
+## 8. AI and data integrity boundaries
+
+Follow `#[[file:.kiro/steering/ai-and-data-integrity.md]]`.
+
+In particular:
+
+- AI must not invent stores, products, prices, floors, coordinates, landmarks or navigation edges.
+- Generated AI outputs must be validated against the actual dataset.
+- Product and store references must resolve to existing records.
+- Navigation and route calculations must use validated structured data and deterministic application logic.
+- The AI must not independently fabricate a valid-looking route.
+- Unknown or ambiguous information must be clarified rather than guessed.
+- Demo data must never be represented as live mall inventory.
+
+## 9. Dataset generation workflow and approval gates
+
+Whenever a substantial new dataset must be designed or generated, follow this process:
+
+**Stage 1 — Requirements analysis**
+
+Study the approved product requirements, Specs and user journeys. Identify all relevant data requirements.
+
+**Stage 2 — Data inventory**
+
+Present the required datasets, entities, attributes, relationships and dependencies.
+
+**Stage 3 — Data model proposal**
+
+Propose the schemas, identifiers, references, constraints and overall structure.
+
+**Stage 4 — Coverage proposal**
+
+Explain how the proposed dataset supports the approved features and user journeys. Identify missing information, assumptions and edge cases.
+
+**Stage 5 — User review and approval**
+
+Present the complete dataset design and obtain my approval before generating a substantial dataset.
+
+**Stage 6 — Dataset generation**
+
+Generate the approved datasets in manageable, logically organised parts. Maintain consistent IDs and references across all parts.
+
+**Stage 7 — Validation**
+
+Run the relevant integrity, completeness, consistency and feature-coverage checks.
+
+**Stage 8 — Validation report**
+
+Report:
+
+- Datasets and records created or modified.
+- Entities and relationships covered.
+- Features and user journeys supported.
+- Validation checks performed.
+- Errors or unresolved issues.
+- Known limitations and assumptions.
+
+Do not claim successful validation unless the relevant checks were actually performed.
+
+For small, well-understood dataset changes, use a proportionate workflow without repeating the entire approval process. Still preserve data integrity and run the relevant validation.
+
+## 10. Dataset organisation and maintenance
+
+- Keep datasets organised by domain and purpose.
+- Separate seed/demo data, application schemas and test fixtures where appropriate.
+- Avoid placing large datasets inside application source files.
+- Document schemas and important relationships.
+- Maintain consistent naming and identifier conventions.
+- Preserve existing valid records when making updates.
+- Update affected datasets when product requirements or feature behaviour change.
+- Avoid silently deleting records or changing identifiers referenced elsewhere.
+- Document significant data-model changes.
+- Keep validation scripts and dataset documentation aligned with the actual data.
+
+Actual datasets and schemas belong in appropriate project data directories. This steering file must contain rules and procedures, not the actual dataset.
+
+## 11. Relationship with existing steering files
+
+This file owns dataset engineering principles, dataset modelling, generation, completeness, provenance and validation procedures.
+
+It must work alongside these existing steering files:
+
+- `#[[file:.kiro/steering/product.md]]`
+  - Defines the product requirements and the information the application needs.
+- `#[[file:.kiro/steering/ai-and-data-integrity.md]]`
+  - Defines AI boundaries, data trustworthiness and factual integrity.
+- `#[[file:.kiro/steering/engineering-standards.md]]`
+  - Defines engineering quality, architecture, testing and validation practices.
+- `#[[file:.kiro/steering/development-workflow.md]]`
+  - Governs implementation and verification of approved dataset-related work.
+- `#[[file:.kiro/steering/task-prioritisation.md]]`
+  - Ensures dataset work and its dependencies are represented in the master roadmap.
+- `#[[file:.kiro/steering/documentation-governance.md]]`
+  - Governs dataset documentation and maintenance.
+
+Do not duplicate their rules. Follow their respective responsibilities.
+
+## 12. Important instructions
+
+- Understand the complete approved product before designing substantial datasets.
+- Prioritise completeness, correctness and meaningful relationships over raw record count.
+- Never sacrifice data integrity to make the demo appear more impressive.
+- Do not invent real-world information.
+- Keep demonstration data clearly distinguishable from verified data.
+- Do not overengineer the data model.
+- Reuse existing schemas, identifiers and validation infrastructure wherever appropriate.
+- Ask me before making significant data-model changes or generating substantial datasets based on unresolved assumptions.
+- Keep this process efficient and proportional to the scope of the task.
+
+## 13. Inclusion mode
+
+Set the inclusion mode to `auto`.
+
+This steering file should be activated when working on data modelling, dataset discovery, dataset generation, catalogue creation, mall data, navigation graphs, test fixtures, seed data, data imports or data validation.
+
+Before creating the file, inspect the existing steering files and resolve any conflicting or duplicate instructions.
+
+After creating it, report:
+
+1. The file location and inclusion mode.
+2. The main responsibilities covered.
+3. The steering files it references.
+4. Any conflicts or unresolved decisions.
+
+**Important: This task is only to create the steering file. Do not start designing or generating the actual MallWisp dataset as part of this task.**
+

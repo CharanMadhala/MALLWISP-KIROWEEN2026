@@ -1,0 +1,167 @@
+# Create Deployment Steering File for MallWisp
+
+Create a new steering file named `deployment.md` inside `.kiro/steering/`.
+
+Before creating it, inspect the existing steering files, particularly:
+- `engineering-standards.md`
+- `development_workflow.md`
+- `documentation-governance.md`
+- `product.md`
+
+Check their existing rules and ensure the new file complements them without duplicating or contradicting approved instructions.
+
+## 1. Purpose and platform strategy
+
+Establish deployment-specific principles, architecture constraints and practices for MallWisp.
+
+**Netlify is our preferred deployment platform, but it is not mandatory.**
+
+The application should be designed to work well with Netlify while avoiding unnecessary platform lock-in.
+
+- Prefer Netlify for frontend hosting, CDN delivery and deployment.
+- Consider Netlify Functions for backend functionality where appropriate.
+- Evaluate alternative platforms when they offer significant advantages in cost, performance, regional availability, scalability or technical suitability.
+- Never force an architectural decision solely to maintain Netlify compatibility.
+- Explain significant alternatives and trade-offs before recommending a platform change.
+
+## 2. Deployment-aware architecture
+
+- Consider deployment compatibility from the beginning of application development.
+- Keep frontend, backend, database, AI integrations and file storage responsibilities appropriately separated.
+- Prefer modular, portable and well-supported technologies.
+- Avoid unnecessary dependence on platform-specific APIs.
+- Keep business logic independent of hosting infrastructure wherever practical.
+- Ensure the application can be migrated to another suitable hosting provider without requiring a complete rewrite.
+- Do not introduce additional infrastructure without an established requirement.
+
+## 3. Netlify compatibility
+
+When Netlify is the selected deployment platform:
+
+- Ensure the frontend build process is compatible with Netlify.
+- Use supported build commands, output directories and deployment configuration.
+- Use Netlify Functions where appropriate for server-side functionality.
+- Respect serverless execution limits, payload restrictions and runtime constraints.
+- Use supported environment-variable and secret-management mechanisms.
+- Support local development and production builds.
+- Configure deployment previews where useful.
+- Keep Netlify-specific configuration organised and documented.
+
+Do not assume every backend requirement must be implemented using Netlify services.
+
+## 4. Backend and API standards
+
+- Keep API endpoints and backend logic independent of frontend implementation.
+- Validate inputs and outputs.
+- Apply appropriate authentication, authorisation and error handling.
+- Keep AI provider credentials and other secrets server-side.
+- Avoid unnecessary backend requests and inefficient processing.
+- Consider execution time, concurrency, cold starts and regional latency.
+- Use background processing only when the actual requirements justify it.
+- Do not introduce persistent servers or complex infrastructure without a clear need.
+
+## 5. Database and storage flexibility
+
+- Do not prematurely mandate MongoDB, PostgreSQL, Firebase or another database.
+- Select the database based on actual application requirements, data relationships, expected workload, cost and regional performance.
+- Keep database access separate from business logic.
+- Avoid coupling the entire application to a particular database provider.
+- Use bundled static assets for fixed illustrations, icons, Bix artwork and other application resources.
+- Consider external object storage or specialised media services only when actual requirements justify them.
+- Distinguish database storage, object storage and static asset hosting; they are not interchangeable.
+
+## 6. Performance and regional considerations
+
+MallWisp is intended for users in India, so consider Indian user experience when evaluating infrastructure.
+
+- Optimise frontend assets for global CDN delivery.
+- Minimise initial page load time and unnecessary asset downloads.
+- Evaluate backend execution regions and database locations.
+- Consider the network latency between users, backend services, AI providers and databases.
+- Avoid unnecessary cross-region network requests.
+- Evaluate actual response times from India before finalising infrastructure.
+- Do not claim a particular regional performance level without evidence or testing.
+
+## 7. Security and configuration
+
+- Never expose API keys, database credentials or private configuration in frontend code.
+- Use environment variables and appropriate secret-management mechanisms.
+- Separate local development, preview and production configurations.
+- Never commit production secrets to Git.
+- Apply appropriate input validation, access control and API security.
+- Ensure sensitive operations are performed server-side.
+- Review deployment permissions and external integrations before enabling them.
+
+## 8. Cost and free-tier management
+
+The initial development and hackathon deployment should prioritise free or low-cost infrastructure.
+
+- Evaluate current pricing, free-tier quotas, usage restrictions and potential charges before adopting a service.
+- Consider bandwidth, build minutes, deployments, requests, compute, database usage and storage.
+- Identify hard limits that could pause or interrupt the application.
+- Do not assume a service or feature is free simply because its platform offers a free plan.
+- Avoid unnecessary paid services and infrastructure.
+- Explain significant recurring costs before introducing paid infrastructure.
+- Recheck pricing and service availability when making deployment decisions because these can change.
+
+## 9. Git and deployment workflow
+
+- Keep the project in Git and maintain a reproducible build process.
+- Ensure the application can be built and tested locally.
+- Maintain deployment configuration alongside the code where appropriate.
+- Use separate preview and production deployment environments where supported.
+- Verify the production build before deployment.
+- Keep deployment instructions and required environment variables documented.
+- Preserve the ability to roll back to a known working version.
+- Do not deploy to production or modify production infrastructure without my explicit approval.
+
+## 10. Deployment-readiness verification
+
+Before considering a major milestone or release deployment-ready, verify the relevant items:
+
+- Production build completes successfully.
+- Required environment variables are documented and configured.
+- Backend endpoints work in the intended deployment environment.
+- Database and storage connections work where applicable.
+- Secrets are not exposed in frontend bundles or Git.
+- Critical user journeys work in the deployed application.
+- Responsive layouts and static assets load correctly.
+- Relevant error handling and security checks pass.
+- Any known deployment limitations are documented.
+
+Use targeted verification for minor changes. Perform broader deployment-readiness checks at significant milestones rather than repeating expensive checks after every small modification.
+
+## 11. Relationship with other steering files
+
+This file owns deployment-specific requirements and constraints.
+
+It must complement and follow:
+
+- `#[[file:.kiro/steering/engineering-standards.md]]`
+  - Engineering quality, architecture, security, configuration and testing standards.
+- `#[[file:.kiro/steering/development_workflow.md]]`
+  - Sprint planning, Spec approval, implementation and verification workflow.
+- `#[[file:.kiro/steering/documentation-governance.md]]`
+  - Documentation structure, ownership and maintenance.
+- `#[[file:.kiro/steering/product.md]]`
+  - Approved product requirements and scope.
+
+Do not duplicate their rules. When a deployment concern affects engineering or development workflow, follow the corresponding steering file as well.
+
+## 12. Important instructions
+
+- Netlify is the preferred platform, not a mandatory dependency.
+- Do not finalise hosting, backend, database or storage choices without evaluating actual requirements.
+- Distinguish confirmed platform capabilities from assumptions.
+- Do not introduce unnecessary infrastructure or overengineer the deployment architecture.
+- Consider cost, performance, maintainability, security and future scalability together.
+- Ask me before making significant infrastructure decisions.
+- Keep deployment practices proportionate to the current development stage.
+
+## 13. Inclusion mode
+
+Set the inclusion mode to `auto`.
+
+This file is particularly relevant when designing application architecture, implementing backend services, configuring hosting, handling environment variables, integrating databases or preparing deployments.
+
+After creating the file, report its location, inclusion mode and any conflicts or missing decisions you identified. Do not modify the other approved steering files as part of this task.

@@ -1,0 +1,214 @@
+# **Steering File 05 — AI and Data Integrity**
+
+Recommended configuration
+
+**Name:** `ai-and-data-integrity.md`
+
+**Mode:** `auto`
+
+**How and when to build it:**
+
+Before creating this file, study the approved product requirements, architecture decisions, AI workflows and data structures.
+
+Follow this process:
+
+**Phase 1 — Understand MallWisp's AI responsibilities**
+
+Review `product.md` and identify every feature that uses AI.
+
+Pay particular attention to:
+
+- Natural-language shopping-list extraction.
+- Product identification and catalogue matching.
+- Store recommendations.
+- Product comparisons.
+- Conversational landmark interpretation.
+- Starting-location identification.
+- AI-assisted navigation guidance, where applicable.
+- User clarification and conversational interactions.
+
+Identify which operations require AI and which must be handled by deterministic application logic.
+
+**Phase 2 — Understand the data architecture**
+
+Study the project's approved data structures and identify:
+
+- Mall and floor information.
+- Store catalogue.
+- Product catalogue.
+- Product prices and availability information.
+- Store locations and landmarks.
+- Navigation nodes, edges and checkpoints.
+- User shopping lists and journey information.
+- AI request and response structures.
+
+Identify the source of truth for each data category.
+
+Do not assume that the application has live inventory, live store prices or continuous indoor positioning.
+
+**Phase 3 — Establish AI and data integrity rules**
+
+Discuss any unresolved decisions about AI providers, data sources, validation approaches and fallback mechanisms.
+
+Do not lock a specific AI provider or technology unless approved.
+
+**Phase 4 — Create the steering file**
+
+Convert the approved architecture and requirements into actionable AI and data integrity instructions.
+
+Validate that these instructions do not conflict with `product.md` or `engineering-standards.md`.
+
+**What it should contain:**
+
+### **1. AI architecture and responsibility boundaries**
+
+Clearly separate AI-powered tasks from deterministic application responsibilities.
+
+For MallWisp:
+
+| Responsibility                       | Preferred approach                            |
+| ------------------------------------ | --------------------------------------------- |
+| Understand natural-language requests | AI                                            |
+| Extract shopping-list items          | AI + schema validation                        |
+| Match products to catalogue          | AI-assisted matching + application validation |
+| Recommend relevant stores            | Catalogue-based matching and ranking          |
+| Interpret conversational landmarks   | AI + landmark validation                      |
+| Calculate routes                     | Deterministic algorithm                       |
+| Validate route connectivity          | Deterministic application logic               |
+| Calculate navigation checkpoints     | Deterministic application logic               |
+| Confirm valid store and floor IDs    | Application validation                        |
+
+AI must never become the authority for facts that the application can verify through its own data.
+
+### **2. Source-of-truth and data integrity**
+
+- Maintain a clear source of truth for every important data category.
+- Use approved mall catalogue data for stores and products.
+- Keep mall-specific data separate from reusable application logic.
+- Never fabricate store names, product information, prices, floor numbers, coordinates or navigation connections.
+- Clearly distinguish demonstration data from real-world information.
+- Label demonstration prices appropriately.
+- Do not present catalogue information as live inventory unless a verified live integration exists.
+- Preserve data consistency across screens and modules.
+
+### **3. AI output validation**
+
+Treat every AI-generated response as untrusted input.
+
+- Define structured schemas for AI responses.
+- Validate outputs before passing them to application logic.
+- Validate IDs against the actual catalogue or location dataset.
+- Reject unknown or invalid references.
+- Handle missing, malformed and incomplete responses.
+- Never allow invalid AI output to directly modify critical application state.
+- Use safe defaults only where explicitly defined.
+- Request clarification when confidence is insufficient.
+
+### **4. Product and catalogue matching**
+
+- Match extracted shopping requests against the approved product catalogue.
+- Support reasonable variations in product names and natural-language descriptions.
+- Distinguish exact matches from approximate matches.
+- Do not present approximate matches as exact products.
+- Preserve relevant product attributes and price information.
+- Provide alternatives when exact products are unavailable in the curated dataset.
+- Allow the user to review and correct extracted shopping-list items.
+
+### **5. Landmark interpretation and location integrity**
+
+This is particularly important for MallWisp's navigation system.
+
+- Interpret user descriptions such as nearby stores, pillar numbers and floor information.
+- Map interpreted landmarks to valid identifiers in the mall dataset.
+- Use confidence-aware matching.
+- Ask clarification questions when multiple landmarks could match.
+- Never invent a starting location.
+- Confirm the selected starting location with the user before navigation begins.
+- Maintain consistent identifiers between the map and navigation graph.
+- Provide manual or QR-based location confirmation as an alternative where supported.
+
+### **6. Deterministic navigation integrity**
+
+- Use deterministic algorithms for route calculation and validation.
+- Ensure all route connections exist in the approved navigation graph.
+- Validate floor transitions and supported connections.
+- Never allow an AI response to introduce imaginary navigation edges.
+- Maintain consistency between route instructions, checkpoints and map representations.
+- Recalculate routes when the user changes location or destination.
+- Distinguish between a completed instruction and a confirmed checkpoint arrival.
+- Never claim continuous location tracking when the application does not support it.
+
+### **7. AI reliability and failure handling**
+
+Handle AI failures as expected application conditions.
+
+- Set appropriate request timeouts.
+- Handle rate limits and service unavailability.
+- Handle malformed responses and incomplete outputs.
+- Use bounded retries only where appropriate.
+- Avoid infinite retry loops.
+- Provide useful fallback behaviour.
+- Preserve the user's existing shopping list and journey state when an AI request fails.
+- Display clear messages when AI cannot confidently interpret a request.
+
+### **8. Prompt engineering and version management**
+
+- Keep prompts organised and separate from unrelated application logic.
+- Use reusable prompt templates where appropriate.
+- Define expected response formats.
+- Include only the context necessary for each AI request.
+- Avoid repeatedly sending the entire mall catalogue when a smaller relevant dataset is sufficient.
+- Maintain prompt versions when changes materially affect application behaviour.
+- Test important prompt changes against representative examples.
+
+### **9. Privacy and data protection**
+
+- Send only information necessary for an AI request.
+- Never expose credentials or sensitive application configuration.
+- Avoid logging unnecessary personal information.
+- Keep AI provider credentials on the backend.
+- Handle user input safely.
+- Follow applicable privacy requirements and provider policies.
+
+### **10. Testing and verification**
+
+Prioritise tests for:
+
+- Shopping-list extraction accuracy.
+- Product matching.
+- Invalid catalogue identifiers.
+- Ambiguous landmark descriptions.
+- Unknown locations.
+- Invalid navigation connections.
+- AI timeouts and malformed responses.
+- Empty or unavailable catalogue results.
+- Inconsistent product and price information.
+
+Maintain representative test cases for important AI workflows.
+
+**Other important instructions:**
+
+1. **Never invent facts:** Accuracy is more important than producing a confident-sounding response.
+2. **AI is not the database:** The approved application dataset is the authority for MallWisp's mall-specific information.
+3. **AI is not the routing engine:** Navigation correctness must be determined by validated application logic.
+4. **Validate at boundaries:** Validate data when it enters the system, particularly from AI, external APIs and user inputs.
+5. **Avoid unnecessary AI calls:** Prefer deterministic code for tasks that do not require language understanding.
+6. **Do not overcomplicate:** Use practical validation and reliability mechanisms rather than introducing unnecessary AI infrastructure.
+7. **Make uncertainty visible:** When information is unavailable or ambiguous, communicate it rather than guessing.
+8. **Preserve user control:** Allow users to correct extracted items, clarify locations and confirm important decisions.
+9. **Maintain consistency:** The same store, product, price and location must not silently acquire conflicting values across different screens.
+10. **Update these rules when the approved AI architecture changes.**
+
+**Cross-file references:**
+
+- `product.md` — approved AI features and expected user behaviour.
+- `engineering-standards.md` — type safety, validation, security and testing.
+- `documentation-governance.md` — documenting AI behaviour and data contracts.
+
+Use:
+
+`#[[file:.kiro/steering/product.md]]`
+
+`#[[file:.kiro/steering/engineering-standards.md]]`
+
+`#[[file:.kiro/steering/documentation-governance.md]]`

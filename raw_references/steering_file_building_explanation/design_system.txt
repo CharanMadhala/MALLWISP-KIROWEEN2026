@@ -1,0 +1,245 @@
+**Important:** Do not create either file immediately. First inspect the visual references, discuss the proposed design with the user, and lock the decisions. Only then prepare both files.
+
+# **Steering File 02 — Design System**
+
+PRIMARY-WEBSITE-DESIGN_REFERENCE: project_references\website_design (FOLDER)
+
+Proposed configuration
+
+**Name:** `design-system.md`
+
+**Mode:** `always`
+
+**How and when to build it:**
+Before creating this file, conduct a complete visual-design discovery process.
+
+**Phase 1 — Inspect existing design references**
+
+- Thoroughly inspect all relevant files in the workspace folder `source/raw_ references`.
+- Review every available image, screenshot, illustration, design reference and other visual asset.
+- Do not judge references by filename alone. Open and examine their actual contents.
+- Identify the visual styles, colour combinations, typography, layouts, components, illustration styles and interaction patterns represented in the references.
+- Compare the references against the previously established MallWisp product vision and Halloween aesthetic.
+- Identify conflicting visual directions, missing references and decisions that need clarification.
+- Do not automatically adopt every reference. Discuss its relevance with the user.
+
+**Phase 2 — Discuss and lock the design direction**
+
+Present your understanding of the proposed visual identity to the user.
+
+Discuss and finalise:
+
+1. Overall visual direction
+2. Halloween aesthetic
+3. Colour palette
+4. Theme strategy
+5. Typography
+6. Illustration direction
+7. Component design language
+8. Responsive behaviour across mobile, tablet and desktop.
+9. Motion and interaction principles: subtle and polished animations.
+10. Accessibility and usability standards.
+11. Visual consistency across all application screens.
+
+Present concrete design proposals and, where useful, visual comparisons. Ask the user to clarify and approve decisions before treating them as final.
+
+**Phase 3 — Screen-level design alignment**
+
+Once the general visual direction is approved, review the application's screen-by-screen requirements from `product.md`.
+
+For every screen:
+- Identify its visual hierarchy and layout.
+- Define how shared components should be used.
+- Identify screen-specific visual requirements.
+- Define loading, empty, error, disabled, selected and success states.
+- Check that the screen supports the expected user journey.
+- Identify any special illustrations, animations or interactions required.
+
+Do not independently redesign product behaviour. The approved `product.md` remains authoritative for functional requirements.
+
+**Phase 4 — Create `design-system.md`
+
+Only after the user approves the design direction and screen-level alignment, create the file.
+
+**What it should contain:**
+1. Design philosophy and visual identity.
+2. Approved design references and their intended use.
+3. Brand colour palette and semantic colour tokens.
+4. Light theme specifications and future dark-theme considerations.
+5. Typography system and hierarchy.
+6. Spacing, sizing and layout conventions.
+7. Border radii, shadows and surface treatments.
+8. Iconography and illustration guidelines.
+9. Storefront illustration standards.
+10. Reusable UI component specifications.
+11. Component states and interaction feedback.
+12. Responsive design rules and breakpoints.
+13. Motion and animation principles.
+14. Accessibility requirements.
+15. Screen-level design conventions.
+16. Visual consistency and design validation criteria.
+
+**Other important instructions:**
+- Treat `design-system.md` as the single source of truth for the application's visual language and shared UI design rules.
+- Do not invent new brand colours, typography or visual styles without considering the approved references.
+- Do not allow individual screens to develop unrelated visual identities.
+- Prefer reusable design tokens and components over individually styled elements.
+- Avoid excessive gradients, shadows, animations and decorative elements.
+- Prioritise readability, usability and visual hierarchy over decoration.
+- Ensure the Halloween aesthetic is integrated into the product identity rather than implemented as a collection of unrelated Halloween decorations.
+- Do not redesign Bix or duplicate his detailed specifications here. Refer to `bix.md`.
+- When an approved design decision changes, update the file and check affected screens and components.
+- Do not confuse visual design requirements with technical implementation choices.
+
+**Cross-file references:**
+The design system must reference:
+- `product.md` — for approved product requirements, user journeys and screen behaviour.
+- `bix.md` — for Bix's approved appearance, expressions, animation guidelines and usage rules.
+
+Use Kiro's file-reference syntax:
+`#[[file:.kiro/steering/product.md]]`
+`#[[file:.kiro/steering/bix.md]]`
+
+# **Steering File 03 — Bix Character Guidelines**
+Proposed configuration
+
+**Name:** `bix.md`
+
+**Mode:** `auto`
+
+**How and when to build it:**
+This file must be developed separately because Bix is an important part of MallWisp's product identity and deserves a dedicated character specification.
+
+Do not create this file immediately.
+
+**Phase 1 — Inspect existing Bix references** (color paletter and visual apperance should match with rest of the website)
+
+- Thoroughly inspect all Bix-related visual references in `source/raw_ references`.
+- Locate and examine the previously approved Bix reference sheet and individual character illustrations.
+- Review the character's colours, body proportions, facial features, wings, expressions and overall appearance.
+- Examine all available variations and identify which ones represent the approved character.
+- Do not create a new interpretation of Bix based on generic baby-bat illustrations.
+- If the approved reference sheet is missing, inaccessible or ambiguous, ask the user rather than inventing a replacement.
+
+**Phase 2 — Discuss and lock Bix's identity**
+
+Present your understanding of Bix's approved character design.
+
+Discuss and finalise:
+1. Character identity and personality.
+2. Physical appearance and proportions.
+3. Approved colours and visual details.
+4. Facial features and expressions.
+5. Personality and communication style.
+6. Permitted poses and gestures.
+7. Expression variations required by the application.
+8. Animation style and movement.
+9. Situations in which Bix should appear.
+10. Situations in which Bix should not appear.
+
+The user has already established Bix as a cheerful, friendly baby-bat companion with an approved blue, indigo, cyan and purple visual direction.
+
+Preserve this established identity. Discuss refinements rather than proposing an entirely different mascot.
+
+**Phase 3 — Define Bix's application experiences**
+
+Review `product.md` and identify where Bix contributes to the user experience.
+
+Consider:
+- Welcome and onboarding.
+- Shopping-list processing.
+- Product and store discovery.
+- Product matching and comparison.
+- Navigation instructions. (can use hands to show directions)
+- Location clarification.
+- Navigation errors and rerouting.
+- Pausing and resuming a journey.
+- Journey completion.
+- Empty states and helpful guidance.
+
+For each relevant experience, identify the expression, pose, animation or illustration needed.
+
+Do not force Bix into every screen. His presence should provide meaningful guidance, personality or feedback.
+
+**Phase 4 — Discuss animation and implementation requirements**
+
+Discuss the required animations and determine which character states need static illustrations versus animated assets.
+Initial expressions can be learned from: images in project_references\image_references\bix folder. 
+Potential animation states include:
+- Idle.
+- Welcome.
+- Thinking or processing.
+- Excited.
+- Explaining or guiding.
+- Confused.
+- Celebrating.
+- Waiting.
+
+Do not lock Rive or any other animation technology prematurely. The character specification should remain independent of the eventual animation implementation.
+
+**Phase 5 — Create&#x20;**`bix.md`
+
+Only after the user reviews and approves Bix's visual identity, expressions, usage and animation requirements should you create the file.
+
+**What it should contain:**
+
+1. Character overview and identity.
+2. Personality and behavioural principles.
+3. Approved visual reference sources.
+4. Physical appearance and proportions.
+5. Colour palette and character-specific design tokens.
+6. Facial features and expression guidelines.
+7. Approved poses and gestures.
+8. Expression and animation catalogue.
+9. Animation behaviour and transition guidelines.
+10. Screen-specific usage requirements.
+11. Character placement, sizing and composition rules.
+12. Communication style and contextual behaviour.
+13. Accessibility and reduced-motion considerations.
+14. Asset management and naming conventions.
+15. Character consistency and validation criteria.
+16. Explicit restrictions on modifying Bix's identity.
+
+**Other important instructions:**
+
+- Treat `bix.md` as the single source of truth for everything related to Bix.
+- The approved Bix reference sheet is the primary visual authority.
+- Never independently redesign, recolour, distort or change Bix's proportions.
+- Reference-driven design learning: Whenever the user provides a visual reference, screenshot, image or design example while discussing or finalising a particular UI component, screen or interaction, carefully inspect and analyse that reference before implementing the design. Learn its visual language, layout, spacing, proportions, typography, colours, component styling, interactions and overall aesthetic. Treat the provided reference as the primary design direction for the specific element being discussed. Reproduce its design principles faithfully while adapting it to MallWisp's established design system, responsiveness and functionality. Do not merely take inspiration from it and independently invent a different design. If any aspect is unclear or conflicts with an already-approved design decision, discuss it with the user before proceeding.
+- Never generate alternative mascot identities or unrelated baby-bat designs.
+- Maintain consistent character appearance across all screens, animations and illustrations.
+- Do not use Bix merely as decoration. His presence must serve a clear user-experience purpose.
+- Do not invent expressions or animations that conflict with his established personality.
+- Keep character assets reusable and organised.
+- Separate character specifications from the technical implementation of animation assets.
+- If a new expression, pose or visual variation is required, verify that it remains consistent with the approved character design.
+- Update this file whenever the user approves a change to Bix's identity or behaviour.
+
+
+**Cross-file references:**
+
+Bix's specifications should reference:
+
+- `product.md` — to understand the product experiences and situations in which Bix appears.
+- `design-system.md` — to follow the approved visual language, colours, typography and overall design conventions.
+
+Use:
+
+`#[[file:.kiro/steering/product.md]]`
+
+`#[[file:.kiro/steering/design-system.md]]`
+
+# **Final proposed configuration**
+
+| Steering file      | Mode     | Responsibility                              |
+| ------------------ | -------- | ------------------------------------------- |
+| `product.md`       | `auto`   | Product vision and requirements             |
+| `design-system.md` | `always` | Overall visual identity and UI design rules |
+| `bix.md`           | `auto`   | Bix's identity, appearance and behaviour    |
+
+**Why these modes?**
+
+- `design-system.md` is `always` because visual consistency matters across practically every UI-related implementation and modification.
+- `bix.md` is `auto` because its detailed character specifications are only necessary when working on Bix or features involving him.
+- `product.md` is `auto`, with an explicit instruction to consult it before implementing or changing user-facing functionality.
+

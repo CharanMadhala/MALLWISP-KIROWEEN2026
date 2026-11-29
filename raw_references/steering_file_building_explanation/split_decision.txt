@@ -1,0 +1,45 @@
+In later stages, we decided to split the "development_workflow.md":
+
+A. project-planning.md
+What to build, and in what order?
+- Create the complete master task list.
+- Prioritise tasks from high to low.
+- Identify dependencies and blockers.
+- Organise tasks into workstreams and phases.
+- Define Initial Mode versus Final Mode.
+- Maintain the master roadmap at docs/roadmap.md.
+- Select the next sprint from the prioritised roadmap.
+
+
+B. development_workflow.md
+How to complete selected work?
+- Group related selected tasks into a sprint.
+- Create the Kiro Spec.
+- Obtain approval for requirements.
+- Obtain approval for technical design.
+- Obtain approval for implementation tasks.
+- Implement, test and verify.
+- Update progress and task completion.
+
+
+The relationship should be:
+product.md + approved design
+
+What the application must deliver
+
+project-planning.md
+
+Create and prioritise the master roadmap
+
+development_workflow.md
+
+Select tasks, create Specs and implement sprints
+
+Completed and verified features
+
+
+Keep Initial Mode and Final Mode as project-wide phases in project-planning.md. The development workflow should follow the active phase when implementing each sprint.
+
+Your existing development_workflow.md decisions remain valid. We should only move the roadmap creation, task prioritisation and sequencing responsibilities into the new file.
+
+One terminology correction: development_workflow.md is a Kiro steering file, not a Skill. A Skill is a separate reusable workflow packaged as SKILL.md.

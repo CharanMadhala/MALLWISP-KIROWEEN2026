@@ -1,0 +1,18 @@
+Create a hook named `update-task-checkbox`.
+
+**Trigger:** When a Kiro Spec task is marked as completed.
+
+**Instructions:**
+1. Identify the task that was just completed.
+2. Locate its corresponding entry in the active Spec's `tasks.md`.
+3. Change its checkbox from `- [ ]` to `- [x]`.
+4. Update only the corresponding completed task. Do not mark parent tasks or unrelated tasks as completed unless they are independently verified as complete.
+5. Never mark a task complete merely because code was generated. Confirm that its implementation and required verification are complete.
+6. Preserve all other task descriptions, ordering and formatting.
+7. If the task cannot be matched confidently, do not modify the file.
+
+One important detail
+If Kiro's available trigger is Task Completed, use that. If it only offers Agent Stop, don't use Agent Stop for this purpose: it can fire after ordinary conversations and unnecessarily consume context.
+
+After each print, it should update the master task list, mark the completed tasks checkboxes.
+U decide when to trigger it after locking all the steering files and skill files. 

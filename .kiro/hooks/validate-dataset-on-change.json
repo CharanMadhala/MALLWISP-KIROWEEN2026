@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate dataset on change",
+      "trigger": "PostFileSave",
+      "description": "Runs the dataset validator when a JSON file in data/ is saved. Does nothing until the validate:data script exists.",
+      "matcher": "(^|[\\\\/])data[\\\\/].*\\.json$",
+      "action": {
+        "type": "command",
+        "command": "npm run --if-present validate:data",
+        "timeout": 120
+      }
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+Create a new steering file named **`web_architect.md`** in the project's `.kiro/steering/` directory.
+
+**Steering mode: `auto`**
+
+Before creating the file, inspect the existing project steering files and relevant Skills, particularly:
+- `product.md`
+- `design-system.md`
+- `bix.md`
+- `documentation-governance.md`
+- `development-workflow.md`
+- The existing `design-reference-to-ui` Skill
+
+Understand their responsibilities and avoid duplicating instructions already covered by them.
+
+## 1. Purpose
+
+`web_architect.md` is the project's **website structure and UI planning authority during the initial website design phase**.
+
+Its primary responsibility is to translate the product requirements and visual design system into a complete, coherent website design plan.
+
+It must analyse `product.md` to understand what the application needs to accomplish and `design-system.md` to understand how the application should look and feel.
+
+Using these as inputs, it must identify the required screens, shared UI components, screen-specific components, layouts, navigation structure, user interactions and UI states.
+
+It then plans the complete website, produces wireframes, presents them to the user for review, incorporates feedback and obtains approval before locking the overall design.
+
+After the website structure is approved, it helps design and create static frontend previews using mock data. These previews allow the user to evaluate the actual visual appearance and interactions before substantial frontend implementation begins.
+
+**The steering file determines what needs to be designed, how the overall website should be structured, and the sequence of design activities. It does not replace the design system or the dedicated design Skill.**
+
+## 2. Initial website design workflow
+
+Follow this sequence when planning the initial website.
+
+### Phase 1 — Understand the product and design system
+- Thoroughly inspect `product.md`.
+- Understand the product's purpose, features, user journeys, requirements and acceptance criteria.
+- Inspect `design-system.md` and understand the visual identity, layout principles, typography, colours, components and responsive expectations.
+- Consult `bix.md` wherever the mascot is relevant.
+- Identify missing information, contradictions and design decisions that require user input.
+- Ask the user about unresolved decisions rather than making unsupported assumptions.
+
+### Phase 2 — Screen inventory
+Identify all screens required to deliver the approved product experience.
+
+For each screen, document:
+- Screen name and purpose.
+- User journey or feature it supports.
+- Main content and sections.
+- Primary and secondary actions.
+- Navigation connections.
+- Important UI states.
+- Responsive considerations.
+
+Ensure that the inventory covers the complete intended website rather than only the landing page or primary journey.
+
+Present the screen inventory for user review and approval.
+
+### Phase 3 — Component inventory
+Identify:
+- Shared components used across multiple screens.
+- Screen-specific components.
+- Navigation components.
+- Layout components.
+- Interactive components.
+- Feedback, loading, empty and error states.
+
+Distinguish reusable components from elements that should remain specific to individual screens.
+
+Present the component inventory and obtain approval.
+
+### Phase 4 — Complete website wireframes
+Create wireframes for the entire website, covering every approved screen.
+
+Wireframes should establish:
+- Overall page structure.
+- Content hierarchy.
+- Section placement.
+- Component placement.
+- Navigation and user flow.
+- Important interactions.
+- Responsive layout considerations.
+
+Maintain consistency across screens.
+
+**Do not begin detailed visual design before the complete website wireframe structure has been reviewed and approved.**
+
+Present the complete wireframe plan to the user. Incorporate feedback and obtain explicit approval before proceeding.
+
+### Phase 5 — Shared component design
+Design and confirm the shared components that establish consistency across the website.
+
+Ensure that components follow `design-system.md` and that their variants, states and responsive behaviour are considered.
+
+Obtain approval for important shared component decisions before applying them throughout the website.
+
+### Phase 6 — Static frontend previews
+Create styled, static frontend previews of the approved screens.
+
+Requirements:
+- Use mock data and realistic example content.
+- Focus on visual quality, layout, spacing, typography, colours, component consistency and interactions.
+- Include appropriate loading, empty, error and success states where relevant.
+- Ensure responsive behaviour across mobile, tablet and desktop.
+- Use the approved visual identity and assets.
+- Preserve the approved product requirements and user journeys.
+
+These previews are for design validation. Do not introduce unnecessary backend services, APIs, database integrations or production functionality at this stage.
+
+Implement only the frontend behaviour necessary to demonstrate and evaluate the intended experience.
+
+Design and review the screens progressively while preserving consistency across the complete website.
+
+### Phase 7 — Final review and design lock
+Review the complete website for:
+- Visual consistency.
+- Screen-to-screen continuity.
+- Component consistency.
+- Responsive behaviour.
+- Interaction clarity.
+- Accessibility considerations.
+- Alignment with `product.md` and `design-system.md`.
+
+Present the final design for user review.
+
+Incorporate requested changes and obtain explicit approval before declaring the initial website design locked.
+
+### Phase 8 — Design documentation
+Document the approved:
+- Screen inventory.
+- Component inventory.
+- Wireframes and layouts.
+- Navigation and interaction flows.
+- Responsive behaviour.
+- Important UI states.
+- Static preview locations.
+- Design decisions and outstanding implementation considerations.
+
+Follow `documentation-governance.md` when deciding where and how to document these outputs.
+
+Ensure the approved design documentation can be used as an input during subsequent Spec-driven development.
+
+## 3. User approval and decision-making
+
+User approval is mandatory at the major decision gates:
+
+1. Screen inventory.
+2. Component inventory.
+3. Complete website wireframes.
+4. Shared component design.
+5. Final static previews and design lock.
+
+Do not silently skip approval gates or move to the next major phase without approval.
+
+When decisions are unclear:
+- Explain the available approaches.
+- Describe the practical implications.
+- Recommend one approach with a reason.
+- Ask the user to decide.
+
+Avoid asking questions whose answers are already available in the project documentation.
+
+Do not repeatedly ask for approval of minor implementation details that are already covered by approved decisions.
+
+## 4. Relationship with other project resources
+
+Maintain clear separation of responsibilities:
+
+- **`product.md`:** Defines what the product must do and why.
+- **`design-system.md`:** Defines the visual identity and UI design standards.
+- **`bix.md`:** Defines the mascot's identity and visual guidelines.
+- **`web_architect.md`:** Defines the initial website screen structure, component planning, wireframes, design sequence and approval process.
+- **`design-reference-to-ui` Skill:** Handles detailed analysis and reproduction of visual references, and the focused design and implementation of individual UI components or screens.
+- **`development-workflow.md`:** Governs the subsequent Spec-driven development and implementation workflow.
+- **`documentation-governance.md`:** Governs the organisation and maintenance of design documentation.
+
+When an individual screen or component needs to be redesigned after the initial website design is locked, use the appropriate existing Skill rather than restarting the complete website planning workflow.
+
+Invoke the `design-reference-to-ui` Skill whenever its capabilities are relevant. Do not duplicate its detailed procedures inside this steering file.
+
+## 5. Scope boundaries
+
+`web_architect.md` must NOT:
+- Redefine product requirements or independently introduce new features.
+- Override the approved design system.
+- Replace the responsibilities of `bix.md`.
+- Govern backend architecture, API design, database modelling or deployment.
+- Start substantial production frontend implementation during the initial design phase.
+- Treat mock data as real product or mall data.
+- Duplicate the detailed instructions of existing Skills.
+- Reopen already-approved design decisions without a valid reason.
+
+If a proposed design requires a change to product scope or the design system, identify the issue and seek approval through the appropriate source of truth.
+
+## 6. Quality and efficiency
+
+- Plan the complete website before designing individual screens in detail.
+- Prioritise consistency across the entire application.
+- Reuse shared components appropriately.
+- Avoid unnecessary abstractions and overengineering.
+- Avoid repeatedly analysing the same source material when it has not changed.
+- Keep wireframes and design documentation clear and actionable.
+- Use the project's existing technology stack and conventions for static previews.
+- Keep the process efficient and avoid unnecessary Kiro credit consumption.
+
+## Final instruction
+
+Before writing `web_architect.md`, inspect the existing steering files and Skills.
+
+Then create a concise but sufficiently detailed steering file that follows the project's existing conventions, references the correct filenames and does not duplicate existing instructions.
+
+After creating it, report:
+1. The file created and its steering mode.
+2. Its core responsibilities.
+3. How it interacts with the existing steering files and `design-reference-to-ui` Skill.
+4. Any overlaps, conflicts or missing dependencies discovered.

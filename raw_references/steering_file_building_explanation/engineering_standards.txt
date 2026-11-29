@@ -1,0 +1,297 @@
+# **Steering File 04 — Engineering Standards**
+
+Configuration locked
+
+**Name:** `engineering-standards.md`
+
+**Mode:** `always`
+NOTE: consider "deployment.md" steering file to write this steering file, as from the starting we have prepare and restructure the whole website for the final deployment.
+
+**How and when to build it:**
+
+Before creating this file, inspect the existing project workspace and understand the approved technology stack, project structure and development requirements.
+
+Follow this process:
+
+1\. **Inspect the project:** Review the existing source code, folder structure, configuration files, dependencies and available documentation. If implementation has not started, use the approved project requirements and technology decisions instead.
+
+2\. **Understand the technology stack:** Identify the frameworks, programming languages, libraries, database, backend architecture and development tools being used. Do not assume a technology that has not been approved.
+
+3\. **Identify engineering requirements:** Determine which engineering practices are essential for MallWisp and which would introduce unnecessary complexity.
+
+4\. **Discuss important decisions:** Present any significant architectural or engineering recommendations that have not already been approved. Resolve conflicts with the existing project structure before writing the file.
+
+5\. **Create&#x20;**`engineering-standards.md`**:** Convert the approved decisions into clear, actionable engineering instructions.
+
+6\. **Validate:** Check that the standards are compatible with the selected stack, practical for the project and consistent with the other steering files.
+
+**What it should contain:**
+
+### **1. Architecture and modularity**
+
+Follow a combination of feature-based organisation, modular architecture and layered separation of responsibilities.
+
+- Organise application code around business features and domains.
+- Keep UI components, business logic, data access and external integrations appropriately separated.
+- Give every module a clearly defined responsibility.
+- Avoid tightly coupled modules and circular dependencies.
+- Define clear interfaces between modules.
+- Keep mall-specific data and configurations separate from reusable application logic.
+- Avoid unnecessary architectural complexity.
+
+### **2. Code quality and industry best practices**
+
+Follow professional software engineering practices.
+
+- Apply SOLID principles where appropriate.
+- Follow DRY (Don't Repeat Yourself) without creating unnecessary abstractions.
+- Maintain separation of concerns.
+- Use meaningful names for variables, functions, classes, components and files.
+- Prefer simple, readable and maintainable implementations.
+- Keep functions and components focused on clearly defined responsibilities.
+- Avoid deeply nested logic, duplicated code and unnecessarily complex conditions.
+- Use comments to explain important decisions and non-obvious behaviour rather than restating code.
+
+### **3. Reusability and component design**
+
+- Build reusable components and utilities when there is a genuine reuse case.
+- Avoid duplicating shared business logic.
+- Maintain consistent component interfaces and naming conventions.
+- Keep reusable components independent of individual screens wherever practical.
+- Do not create generic abstractions prematurely.
+- Prefer straightforward implementations over unnecessary frameworks or abstraction layers.
+
+### **4. Type safety and error handling**
+
+Adopt strong type safety and defensive engineering practices.
+
+- Enable strict type checking wherever supported.
+- Define clear interfaces, types and data contracts.
+- Validate external inputs at system boundaries.
+- Treat API responses, third-party data and AI-generated content as untrusted.
+- Use structured and predictable error handling.
+- Handle loading, empty, success, failure and unexpected states.
+- Prevent malformed data from propagating through application modules.
+- Provide meaningful error messages and appropriate recovery behaviour.
+- Avoid silently swallowing errors or using unsafe type assertions to bypass validation.
+
+### **5. Security and privacy**
+
+Follow security-first practices appropriate to the application.
+
+- Never expose API keys, secrets or private credentials in client-side code.
+- Store sensitive configuration using environment variables or appropriate secret management.
+- Validate and sanitise untrusted inputs.
+- Apply server-side validation for operations involving protected data or business rules.
+- Follow secure API and authentication practices wherever applicable.
+- Protect against common web application vulnerabilities.
+- Use appropriate access controls and rate limiting where required.
+- Avoid collecting or retaining unnecessary user information.
+- Review third-party dependencies for security and maintenance concerns.
+
+Do not introduce unnecessary authentication or security infrastructure unless the product requires it.
+
+### **6. Testing standards**
+
+Use a balanced automated testing strategy, with stronger coverage for critical functionality.
+
+- Write unit tests for important business logic and deterministic algorithms.
+- Write integration tests for interactions between important modules and services.
+- Test critical end-to-end user journeys.
+- Test error conditions, edge cases and fallback behaviour.
+- Prioritise route calculation, landmark matching, catalogue matching, data validation and AI integration.
+- Run relevant tests after modifying code.
+- Add regression tests when fixing bugs.
+- Expand testing coverage as the application approaches completion.
+
+Do not write unnecessary tests for trivial changes or duplicate existing coverage.
+
+**Testing discipline:** Run targeted tests during normal development. Reserve full regression suites and broader validation for significant changes, integration milestones and release preparation.
+
+### **7. Performance and optimisation**
+
+Follow performance-conscious development practices.
+
+- Avoid unnecessary component re-renders and computations.
+- Optimise API calls and data fetching.
+- Load images and other assets efficiently.
+- Avoid unnecessarily large dependencies and bundles.
+- Use caching and lazy loading where beneficial.
+- Keep navigation interactions responsive.
+- Measure performance before introducing complex optimisation techniques.
+- Prioritise improvements that provide measurable user benefits.
+
+Avoid premature optimisation.
+
+### **8. API and backend engineering**
+
+Maintain consistent and predictable backend interfaces.
+
+- Follow consistent API naming and response conventions.
+- Separate route handlers, business logic and data access.
+- Validate request parameters and payloads.
+- Use centralised error-handling patterns where appropriate.
+- Maintain clear request and response contracts.
+- Avoid exposing internal implementation details through API responses.
+- Document important API contracts.
+- Introduce caching, versioning and resilience mechanisms when justified by actual requirements.
+
+### **9. AI integration standards**
+
+Treat AI integrations as untrusted and potentially unreliable external dependencies.
+
+- Keep LLM responsibilities separate from deterministic application logic.
+- Validate structured AI responses against defined schemas.
+- Never blindly trust AI-generated identifiers or data.
+- Never allow AI to invent mall stores, products, prices, locations, coordinates or route connections.
+- Use deterministic application logic for route calculation, graph validation and other operations requiring correctness.
+- Handle malformed responses, timeouts, rate limits and model failures.
+- Provide appropriate fallback behaviour.
+- Avoid unnecessary model calls and repeated processing.
+- Keep prompts organised, maintainable and version-controlled.
+- Keep AI provider credentials on the server side.
+
+### **10. Documentation and code comments**
+
+Maintain useful, focused documentation.
+
+- Document important modules, architectural decisions and complex business logic.
+- Explain non-obvious algorithms and important constraints.
+- Maintain accurate API contracts and configuration instructions.
+- Keep README and setup instructions updated when development requirements change.
+- Avoid excessive comments and documentation that merely repeats the code.
+- Ensure documentation reflects actual implementation rather than intended or assumed functionality.
+
+### **11. Git and version control**
+
+Follow professional version-control practices.
+
+- Use meaningful branch names.
+- Write descriptive commit messages.
+- Prefer small, logically grouped commits.
+- Avoid committing secrets, generated clutter and unnecessary files.
+- Review changes before committing.
+- Preserve existing project history.
+- Never perform destructive Git operations without explicit user approval.
+
+### **12. Dependency management**
+
+- Prefer stable, established and actively maintained libraries.
+- Check compatibility before adding dependencies.
+- Avoid adding packages for functionality that can be implemented simply without them.
+- Avoid duplicate libraries serving the same purpose.
+- Keep dependencies updated responsibly.
+- Remove unused dependencies when safe.
+- Do not replace existing working libraries without a clear technical reason.
+
+### **13. Code-change discipline**
+
+Understand the existing implementation before modifying it.
+
+- Inspect relevant files and dependencies before making changes.
+- Make focused, minimal changes that solve the requested problem.
+- Avoid rewriting entire files when a targeted modification is sufficient.
+- Preserve existing functionality unless a change is explicitly required.
+- Identify potentially affected modules before modifying shared logic.
+- Avoid unrelated refactoring.
+- Explain significant architectural changes and their consequences.
+- Verify changes through appropriate tests or manual checks.
+- Never claim successful implementation without verification.
+- Ask for approval before introducing major architectural changes, breaking interfaces or removing existing functionality.
+
+### **14. Configuration and environment management**
+
+- Keep secrets and environment-specific values outside source code.
+- Maintain clear environment configuration.
+- Separate development, testing and production configurations where required.
+- Validate required environment variables.
+- Provide appropriate example configuration files without real credentials.
+- Avoid committing local machine-specific settings.
+
+### **15. Scalability and architectural flexibility**
+
+Build MallWisp to be extensible without prematurely engineering for hypothetical scale.
+
+- Keep core business logic independent of mall-specific data.
+- Allow additional malls to be introduced through appropriate data and configuration.
+- Keep catalogue, navigation and product-discovery modules reasonably independent.
+- Avoid hardcoding values that should be configurable.
+- Design clear interfaces for future integrations.
+- Do not introduce microservices, complex infrastructure or distributed systems without a demonstrated need.
+
+### **Other important instructions — Engineering discipline and credit efficiency**
+
+**This section is particularly important.**
+
+Kiro must apply engineering standards proportionately to the task.
+
+The objective is to produce high-quality, maintainable software without unnecessary development overhead, excessive tool usage or avoidable credit consumption.
+
+Follow these principles:
+
+1\. **No overengineering:** Do not introduce enterprise-level complexity, unnecessary abstractions, design patterns, infrastructure or dependencies for a simple requirement.
+
+2\. **Task-appropriate validation:** Select tests and validation steps based on the risk and scope of the change.
+
+3\. **Targeted verification:** After a small modification, run the relevant checks instead of repeatedly executing the entire test suite.
+
+4\. **Milestone-based comprehensive testing:** Perform broader integration, regression, security and performance checks at appropriate development milestones.
+
+5\. **Avoid unnecessary planning:** Do not repeat extensive analysis or generate redundant implementation plans for straightforward tasks.
+
+6\. **Reuse existing work:** Inspect existing components, utilities and modules before creating new ones.
+
+7\. **Preserve working functionality:** Do not refactor unrelated code simply because a different implementation is possible.
+
+8\. **Explain significant decisions:** Communicate important technical trade-offs, but avoid lengthy explanations for routine implementation details.
+
+9\. **Ask before costly changes:** Seek user approval before major rewrites, migrations, new infrastructure or changes that significantly increase complexity.
+
+10\. **Quality over quantity:** Prefer a small, reliable implementation over a large implementation with unnecessary layers of abstraction.
+
+**Technology awareness:**
+
+- Apply practices appropriate to the approved technology stack.
+- Do not force practices from one programming language or framework onto another.
+- Do not introduce new technologies without a clear requirement and user approval.
+- If a standard cannot reasonably be followed because of a framework limitation, explain the limitation and use the best supported alternative.
+
+**Cross-file references:**
+
+This file should reference the following steering files:
+
+- `product.md` — to understand the approved functional requirements and product constraints.
+- `design-system.md` — to ensure frontend implementation follows the approved visual and component standards.
+- `bix.md` — when implementing or modifying Bix-related functionality and assets.
+- `deployment.md` - For deployment standards
+
+Use Kiro's file-reference syntax:
+
+`#[[file:.kiro/steering/product.md]]`
+
+`#[[file:.kiro/steering/design-system.md]]`
+
+`#[[file:.kiro/steering/bix.md]]`
+`#[[file:.kiro/steering/deployment.md]]`
+
+Do not duplicate the complete contents of these files. Refer to their authoritative specifications when needed.
+
+## **Final configuration**
+
+| Property          | Decision                                              |
+| ----------------- | ----------------------------------------------------- |
+| File name         | `engineering-standards.md`                            |
+| Mode              | `always`                                              |
+| Architecture      | Feature-based + modular + layered                     |
+| Code quality      | Professional standards with selected strict practices |
+| Reusability       | Reuse with boundaries                                 |
+| Type safety       | Defensive engineering                                 |
+| Security          | Security-first, proportionate to project              |
+| Testing           | Balanced, targeted and milestone-based                |
+| Performance       | Performance-conscious                                 |
+| Credit efficiency | Explicitly prioritised                                |
+| Scalability       | Extensible without overengineering                    |
+
+**One important distinction:** `always` means Kiro receives the engineering guidance in every interaction. It does not mean Kiro must perform every engineering check on every interaction. The proportionality and credit-efficiency rules above are specifically intended to prevent that.
+
+This configuration is ready to use as the specification for creating `engineering-standards.md`.

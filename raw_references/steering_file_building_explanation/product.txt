@@ -1,0 +1,82 @@
+## **Steering File 01 — Product Specification**
+
+Proposed configuration locked
+
+**Name:** `product.md`
+
+**Mode:** `auto`
+
+**How and when to build it:**
+
+Do not create this file immediately. First, complete a structured product-discovery and specification phase.
+
+Follow this process:
+
+1\. **Study all project materials:** Thoroughly review the master project plan, existing documentation, reference materials, feature descriptions, design references and other information provided by the user.
+
+2\. **Identify uncertainties:** Identify missing information, ambiguous requirements, conflicting descriptions and decisions that have not yet been finalised. Do not silently make assumptions.
+
+3\. **Conduct clarification:** Ask the user focused questions to resolve uncertainties. Discuss one topic at a time where practical. Continue until the product requirements are sufficiently clear.
+
+4\. **Present your understanding:** Before writing the file, prepare a comprehensive product-understanding document covering:
+
+- The overall product vision and end goal.
+- Target users and problems being solved.
+- Every feature and its purpose.
+- Complete screen-to-screen user journeys.
+- Expected behaviour of every screen and interaction.
+- Inputs, outputs, transitions and alternative flows.
+- Dependencies between features.
+- Functional requirements and business rules.
+- Hackathon demonstration expectations.
+- Explicitly excluded features and future possibilities.
+
+5\. **Screen-by-screen feature locking:** Document each screen individually. For every screen, define its purpose, UI elements, user actions, expected system responses, navigation destinations, loading states, empty states, error states and acceptance criteria. Identify dependencies between screens and features. Present these specifications to the user for review and approval before treating them as final.
+
+6\. **Obtain approval:** Allow the user to correct, refine and approve the complete understanding. Do not generate the final product specification until the user approves it.
+
+7\. **Create&#x20;**`product.md`**:** Convert the approved understanding into a well-structured, comprehensive and unambiguous product specification.
+
+8\. **Validate:** Cross-check the completed file against the approved requirements. Identify omissions, contradictions and unsupported assumptions. Report any unresolved items rather than inventing answers. (as a steering file)
+
+**Important:** The product-discovery process should be thorough, but avoid repeatedly asking questions whose answers are already available in the supplied project materials.
+
+**What it should contain:**
+
+Organise the file into clearly defined sections:
+
+1. Product overview and vision.
+2. Problem statement and target users.
+3. Product goals and success criteria.
+4. Product scope and boundaries.
+5. Feature catalogue and detailed feature specifications.
+6. Screen-by-screen specifications.
+7. End-to-end user journeys and navigation flows.
+8. Functional requirements.
+9. Business rules and product constraints.
+10. AI-powered functionality and expected behaviour.
+11. Error handling, fallback behaviour and edge cases.
+12. Feature dependencies and integration expectations.
+13. Acceptance criteria and definition of done.
+14. Future enhancements and explicitly deferred functionality.
+15. Open questions and unresolved decisions.
+
+**Other important instructions:**
+
+- Treat `product.md` as the **single source of truth for approved product requirements**.
+- Before implementing, modifying or removing any user-facing feature, consult `product.md`, even if its `auto` inclusion mode has not activated.
+- If an implementation request conflicts with an approved requirement, highlight the conflict and seek clarification instead of silently changing the product.
+- Do not confuse proposed ideas with approved requirements. Clearly distinguish approved, proposed, deferred and undecided items.
+- Never invent product behaviour, stores, prices, navigation capabilities or other project-specific facts.
+- Keep the specification focused on *what the product should do and why*. Technical implementation details belong in the appropriate engineering and architecture documentation.
+- When the user approves a change to product behaviour, update `product.md` so it remains accurate.
+- Keep the file detailed enough to guide implementation without unnecessarily duplicating information maintained in other steering files.
+
+**Cross-file references:**
+
+Other relevant steering files should reference `product.md` when they need product context. In particular, engineering, design and AI-related guidance should use Kiro's file-reference mechanism:
+
+`#[[file:.kiro/steering/product.md]]`
+
+This provides a direct reference to the authoritative product specification rather than maintaining conflicting copies of its requirements.
+

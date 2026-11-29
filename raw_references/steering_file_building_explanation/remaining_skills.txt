@@ -1,0 +1,876 @@
+Steering file
+development_workflow.md
+
+Defines the overall development process and rules Kiro must follow throughout the project.
+- Understand the complete application before implementation.
+- Clarify doubts before proceeding.
+- Lock features and designs screen by screen.
+- Prioritise essential features and major engineering challenges.
+- Build feature by feature, with each task contributing to the complete application.
+- Complete core functionality before add-ons and polish.
+- Defer high-effort, low-impact work.
+- Follow the agreed Initial Mode → Final Mode sequence.
+- Keep documentation and decisions consistent.
+
+
+Skill 1
+product-discovery-and-decision
+
+Trigger: You explain a feature, clarify a requirement, or ask a Kiro-related project question.
+- Ask questions until the requirement is clear.
+- Identify affected screens, features and existing decisions.
+- Check compatibility with the overall product.
+- Present the understanding for your approval.
+- After approval, update the correct documentation without losing existing information.
+- Check whether the decision affects previously locked features or designs.
+
+
+Skill 2
+design-reference-to-ui
+
+Trigger: You provide a design/image reference or user ask Kiro to design a new UI element.
+- Study the reference carefully: layout, spacing, proportions, typography, colours, components and interactions.
+- Refer to design-system.md and bix.md.
+- Match the reference's intended scope rather than merely taking inspiration.
+- Adapt it to MallWisp and the existing website.
+- Present alternatives when design decisions are not locked.
+- Avoid inconsistent or invented design choices.
+
+This skill follows the lowest-credit approach, is to lock the complete visual direction once, then approve individual screens or related screen groups using lightweight visual prototypes before implementation.
+
+1\. Recommended approach: Two-level design approval
+
+### Level 1 — Lock the overall website design
+
+Do this once, before substantial UI implementation.
+
+Ask Kiro to create a Design Blueprint containing:
+
+* Overall visual identity and aesthetic.
+* Colour palette and typography.
+* Spacing, sizing and layout rules.
+* Header, navigation and footer.
+* Common buttons, cards, inputs and dialogs.
+* Responsive behaviour.
+* Animation principles.
+* Bix placement and usage.
+* Storefront illustration style.
+
+Once approved, the Blueprint becomes the reference for subsequent screen designs.
+
+### Level 2 — Approve feature/screen designs
+
+For each new feature:
+* Kiro studies the requirements and existing Blueprint.
+* Kiro identifies which screens/components are affected.
+* Kiro creates 2–3 lightweight design alternatives.
+* You compare them visually.
+* You select or request changes.
+* Kiro records the approved design.
+* Only then does it implement the feature.
+
+### 2\. How to create alternatives without wasting credits
+
+Use three levels of fidelity:
+
+| Level                        | What Kiro creates                         | Cost    |
+| ---------------------------- | ----------------------------------------- | ------- |
+| 1. Wireframe                 | Layout, component placement, hierarchy    | Lowest  |
+| 2. Styled preview            | Actual colours, typography and components | Low     |
+| 3. Functional implementation | Working interactions and backend          | Highest |
+
+My recommendation: Use Level 1 only when layout is uncertain. Otherwise, go directly to Level 2.
+
+For comparing visual alternatives, ask Kiro to create static frontend previews using mock data. No backend, API integration, animations or complex interactions.
+
+One preview page can display all alternatives side by side.
+
+Once you approve one, Kiro implements the actual feature.
+
+### 3\. How this fits into your Spec workflow
+
+There is one important distinction: Kiro's native Spec `design.md` is primarily about technical architecture and implementation design. It does not automatically guarantee that you and Kiro agree on the visual appearance. Kiro +1
+
+I recommend adding a visual approval stage:
+
+Requirements approval: What should the feature do?
+Visual design approval: What should the screens look like? Compare static alternatives.
+Technical design approval: How should it be implemented?
+Tasks approval: What exactly will Kiro implement?
+Implementation → Validation
+
+This keeps your approval gates intact without making Kiro build the actual feature just to show you its appearance.
+
+### 4\. Important credit-saving rules
+
+I would establish these rules:
+
+* Never regenerate an entire screen when only one component needs changing.
+
+* Reuse approved components and design tokens.
+
+* Don't create alternatives for already locked designs.
+
+* Use mock data for visual previews.
+
+* Avoid backend work during design comparison.
+
+* Keep approved designs as reusable references.
+
+* Do not repeatedly ask Kiro to explain decisions already documented.
+
+* Use screenshots and targeted feedback instead of lengthy design discussions.
+
+### 5\. What I recommend adding to MallWisp
+
+Add one reusable Skill:
+
+`design-reference-to-ui` — extend it to support a lightweight Design Approval workflow.
+
+It should handle both:
+
+* Learning from a design you provide.
+
+* Proposing and comparing designs when Kiro creates a new feature.
+
+Also add a visual approval checkpoint to `task-implementation`.
+
+So, baseically for each desing to lock, we will first confirm the Wireframe, styled preview, and Functional implementation in order. 
+
+
+Skill 3
+task-implementation
+
+Trigger: You ask Kiro to pick/proceed with a task, or Kiro selects the next approved task from a Spec.
+
+Two modes:
+
+Initial Mode
+- Implement all required working functionality.
+- Use a good, consistent medium-quality design.
+- Prioritise working features and integration.
+- Avoid spending significant time on advanced animations and visual polish.
+Final Mode
+- Starts only after Initial Mode is completed and the whole application is verified.
+- Improve visual quality, animations and interactions.
+- Preserve existing functionality.
+Both modes follow: understand task → check application fit → propose low-cost design alternatives (including static frontend alternatives where useful) → get design approval → implement → validate → present results.
+
+Must reference product.md, design-system.md and bix.md.
+
+
+Skill 4
+mallwisp-validation
+
+Trigger: After significant implementation, at milestones, and when you request a whole-application check.
+- Verify features work individually and together.
+- Check navigation across floors and mall representation carefully.
+- Check integration, regressions and critical user journeys.
+- Report failures clearly; never claim unverified functionality works.
+- Use targeted tests during development and broader tests at milestones.
+
+
+Specs
+Actual feature specifications
+
+Specs describe what each feature must do, its design, and its implementation tasks. They are not permanent workflow instructions.
+
+I recommend prioritising the two major engineering challenges early:
+1. Whole-mall visual/3D representation.
+2. Multi-floor navigation engine.
+Then build the remaining essential features in priority order, integrate them into one complete application, and defer add-ons and advanced polish.
+
+
+2. Where your requirements will live
+Your requirement	Where it belongs
+Clarify all doubts before proceeding	Workflow + discovery Skill
+Understand the whole app first	Workflow + discovery Skill
+Lock features and designs screen by screen	Workflow + discovery Skill
+Prioritise essential features	Workflow + task Skill
+Build feature by feature	Workflow + task Skill
+Plan → develop → test → approval → corrections	Task Skill
+Initial and Final implementation modes	Task Skill
+Learn and reproduce supplied design references	Design Skill
+Update documentation without losing information	Workflow + discovery Skill
+Check compatibility with previous decisions	Discovery + design Skills
+Verify the whole application	Validation Skill
+Keep everything integrated as one website	Workflow + task + validation Skills
+
+3. Important distinction
+- Steering establishes rules that should consistently guide Kiro.
+- Skills provide detailed procedures when a particular kind of work is requested.
+- Specs organise the requirements, design and tasks for actual features.
+The development_workflow.md should be set to always, since it governs the overall working process. The Skills should be discoverable and activated when relevant, rather than loading all their detailed instructions into every interaction.
+4. Locking order
+I suggest we discuss and lock these individually:
+1. development_workflow.md
+2. product-discovery-and-decision
+3. design-reference-to-ui
+4. task-implementation — including Initial and Final Modes
+5. mallwisp-validation
+6. How Specs should be organised and prioritised.
+First, let's lock development_workflow.md.
+
+development_workflow.md takes place before and throughout Spec Driven Development. It governs how Kiro moves from one task to the next; it does not replace the Spec workflow.
+Proposed workflow
+1. Project understanding and approval
+   
+   Kiro understands the complete application, requirements, locked designs and priorities before implementation begins.
+2. Task selection
+   
+   Kiro selects the highest-priority approved task from the master task list.
+3. Spec creation
+   
+   Kiro creates the task's requirements, design and implementation tasks. It clarifies doubts and gets your approval at the required review stages.
+4. Spec implementation
+   
+   Kiro implements the approved tasks following Initial Mode or Final Mode, as applicable.
+5. Validation and approval
+   
+   Kiro tests the result, presents it for your review and handles corrections.
+6. Documentation and next task
+   
+   Kiro updates relevant documentation and progress, then selects the next priority task.
+How development_workflow.md applies
+- Before the first task: establishes the overall process and priorities.
+- When selecting a task: ensures priority order is followed.
+- When creating a Spec: ensures requirements, design and tasks align with the complete application.
+- During implementation: enforces the selected development mode.
+- After implementation: ensures validation, approval and documentation happen before moving forward.
+For minor fixes, Kiro uses a lightweight process: understand → make the change → targeted test → report.
+
+Decision locked
+ Full workflow for features and significant changes; lightweight workflow for minor fixes.
+
+ The master roadmap will contain prioritised tasks, while each Spec workflow can cover one or multiple related tasks as a single sprint.
+Updated development workflow
+1. Master roadmap: Maintain all approved features and tasks in priority order.
+2. Sprint selection: Select one or more related tasks based on dependencies, scope and effort.
+3. Spec creation: Create one Spec for that sprint, covering its combined requirements, design and implementation tasks.
+4. Review and approval: Clarify uncertainties and get approval at the required stages.
+5. Implementation: Execute the approved Spec using Initial or Final Mode.
+6. Validation: Test individual tasks and their integration.
+7. Documentation: Update implementation status, decisions and roadmap.
+8. Next sprint: Select the next highest-priority work.
+Important: Grouping tasks into a sprint must not cause unrelated tasks to be combined merely for convenience. Each sprint should deliver a coherent, testable increment of the application.
+
+The structure should work as one connected development system. The important distinction is that **Steering defines the rules, Skills guide Kiro through specialised workflows, and Specs manage the actual development work.**
+
+Here is the consolidated proposal, including your latest decisions.
+
+## **1. Steering files**
+
+### `development_workflow.md`
+
+
+
+Always active
+
+Decisions locked
+
+
+
+**Purpose:** Governs the complete development lifecycle.
+
+It will contain:
+
+1. Full application understanding before development.
+2. Feature and design locking, screen by screen.
+3. Master roadmap containing all approved tasks in priority order.
+4. Prioritisation:
+   - Build and test the whole-mall visual/3D representation and multi-floor navigation engine early.
+   - Complete essential features before add-ons.
+   - Defer high-effort, low-contribution tasks.
+5. Sprint selection: one or multiple related tasks can form a sprint.
+6. Native Spec Driven Development for each sprint.
+7. Initial Mode and Final Mode implementation.
+8. Validation, approval, corrections and documentation.
+9. Lightweight workflow for minor fixes.
+10. Roadmap adjustments when dependencies or blockers are discovered, with your approval.
+
+**Core workflow:**
+
+**Master Roadmap**
+
+All approved tasks, prioritised
+
+**Select Sprint**
+
+One or more related tasks
+
+**Kiro Spec Driven Development**
+
+Requirements → Design → Tasks
+
+**Task Implementation Skill**
+
+Initial Mode or Final Mode
+
+**Validation → Approval → Documentation**
+
+&#x20;**Next Sprint**
+
+The remaining five steering files retain their previously agreed responsibilities:
+
+| Steering file                 | Mode   | Responsibility                              |
+| ----------------------------- | ------ | ------------------------------------------- |
+| `product.md`                  | Auto   | Product requirements and approved behaviour |
+| `design-system.md`            | Always | Website-wide visual and UI standards        |
+| `bix.md`                      | Auto   | Bix's identity and visual guidelines        |
+| `engineering-standards.md`    | Always | Code quality and engineering practices      |
+| `ai-and-data-integrity.md`    | Auto   | AI boundaries and reliable mall data        |
+| `documentation-governance.md` | Always | Documentation structure and maintenance     |
+
+## **2. Skills**
+
+I recommend four Skills.
+
+### **Skill 1:&#x20;**`product-discovery-and-decision`
+
+Proposed scope
+
+**Trigger:** You explain a feature, provide new requirements, clarify a Kiro doubt, or want to lock a decision.
+
+Responsibilities:
+
+- Understand what you are explaining.
+- Ask questions until uncertainties are resolved.
+- Identify affected features, screens and existing decisions.
+- Check compatibility with the whole application.
+- Present the final understanding for your approval.
+- Update the correct documentation after approval.
+- Check whether previously locked decisions need revision.
+
+It should distinguish between:
+
+- Feature discovery and requirement locking.
+- Technical or project decision clarification.
+- Design decision clarification.
+
+### **Skill 2:&#x20;**`design-reference-to-ui`
+
+**Trigger:** You provide a visual reference or ask Kiro to design a UI element.
+
+Responsibilities:
+
+- Study the supplied reference carefully.
+- Understand layout, spacing, proportions, typography, colours and interactions.
+- Refer to `design-system.md`, `product.md` and `bix.md` where relevant.
+- Preserve the reference's intended design principles.
+- Adapt it to MallWisp's existing website and responsive behaviour.
+- Present low-cost alternatives when a design decision is not yet locked.
+- Update design documentation following the documentation governance rules.
+
+### **Skill 3:&#x20;**`task-implementation`
+
+**Trigger:** You ask Kiro to proceed with a new task, or Kiro selects the next sprint from the master roadmap.
+
+This Skill is the bridge between the master roadmap and Kiro's native Spec workflow.
+
+**Its responsibilities:**
+
+1. Read the master roadmap.
+2. Select the highest-priority eligible task or related tasks for a sprint.
+3. Check dependencies and existing decisions.
+4. Create or initiate the appropriate Spec Driven Development workflow.
+5. Ensure requirements, design and tasks are reviewed and approved.
+6. Implement using the selected mode.
+7. Validate, present results and update documentation and roadmap.
+
+**Two implementation modes:**
+
+| Initial Mode                   | Final Mode                          |
+| ------------------------------ | ----------------------------------- |
+| Working functionality          | Visual refinement                   |
+| All essential features         | Advanced animations                 |
+| Medium-quality design          | High-quality design                 |
+| Functional integration         | Polished interactions               |
+| Minimal unnecessary complexity | Preserve all existing functionality |
+
+Final Mode begins only after Initial Mode has delivered and verified the complete working application.
+
+This Skill must refer to:
+
+- `development_workflow.md`
+- `product.md`
+- `design-system.md`
+- `bix.md`
+- `engineering-standards.md`
+- `documentation-governance.md`
+- `ai-and-data-integrity.md` when AI/data functionality is involved.
+
+### **Skill 4:&#x20;**`mallwisp-validation`
+
+**Trigger:** After implementation, at sprint milestones, or when you request a full application check.
+
+Responsibilities:
+
+- Test individual features.
+- Verify integration between features.
+- Check critical user journeys.
+- Test multi-floor navigation and 3D mall representation.
+- Detect regressions.
+- Report failures and incomplete functionality.
+- Distinguish targeted testing from full regression testing.
+
+It must never claim something works without verification.
+
+## **3. Specs**
+
+Specs are not permanent instructions. They are created for actual development sprints.
+
+Each sprint Spec should contain:
+
+| Spec document     | Responsibility                                             |
+| ----------------- | ---------------------------------------------------------- |
+| `requirements.md` | What the sprint must deliver and its acceptance criteria   |
+| `design.md`       | Technical approach, architecture and implementation design |
+| `tasks.md`        | Ordered, actionable implementation tasks                   |
+
+Kiro's native Spec workflow manages these documents.
+
+**Example:**
+
+Suppose the roadmap contains:
+
+- Create mall floor representation.
+- Display stores on each floor.
+- Implement floor switching.
+- Connect floor data to navigation.
+
+Kiro may group these into one sprint if they form a coherent deliverable. It creates one Spec covering the combined requirements, design and tasks.
+
+The next sprint might cover the navigation engine.
+
+## **4. How everything connects**
+
+| Component                        | Uses/references                                                                              |
+| -------------------------------- | -------------------------------------------------------------------------------------------- |
+| `development_workflow.md`        | All steering files and Skills                                                                |
+| `product-discovery-and-decision` | Product, design and documentation steering                                                   |
+| `design-reference-to-ui`         | Design system, Bix and product steering                                                      |
+| `task-implementation`            | Development workflow, product, design, Bix, engineering, documentation and relevant AI rules |
+| `mallwisp-validation`            | Product requirements, engineering standards, AI/data integrity                               |
+| Sprint Specs                     | Relevant steering files and Skills                                                           |
+
+Skills should not duplicate entire steering files. They should reference them and apply their rules.
+
+## **5. Proposed final structure**
+
+**.kiro/**
+
+&#x20;**steering/**
+
+development_workflow\.md
+
+product.md
+
+design-system.md
+
+bix.md
+
+engineering-standards.md
+
+ai-and-data-integrity.md
+
+documentation-governance.md
+
+&#x20;**skills/**
+
+product-discovery-and-decision/SKILL.md
+
+design-reference-to-ui/SKILL.md
+
+task-implementation/SKILL.md
+
+mallwisp-validation/SKILL.md
+
+&#x20;**specs/**
+
+Created dynamically by Kiro for each sprint
+
+## **6. Confirm before I write the Kiro instructions**
+
+The structure and three decisions are confirmed. We will create and review **one file at a time**. Kiro should not generate all the files in one operation.
+
+## **1. Final MallWisp structure**
+
+**Workspace**
+
+&#x20;`.kiro/`
+
+**steering/**
+
+development_workflow\.md
+
+product.md
+
+design-system.md
+
+bix.md
+
+engineering-standards.md
+
+ai-and-data-integrity.md
+
+documentation-governance.md
+
+**skills/**
+
+product-discovery-and-decision/SKILL.md
+
+design-reference-to-ui/SKILL.md
+
+task-implementation/SKILL.md
+
+mallwisp-validation/SKILL.md
+
+**specs/**
+
+Native Kiro Specs, created per sprint
+
+&#x20;`docs/`
+
+&#x20;`roadmap.md`
+
+Other project documentation as required
+
+### **Final responsibilities and modes**
+
+| Component                      | Mode      | Main responsibility                |
+| ------------------------------ | --------- | ---------------------------------- |
+| development_workflow           | Always    | Overall development lifecycle      |
+| product                        | Auto      | Product requirements               |
+| design-system                  | Always    | UI and visual consistency          |
+| bix                            | Auto      | Mascot guidelines                  |
+| engineering-standards          | Always    | Engineering quality                |
+| ai-and-data-integrity          | Auto      | AI and data reliability            |
+| documentation-governance       | Always    | Documentation maintenance          |
+| product-discovery-and-decision | On demand | Clarification and decision locking |
+| design-reference-to-ui         | On demand | Reference-based UI design          |
+| task-implementation            | On demand | Sprint and Spec implementation     |
+| mallwisp-validation            | On demand | Feature and application testing    |
+
+### **Locked development decisions**
+
+- One separate master roadmap.
+- Kiro may adjust task priorities for dependencies or blockers, with your approval.
+- One or multiple related tasks can form a sprint.
+- Each sprint uses native Spec Driven Development.
+- Requirements, design and tasks are reviewed and approved separately.
+- Initial Mode delivers the working application.
+- Final Mode uses separate refinement sprints after Initial Mode is complete and verified.
+- Minor fixes use a lightweight workflow.
+- Major engineering challenges are tackled early: 3D mall representation and multi-floor navigation.
+
+## **2. First file:&#x20;**`development_workflow.md`
+
+Ready for Kiro
+
+This is the instruction to give Kiro. It asks Kiro to inspect the workspace and existing decisions before writing anything, and to create only this steering file.
+
+We need to establish the development workflow for the MallWisp project.
+
+First, inspect the existing workspace, project documentation and all currently available Kiro steering files. Use the decisions already documented in the project as the source of truth. Do not overwrite, contradict or silently change previously approved decisions.
+
+Your task is to prepare:
+
+`.kiro/steering/development_workflow.md`
+
+Before creating it, understand and incorporate the following requirements.
+
+## 1. Overall development approach
+
+The project must be developed systematically, feature by feature, with each completed increment contributing to one integrated, fully working application.
+
+There are two major engineering challenges that must receive early attention:
+
+- Visual/3D representation of the entire mall.
+- Multi-floor indoor navigation engine.
+
+Build and test these early, before spending significant time on advanced animations and visual polish.
+
+Prioritise essential functionality before add-ons. Defer tasks requiring considerable effort but contributing relatively little to the main product.
+
+## 2. Master roadmap
+
+Maintain the master task list separately at:
+
+`docs/roadmap.md`
+
+It must contain approved features and tasks, their priorities, dependencies, status and relevant implementation notes.
+
+Keep the roadmap organised by priority, from highest to lowest.
+
+Kiro may propose changing task order when it discovers technical dependencies, blockers or a better implementation sequence. Explain the reason and obtain my approval before changing the approved priority order.
+
+Do not confuse the development workflow rules with the actual roadmap contents.
+
+## 3. Sprint selection
+
+Select one or multiple related tasks from the master roadmap to form a sprint.
+
+Group tasks only when they contribute to a coherent, independently testable deliverable. Do not combine unrelated tasks merely for convenience.
+
+Consider dependencies, implementation effort, integration requirements and overall product priorities.
+
+## 4. Spec Driven Development
+
+Use Kiro's native Spec Driven Development workflow for each sprint.
+
+Each sprint must have its own appropriate Spec containing:
+
+- Requirements: expected behaviour, scope and acceptance criteria.
+- Design: proposed technical approach and implementation design.
+- Tasks: ordered, actionable implementation tasks.
+
+Follow the normal review process.
+
+My approval is required separately before proceeding from:
+
+1. Requirements to design.
+2. Design to implementation tasks.
+3. Approved implementation tasks to development.
+
+Clarify uncertainties instead of making assumptions.
+
+Do not start implementation before all three stages have been approved.
+
+## 5. Implementation modes
+
+The project has two implementation modes.
+
+### Initial Mode
+
+The objective is to complete the entire application with all essential features working and integrated.
+
+- Implement the required functionality.
+- Use a consistent, medium-quality design.
+- Prioritise functional completeness and integration.
+- Avoid spending excessive effort on advanced animations and decorative polish.
+- Preserve consistency with approved design decisions.
+
+### Final Mode
+
+Final Mode begins only after Initial Mode has completed and the whole application has been verified.
+
+- Improve visual quality and design details.
+- Refine interactions and transitions.
+- Implement advanced animations where appropriate.
+- Improve the overall user experience.
+- Preserve all existing functionality.
+
+Final Mode must use separate refinement sprints and Specs. Do not erase or rewrite the implementation history of Initial Mode.
+
+## 6. Task implementation cycle
+
+For each sprint:
+
+1. Select approved tasks from the roadmap.
+2. Understand the existing application and relevant decisions.
+3. Identify dependencies and affected screens/features.
+4. Create the sprint Spec.
+5. Clarify doubts and obtain approval at each Spec stage.
+6. Plan the design and implementation approach.
+7. Present economical design alternatives when design choices are not already locked. Static frontend alternatives may be used where useful.
+8. Obtain design approval.
+9. Implement incrementally.
+10. Validate the implementation and integration.
+11. Present the outcome for my review.
+12. Make corrections where required.
+13. Update documentation and roadmap status.
+14. Proceed to the next eligible sprint.
+
+Each sprint must leave the application in a coherent state. Do not sacrifice integration simply to complete individual tasks quickly.
+
+## 7. Minor fixes
+
+Do not apply the complete Spec workflow to every small change.
+
+For minor fixes, use a lightweight process:
+
+Understand the issue → make the targeted change → run relevant tests → report the result.
+
+If a supposedly minor fix reveals a larger architectural or product issue, stop and clarify the appropriate approach.
+
+## 8. Whole-application integrity
+
+Always consider how a new feature affects the existing application.
+
+Preserve:
+
+- Previously approved functionality.
+- Existing design consistency.
+- Shared components and application architecture.
+- Navigation and integration between screens.
+- Data integrity and established AI boundaries.
+
+A completed task must fit into the overall MallWisp product, not function as an isolated demonstration.
+
+## 9. Documentation and progress
+
+Follow `documentation-governance.md`.
+
+Update the roadmap and relevant documentation after approved decisions and completed work.
+
+Never mark incomplete or unverified functionality as completed.
+
+Preserve important decisions and historical context when updating documents.
+
+## 10. Efficiency
+
+Avoid unnecessary planning, repeated analysis and expensive validation for trivial changes.
+
+Use targeted tests during development and broader regression testing at appropriate milestones.
+
+Prioritise working functionality and engineering quality without overengineering.
+
+## 11. Steering references
+
+Use the following steering files as applicable:
+
+- `product.md`
+- `design-system.md`
+- `bix.md`
+- `engineering-standards.md`
+- `ai-and-data-integrity.md`
+- `documentation-governance.md`
+
+Use Kiro's supported steering-file references where appropriate. Do not duplicate the full contents of other steering files.
+
+## Before creating the file
+
+First present your understanding of the proposed development workflow.
+
+Identify:
+
+- Any contradictions with existing steering files.
+- Any missing decisions or ambiguities.
+- Any changes needed to existing project documentation.
+
+Wait for my approval.
+
+After approval, create only `development_workflow.md`. Do not create Skills, Specs or other files as part of this task.
+
+Finally, verify that the file accurately reflects all approved decisions and does not conflict with existing project rules.
+
+I recommend preparing **one consolidated Kiro instruction** covering all remaining steering files, four Skills and the master roadmap. Kiro will first inspect the workspace, present its understanding and identify conflicts. After your approval, it can create the approved files together.
+
+The structure below incorporates all previously locked decisions.
+
+## **1. Final file structure and responsibilities**
+
+### **Steering files**
+
+| File                          | Mode   | What it governs                                                                                   | Files it references                                          |
+| ----------------------------- | ------ | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `development_workflow.md`     | Always | Overall lifecycle, priorities, sprints, Spec workflow, Initial/Final Modes and minor fixes        | All six other steering files; roadmap; relevant Skills       |
+| `product.md`                  | Auto   | Product vision, requirements, user journeys, screens, feature behaviour and acceptance criteria   | Design system, Bix, AI/data integrity, engineering standards |
+| `design-system.md`            | Always | Visual identity, UI components, responsive design, design references and consistency              | Product, Bix, documentation governance                       |
+| `bix.md`                      | Auto   | Bix's identity, appearance, expressions, poses, animations and usage                              | Product, design system, documentation governance             |
+| `engineering-standards.md`    | Always | Architecture, code quality, testing, security, performance and credit efficiency                  | Product, AI/data integrity, documentation governance         |
+| `ai-and-data-integrity.md`    | Auto   | AI responsibilities, data validation, catalogue integrity, landmarks and deterministic navigation | Product, engineering standards, documentation governance     |
+| `documentation-governance.md` | Always | Documentation structure, ownership, updates, consistency and decision history                     | All six other steering files; roadmap                        |
+
+### **Skills**
+
+| Skill                            | Trigger                                                                      | What it does                                                                                   | Files it references                                                                                                                              |
+| -------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `product-discovery-and-decision` | Feature explanations, requirement clarification, technical/project decisions | Clarifies, identifies impacts, presents understanding, gets approval and updates documentation | Development workflow, product, design system, engineering standards, documentation governance, AI/data integrity                                 |
+| `design-reference-to-ui`         | New UI design or supplied visual reference                                   | Studies reference, reproduces its design principles, adapts to MallWisp and checks consistency | Design system, product, Bix, documentation governance                                                                                            |
+| `task-implementation`            | You request the next task or Kiro selects one from the roadmap               | Selects sprint, initiates Spec workflow, implements in Initial/Final Mode and updates progress | Development workflow, roadmap, product, design system, Bix, engineering standards, documentation governance, AI/data integrity, validation Skill |
+| `mallwisp-validation`            | After implementation, milestones or explicit validation requests             | Targeted tests, integration testing, regression checks and whole-application verification      | Product, engineering standards, AI/data integrity, development workflow                                                                          |
+
+**Important:** Skills should be discoverable automatically through clear descriptions and also manually invocable when needed. They should not duplicate steering instructions.
+
+## **2. Master roadmap**
+
+Location locked
+
+`docs/roadmap.md`
+
+It will contain:
+
+- Approved features and tasks.
+- Priority and implementation order.
+- Dependencies and blockers.
+- Sprint allocation.
+- Initial Mode and Final Mode status.
+- Completion and verification status.
+- Deferred tasks and add-ons.
+- Links to associated Specs.
+
+Kiro can recommend priority changes but must obtain your approval before changing the approved order.
+
+The roadmap is a planning document, not a Spec. Actual development happens through Kiro's native Spec workflow.
+
+## **3. Native Spec workflow and interlinking**
+
+Every sprint Spec should reference the applicable steering files and Skills.
+
+| Spec stage   | What it contains                                                   | References                                                                              |
+| ------------ | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Requirements | User stories, expected behaviour, scope, acceptance criteria       | Product, development workflow, AI/data integrity                                        |
+| Design       | Architecture, components, data flow, screen design, error handling | Product, design system, Bix, engineering standards, AI/data integrity                   |
+| Tasks        | Ordered implementation steps and verification requirements         | Development workflow, engineering standards, documentation governance, validation Skill |
+
+The task-implementation Skill coordinates this process.
+
+Approval is required separately for requirements, design and tasks before implementation.
+
+## **4. Cross-file consistency rules**
+
+These are particularly important:
+
+1. Every file must have a clear owner and must not duplicate another file's responsibilities.
+2. Use Kiro's supported file references to connect related steering files.
+3. Skills should reference the relevant steering files instead of copying their entire contents.
+4. Each sprint Spec should include only the relevant rules and references.
+5. When an approved decision changes, identify every affected document and update it consistently.
+6. Never silently overwrite an existing decision or documentation.
+7. Preserve previously approved information when editing files.
+8. If two files conflict, identify the conflict and ask for clarification rather than guessing.
+
+## **5. Remaining decisions**
+
+I have reviewed the previously discussed requirements. I don't see any unresolved product or workflow decisions that require another question.
+
+I will apply these implementation details as defaults:
+
+- Skills: automatically discoverable, with manual invocation supported.
+- Specs: native Kiro Specs, not custom replacements.
+- Roadmap: maintained separately from steering and Specs.
+- Documentation: update existing files carefully; don't recreate them unnecessarily.
+- Validation: targeted tests during development and comprehensive testing at milestones.
+- Initial and Final Mode: separate implementation and refinement sprints.
+- Reference images: inspect the actual images, not just their filenames.
+- All file creation: inspect existing workspace and obtain your approval before writing.
+
+## **6. Kiro instruction delivery**
+
+I will prepare one consolidated instruction covering:
+
+**Files to be prepared**
+
+Remaining steering files **6**
+
+Skills **4**
+
+Master roadmap **1**
+
+Native Spec templates
+
+Not custom-created
+
+**Kiro's required sequence**
+
+1. Inspect existing workspace and references.
+2. Study all relevant source material.
+3. Identify conflicts and missing information.
+4. Present the complete proposed contents and cross-references.
+5. Wait for your approval.
+6. Create all approved files.
+7. Verify references, modes, descriptions and consistency.
+
+One important safeguard: Kiro should not invent the initial roadmap's feature priorities from incomplete information. It must use the approved product understanding and existing project materials.
+

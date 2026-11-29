@@ -1,0 +1,222 @@
+MALLWISP - KIRO SETUP OVERVIEW
+==============================
+Updated: 29 November 2026 (final review pass, decision record 0001)
+Purpose: index of every steering file, skill, hook, the master task list and supporting files, with mode, trigger and purpose.
+Totals: 16 steering files (3 always, 13 auto), 5 skills, 2 hooks, 1 master task list, 2 decision records.
+
+HOW KIRO LOADS THINGS
+---------------------
+- Steering "always": loaded into every interaction.
+- Steering "auto": loaded when your request matches its description. Can also be forced by typing / and its name in chat.
+- Steering "manual": loaded only when you ask for it, by typing #name in chat (or / and the name). No steering file uses this mode now.
+- Skill: only its name and description are loaded at first. The full instructions load when your request matches the description, or when you type / and the skill name.
+- Hook: runs automatically when its event happens (see section 3). Hooks are read at session start.
+
+Core + companion split: the three always-on files stay short (loaded every time); their detail lives in auto companion files that load only for the relevant work.
+
+SOURCE OF TRUTH
+---------------
+The steering files are the live authority, together with accepted records in docs/decisions/.
+raw_references/project_idea.md and raw_references/locked_decisions/ (a frozen snapshot) are historical inputs: where they disagree with steering, steering wins.
+
+
+1. STEERING FILES  (.kiro/steering/)
+------------------------------------
+
+1.1 product.md
+    Mode:    auto
+    Trigger: you work on, change or remove any user-facing feature, screen or interaction; also when writing specs, tests or data that depend on product behaviour.
+    Purpose: approved product behaviour: overview, users, goals, scope, business rules (journey limits, number format,
+             Start over), feature catalogue, 12-step journey, screen-to-screen navigation and refresh rules, per-screen
+             specs (screens 1-5 and 7-12, plus the steps list), navigation rules, assistant rules, error handling,
+             test lists, demo expectations (fixed demo prompt), compliance, deferred items. No QR anywhere.
+
+1.2 design-system.md
+    Mode:    always
+    Trigger: every interaction.
+    Purpose: core visual rules: reference priority and fidelity rule, identity and brand mark, Plinth press motif,
+             colour tokens including night tokens and the accessible focus ring (proposed palette), themes,
+             typography, spacing, shape, icons, accessibility, motion summary, review checklist.
+
+1.3 design-system-components.md
+    Mode:    auto
+    Trigger: building, changing or reviewing any UI component or shared style.
+    Purpose: Plinth component specs (button, inputs, card, checkbox, radio, switch, tabs, press tile, badge, tooltip,
+             loader), MallWisp components, app shell components (brand mark, header, progress indicator, footer,
+             confirm dialog, steps list, notices), state matrix, do and don't.
+
+1.4 design-system-screens.md
+    Mode:    auto
+    Trigger: designing, wireframing or building any screen, the map, storefront art, loading or transition animation.
+    Purpose: theme per screen, per-screen conventions, 3D map visual language, map and store-category colour tokens,
+             storefront sticker standards, motion catalogue, Bix in layouts, responsive rules, mood references.
+
+1.5 bix.md
+    Mode:    auto
+    Trigger: work on Bix, mascot art, welcome or planning visuals, empty or error states, speech bubbles, map markers.
+    Purpose: Bix identity, appearance, pose and expression catalogue, placement, communication style, the scripted
+             cutout pipeline (owner-reviewed; Apple-logo patch, no upscaling, placeholders), animation limits,
+             optional 3D spike, restrictions.
+
+1.6 engineering-standards.md
+    Mode:    always
+    Trigger: every interaction.
+    Purpose: core engineering rules: locked stack (incl. React Router), architecture, code quality, type safety,
+             security, testing summary, code-change discipline, credit efficiency.
+
+1.7 engineering-practices.md
+    Mode:    auto
+    Trigger: writing, reviewing or testing code, setting up the project, adding dependencies or tooling, changing build or config.
+    Purpose: project layout, screen routing and journey state, domain algorithms (shortest paths, stop ordering,
+             facility insertion, checkpoints, instruction templates), testing, performance budgets, browser support,
+             API, AI code standards, security, build gate (ci:build), asset scripts, Git and publishing, dependencies,
+             configuration.
+
+1.8 development-workflow.md
+    Mode:    always
+    Trigger: every interaction.
+    Purpose: stages, source-of-truth order, lifecycle from roadmap to spec to implementation, spec naming and
+             Roadmap header, Initial and Final Mode, model and session strategy, deployment gate, hand-off checklist.
+
+1.9 sprint-and-spec-guide.md
+    Mode:    auto
+    Trigger: creating or reviewing a spec, planning a sprint, implementing an approved task.
+    Purpose: spec naming and traceability, spec stages, feature spec outline, design approval levels, mandatory
+             behaviour, Initial vs Final detail, credit rules, hook behaviour and limits, hackathon evidence.
+
+1.10 project-planning.md
+    Mode:    auto
+    Trigger: planning, reprioritising, or selecting the next sprint.
+    Purpose: rules for the master task list: stable IDs, priorities, dependencies, statuses, sprints,
+             Initial vs Final sections, roadmap-spec linkage, hand-off.
+
+1.11 ai-and-data-integrity.md
+    Mode:    auto
+    Trigger: LLM calls, prompts, extraction, product matching, location interpretation, route validation, any mall or catalogue data.
+    Purpose: AI vs deterministic responsibilities, absolute rules, taxonomy-based extraction schema, catalogue
+             matching with templated explanations, deterministic-first location pipeline, provider variables and
+             failover (own Gemini key, Netlify AI Gateway, scripted demo; local model for development),
+             AI-call budget, prompts, privacy, tests.
+
+1.12 dataset-engineering.md
+    Mode:    auto
+    Trigger: data modelling, seed data, mall data, graph work, test fixtures, data validation.
+    Purpose: approval-gated dataset workflow, "generate, do not hand-write" rule, provenance, validation
+             (explicit validate:data runs, invalid fixtures), organisation.
+
+1.13 mall-data.md
+    Mode:    auto
+    Trigger: creating or changing mall, store, landmark, facility, product or graph data, or code that depends on mall IDs.
+    Purpose: Hollow Moon Mall blueprint (PROPOSED, needs your approval): five floors, ID schemes, pillar grid,
+             facilities incl. public stairs vs fire stairs, coordinates, units and travel costs, layout authoring and
+             graph generation, store and category plan, category taxonomy, product attributes, data files, demo coverage.
+
+1.14 deployment.md
+    Mode:    auto
+    Trigger: architecture, backend functions, hosting, environment variables, preparing a deploy.
+    Purpose: Netlify-first portable rules: power workflow, netlify.toml with ci:build gate and Node 24, functions,
+             API standards and rate limiting, data and storage, India performance, security and env vars, AI failover
+             and cost, Git and publishing, readiness, verified vs unverified facts. Nothing deploys without approval.
+
+1.15 documentation-governance.md
+    Mode:    auto
+    Trigger: creating, updating, moving or reviewing documentation, decision records, roadmap status, API or data docs, setup instructions.
+    Purpose: structure (incl. design/ and .gitignore), ownership, precedence, update discipline, decision records,
+             progress tracking, references and attribution, hand-off, multi-file changes.
+
+1.16 web-architect.md
+    Mode:    auto (can also be forced with #web-architect or /web-architect)
+    Trigger: planning or designing the website as a whole; screen or component inventory; information architecture
+             and navigation structure; whole-site or multi-screen wireframes; adding, removing, splitting or
+             reorganising screens or flows. NOT for a single component or screen (that is design-reference-to-ui).
+    Purpose: full mode (Stage 1, task I-01): 8-phase workflow with five approval gates: screen inventory, component
+             inventory, wireframes (design/wireframes/), shared components incl. palette, logo and app shell,
+             static previews (design/previews/), design lock, documentation.
+             Change mode (after the lock): update only the affected screens, flows and wireframes, check navigation
+             continuity, get approval, hand off to task-implementation.
+
+
+2. SKILLS  (.kiro/skills/<name>/SKILL.md)
+-----------------------------------------
+All skills activate automatically when your request matches the description, or manually with /<name>.
+
+2.1 product-discovery-and-decision
+    Trigger: you explain a feature, add or change a requirement, ask to clarify or lock a product, technical or
+             design decision, ask a Kiro-related project question, or want a feature or design revised.
+    Purpose: ask focused questions, find affected files, present understanding, get approval, update steering and add
+             a docs/decisions/ record for significant decisions. Never edits raw_references. Never implements.
+
+2.2 design-reference-to-ui
+    Trigger: you share an image or screenshot as a design reference, ask for a new UI element, or ask to lock or revise a design.
+    Purpose: study the reference, reproduce it faithfully in the MallWisp design system, cheap alternatives
+             (wireframe, styled preview), record the decision, hand off to implementation.
+
+2.3 task-implementation
+    Trigger: you ask to proceed with the next task or sprint, or to implement an approved feature.
+    Purpose: pick the next task from docs/roadmap.md, create a native spec at .kiro/specs/s<n>-<slug>/ with a
+             Roadmap header and separate approvals, implement in Initial or Final Mode, end with the
+             "Validate sprint and update roadmap" task.
+
+2.4 mallwisp-validation
+    Trigger: after a sprint or major feature, at milestones, for a whole-app check, or after a significant fix.
+    Purpose: tests and checks (unit, integration, journeys, regression, responsive, routing and refresh, performance
+             budgets and browsers, data, AI output, map and navigation, labels) with an honest report. Does not edit code.
+
+2.5 deployment-workflow
+    Trigger: you ask to deploy, link a Netlify site, make a preview or production deploy, or check readiness.
+    Purpose: sequence the Netlify CLI steps using the netlify-deployment power and deployment.md (ci:build, Node 24,
+             env vars, e2e first). Preview first; production only with your explicit approval.
+
+
+3. HOOKS  (.kiro/hooks/)
+------------------------
+
+3.1 update-task-checkbox
+    Event:   PostTaskExec (after a spec task is marked completed).
+    Action:  agent prompt.
+    Purpose: confirms the task's checkbox in tasks.md; when the completed task is the spec's final
+             "Validate sprint and update roadmap" task and validation passed, updates the roadmap entries named in
+             the spec's Roadmap header (tick, status Verified, spec folder).
+
+3.2 validate-dataset-on-change
+    Event:   PostFileSave on JSON files inside data/.
+    Action:  command: npm run --if-present validate:data
+    Purpose: runs the dataset validator when mall data is saved. Safety net only: it may not fire for files Kiro
+             writes itself, so dataset tasks also run validation explicitly. Does nothing until the script exists.
+
+Not created on purpose: session-reminder hook and lint-on-every-save hook (redundant or wasteful).
+
+
+4. MASTER TASK LIST
+-------------------
+
+4.1 docs/roadmap.md
+    Type:    plain document (not steering, not a skill). This is the master task list.
+    Trigger: read by the task-implementation skill when picking a sprint; rules in project-planning.md; updated by
+             you, the update-task-checkbox hook and the workflow.
+    Purpose: all approved tasks in priority order (stable IDs), Initial and Final sections, sprint grouping with spec
+             folder names, dependencies, status, open decisions and the "How to continue" hand-off section.
+
+
+5. SUPPORTING FILES
+-------------------
+- docs/decisions/0001-final-review-decisions.md: record of every decision from the final review (C1-C6, H1-H11, M1-M11).
+- docs/decisions/0002-web-architect-auto-mode.md: web-architect switched from manual to auto, with full and change modes.
+- .gitignore (project root): keeps secrets, build output and third-party reference folders out of Git.
+- raw_references/TEMP-publishing-explained.md: temporary plain-English guide to publishing (delete when done).
+- raw_references/locked_decisions/00-09: frozen snapshot of the planning decisions (history, not live).
+- raw_references/project_idea.md: original master plan (history, not live).
+- Netlify power (netlify-deployment): used only through the deployment-workflow skill when you ask.
+- Planned, not yet created: design/wireframes/, design/previews/ (I-01), app code and data/ (I-02 onward).
+
+
+6. HOW THEY CONNECT
+-------------------
+product -> design-system -> design-system-components, design-system-screens -> bix
+product -> ai-and-data-integrity -> dataset-engineering -> mall-data
+deployment -> engineering-standards -> engineering-practices
+development-workflow -> sprint-and-spec-guide, project-planning -> docs/roadmap.md -> task-implementation skill
+    -> native Kiro spec (.kiro/specs/s<n>-<slug>/, Roadmap header) -> mallwisp-validation skill
+    -> "Validate sprint and update roadmap" task -> update-task-checkbox hook -> docs/roadmap.md
+web-architect -> design-system, design-reference-to-ui skill -> design/
+documentation-governance applies to all; decisions are recorded in docs/decisions/
