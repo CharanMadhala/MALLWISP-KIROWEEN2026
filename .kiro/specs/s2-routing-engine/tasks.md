@@ -49,14 +49,14 @@ Rules for every task:
     - _Requirements: 5.1 to 5.5_
   - [x] 6.3 Run `typecheck`, `lint`, `test`. Commit.
 
-- [ ] 7. Property tests and benchmark
-  - [ ] 7.1 Create `routing.property.test.ts` with the properties in design section 12 (`numRuns` at least 100 each).
+- [x] 7. Property tests and benchmark
+  - [x] 7.1 Create `routing.property.test.ts` with the properties in design section 12 (`numRuns` at least 100 each).
     - _Requirements: 8.2_
-  - [ ] 7.2 Create `routing.benchmark.test.ts` and the generated benchmark graph builder as in design section 11. Record median, maximum, runs, Node version and CPU model from the output.
+  - [x] 7.2 Create `routing.benchmark.test.ts` and the generated benchmark graph builder as in design section 11. Record median, maximum, runs, Node version and CPU model from the output.
     - _Requirements: 7.1_
-  - [ ] 7.3 Check that each new test group would fail if its code were reverted (briefly break the lift flag, the 15 m rule, the cross-product sign and the fire-node check, observe failure, restore). Record the observations for the report.
+  - [x] 7.3 Check that each new test group would fail if its code were reverted (briefly break the lift flag, the 15 m rule, the cross-product sign and the fire-node check, observe failure, restore). Record the observations for the report.
     - _Requirements: 8_
-  - [ ] 7.4 Run `typecheck`, `lint`, `test`. Commit.
+  - [x] 7.4 Run `typecheck`, `lint`, `test`. Commit.
 
 - [ ] 8. Documentation
   - [ ] 8.1 Create `docs/architecture/routing.md` (algorithms, cost table, data shape, tie rules, limits) and `docs/decisions/0013-s2-routing-engine-choices.md` (design section 13; status Accepted by the owner's approval of the sprint plan).
