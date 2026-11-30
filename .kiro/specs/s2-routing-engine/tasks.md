@@ -37,10 +37,10 @@ Rules for every task:
     - _Requirements: 3.1, 8.1_
   - [x] 4.2 Run `typecheck`, `lint`, `test`. Commit.
 
-- [ ] 5. Planning, facility insertion and rerouting
-  - [ ] 5.1 Create `plan-route.ts` (`planRoute`, `rerouteFrom`, `insertFacilityStop`) and `plan-route.test.ts`: all error types, manual order, partial route, duplicate stops, two stops on one node, zero stops, start equals a stop, unreachable stop, disconnected fixture, facility choice among several instances, facility position, reroute with and without manual order, unknown start.
+- [x] 5. Planning, facility insertion and rerouting
+  - [x] 5.1 Create `plan-route.ts` (`planRoute`, `rerouteFrom`, `insertFacilityStop`) and `plan-route.test.ts`: all error types, manual order, partial route, duplicate stops, two stops on one node, zero stops, start equals a stop, unreachable stop, disconnected fixture, facility choice among several instances, facility position, reroute with and without manual order, unknown start.
     - _Requirements: 2.3, 3.1 to 3.4, 4.1, 6.1, 6.2_
-  - [ ] 5.2 Run `typecheck`, `lint`, `test`. Commit.
+  - [x] 5.2 Run `typecheck`, `lint`, `test`. Commit.
 
 - [ ] 6. Checkpoints, instructions and display
   - [ ] 6.1 Create `checkpoints.ts`, `instructions.ts`, `format.ts` and their tests: 30 degree turn kept, 29 degree turn dropped, 15 m spacing (a turn at 10 m dropped, at 15 m kept), junction with and without `corridorId`, connector entry and exit with floor confirmation, destination always kept, instruction merge, left and right templates from the cross product (both signs and the zero case), landmark radius (inside and outside 10 m), fallback phrases, rounding to 10 m and minutes rounded up, instruction and checkpoint are separate types.
