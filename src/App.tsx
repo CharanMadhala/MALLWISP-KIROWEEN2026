@@ -1,11 +1,7 @@
-import { AppShell } from './ui/AppShell/AppShell';
-import { Footer } from './ui/Footer/Footer';
-import { Header } from './ui/Header/Header';
+import { RouterProvider } from 'react-router/dom';
+
+import { getRouter } from './app/router';
 
 export function App() {
-  return (
-    <AppShell header={<Header variant="light" step={0} />} footer={<Footer />}>
-      <h1 className="h1">MallWisp</h1>
-    </AppShell>
-  );
+  return <RouterProvider router={getRouter()} />;
 }

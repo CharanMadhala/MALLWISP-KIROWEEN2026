@@ -46,12 +46,12 @@ Rules for every task:
     - _Requirements: 7.3_
   - [x] 4.3 Run `typecheck`, `lint`, `test`. Commit.
 
-- [ ] 5. Router, guards and layout
-  - [ ] 5.1 Create `guards.ts` and `guards.test.ts`, placeholders in `src/app/placeholders/`, `router.tsx`, `RootLayout.tsx`, `useLeaveNavigationPrompt.ts`. Replace the body of `src/App.tsx` with `RouterProvider`. Update `src/App.test.tsx` as in the design.
+- [x] 5. Router, guards and layout
+  - [x] 5.1 Create `guards.ts` and `guards.test.ts`, placeholders in `src/app/placeholders/`, `router.tsx`, `RootLayout.tsx`, `useLeaveNavigationPrompt.ts`. Replace the body of `src/App.tsx` with `RouterProvider`. Update `src/App.test.tsx` as in the design.
     - _Requirements: 2, 4, 6, 8, 9, 10, 11_
-  - [ ] 5.2 Implement title, focus on `h1`, Header `stepHref`, client-side anchor interception, restore Notice, Start over dialog and pause dialog as in the design.
+  - [x] 5.2 Implement title, focus on `h1`, Header `stepHref`, client-side anchor interception, restore Notice, Start over dialog and pause dialog as in the design.
     - _Requirements: 6, 8, 9, 11_
-  - [ ] 5.3 Run `typecheck`, `lint`, `test`, `npm run build`. Commit.
+  - [x] 5.3 Run `typecheck`, `lint`, `test`, `npm run build`. Commit.
 
 - [ ] 6. End-to-end tests
   - [ ] 6.1 Create `e2e/journey.spec.ts` covering every case in Requirement 13.2. Update `e2e/smoke.spec.ts` and shell tests only where needed. Run `npm run test:e2e` (both projects).
