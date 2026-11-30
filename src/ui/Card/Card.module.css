@@ -1,0 +1,88 @@
+.card {
+  appearance: none;
+  position: relative;
+  display: block;
+  background: var(--press-base);
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  border-radius: var(--r-md);
+  isolation: isolate;
+  text-decoration: none;
+  color: inherit;
+}
+
+.face {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-md);
+  background: var(--canvas);
+  color: var(--ink);
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-md);
+  padding: var(--s-lg);
+  transform: translateY(calc(-1 * var(--press-rest)));
+  transition:
+    transform var(--dur-press) var(--ease),
+    background-color var(--dur-base) var(--ease);
+}
+
+.interactive {
+  cursor: pointer;
+}
+
+.interactive:hover .face {
+  transform: translateY(calc(-1 * var(--press-hover)));
+}
+
+.interactive:active .face {
+  transform: translateY(var(--press-active));
+}
+
+.interactive:focus-visible {
+  outline: var(--focus-w) solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.paper .face {
+  background: var(--paper);
+}
+
+.accent .face,
+.selected .face {
+  background: var(--primary-soft);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-sm);
+  padding-top: var(--s-sm);
+  border-top: 1px solid var(--hairline);
+  font-size: 0.875rem;
+  color: var(--mute);
+}
+
+:global([data-night]) .card .face {
+  background: var(--night);
+  color: var(--night-text);
+  border-color: var(--night-line);
+}
+
+/* A selected card keeps its soft fill on night; dark text keeps the contrast. */
+:global([data-night]) .card.selected .face {
+  background: var(--primary-soft);
+  color: var(--ink);
+}
+
+:global([data-night]) .meta {
+  border-top-color: var(--night-hairline);
+  color: var(--night-text-muted);
+}
+
+:global([data-night]) .selected .meta {
+  color: var(--mute);
+}

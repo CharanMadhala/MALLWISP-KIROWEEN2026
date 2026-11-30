@@ -1,0 +1,54 @@
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--ink);
+  border-radius: var(--r-md);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+:global([data-night]) .tabs {
+  background: var(--night-base);
+  box-shadow: 0 0 0 2px var(--night-line);
+}
+
+.tab {
+  appearance: none;
+  position: relative;
+  font: 600 0.875rem/1 var(--font-body);
+  color: var(--paper);
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 0.65em 1.05em;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+}
+
+/* 44px hit area around the 40px face. */
+.tab::after {
+  content: '';
+  position: absolute;
+  inset: -2px 0;
+}
+
+.tab:hover {
+  color: var(--canvas);
+}
+
+.tab[aria-selected='true'] {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--ink);
+  transform: translateY(-3px);
+}
+
+.tab:focus-visible {
+  outline: var(--focus-w) solid var(--primary);
+  outline-offset: 2px;
+}

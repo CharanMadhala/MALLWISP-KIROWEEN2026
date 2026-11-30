@@ -1,0 +1,71 @@
+.tile {
+  position: relative;
+  display: block;
+  background: var(--press-base);
+  border-radius: var(--r-md);
+  color: inherit;
+}
+
+.face {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-sm);
+  padding: var(--s-lg);
+  min-width: 10rem;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-md);
+  transform: translateY(calc(-1 * var(--press-rest)));
+  transition: transform var(--dur-press) var(--ease);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-md);
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--r-sm);
+  background: var(--canvas);
+}
+
+.value {
+  font: 700 2rem/1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.valueWelcome {
+  font-size: 1.375rem;
+  line-height: 1.15;
+}
+
+.caption {
+  font-size: 0.875rem;
+  color: var(--mute);
+}
+
+.accent .face {
+  background: var(--primary-soft);
+}
+
+.inverse .face {
+  background: var(--primary);
+}

@@ -70,35 +70,35 @@ Rules for every task:
     - Add `useTabsKeyboard.test.ts` and `journeyStepState.test.ts` using `fast-check`, at least 100 runs per property, each tagged with the `// Feature: s0b-tokens-shell, Property N: ...` comment from `design.md`. Add one example-based test per helper, including the `length` below 1 error.
     - _Requirements: 8.3, 8.4, 13.4, 13.6, 19.1_
 
-- [ ] 5. Button, fields and selection controls
-  - [ ] 5.1 Create the icons module and Button
+- [x] 5. Button, fields and selection controls
+  - [x] 5.1 Create the icons module and Button
     - Create `src/ui/icons.ts` that re-exports the deep-path Lucide icons used by S0b (`check`, `search`, `rotate-ccw`, `circle-help`, `triangle-alert`, `info`, `circle-check` and any others a component needs). Every icon gets a 2px stroke, 1.1em size (1.05em in buttons) and `aria-hidden="true"` when decorative.
     - Create `src/ui/Button/Button.tsx`, `Button.module.css`, `Button.test.tsx` per `design.md` Components (variants `primary`, `secondary`, `ghost`, sizes, `block`, `iconOnly`, `selected`, `disabled`, `blocked` with an internal click guard, no `danger`). Copy values from `components.html` and `mallwisp.css` `.btn`. Add the 44px hit-area extension for the 40px small face.
     - Tests: element, classes, `aria-disabled` and `disabled` behaviour, `blocked` does not call `onClick`, icon-only without a label logs a dev error.
     - _Requirements: 5.1 to 5.10, 15.1_
-  - [ ] 5.2 Create Field, Input, SearchField and Textarea
+  - [x] 5.2 Create Field, Input, SearchField and Textarea
     - Files under `src/ui/Field/` as in the design layout. Field wires label, `aria-invalid`, `aria-describedby` and the error text with a warning icon. Add the disabled style (60% opacity, `paper`, `not-allowed`) and the 3px focus ring with no glow.
     - Tests: label association, error wiring, search icon and keyboard hint, textarea minimum height class.
     - _Requirements: 6.1 to 6.9_
-  - [ ] 5.3 Create Checkbox, RadioGroup, Switch and Chip
+  - [x] 5.3 Create Checkbox, RadioGroup, Switch and Chip
     - Files under `src/ui/Checkbox/`, `RadioGroup/`, `Switch/`, `Chip/`. Each keeps a visually hidden native input. Chip uses `aria-pressed` and the Lucide `check` icon (open item 7). Add night-scope styles for Switch and Chip, and the 44px tap target.
     - Tests: checked, disabled, `aria-pressed`, fieldset and legend, row and column layout class, tap-target class.
     - _Requirements: 7.1 to 7.10, 15.1, 15.3_
-  - [ ] 5.4 Check this group
+  - [x] 5.4 Check this group
     - Run `npm run typecheck`, `npm run lint` and `npm test`. Fix findings in the code.
 
-- [ ] 6. Tabs, surfaces, tooltip and loader
-  - [ ] 6.1 Create Tabs
+- [x] 6. Tabs, surfaces, tooltip and loader
+  - [x] 6.1 Create Tabs
     - `src/ui/Tabs/Tabs.tsx`, `Tabs.module.css`, `Tabs.test.tsx`. Use `nextTabIndex`, roving `tabIndex`, `role="tablist"`, `role="tab"`, `aria-selected`, `aria-controls`, horizontal scroll on overflow, night styles, and the `primary` 3px focus outline at a 2px offset.
     - _Requirements: 8.1 to 8.8_
-  - [ ] 6.2 Create Card, Tile, Badge and Notice
+  - [x] 6.2 Create Card, Tile, Badge and Notice
     - Folders `Card/`, `Tile/`, `Badge/`, `Notice/`. Card has variants, the selected state, the optional meta row (design D1, structure from `09-navigate.html`) and one focusable element when interactive. Notice requires an icon and uses `role="alert"` for error and `role="status"` otherwise.
     - Tests: variants, `aria-pressed` or equivalent selected exposure, meta row present only when given, notice roles, badge variants.
     - _Requirements: 9.1 to 9.10_
-  - [ ] 6.3 Create Tooltip and Loader
+  - [x] 6.3 Create Tooltip and Loader
     - Folders `Tooltip/` and `Loader/`. Tooltip: `role="tooltip"`, `aria-describedby`, hover, focus, tap toggle, outside tap close, Escape closes and keeps focus on the trigger (design D2), 32px trigger with a 44px hit area. Loader: three dots, `role="status"`, accessible label, static under reduced motion by the global rule only.
     - _Requirements: 10.1 to 10.6_
-  - [ ] 6.4 Check this group
+  - [x] 6.4 Check this group
     - Run `npm run typecheck`, `npm run lint` and `npm test`.
 
 - [ ] 7. Layout, brand, header, footer and shell

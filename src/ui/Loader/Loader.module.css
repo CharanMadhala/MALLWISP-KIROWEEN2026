@@ -1,0 +1,53 @@
+.loader {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.dot {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  background: var(--press-base);
+  border-radius: var(--r-full);
+}
+
+.dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-full);
+  transform: translateY(calc(-1 * var(--press-rest)));
+  animation: press 1.05s var(--ease) infinite;
+}
+
+.dot:nth-child(1)::before {
+  background: var(--primary);
+}
+
+.dot:nth-child(2)::before {
+  animation-delay: 0.18s;
+}
+
+.dot:nth-child(3)::before {
+  animation-delay: 0.36s;
+}
+
+/* Reduced motion: the global rule shortens the animation to 1ms and one run, which ends at rest. */
+@keyframes press {
+  0%,
+  65%,
+  100% {
+    transform: translateY(-4px);
+  }
+
+  25% {
+    transform: translateY(-9px);
+  }
+
+  45% {
+    transform: translateY(0);
+  }
+}
