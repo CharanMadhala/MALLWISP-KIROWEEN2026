@@ -1,0 +1,88 @@
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-sm);
+  cursor: pointer;
+  user-select: none;
+  font-weight: 500;
+  min-height: 44px;
+}
+
+.check:has(.input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.box {
+  position: relative;
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  background: var(--press-base);
+  border-radius: var(--r-sm);
+  flex: 0 0 auto;
+  isolation: isolate;
+}
+
+.box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--canvas);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-sm);
+  transform: translateY(calc(-1 * var(--press-rest)));
+  transition:
+    transform var(--dur-press) var(--ease),
+    background-color var(--dur-base) var(--ease);
+}
+
+.box::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 5px;
+  border-left: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  transform: translate(-55%, calc(-75% - 4px)) rotate(-45deg) scale(0);
+  transition: transform var(--dur-base) var(--ease);
+  z-index: 1;
+}
+
+.check:hover .input:not(:disabled) + .box::before {
+  transform: translateY(calc(-1 * var(--press-hover)));
+}
+
+.input:checked + .box::before {
+  background: var(--primary);
+}
+
+.input:checked + .box::after {
+  transform: translate(-55%, calc(-75% - 4px)) rotate(-45deg) scale(1);
+}
+
+.check:hover .input:checked:not(:disabled) + .box::after {
+  transform: translate(-55%, calc(-75% - 6px)) rotate(-45deg) scale(1);
+}
+
+.input:active:not(:disabled) + .box::before {
+  transform: translateY(var(--press-active));
+}
+
+.input:focus-visible + .box {
+  outline: var(--focus-w) solid var(--focus-ring);
+  outline-offset: 3px;
+}
