@@ -1,0 +1,143 @@
+.gutter {
+  padding-inline: var(--gutter);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-md);
+}
+
+.stackSm {
+  gap: var(--s-xs);
+}
+
+.stackLg {
+  gap: var(--s-lg);
+}
+
+.stackXl {
+  gap: var(--s-xl);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+  flex-wrap: wrap;
+}
+
+.between {
+  justify-content: space-between;
+}
+
+.grid {
+  display: grid;
+  gap: var(--s-lg);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 561px) {
+  .grid2,
+  .grid3,
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 821px) {
+  .grid3,
+  .grid4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1101px) {
+  .grid4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.divider {
+  height: 1px;
+  background: var(--border-quiet);
+  border: 0;
+  margin: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.eyebrowChip {
+  background: var(--surface-tint);
+  color: var(--ink);
+  border: 1px solid var(--border-quiet);
+  border-radius: var(--r-full);
+  padding: 0.35em 0.75em;
+  align-self: flex-start;
+  width: max-content;
+  max-width: 100%;
+}
+
+.highlight {
+  background: var(--primary-soft);
+  color: var(--ink);
+  padding: 0 0.12em;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+:global([data-night]) .highlight {
+  background: var(--primary);
+}
+
+.night {
+  background: var(--night);
+  color: var(--night-text);
+  border-radius: 16px;
+  border: 2px solid var(--night-line);
+  padding: var(--s-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 560px) {
+  .night {
+    padding: var(--s-lg);
+    border-radius: 12px;
+  }
+}
+
+.frame {
+  max-width: var(--layout-max);
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas);
+}
+
+@media (min-width: 1181px) {
+  .frame {
+    border-left: 1px solid var(--hairline);
+    border-right: 1px solid var(--hairline);
+  }
+}
+
+.main {
+  flex: 1 1 auto;
+  padding-inline: var(--gutter);
+  padding-block: var(--s-xl) var(--s-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-lg);
+}

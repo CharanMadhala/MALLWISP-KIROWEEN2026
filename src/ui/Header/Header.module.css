@@ -1,0 +1,152 @@
+.hdr {
+  --hdr-bg: var(--canvas);
+  --hdr-fg: var(--ink);
+  --hdr-muted: var(--mute);
+  --hdr-bw: 1px;
+  --hdr-line: var(--hairline);
+  --hdr-check: var(--bix-violet);
+  --hdr-pill-bg: var(--primary-soft);
+  --hdr-pill-fg: var(--ink);
+  --hdr-pill-line: var(--ink);
+  --hdr-hover: var(--paper);
+  --focus-ring: var(--bix-violet);
+  --hdr-btn-line: var(--ink);
+
+  display: flex;
+  align-items: center;
+  gap: var(--s-md);
+  padding-block: var(--s-md);
+  padding-inline: var(--gutter);
+  border-bottom: var(--hdr-bw) solid var(--hdr-line);
+  background: var(--hdr-bg);
+  color: var(--hdr-fg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Night variant (decision 0008). */
+.night {
+  --hdr-bg: var(--night);
+  --hdr-fg: var(--night-text);
+  --hdr-muted: var(--night-text-muted);
+  --hdr-bw: 2px;
+  --hdr-line: var(--night-line);
+  --hdr-check: var(--primary);
+  --hdr-pill-bg: var(--primary);
+  --hdr-pill-fg: var(--ink);
+  --hdr-pill-line: var(--primary);
+  --hdr-hover: var(--night-raised);
+  --hdr-ring-w: 2px;
+  --hdr-ring: var(--night-line);
+  --focus-ring: var(--primary);
+  --hdr-btn-line: var(--night-line);
+}
+
+.brandLink {
+  display: inline-flex;
+  text-decoration: none;
+  color: var(--hdr-fg);
+  flex: 0 0 auto;
+  border-radius: var(--r-sm);
+}
+
+.brandLink:focus-visible,
+.progress .done a:focus-visible {
+  outline: var(--focus-w) solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.progress {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.progress li a,
+.progress li span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--hdr-muted);
+  padding: 0.45em 0.75em;
+  border-radius: var(--r-full);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.progress .done a,
+.progress .done span {
+  color: var(--hdr-fg);
+}
+
+.progress .done a:hover {
+  background: var(--hdr-hover);
+}
+
+.check {
+  color: var(--hdr-check);
+}
+
+.progress .current span {
+  background: var(--hdr-pill-bg);
+  color: var(--hdr-pill-fg);
+  border-color: var(--hdr-pill-line);
+}
+
+.compact {
+  display: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  flex: 1 1 auto;
+}
+
+.hdr .startOver > span {
+  border-color: var(--hdr-btn-line);
+}
+
+@media (max-width: 900px) {
+  .progress {
+    display: none;
+  }
+
+  .compact {
+    display: block;
+  }
+}
+
+@media (max-width: 560px) {
+  .hdr {
+    gap: var(--s-sm);
+  }
+
+  .compact {
+    font-size: 0.8125rem;
+    line-height: 1.25;
+  }
+
+  /* Icon-only Start over: the text stays in the button for assistive technology. */
+  .hdr .startOver > span {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+    width: 44px;
+    min-height: 44px;
+  }
+
+  .hdr .startOver > span svg {
+    font-size: 1rem;
+  }
+}

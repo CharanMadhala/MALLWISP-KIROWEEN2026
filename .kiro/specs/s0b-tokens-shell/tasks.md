@@ -101,19 +101,19 @@ Rules for every task:
   - [x] 6.4 Check this group
     - Run `npm run typecheck`, `npm run lint` and `npm test`.
 
-- [ ] 7. Layout, brand, header, footer and shell
-  - [ ] 7.1 Create layout primitives and PageFrame
+- [x] 7. Layout, brand, header, footer and shell
+  - [x] 7.1 Create layout primitives and PageFrame
     - Files under `src/ui/layout/`: `Gutter`, `Stack`, `Row`, `Grid` (breakpoints 560, 821 and 1101), `Divider`, `Eyebrow`, `Highlight`, `NightScope` (sets `data-night`), `PageFrame` (1180px column, hairline side borders above 1180px, white sides), `Main`. Copy values from `layout-frame.html` and `mallwisp.css`.
     - _Requirements: 11.1 to 11.7_
-  - [ ] 7.2 Create BrandMark, Header and JourneyProgress
+  - [x] 7.2 Create BrandMark, Header and JourneyProgress
     - `src/ui/BrandMark/` renders the 34px press tile with the `aria-hidden` "Bix mark" placeholder. `src/ui/Header/Header.tsx` is one component with `variant` `light` or `night`, `step` 0 to 7, `brandHref` (default `/`), optional `stepHref`, `onStartOver`. Use `stepStateFor`. Step 0 shows brand only. Full step names above 900px, compact "Step n of 7 · Name" at 900px and below. Start over is a small ghost button, a 44px icon-only button at 560px and below with the name "Start over". The Header performs no navigation.
     - Tests: landmark, step states, `aria-current="step"`, step 0, link versus plain text for completed steps, accessible names, night variant hook.
     - _Requirements: 12.1 to 12.5, 13.1 to 13.12_
-  - [ ] 7.3 Create Footer, AppShell and update App
+  - [x] 7.3 Create Footer, AppShell and update App
     - `src/ui/Footer/Footer.tsx` with the brand (not a link) and the three exact honesty Badge texts. `src/ui/AppShell/AppShell.tsx` composes PageFrame, Header, `main` and an optional Footer, with no router or state import. Edit `src/App.tsx` to render the Placeholder_Page inside AppShell (light Header, step 0, one `h1` "MallWisp", Footer).
     - Update `src/App.test.tsx` only as needed and keep the S0a smoke test passing unchanged.
     - _Requirements: 14.1 to 14.6_
-  - [ ] 7.4 Check this group
+  - [x] 7.4 Check this group
     - Run `npm run typecheck`, `npm run lint` and `npm test`. Run `npm run build` and confirm `dist/index.html` has no inline script, no `<style>` and no `style=`, and that the built CSS has no `data:` URI and font URLs are same-origin `/assets/` paths.
     - _Requirements: 3.5, 17.3, 17.4_
 
