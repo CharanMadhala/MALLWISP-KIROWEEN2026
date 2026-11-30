@@ -1,0 +1,33 @@
+# Netlify configuration. No secrets, tokens or site identifiers belong in this file.
+
+[build]
+  command = "npm run ci:build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[functions]
+  directory = "netlify/functions"
+
+# Single-page app: unknown paths serve index.html. Existing files (assets) still win.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Security headers for every path served from the static store.
+# Netlify does not apply these to function responses; future functions must set their own.
+#
+# The Content-Security-Policy is deliberately strict. Expected later widening:
+#   S0b (fonts, CSS)    : none expected; fonts and CSS are same-origin files ('self').
+#   Map (I-05)          : may need `worker-src 'self' blob:` and `img-src 'self' blob:`.
+#   AI endpoints (I-06) : none expected while the function is same-origin ('self').
+# Never add 'unsafe-eval'. Avoid 'unsafe-inline'; if a library needs it, record a decision first.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

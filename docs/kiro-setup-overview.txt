@@ -215,9 +215,11 @@ Not created on purpose: session-reminder hook and lint-on-every-save hook (redun
 - docs/decisions/0008-header-selected-card-navigation-theme.md: night header on screens 2, 3, 4, 7, 8, 11 (white on 1, 5, 9, 12); selected card keeps the lilac; Navigation option A (dark map + light panel) is final.
 - docs/decisions/0009-design-lock.md: the design is locked (all previews, components, logo, app shell and palette); further design changes are made in Final Mode.
 - raw_references/2026-11-30_handover.md: hand-off note (history now; the design lock is done, the sprints phase is next).
+- raw_references/2026-12-01_handover.md: current hand-off note (S0a verified, S0b in progress: design awaiting approval, tasks not created).
 - design/wireframes/: layout-frame.html (locked option C sandbox) and screen-inventory.md (screen inventory, navigation map, component inventory).
 - design/previews/: clickable static previews with mock data (index.html, screens 01-12, components.html, palette.html, assets/). Locked on 30 November 2026 (decision 0009). They are the visual target the real website copies (decision 0007).
-- Planned, not yet created: app code and data/ (I-02 onward).
+- Created by sprint S0a (roadmap I-02a): the project scaffold and tooling. This is a Vite + React + TypeScript app that renders only a plain placeholder page (src/), with lint, typecheck, Vitest unit tests (src/App.test.tsx), a Playwright smoke test (e2e/), the ci:build script, stub scripts for validate:data, generate:graph and bix:cutout (scripts/), netlify.toml, .env.example, .nvmrc/.npmrc (Node 24 pin) and the setup guide docs/setup/getting-started.md. Decision 0010 records the split of I-02 into I-02a, I-02b and I-02c.
+- Still planned, not yet created: product code in src/ (tokens, shell, router, features, domain) and data/ (I-02b onward and I-03).
 
 
 6. HOW THEY CONNECT

@@ -4,7 +4,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 
 **Status values:** Proposed, Awaiting clarification, Awaiting approval, Approved, Ready, In progress, Blocked, In review, Verified, Complete, Deferred. Mark Complete only after verification. The owner approves any change to the order.
 
-**Task fields:** ID, name, outcome, priority, dependencies, status, sprint, spec, verification, notes. **IDs are stable labels and are never renumbered; the order of the list is the priority.** `[ ]` = not complete, `[x]` = verified (ticked by the `update-task-checkbox` hook when a spec's final "Validate sprint and update roadmap" task passes). Each spec names its roadmap IDs in a `Roadmap:` header.
+**Task fields:** ID, name, outcome, priority, dependencies, status, sprint, spec, verification, notes. **IDs are stable labels and are never renumbered; the order of the list is the priority.** `[ ]` = not complete, `[x]` = verified (ticked by the `update-task-checkbox` hook when a spec's final "Validate sprint and update roadmap" task passes). Each spec names its roadmap IDs in a `Roadmap:` header. **Sub-entries:** a large task may be split into lettered sub-entries (for example I-02a, I-02b, I-02c). The parent ID is kept, is never renumbered and is ticked by hand only after every sub-entry is `[x]`. A spec's `Roadmap:` header lists only its own sub-ID, so the hook never ticks a parent.
 
 ## Stage status
 
@@ -12,14 +12,18 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 |---|---|---|
 | 1 | Plan only: lock product, steering, skills, hooks; wireframes and component previews | **Done** (design locked 30 November 2026, decision 0009) |
 | 2 | Master task list | Done (this file) |
-| 3 | Spec-driven sprints | Not started (next: S0) |
+| 3 | Spec-driven sprints | Started (S0a verified, spec `s0a-scaffold-tooling`; next: S0b, spec `s0b-tokens-shell`, I-02b) |
 | 4 | Deployment | Not started (owner approval required) |
 
 ## Sprint grouping (proposed; the owner approves each sprint)
 
 | Sprint | Spec folder | Tasks | Theme |
 |---|---|---|---|
-| S0 | n/a for I-01; `.kiro/specs/s0-foundation/` for I-02, I-14 | I-01, I-02, I-14 | Design lock, scaffold and app shell, Bix cutouts |
+| n/a | n/a (uses `web-architect.md`) | I-01 | Design lock (complete) |
+| S0a | `s0a-scaffold-tooling` | I-02a | Repository, scaffold and tooling |
+| S0b | `s0b-tokens-shell` | I-02b | Tokens, fonts, shared UI and app shell |
+| S0c | `s0c-router-journey` | I-02c | Router, guards, journey state machine, persistence, Start over dialog |
+| I-14 sprint | to be named when selected | I-14 | Bix cutouts |
 | S1 | `s1-mall-dataset` | I-03 | Mall dataset foundation |
 | S2 | `s2-routing-engine` | I-04 | Multi-floor routing engine |
 | S3 | `s3-map-poc` | I-05 | 3D map proof of concept |
@@ -33,17 +37,26 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 
 ## Initial Mode tasks (priority order)
 
-### Foundation (S0, S1)
+### Foundation (S0a, S0b, S0c, I-14, S1)
 
 - [x] **I-01 Website design lock.**
   - Outcome: approved screen inventory, component inventory, whole-site wireframes (`design/wireframes/`), shared component previews with mock data (`design/previews/`), palette (including night and map tokens) with contrast checks, logo and app shell design.
-  - Priority: highest. Depends on: none. Status: **Complete**. Sprint: S0. Spec: n/a (uses `web-architect.md`). Verification: owner approval at the design lock, decision 0009 (header, selected card and Navigation theme in decision 0008). Notes: `design/previews/` is the visual target the app copies (decision 0007). Further design changes are made in Final Mode (see F-01).
-- [ ] **I-02 Project scaffold, repository and app shell.**
-  - Outcome: Git repository with `.gitignore` (already present) and MIT `LICENSE` (unless the hackathon rules say otherwise); Vite + React + TypeScript strict; tokens and shared UI components from the approved previews; app shell (header with brand mark, progress indicator, Start over; footer with honesty labels); React Router with one route per screen and guards; journey state machine skeleton; Zustand persistence with versioned, validated restore; lint, typecheck, Vitest and Playwright; `netlify.toml` with the `ci:build` gate and Node 24; `.env.example`; scripts listed in `engineering-practices.md` section 12. No deploy, no push without approval.
-  - Depends on: I-01. Status: Approved. Sprint: S0.
+  - Priority: highest. Depends on: none. Status: **Complete**. Sprint: n/a (design lock). Spec: n/a (uses `web-architect.md`). Verification: owner approval at the design lock, decision 0009 (header, selected card and Navigation theme in decision 0008). Notes: `design/previews/` is the visual target the app copies (decision 0007). Further design changes are made in Final Mode (see F-01).
+- [ ] **I-02 Project scaffold, repository and app shell (parent of I-02a, I-02b, I-02c).**
+  - Outcome: Git repository with `.gitignore` (already present); the licence (MIT `LICENSE` or another) is **deferred**: the owner will look into it later, so no `LICENSE` file is created until then (see Open decisions); Vite + React + TypeScript strict; tokens and shared UI components from the approved previews; app shell (header with brand mark, progress indicator, Start over; footer with honesty labels); React Router with one route per screen and guards; journey state machine skeleton; Zustand persistence with versioned, validated restore; lint, typecheck, Vitest and Playwright; `netlify.toml` with the `ci:build` gate and Node 24; `.env.example`; scripts listed in `engineering-practices.md` section 12. No deploy, no push without approval.
+  - Depends on: I-01. Status: Approved. Sprint: S0a, S0b, S0c. Notes: **tick by hand only after I-02a, I-02b and I-02c are all `[x]`**; the hook never ticks it because no spec lists I-02 in its `Roadmap:` header. The split into sub-entries was approved by the owner in the S0a requirements update. Other tasks that depend on I-02 (I-03, I-06, I-13, I-14) stay unchanged and wait for the parent.
+  - [x] **I-02a Scaffold and tooling.**
+    - Outcome: repository files and ignore checks (no `LICENSE`, deferred); Node 24 pin (`.nvmrc`, `engines`, `NODE_VERSION`); Vite + React + TypeScript strict app rendering a plain placeholder page; ESLint, `tsc`, Vitest and Playwright (mobile and desktop smoke test); all scripts from `engineering-practices.md` section 12, with `validate:data`, `generate:graph` and `bix:cutout` as plain stubs that print "not implemented yet" and exit 0 (real implementations in I-03 and I-14; `validate:data` must be replaced by the real validator in I-03); `netlify.toml`; `.env.example`; setup documentation in `docs/setup/`.
+    - Depends on: I-01. Status: **Verified**. Sprint: S0a. Spec: `s0a-scaffold-tooling`. Verification: on Node 24 only (`node --version` checked first); report in `docs/testing/s0a-verification.md`.
+  - [ ] **I-02b Tokens, fonts, shared UI and app shell.**
+    - Outcome: design tokens ported from `design/previews/assets/mallwisp.css`; self-hosted fonts; shared UI components from the approved previews; app shell (header with brand mark and progress indicator, footer with honesty labels).
+    - Depends on: I-02a. Status: Approved. Sprint: S0b. Spec: `s0b-tokens-shell`.
+  - [ ] **I-02c Router, guards, journey state machine, persistence, Start over dialog.**
+    - Outcome: React Router with one route per screen; route guards; journey state machine skeleton; Zustand persistence with versioned, validated restore; Start over confirmation dialog.
+    - Depends on: I-02b. Status: Approved. Sprint: S0c. Spec: `s0c-router-journey`. Notes: the final tasks of this spec must include a manual reminder to tick parent I-02 only if I-02a, I-02b and I-02c are all ticked.
 - [ ] **I-14 Bix cutout pipeline.**
   - Outcome: `scripts/bix-cutout/` with crop config, background removal, Apple-logo patch, shadow removal, WebP export without upscaling, alt text; owner-reviewed sprites in `src/assets/bix/`; placeholders used until review passes.
-  - Depends on: I-02. Status: Approved. Sprint: S0. Notes: rules in `bix.md` section 9; check the background-removal library licence in the spec.
+  - Depends on: I-02. Status: Approved. Sprint: own sprint, to be named when selected (spec folder not yet chosen). Notes: rules in `bix.md` section 9; check the background-removal library licence in the spec.
 - [ ] **I-03 Mall dataset foundation.**
   - Outcome: approved blueprint (`mall-data.md`); taxonomy (`categories.json`); authored floor layouts; graph generator; store roster; catalogue; landmarks and aliases; facilities including public stairs; validator; valid and invalid fixtures; scenarios.
   - Depends on: blueprint approval, I-02. Status: Awaiting approval (blueprint). Sprint: S1. Notes: approval-gated workflow in `dataset-engineering.md`; run `validate:data` explicitly.
@@ -124,12 +137,13 @@ Start only after Initial Mode is complete and the whole app is verified. Separat
 - Local AI model for development (I-06 spec).
 - Background-removal library licence (I-14 spec).
 - Netlify function timeout, credit quota, rate-limit availability and India latency (I-16).
-- Hackathon publishing rules: public repo, licence, `.kiro` inclusion (owner; see `raw_references/TEMP-publishing-explained.md`).
+- **Licence (deferred):** whether to use MIT or another licence, the copyright holder and year, and whether the hackathon rules allow it. The owner will look into it later. No `LICENSE` file is created until then (affects I-02a and any publishing step).
+- Hackathon publishing rules: public repo, `.kiro` inclusion (owner; see `raw_references/TEMP-publishing-explained.md`). The licence part is tracked in the item above.
 - Product imagery source (F-04).
 
 ## How to continue (hand-off)
 
-0. **The design is locked (decision 0009).** Start the sprints phase: new session, Claude Sonnet 5.5, Spec mode, pick the next task (S0: I-02 and I-14). The handover note `raw_references/2026-11-30_handover.md` is history now.
+0. **The design is locked (decision 0009).** Start the sprints phase: new session, Claude Sonnet 5.5, Spec mode, pick the next task (next: S0a, then S0b and S0c; I-14 is a separate sprint). The handover note `raw_references/2026-11-30_handover.md` is history now.
 1. Read `docs/kiro-setup-overview.txt`, then `.kiro/steering/product.md`, `development-workflow.md` and `docs/decisions/`.
 2. Make sure you have: Kiro signed in; the `netlify-deployment` power installed; the private reference folders (listed in `.gitignore`) at the same paths. Kiro memories are per user, so rely on the files, not memory.
 3. Pick the highest-priority eligible task (dependencies verified) with the `task-implementation` skill.
