@@ -117,8 +117,8 @@ Rules for every task:
     - Run `npm run typecheck`, `npm run lint` and `npm test`. Run `npm run build` and confirm `dist/index.html` has no inline script, no `<style>` and no `style=`, and that the built CSS has no `data:` URI and font URLs are same-origin `/assets/` paths.
     - _Requirements: 3.5, 17.3, 17.4_
 
-- [ ] 8. Gallery build mode
-  - [ ] 8.1 Add the Gallery entry and build mode
+- [x] 8. Gallery build mode
+  - [x] 8.1 Add the Gallery entry and build mode
     - Create `gallery.html` (`<meta name="robots" content="noindex">`, one module script, no inline script or style), `src/gallery/main.tsx` and `src/gallery/Gallery.tsx`. The Gallery renders every S0b component in every documented variant and state, on a light surface and inside `NightScope`, with fixed neutral demo text. It adds no router and is not imported by `src/App.tsx`.
     - Edit `vite.config.ts` as in `design.md` (mode `gallery` sets `outDir: 'dist-gallery'` and `rollupOptions.input`). Add the script `build:gallery` (`vite build --mode gallery`) to `package.json`. Add `dist-gallery/` to `.gitignore`. Add `dist-gallery` to the ESLint ignore list.
     - Edit `playwright.config.ts` so `webServer.command` runs `npm run build:gallery && npm run preview -- --outDir dist-gallery --host 127.0.0.1 --port 4173 --strictPort`. Do not change `build` or `ci:build`.
