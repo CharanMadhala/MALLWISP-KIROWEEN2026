@@ -125,13 +125,13 @@ Rules for every task:
     - Confirm the default `npm run build` output contains no file or text named `gallery` (case-insensitive search of `dist/`).
     - _Requirements: 18.1 to 18.6_
 
-- [ ] 9. End-to-end tests
-  - [ ] 9.1 Add shell and CSP tests
+- [x] 9. End-to-end tests
+  - [x] 9.1 Add shell and CSP tests
     - `e2e/shell.spec.ts`: Page_Frame width and white sides at 1440px; light and night Header; Journey_Progress swap at 900 and 901px; Start over at 560 and 561px; Footer labels wrap at 390px without horizontal scroll.
     - `e2e/csp.spec.ts`: read the CSP from `netlify.toml` with the regex in `design.md` (throw if not found), attach it to document responses through `page.route`, fail on console error, page error, `securitypolicyviolation` and any request to another origin.
     - Keep `e2e/smoke.spec.ts` unchanged and passing.
     - _Requirements: 14.5, 19.4, 19.5, 19.6_
-  - [ ] 9.2 Add Gallery behaviour tests
+  - [x] 9.2 Add Gallery behaviour tests
     - `e2e/gallery.spec.ts` on the Gallery page: keyboard operation of Tabs (arrows, Home, End, wrap), Tooltip (hover, focus, tap, outside tap, Escape), Checkbox, RadioGroup, Switch and Chip; focus-ring computed style (3px, `bix-violet` on light, `primary` in NightScope); press offsets at rest, hover and active; disabled controls ignore activation; reduced motion (`page.emulateMedia({ reducedMotion: 'reduce' })`) gives 1ms transitions and a static Loader.
     - No screenshot baselines and no `design/` file in any test.
     - Run `npm run test:e2e` and confirm both `mobile` and `desktop` projects pass.
