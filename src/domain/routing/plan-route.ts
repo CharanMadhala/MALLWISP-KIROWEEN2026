@@ -1,7 +1,9 @@
 import { compareStrings } from './build-graph';
+import { extractCheckpoints } from './checkpoints';
 import { ROUTING_CONFIG } from './config';
 import { minutesRoundedUp, roundDistanceM } from './format';
 import { findRides, getNode, getPlace, getRank } from './graph-utils';
+import { buildInstructions } from './instructions';
 import { shortestPaths } from './shortest-path';
 import type { SearchOptions, SearchResult } from './shortest-path';
 import { orderStops } from './stop-order';
@@ -28,6 +30,7 @@ function searchOptions(request: RouteRequest): SearchOptions {
 
 function makeLeg(graph: Graph, stopId: string, fromNodeId: string, steps: PathStep[]): Leg {
   const place = getPlace(graph, stopId);
+  const checkpoints = extractCheckpoints(graph, fromNodeId, steps);
   return {
     stopId,
     fromNodeId,
@@ -36,8 +39,8 @@ function makeLeg(graph: Graph, stopId: string, fromNodeId: string, steps: PathSt
     costMs: steps.reduce((sum, s) => sum + s.costMs, 0),
     timeMs: steps.reduce((sum, s) => sum + s.timeMs, 0),
     distanceM: steps.reduce((sum, s) => sum + s.lengthM, 0),
-    checkpoints: [],
-    instructions: [],
+    checkpoints,
+    instructions: buildInstructions(graph, fromNodeId, steps, checkpoints, place),
   };
 }
 

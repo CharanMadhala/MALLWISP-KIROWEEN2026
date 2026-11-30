@@ -42,12 +42,12 @@ Rules for every task:
     - _Requirements: 2.3, 3.1 to 3.4, 4.1, 6.1, 6.2_
   - [x] 5.2 Run `typecheck`, `lint`, `test`. Commit.
 
-- [ ] 6. Checkpoints, instructions and display
-  - [ ] 6.1 Create `checkpoints.ts`, `instructions.ts`, `format.ts` and their tests: 30 degree turn kept, 29 degree turn dropped, 15 m spacing (a turn at 10 m dropped, at 15 m kept), junction with and without `corridorId`, connector entry and exit with floor confirmation, destination always kept, instruction merge, left and right templates from the cross product (both signs and the zero case), landmark radius (inside and outside 10 m), fallback phrases, rounding to 10 m and minutes rounded up, instruction and checkpoint are separate types.
+- [x] 6. Checkpoints, instructions and display
+  - [x] 6.1 Create `checkpoints.ts`, `instructions.ts`, `format.ts` and their tests: 30 degree turn kept, 29 degree turn dropped, 15 m spacing (a turn at 10 m dropped, at 15 m kept), junction with and without `corridorId`, connector entry and exit with floor confirmation, destination always kept, instruction merge, left and right templates from the cross product (both signs and the zero case), landmark radius (inside and outside 10 m), fallback phrases, rounding to 10 m and minutes rounded up, instruction and checkpoint are separate types.
     - _Requirements: 5.1 to 5.5, 8.1_
-  - [ ] 6.2 Wire checkpoints and instructions into `planRoute` legs. Create `index.ts`.
+  - [x] 6.2 Wire checkpoints and instructions into `planRoute` legs. Create `index.ts`.
     - _Requirements: 5.1 to 5.5_
-  - [ ] 6.3 Run `typecheck`, `lint`, `test`. Commit.
+  - [x] 6.3 Run `typecheck`, `lint`, `test`. Commit.
 
 - [ ] 7. Property tests and benchmark
   - [ ] 7.1 Create `routing.property.test.ts` with the properties in design section 12 (`numRuns` at least 100 each).
