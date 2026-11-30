@@ -7,6 +7,7 @@ import { Button } from '../ui/Button/Button';
 import { Card } from '../ui/Card/Card';
 import { Checkbox } from '../ui/Checkbox/Checkbox';
 import { Chip } from '../ui/Chip/Chip';
+import { ConfirmDialog } from '../ui/ConfirmDialog/ConfirmDialog';
 import { Field } from '../ui/Field/Field';
 import { Input } from '../ui/Field/Input';
 import { SearchField } from '../ui/Field/SearchField';
@@ -76,6 +77,7 @@ function Components({ zone }: { zone: 'light' | 'night' }) {
   const [liftChip, setLiftChip] = useState(true);
   const [washChip, setWashChip] = useState(false);
   const [chosen, setChosen] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   return (
     <Stack size="lg">
@@ -241,6 +243,21 @@ function Components({ zone }: { zone: 'light' | 'night' }) {
             <p className="body-sm">Hairline divider above.</p>
           </Card>
         </Grid>
+      </Section>
+
+      <Section title="Confirm dialog">
+        <Row>
+          <Button onClick={() => setConfirmOpen(true)}>Open confirm dialog</Button>
+        </Row>
+        <ConfirmDialog
+          open={confirmOpen}
+          title="Start over?"
+          message="This clears your list and journey on this device."
+          confirmLabel="Start over"
+          cancelLabel="Cancel"
+          onConfirm={() => setConfirmOpen(false)}
+          onCancel={() => setConfirmOpen(false)}
+        />
       </Section>
 
       <Section title="Notices">

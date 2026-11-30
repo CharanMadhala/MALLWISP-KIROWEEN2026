@@ -16,35 +16,35 @@ Rules for every task:
 
 ## Tasks
 
-- [ ] 1. Node 24 gate and baseline
-  - [ ] 1.1 Run `node --version` first and record it. If the major is not 24, stop.
+- [x] 1. Node 24 gate and baseline
+  - [x] 1.1 Run `node --version` first and record it. If the major is not 24, stop.
     - _Requirements: 1.1_
-  - [ ] 1.2 Run `npm ci`, `npm run ci:build` and `npm run test:e2e` (install Chromium with `npx playwright install chromium` if missing). All must exit 0 before any change. Confirm the branch is `feature/s0c-router-journey`.
+  - [x] 1.2 Run `npm ci`, `npm run ci:build` and `npm run test:e2e` (install Chromium with `npx playwright install chromium` if missing). All must exit 0 before any change. Confirm the branch is `feature/s0c-router-journey`.
     - _Requirements: 1.1, 14.4_
 
-- [ ] 2. Dependencies
-  - [ ] 2.1 `npm install react-router zustand zod`. Record installed versions and licences. Confirm `package-lock.json` changed only for these and their dependencies, and `npm ci` still passes.
+- [x] 2. Dependencies
+  - [x] 2.1 `npm install react-router zustand zod`. Record installed versions and licences. Confirm `package-lock.json` changed only for these and their dependencies, and `npm ci` still passes.
     - _Requirements: 1.2, 1.3_
 
-- [ ] 3. Pure logic in `src/app/`
-  - [ ] 3.1 Create `journey.ts` and `journey.test.ts` (examples and three fast-check properties).
+- [x] 3. Pure logic in `src/app/`
+  - [x] 3.1 Create `journey.ts` and `journey.test.ts` (examples and three fast-check properties).
     - _Requirements: 3.1 to 3.5_
-  - [ ] 3.2 Create `route-table.ts` and `route-table.test.ts` (every path in Requirement 2.1 present, order, header step and variant per `screen-inventory.md`, `routeForStep`, `stepHref` mapping).
+  - [x] 3.2 Create `route-table.ts` and `route-table.test.ts` (every path in Requirement 2.1 present, order, header step and variant per `screen-inventory.md`, `routeForStep`, `stepHref` mapping).
     - _Requirements: 2.1, 2.2_
-  - [ ] 3.3 Create `session-schema.ts` and `session-schema.test.ts` (accept valid; reject wrong version, extra keys, wrong types, bad store id, out-of-order set).
+  - [x] 3.3 Create `session-schema.ts` and `session-schema.test.ts` (accept valid; reject wrong version, extra keys, wrong types, bad store id, out-of-order set).
     - _Requirements: 5.3_
-  - [ ] 3.4 Create `session-persistence.ts` and `session-persistence.test.ts` with a fake storage (round trip, empty, discarded for invalid JSON, discarded for schema failure, throwing `getItem`, `setItem`, `removeItem`; key removed on discard).
+  - [x] 3.4 Create `session-persistence.ts` and `session-persistence.test.ts` with a fake storage (round trip, empty, discarded for invalid JSON, discarded for schema failure, throwing `getItem`, `setItem`, `removeItem`; key removed on discard).
     - _Requirements: 5.2 to 5.7_
-  - [ ] 3.5 Create `session-store.ts` and `session-store.test.ts` (restore at creation, actions, writes after change, `restoreNotice` not persisted, `reset`).
+  - [x] 3.5 Create `session-store.ts` and `session-store.test.ts` (restore at creation, actions, writes after change, `restoreNotice` not persisted, `reset`).
     - _Requirements: 5.1, 5.4_
-  - [ ] 3.6 Run `npm run typecheck`, `npm run lint`, `npm run test`. Commit.
+  - [x] 3.6 Run `npm run typecheck`, `npm run lint`, `npm run test`. Commit.
 
-- [ ] 4. ConfirmDialog
-  - [ ] 4.1 Create `src/ui/ConfirmDialog/` (component, CSS Module, `ConfirmDialog.test.tsx` markup test) following the design and the `mwConfirm` preview rules. Export from the same pattern as other `src/ui` components.
+- [x] 4. ConfirmDialog
+  - [x] 4.1 Create `src/ui/ConfirmDialog/` (component, CSS Module, `ConfirmDialog.test.tsx` markup test) following the design and the `mwConfirm` preview rules. Export from the same pattern as other `src/ui` components.
     - _Requirements: 7.1, 7.2, 7.4_
-  - [ ] 4.2 Add a ConfirmDialog section with a trigger button to `src/gallery/`. Run gallery e2e if present.
+  - [x] 4.2 Add a ConfirmDialog section with a trigger button to `src/gallery/`. Run gallery e2e if present.
     - _Requirements: 7.3_
-  - [ ] 4.3 Run `typecheck`, `lint`, `test`. Commit.
+  - [x] 4.3 Run `typecheck`, `lint`, `test`. Commit.
 
 - [ ] 5. Router, guards and layout
   - [ ] 5.1 Create `guards.ts` and `guards.test.ts`, placeholders in `src/app/placeholders/`, `router.tsx`, `RootLayout.tsx`, `useLeaveNavigationPrompt.ts`. Replace the body of `src/App.tsx` with `RouterProvider`. Update `src/App.test.tsx` as in the design.
