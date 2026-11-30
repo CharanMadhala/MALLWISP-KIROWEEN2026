@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
 
-import { SKIP_PAUSE_STATE } from '../navigation-state';
+import { navigateWithoutPause } from '../navigation-state';
 import { ROUTE_TABLE } from '../route-table';
 import { sessionStore } from '../session-store';
 import { PLACEHOLDER_ACTIONS } from './placeholder-actions';
@@ -21,7 +21,7 @@ export function RoutePlaceholder({ path }: { path: string }) {
       onContinue={() => {
         const destination = action.perform(sessionStore.getState());
         // Moving forward on purpose never asks to pause.
-        void navigate(destination, { state: SKIP_PAUSE_STATE });
+        navigateWithoutPause(() => void navigate(destination));
       }}
     />
   );

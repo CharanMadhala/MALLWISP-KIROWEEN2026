@@ -63,3 +63,24 @@ for (const path of ['/', '/gallery.html']) {
     expect(foreign).toEqual([]);
   });
 }
+
+test('journey screens and both dialogs raise no CSP violation, console error or cross-origin request', async ({
+  page,
+  baseURL,
+}) => {
+  const origin = baseURL ?? 'http://127.0.0.1:4173';
+  const { problems, foreign } = await applyCspAndWatch(page, origin);
+
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Start shopping' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Shopping assistant' })).toBeVisible();
+  await page.locator('header').getByRole('button', { name: 'Start over' }).click();
+  await expect(page.getByRole('dialog', { name: 'Start over?' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.goto('/nowhere');
+  await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+  await page.waitForLoadState('networkidle');
+
+  expect(problems).toEqual([]);
+  expect(foreign).toEqual([]);
+});

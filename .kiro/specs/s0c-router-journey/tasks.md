@@ -53,12 +53,12 @@ Rules for every task:
     - _Requirements: 6, 8, 9, 11_
   - [x] 5.3 Run `typecheck`, `lint`, `test`, `npm run build`. Commit.
 
-- [ ] 6. End-to-end tests
-  - [ ] 6.1 Create `e2e/journey.spec.ts` covering every case in Requirement 13.2. Update `e2e/smoke.spec.ts` and shell tests only where needed. Run `npm run test:e2e` (both projects).
+- [x] 6. End-to-end tests
+  - [x] 6.1 Create `e2e/journey.spec.ts` covering every case in Requirement 13.2. Update `e2e/smoke.spec.ts` and shell tests only where needed. Run `npm run test:e2e` (both projects).
     - _Requirements: 12, 13.2, 13.3_
-  - [ ] 6.2 Check each new test would fail if its code were reverted (briefly break the guard, the schema check and the dialog confirm, observe failure, restore). Record the three observations for the report.
+  - [x] 6.2 Check each new test would fail if its code were reverted (briefly break the guard, the schema check and the dialog confirm, observe failure, restore). Record the three observations for the report.
     - _Requirements: 13.3_
-  - [ ] 6.3 Commit.
+  - [x] 6.3 Commit.
 
 - [ ] 7. Design fidelity and bundle check
   - [ ] 7.1 Compare Start over dialog and pause dialog with the `mwConfirm` preview at 390px and 1280px (screenshots in a temporary folder, not committed). Confirm no horizontal scroll, 44px targets, no console or CSP errors. Record the size of `dist/` JS and CSS against the S0b budget in `docs/testing/s0b-verification.md`.

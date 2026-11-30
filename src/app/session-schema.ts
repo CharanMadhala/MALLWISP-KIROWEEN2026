@@ -4,6 +4,9 @@ import { isValidCompletedSet, JOURNEY_STEPS } from './journey';
 import type { CompletedSteps } from './journey';
 import { isValidStoreId } from './route-table';
 
+// Zod 4 compiles parsers with `new Function`, which a strict CSP (no unsafe-eval) reports as a violation.
+z.config({ jitless: true });
+
 export const SCHEMA_VERSION = 1;
 
 /** Strict schema for the persisted session. Stored data is untrusted and must pass this before use. */

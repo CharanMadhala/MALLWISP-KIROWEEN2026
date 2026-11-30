@@ -10,7 +10,7 @@ import { Icon } from '../ui/Icon/Icon';
 import { TriangleAlert } from '../ui/icons';
 import { Stack } from '../ui/layout/Stack';
 import { Notice } from '../ui/Notice/Notice';
-import { SKIP_PAUSE_STATE } from './navigation-state';
+import { navigateWithoutPause } from './navigation-state';
 import { findRouteEntry, NOT_FOUND_TITLE, stepHref } from './route-table';
 import { sessionStore, useSession } from './session-store';
 import { useLeaveNavigationPrompt } from './useLeaveNavigationPrompt';
@@ -61,7 +61,7 @@ export function RootLayout() {
   function confirmStartOver() {
     setStartOverOpen(false);
     sessionStore.getState().reset();
-    void navigate('/', { state: SKIP_PAUSE_STATE });
+    navigateWithoutPause(() => void navigate('/'));
   }
 
   function confirmPause() {
