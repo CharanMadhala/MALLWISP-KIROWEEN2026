@@ -27,10 +27,10 @@ Rules for every task:
     - _Requirements: 1.1 to 1.3, 8.3_
   - [x] 2.3 Run `npm run typecheck`, `npm run lint`, `npm run test`. Commit.
 
-- [ ] 3. Shortest path
-  - [ ] 3.1 Create `shortest-path.ts` (heap, state-based Dijkstra with the lift-ride flag, path reconstruction, tie rule) and `shortest-path.test.ts`: walking cost arithmetic; each preference; forbidden type; lift over one and two floors (one wait); escalator not usable backwards; fire node never on a path; unreachable result; determinism of equal-cost ties; start equals target; single-node graph.
+- [x] 3. Shortest path
+  - [x] 3.1 Create `shortest-path.ts` (heap, state-based Dijkstra with the lift-ride flag, path reconstruction, tie rule) and `shortest-path.test.ts`: walking cost arithmetic; each preference; forbidden type; lift over one and two floors (one wait); escalator not usable backwards; fire node never on a path; unreachable result; determinism of equal-cost ties; start equals target; single-node graph.
     - _Requirements: 2.1 to 2.5, 8.1_
-  - [ ] 3.2 Run `typecheck`, `lint`, `test`. Commit.
+  - [x] 3.2 Run `typecheck`, `lint`, `test`. Commit.
 
 - [ ] 4. Stop ordering
   - [ ] 4.1 Create `stop-order.ts` and `stop-order.test.ts`: Held-Karp with lexicographic tie rule; compare with a brute-force reference for 1 to 7 stops on the fixture graph and on generated grids; infinite entries; more than 8 stops is handled by the caller.
