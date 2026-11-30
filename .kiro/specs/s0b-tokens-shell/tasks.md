@@ -28,43 +28,43 @@ Rules for every task:
 
 ## Tasks
 
-- [ ] 1. Node 24 gate and baseline
-  - [ ] 1.1 Confirm the Node major version before any other command
+- [x] 1. Node 24 gate and baseline
+  - [x] 1.1 Confirm the Node major version before any other command
     - Run `node --version` first and record the output.
     - If the major version is not 24, stop. Tell the owner that Node 24 must be installed by the owner. Do not install Node and do not run any further task.
     - _Requirements: 22.1, 22.2_
-  - [ ] 1.2 Confirm the baseline is green
+  - [x] 1.2 Confirm the baseline is green
     - Run `npm ci`, `npm run ci:build` and `npm run test:e2e` (run `npx playwright install chromium` once if the browser is missing). All must exit 0 before any change.
     - Confirm `git status` is clean and the current branch is not `main`.
     - _Requirements: 22.3_
 
-- [ ] 2. Dependencies
-  - [ ] 2.1 Install the approved packages and check the lockfile
+- [x] 2. Dependencies
+  - [x] 2.1 Install the approved packages and check the lockfile
     - Run `npm install lucide-react @fontsource/inter @fontsource/space-grotesk` and `npm install -D fast-check`. Use the versions in `design.md` (`lucide-react` 1.84.0, both fontsource packages 5.3.0) if the registry still offers them. Otherwise take the latest and record the version.
     - Read the licence field from each installed `package.json` and keep the values for the setup docs (ISC, OFL-1.1, OFL-1.1, MIT).
     - Confirm `npm ci` exits 0, `package-lock.json` still contains `@rolldown/binding-linux-x64-gnu` and `lightningcss-linux-x64-gnu`, and `package.json` lists no other new package.
     - _Requirements: 4.4, 4.5, 4.6, 4.7, 4.8_
 
-- [ ] 3. Tokens, fonts and base styles
-  - [ ] 3.1 Create `src/ui/tokens.css`
+- [x] 3. Tokens, fonts and base styles
+  - [x] 3.1 Create `src/ui/tokens.css`
     - Start with the attribution comment from `design.md` (Plinth by Uiverse, copied from `design/previews/assets/mallwisp.css`, no link or import).
     - Port the `:root` block: every colour of Requirement 1 with the exact approved hex, the semantic aliases (`--surface-page`, `--surface-face`, `--surface-tint`, `--text-primary`, `--text-secondary`, `--border-strong`, `--border-quiet`, `--focus-ring`, `--press-base`, `--text-on-primary`), `--border-soft` (#CFC6B8), the spacing, radius, border, press offset, easing, duration, layout width, gutter (1rem at 560px and below) and font tokens of Requirement 2.
     - Add the Night_Scope override block (`[data-night]` selector), the base styles (`box-sizing`, body colour, font, size, line height), the typographic styles, the reduced-motion rule (1ms durations, one iteration) and the visually hidden utility.
     - Define no `map-*` token. Use no colour value that is not in the Requirement 1 table.
     - _Requirements: 1.1 to 1.7, 2.1 to 2.9_
-  - [ ] 3.2 Create `src/ui/fonts.css`
+  - [x] 3.2 Create `src/ui/fonts.css`
     - Write 12 `@font-face` rules (Space Grotesk 500, 600, 700 and Inter 400, 500, 600, each in `latin` and `latin-ext`), woff2 only, `font-display: swap`, `url()` as bare package specifiers such as `@fontsource/inter/files/inter-latin-500-normal.woff2`.
     - Copy each `unicode-range` string from the installed package CSS files, do not retype them. Confirm the `latin-ext` range covers U+20B9.
     - Import `fonts.css` and `tokens.css` once in `src/main.tsx`.
     - _Requirements: 3.1, 3.2, 3.4, 3.5_
-  - [ ] 3.3 Write the token tests
+  - [x] 3.3 Write the token tests
     - Add `src/ui/tokens.test.ts`. It reads `tokens.css` and asserts every Requirement 1 colour equals its approved value, that no other hex colour appears, that the Night_Scope block has the six overrides, and that there is no `map-` token.
     - Add `src/ui/contrast.test.ts` with a WCAG contrast helper and the literal hex pairs from `design.md` Testing Strategy (night-text on night, night-text-muted on night, ink on primary, primary on night, bix-violet on canvas, night-line on night, error on canvas, ink on accent) and the night Header pairs of Requirement 13.12 (15.6, 10.0, 8.7, 8.0 to one decimal).
     - Run `npm run typecheck`, `npm run lint` and `npm test`.
     - _Requirements: 13.12, 19.2, 19.3_
 
-- [ ] 4. Pure helpers and property tests
-  - [ ] 4.1 Create the two helpers and their tests
+- [x] 4. Pure helpers and property tests
+  - [x] 4.1 Create the two helpers and their tests
     - `src/ui/Tabs/useTabsKeyboard.ts` exports `nextTabIndex` exactly as in `design.md` (throws when `length` is below 1).
     - `src/ui/Header/journeyStepState.ts` exports `stepStateFor` as in `design.md`.
     - Add `useTabsKeyboard.test.ts` and `journeyStepState.test.ts` using `fast-check`, at least 100 runs per property, each tagged with the `// Feature: s0b-tokens-shell, Property N: ...` comment from `design.md`. Add one example-based test per helper, including the `length` below 1 error.
