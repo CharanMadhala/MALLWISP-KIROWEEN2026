@@ -8,7 +8,7 @@ The single source of truth for MallWisp's visual language. This always-on file h
 
 ## 1. Reference priority and fidelity
 
-**The approved previews are the visual target (decision 0007).** `design/previews/` (with `design/wireframes/` and the decision records) is the approved MallWisp version of Plinth. The real website must look and behave the same as these previews: layout, spacing, colours, type, components, states and responsive behaviour. For anything the previews show, they win over the raw references below; for anything they do not show, use the list below.
+**The approved previews are the visual target (decision 0007). The design is locked (decision 0009): further design changes are made in Final Mode, after the whole application is verified working, unless the owner approves otherwise.** `design/previews/` (with `design/wireframes/` and the decision records) is the approved MallWisp version of Plinth. The real website must look and behave the same as these previews: layout, spacing, colours, type, components, states and responsive behaviour. For anything the previews show, they win over the raw references below; for anything they do not show, use the list below.
 
 **Copy, never link.** The app rebuilds the previews as React components and CSS Modules inside `src/` (tokens in `src/ui/`). Code in `src/` never imports, links to or loads anything from `design/` (no relative paths into `design/`, no shared stylesheet). Differences on purpose: fonts are self-hosted (the previews use Google Fonts); Lucide comes from the npm package (the previews use a CDN); mock data is replaced by the real `data/` repository; the preview toolbar (State and Design option switchers) and wireframe placeholders are never rebuilt. `design/` stays where it is, unchanged except through an approved design change, which also updates the matching preview.
 
@@ -43,9 +43,9 @@ Every pressable surface is a dark ink base with a paper face offset upward:
 
 Plinth neutrals (locked): canvas `#FFFFFF`, paper `#FAF7F2`, ink `#111111`, mute `#5A5A5A`, hairline `#EBE6DD`.
 
-MallWisp colours replace Plinth's coral. **These hex values are a proposal pending owner approval from a static preview. Do not treat them as final until approved.**
+MallWisp colours replace Plinth's coral. **Approved at the design lock (decisions 0008 and 0009). Changing a hex value needs an approved design change, normally made in Final Mode.**
 
-| Token | Proposed | Role |
+| Token | Hex | Role |
 |---|---|---|
 | `primary` | `#B7A4F5` | Primary action face, checked state, focus ring on midnight surfaces |
 | `primary-soft` | `#E6DEFF` | Tints, accent tiles, badge fills, selection |
@@ -67,7 +67,7 @@ Semantic aliases to define in code (mirroring Plinth): `--surface-page`, `--surf
 
 ## 5. Themes
 
-Light-first for content screens (2, 3, 4, 8, 11, 12). Midnight treatment for Welcome (1), the planning animation (5), the navigation map (9) and the map area of location confirmation (7). Atmospheric glow (moon, route light) lives inside scenes only, never on cards, buttons or inputs. On midnight, pressables use a `night-base` layer with a 2px `night-line` outline, a light paper or `primary` face with ink text, `night-text` for surrounding text, and a `primary` focus ring. Details in `design-system-screens.md`.
+Light-first for content screens (2, 3, 4, 8, 11, 12). The app header bar uses the night treatment on Screens 2, 3, 4, 7, 8 and 11 and stays white on Screens 1, 5, 9 and 12 (decision 0008). Midnight treatment for Welcome (1), the planning animation (5), the navigation map (9) and the map area of location confirmation (7). Atmospheric glow (moon, route light) lives inside scenes only, never on cards, buttons or inputs. On midnight, pressables use a `night-base` layer with a 2px `night-line` outline, a light paper or `primary` face with ink text, `night-text` for surrounding text, and a `primary` focus ring. Details in `design-system-screens.md`.
 
 ## 6. Typography
 

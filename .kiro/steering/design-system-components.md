@@ -6,7 +6,7 @@ description: Detailed MallWisp UI component specifications derived from the Plin
 
 # Design System: Component Specifications
 
-Companion to `design-system.md` (tokens, press motif, typography). Source: `raw_references/website_design/` (`root/DESIGN.md`, `css/system.css`, `components/`, `html/`). Colour tokens below use semantic names; the MallWisp palette replaces Plinth's coral with `primary` and `primary-soft` once approved. Shared components live in `src/ui/`; screen-specific parts stay in their feature.
+Companion to `design-system.md` (tokens, press motif, typography). Source: `raw_references/website_design/` (`root/DESIGN.md`, `css/system.css`, `components/`, `html/`). Colour tokens below use semantic names; the MallWisp palette replaces Plinth's coral with `primary` and `primary-soft` (approved at the design lock). Shared components live in `src/ui/`; screen-specific parts stay in their feature.
 
 ## 1. Anatomy of a pressable component
 
@@ -125,8 +125,8 @@ Offsets come from tokens `--press-rest` (4px), `--press-hover` (6px), `--press-a
 | Component | Spec |
 |---|---|
 | Brand mark | Square press tile (about 32px, 6px radius, ink base, `primary` face) holding a simplified Bix face; beside it the "MallWisp" wordmark in Space Grotesk 700. Follows the Plinth `brand__mark` pattern in `html/preview.html`. Final art is designed and approved in the web-architect phase |
-| Header (top bar) | Container width; brand left; journey progress centre (desktop) or a compact "Step 3 of 7" label (mobile); "Start over" ghost button right. On midnight screens it uses the night tokens |
-| Journey progress indicator | Seven steps: Describe, Review, Discover, Start point, Route, Navigate, Done. Current step bold with `primary-soft` pill; completed steps show a check icon; never colour alone; `aria-current="step"` |
+| Header (top bar) | Container width; brand left; journey progress centre (desktop) or a compact "Step 3 of 7" label (mobile); "Start over" ghost button right. Night treatment on Screens 2, 3, 4, 7, 8 and 11: `night` background, `night-text` text, 2px `night-line` bottom border, a `night-line` ring around the brand mark, a `primary` current-step pill and a light Start over button; white on Screens 1, 5, 9 and 12 (decision 0008) |
+| Journey progress indicator | Seven steps: Describe, Review, Discover, Start point, Route, Navigate, Done. Current step bold with a `primary-soft` pill (a `primary` pill on the night header); completed steps show a check icon; never colour alone; `aria-current="step"` |
 | Footer | Hairline top border; brand small; honesty labels ("Prototype data, not affiliated with any real mall or brand", "Demo prices", "Schematic map"); Plinth attribution in the README rather than the UI |
 | Confirm dialog | Card face in a modal with an ink scrim; title, short message, primary and ghost buttons; focus trapped; `Esc` closes. Used by Start over and leaving navigation |
 | Steps list | Ordered list of instructions with floor chip, distance and a check icon for confirmed steps; current step highlighted with `primary-soft`; accessible alternative to the map |

@@ -1,8 +1,8 @@
 MALLWISP - KIRO SETUP OVERVIEW
 ==============================
-Updated: 29 November 2026 (final review pass, decision record 0001)
+Updated: 30 November 2026 (design locked, decision records 0008 and 0009)
 Purpose: index of every steering file, skill, hook, the master task list and supporting files, with mode, trigger and purpose.
-Totals: 16 steering files (3 always, 13 auto), 5 skills, 2 hooks, 1 master task list, 7 decision records.
+Totals: 16 steering files (3 always, 13 auto), 5 skills, 2 hooks, 1 master task list, 9 decision records.
 
 HOW KIRO LOADS THINGS
 ---------------------
@@ -35,7 +35,7 @@ raw_references/project_idea.md and raw_references/locked_decisions/ (a frozen sn
     Mode:    always
     Trigger: every interaction.
     Purpose: core visual rules: reference priority and fidelity rule, identity and brand mark, Plinth press motif,
-             colour tokens including night tokens and the accessible focus ring (proposed palette), themes,
+             colour tokens including night tokens and the accessible focus ring (approved palette), themes,
              typography, spacing, shape, icons, accessibility, motion summary, review checklist.
 
 1.3 design-system-components.md
@@ -212,9 +212,11 @@ Not created on purpose: session-reminder hook and lint-on-every-save hook (redun
 - docs/decisions/0005-screen-design-choices-round-2.md: chosen designs for screens 4 and 5; colour options for 8 and 12 (superseded by 0006).
 - docs/decisions/0006-route-and-done-final-styling.md: final styling for screens 8 (light, centred floor changes on a grey line) and 12 (soft rainbow sticker tiles, darker bought items).
 - docs/decisions/0007-design-folder-as-visual-target.md: design/previews is the visual target; the app copies it into src/ and never links to design/.
-- raw_references/2026-11-30_handover.md: hand-off to the teammate (learn the repo, review and lock the design, then start the sprints).
+- docs/decisions/0008-header-selected-card-navigation-theme.md: night header on screens 2, 3, 4, 7, 8, 11 (white on 1, 5, 9, 12); selected card keeps the lilac; Navigation option A (dark map + light panel) is final.
+- docs/decisions/0009-design-lock.md: the design is locked (all previews, components, logo, app shell and palette); further design changes are made in Final Mode.
+- raw_references/2026-11-30_handover.md: hand-off note (history now; the design lock is done, the sprints phase is next).
 - design/wireframes/: layout-frame.html (locked option C sandbox) and screen-inventory.md (screen inventory, navigation map, component inventory).
-- design/previews/: clickable static previews with mock data (index.html, screens 01-12, components.html, palette.html, assets/). Almost locked; the teammate reviews and locks them. They are the visual target the real website copies (decision 0007).
+- design/previews/: clickable static previews with mock data (index.html, screens 01-12, components.html, palette.html, assets/). Locked on 30 November 2026 (decision 0009). They are the visual target the real website copies (decision 0007).
 - Planned, not yet created: app code and data/ (I-02 onward).
 
 

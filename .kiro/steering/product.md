@@ -366,7 +366,6 @@ Multiple malls; verified real-time availability; retailer integrations; real-tim
 
 ## 17. Open questions and unresolved decisions [Undecided]
 
-- Palette hex values pending approval from a static preview (`design-system.md`).
 - Hollow Moon Mall store roster and landmark blueprint pending approval (`mall-data.md`).
 - Product imagery beyond category illustrations.
 - Original costume-character art for the welcome screen (Final Mode).

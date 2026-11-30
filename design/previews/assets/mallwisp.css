@@ -1,7 +1,7 @@
 /* =====================================================================
    MallWisp preview stylesheet
    Plinth structure (raw_references/website_design/css/system.css)
-   with the PROPOSED MallWisp palette. Static preview only.
+   with the approved MallWisp palette (design locked 30 Nov 2026, decision 0009). Static preview only.
    ===================================================================== */
 
 /* ---------- Tokens ---------- */
@@ -13,7 +13,7 @@
   --mute: #5A5A5A;
   --hairline: #EBE6DD;
 
-  /* MallWisp palette (proposed, pending approval) */
+  /* MallWisp palette (approved at the design lock, decision 0009) */
   --primary: #B7A4F5;
   --primary-soft: #E6DEFF;
   --bix-violet: #5F4679;
@@ -29,7 +29,7 @@
   --error: #C0392B;
   --success: #2E7D5B;
 
-  /* Store category palette (proposed) */
+  /* Store category palette (approved) */
   --cat-fashion: #E8A0BF;
   --cat-footwear: #7FB3E6;
   --cat-beauty: #F4B183;
@@ -220,7 +220,6 @@ a { color: inherit; }
 .card--interactive:active .card__face { transform: translateY(0); }
 .card--paper .card__face { background: var(--paper); }
 .card--accent .card__face { background: var(--primary-soft); }
-.card.is-selected .card__face { background: var(--primary-soft); }
 .card__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--s-sm); padding-top: var(--s-sm); border-top: 1px solid var(--hairline); font-size: .875rem; color: var(--mute); }
 
 /* ---------- Checkbox ---------- */
@@ -254,7 +253,7 @@ a { color: inherit; }
 .radio-card { display: block; cursor: pointer; }
 .radio-card input { position: absolute; opacity: 0; }
 .radio-card .card__face { flex-direction: row; align-items: center; gap: var(--s-md); }
-.radio-card input:checked + .card .card__face { background: var(--primary-soft); }
+
 .radio-card input:focus-visible + .card { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 
 /* ---------- Switch ---------- */
@@ -344,17 +343,20 @@ dialog.sheet::backdrop { background: rgba(11, 8, 22, .6); }
 @media (min-width: 821px) { dialog.sheet { max-width: 520px; margin: auto; } .sheet__face { border-radius: var(--r-md); border-bottom: 2px solid var(--ink); } }
 
 /* ---------- App shell: header, progress, footer ---------- */
-.hdr { display: flex; align-items: center; gap: var(--s-md); padding-block: var(--s-md); border-bottom: 1px solid var(--hairline); background: var(--canvas); position: sticky; top: 0; z-index: 10; }
+.hdr { --focus-ring: var(--hdr-focus, var(--bix-violet)); display: flex; align-items: center; gap: var(--s-md); padding-block: var(--s-md); border-bottom: var(--hdr-bw, 1px) solid var(--hdr-line, var(--hairline)); background: var(--hdr-bg, var(--canvas)); color: var(--hdr-fg, var(--ink)); position: sticky; top: 0; z-index: 10; }
+.hdr .brand { color: var(--hdr-fg, var(--ink)); }
+.hdr .brand__mark { box-shadow: 0 0 0 var(--hdr-ring-w, 0px) var(--hdr-ring, transparent); }
+.hdr .btn--ghost .btn__face { border-color: var(--hdr-btn-line, var(--ink)); }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: 0 0 auto; }
 .brand__mark { display: inline-flex; background: var(--ink); border-radius: 8px; }
 .brand__mark > span { width: 34px; height: 34px; display: grid; place-items: center; background: var(--primary); border: 2px solid var(--ink); border-radius: 8px; transform: translateY(-3px); font: 700 9px/1 var(--font-body); text-align: center; color: var(--ink); }
 .brand__word { font: 700 1.25rem/1 var(--font-display); letter-spacing: -0.02em; }
 .progress { flex: 1 1 auto; display: flex; justify-content: center; gap: 4px; min-width: 0; list-style: none; margin: 0; padding: 0; }
-.progress li a, .progress li span { display: inline-flex; align-items: center; gap: 4px; font-size: .8125rem; font-weight: 600; color: var(--mute); padding: .45em .75em; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; text-decoration: none; }
-.progress li.is-done a { color: var(--ink); }
-.progress li.is-done a::before { content: "✓"; color: var(--bix-violet); font-weight: 700; }
-.progress li.is-done a:hover { background: var(--paper); }
-.progress li.is-current span { background: var(--primary-soft); color: var(--ink); border-color: var(--ink); }
+.progress li a, .progress li span { display: inline-flex; align-items: center; gap: 4px; font-size: .8125rem; font-weight: 600; color: var(--hdr-muted, var(--mute)); padding: .45em .75em; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; text-decoration: none; }
+.progress li.is-done a { color: var(--hdr-fg, var(--ink)); }
+.progress li.is-done a::before { content: "✓"; color: var(--hdr-check, var(--bix-violet)); font-weight: 700; }
+.progress li.is-done a:hover { background: var(--hdr-hover, var(--paper)); }
+.progress li.is-current span { background: var(--hdr-pill-bg, var(--primary-soft)); color: var(--hdr-pill-fg, var(--ink)); border-color: var(--hdr-pill-line, var(--ink)); }
 .progress__compact { display: none; font-size: .875rem; font-weight: 600; flex: 1 1 auto; }
 @media (max-width: 900px) { .progress { display: none; } .progress__compact { display: block; } }
 @media (max-width: 560px) {
@@ -473,13 +475,6 @@ dialog.sheet::backdrop { background: rgba(11, 8, 22, .6); }
 .night .steps li.is-done::before { background: var(--primary); color: var(--ink); }
 .night .steps .meta { color: var(--night-text-muted); }
 
-/* ---------- Light map variant (Navigation option B) ---------- */
-.map:not(.night) { background: #F4EEE4; border-color: var(--ink); color: var(--ink); }
-.map:not(.night) .wf { border-color: #B9A88C; background: repeating-linear-gradient(135deg, #EFE6D6 0 12px, #E9DECB 12px 24px); color: #4A3F2F; }
-.map:not(.night) .wf b { color: #2C241A; }
-.map:not(.night) .wf small { color: #6B5D48; }
-.map:not(.night) .overlay { background: rgba(244, 238, 228, .86); }
-
 /* ---------- Low-fidelity page wireframes (layout options) ---------- */
 .lofi { display: grid; gap: var(--s-md); }
 .lofi .box {
@@ -512,4 +507,20 @@ dialog.sheet::backdrop { background: rgba(11, 8, 22, .6); }
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ---------- Selected card (locked, decision 0008): soft lilac fill, ink outline ---------- */
+.card.is-selected .card__face,
+.pick .is-active .card__face,
+.radio-card input:checked + .card .card__face { background: var(--primary-soft); }
+
+/* ---------- Header bar on the light content screens (locked, decision 0008) ----------
+   body[data-shell="night"]: Assistant, List, Discovery, Start point, Route summary, Store arrival.
+   Welcome, Planning, Navigation and Completion keep the white header. */
+body[data-shell="night"] .hdr {
+  --hdr-bg: var(--night); --hdr-fg: var(--night-text); --hdr-muted: var(--night-text-muted);
+  --hdr-bw: 2px; --hdr-line: var(--night-line); --hdr-check: var(--primary);
+  --hdr-pill-bg: var(--primary); --hdr-pill-fg: var(--ink); --hdr-pill-line: var(--primary);
+  --hdr-hover: var(--night-raised); --hdr-ring-w: 2px; --hdr-ring: var(--night-line);
+  --hdr-focus: var(--primary); --hdr-btn-line: var(--night-line);
 }

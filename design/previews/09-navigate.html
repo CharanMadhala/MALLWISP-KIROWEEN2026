@@ -15,7 +15,7 @@
   .overlay { position: absolute; inset: 0; background: rgba(11, 8, 22, .82); display: grid; place-items: center; padding: var(--s-lg); z-index: 3; }
 </style>
 </head>
-<body data-step="6" data-states="normal:Navigating,floorchange:Floor change,rerouting:Rerouting,paused:Paused,mapfail:Map unavailable" data-options="A:Dark map + light panel (current),B:Light map + dark panel (decide in final pass)">
+<body data-step="6" data-states="normal:Navigating,floorchange:Floor change,rerouting:Rerouting,paused:Paused,mapfail:Map unavailable">
 <div class="shell">
   <div id="app-header"></div>
   <main class="gutter" style="flex:1 1 auto">
@@ -167,7 +167,7 @@
       mwConfirm({ title: `Are you on the ${s.conn} now?`, message: "Confirm the floor change so Bix can show the next part of your route.", ok: `Yes, I'm on the ${s.conn}`, cancel: "Not yet", onOk: () => { i++; mwSetState("normal"); paint(); } });
       return;
     }
-    if (s.dest) { location.href = `11-store.html?s=${s.dest}&i=${i + 1}`; return; }
+    if (s.dest) { location.href = mwCarry(`11-store.html?s=${s.dest}&i=${i + 1}`); return; }
     i++; paint();
   };
   window.openSheet = (id) => setTimeout(() => $(id).showModal(), 60);
@@ -175,9 +175,6 @@
   window.skipStop = () => mwConfirm({ title: "Skip this store?", message: "It will be removed from your route and the rest is recalculated.", ok: "Skip store", onOk: reroute });
   $("resumeBtn").onclick = () => mwConfirm({ title: "Are you still here?", message: `Bix last saw you at: "${STEPS[i].t.split(".")[0]}" (${STEPS[i].floor.split(" → ").pop()}).`, ok: "Yes, I'm still here", cancel: "I've moved", onOk: () => mwSetState("normal") });
   $("filterBtn").onclick = () => { const open = $("mapEl").classList.toggle("is-filters-open"); $("filterBtn").setAttribute("aria-expanded", String(open)); };
-  function theme(opt) { $("mapEl").classList.toggle("night", opt !== "B"); $("panelCard").classList.toggle("night", opt === "B"); }
-  document.addEventListener("mw:option", (e) => theme(e.detail));
-  theme(document.body.dataset.option);
   paint();
 </script>
 </body>

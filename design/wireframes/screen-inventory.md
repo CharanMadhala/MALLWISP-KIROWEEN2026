@@ -1,6 +1,6 @@
 # MallWisp Website Structure: Screen Inventory, Navigation Map and Component Inventory
 
-Status: **draft for review** (web-architect full mode, roadmap task I-01). Locked so far: page frame option C (`docs/decisions/0003-page-frame-1180.md`). Everything else is open until the design lock.
+Status: **LOCKED on 30 November 2026** (web-architect full mode, roadmap task I-01; decisions 0003 to 0009). Further design changes are made in Final Mode, after the whole application is verified working, unless the owner approves otherwise.
 
 - Clickable previews: `design/previews/index.html`
 - Layout frame (locked): `design/wireframes/layout-frame.html`
@@ -58,7 +58,7 @@ Global rules: every screen has its own URL; Back returns to the previous step; c
 | 11 | Store arrival | Track purchases | Store sticker header, item checklist, Bix, next actions | Next destination / Choose another store, Add refreshments, Pause | Arrived, Item bought, Store complete | Light |
 | 12 | Completion | Close the journey | Celebration panel, summary tiles, bought list, remaining list | Start a new list / Guide me to an exit | All bought, Items remaining | Midnight panel + light |
 
-Shell elements on every screen: header (brand, progress, Start over), footer (honesty labels), dialogs, preview-only toolbar.
+Shell elements on every screen: header (brand, progress, Start over; night on Screens 2, 3, 4, 7, 8 and 11, white on 1, 5, 9 and 12), footer (honesty labels), dialogs, preview-only toolbar.
 
 ## 3. Complex areas shown as labelled placeholders
 
@@ -77,24 +77,31 @@ Shell elements on every screen: header (brand, progress, Start over), footer (ho
 
 **Screen-specific:** prompt card and example chips (2); item card with inline fields (3); product card and comparison panel (4); landmark match card and candidate list (7); planning lane and progress segments (5); route stop card and connector line (8); map overlays (floor tabs, facility chips, controls, side view) and instruction panel (9); action list (10); arrival header and item checklist (11); summary lists (12).
 
-## 5. Design options under review (switch with "Design option" in the preview toolbar)
+## 5. Design choices (all decided)
 
-Chosen (decision 0004): Screen 1 approved as designed; Screen 3 **D list + editor**; Screen 8 **C grouped by floor** (now styled); Screen 9 **A dark map + light panel** for now (B kept for the final pass), with a phone-only facility filter menu; Screen 12 tiles moved below the lists.
+Chosen (decision 0004): Screen 1 approved as designed; Screen 3 **D list + editor**; Screen 8 **C grouped by floor**; Screen 9 **A dark map + light panel**, with a phone-only facility filter menu; Screen 12 tiles moved below the lists.
 
 Chosen in round 2 (decision 0005): Screen 4 **C minimal tile**; Screen 5 **D checklist + stops**.
 
 Chosen in round 3 (decision 0006): Screen 8 stays **light**, with floor-change pills centred on a thin grey line joining the floors, a lilac start card and black floor headers; Screen 12 tiles use **soft rainbow + sticker**, and bought items have ink names with a slightly darker grey border.
 
-Still open:
+Chosen in round 4 (decision 0008): the app header bar is **night** (`#1B1533`) on Screens 2, 3, 4, 7, 8 and 11 and stays white on Screens 1, 5, 9 and 12; the selected card (the "Running shoes" card) keeps the **lilac** `primary-soft` fill; Screen 9 is **final as A (dark map + light panel)**, so the light-map alternative is closed.
 
-| Screen | A | B |
-|---|---|---|
-| 9 Navigation theme | Dark map + light panel (current) | Light map + dark panel (final pass) |
+Design lock (decision 0009): every preview, the component library, the logo, the app shell and the palette are approved as they stand.
 
-## 6. Open review points for the owner
+## 6. Review points (decided at the lock)
 
-- Palette approval (`palette.html`), including the night and map tokens.
-- Hairline borders on the column edges above 1180px (currently on; the sides stay white).
-- Header progress shows full step names above 900px and "Step n of 7" below.
-- Discovery shows up to 4 product cards per row on wide screens.
-- Navigation panel width 360px beside the map on wide screens; bottom panel on phones.
+- Palette (`palette.html`), including the night and map tokens: **approved**.
+- Hairline borders on the column edges above 1180px: **kept** (the sides stay white).
+- Header progress shows full step names above 900px and "Step n of 7" below: **kept**.
+- Discovery shows up to 4 product cards per row on wide screens: **kept**.
+- Navigation panel width 360px beside the map on wide screens; bottom panel on phones: **kept**.
+
+## 7. Outstanding implementation considerations
+
+- The `#CFC6B8` grey (route centre line, bought-item border, map wall outline, sheet grab handle) becomes a named token (for example `--border-soft`) in task I-02.
+- The night header is a variant of the shared header: build it as one component with a `night` variant, selected per screen, not as two components.
+- Bix sprites, the brand-mark Bix face and the 3D map are labelled placeholders in the previews. Real Bix art arrives with I-14; the 3D map with I-05; the planning scene is medium in I-10 and rich in F-01.
+- Fonts are self-hosted and Lucide comes from the npm package in the real app (the previews use CDNs); the preview toolbar and wireframe placeholders are never rebuilt (decision 0007).
+- Product pictures are placeholders until F-04. Welcome costume characters arrive in F-02. Store stickers use the shared storefront component (F-03 for the richer style).
+- Lilac `primary-soft` also fills badges, notices, tiles and chip selections; it stays in the palette.

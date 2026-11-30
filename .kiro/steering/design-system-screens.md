@@ -23,6 +23,8 @@ Companion to `design-system.md` (tokens and rules) and `design-system-components
 | 11 Store arrival | Light | Checklist card, store sticker, Bix |
 | 12 Completion | Light with a midnight hero strip | Celebration, summary tiles |
 
+**App header (decision 0008):** night treatment (`night` background, `night-text`, 2px `night-line` bottom border, `primary` current-step pill) on Screens 2, 3, 4, 7, 8 and 11; white on Screens 1, 5, 9 and 12. Selected cards keep the `primary-soft` fill with an ink outline.
+
 On midnight surfaces the press base becomes a deep night tone, faces stay light or `primary`, outlines stay high contrast, and all text meets 4.5:1. Midnight areas are panels **inside** the locked 1180px column; the page background outside the column stays white on every screen.
 
 ## 2. Shared layout rules
@@ -51,7 +53,7 @@ For each screen the design phase also defines loading, empty, error, disabled, s
 
 **8 Route summary (chosen: grouped by floor, light theme, decisions 0004 and 0006).** The route is a vertical timeline split into floor sections (ink header band with floor name and stop count, paper body with the start card in `primary-soft` or the stop cards and walking lines). A thin grey centre line (2px, `#CFC6B8`) joins the floor sections, and floor changes sit centred on it as dashed "Escalator up to First Floor" pills. Stop cards show the order number, store sticker, store and item, and reorder and remove buttons. A sticky "Trip summary" card on laptop holds the four totals, the lift/escalator/public-stairs preference, the mini map and "Start navigation". On phones the summary moves to the top and a sticky bottom bar shows the totals and a Start button. Recalculation shows an inline loader.
 
-**9 Navigation.** See section 4. Current choice: dark map with a light instruction panel; a light map with a dark panel is kept as an alternative to decide in the final pass after the real map exists (decision 0004). Layout: map fills the viewport; a floor tab bar floats on top with clear space below it; facility filter chips sit under the floor tabs on laptop and, on phones, are hidden behind a menu (hamburger) button at the top of the map controls that opens a "Show on map" panel; map controls on one side; instruction panel at the bottom (mobile) or right (desktop). The panel shows the next instruction in large type, distance to the checkpoint, floor transition callout, and the two key buttons ("I've completed this instruction", "I've reached the checkpoint"). Secondary controls (I'm somewhere else, Skip, Change next, Add facility stop, Pause) live in an overflow or action sheet with clear labels.
+**9 Navigation.** See section 4. Locked (decision 0008): dark map with a light instruction panel. The light-map alternative is closed. Layout: map fills the viewport; a floor tab bar floats on top with clear space below it; facility filter chips sit under the floor tabs on laptop and, on phones, are hidden behind a menu (hamburger) button at the top of the map controls that opens a "Show on map" panel; map controls on one side; instruction panel at the bottom (mobile) or right (desktop). The panel shows the next instruction in large type, distance to the checkpoint, floor transition callout, and the two key buttons ("I've completed this instruction", "I've reached the checkpoint"). Secondary controls (I'm somewhere else, Skip, Change next, Add facility stop, Pause) live in an overflow or action sheet with clear labels.
 
 **11 Store arrival.** Store sticker header, "You've arrived" callout with Bix, a checklist of items for that store with purchase checkboxes, "Store visit complete" action, and next actions.
 
@@ -78,9 +80,9 @@ MallWisp adaptation:
 - Performance: only the active floor is built in full detail; other floors are simplified outlines; lazy-load the 3D chunk; maintain a smooth frame rate on a mid-range phone, or fall back to the isometric SVG renderer from the same data.
 - Label: "Schematic map, not an official floor plan".
 
-### Map and category colour tokens (proposed, approved together with the palette)
+### Map and category colour tokens (approved at the design lock)
 
-| Token | Proposed | Use |
+| Token | Hex | Use |
 |---|---|---|
 | `map-bg` | `night` `#1B1533` | Scene background behind the floor slabs |
 | `map-corridor` | `#E7C3A5` | Walkable corridor floor (warm terracotta, as in the target reference) |
