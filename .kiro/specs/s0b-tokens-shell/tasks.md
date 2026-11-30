@@ -144,15 +144,15 @@ Rules for every task:
     - Do not leave any file under `src/`, `e2e/` or the configs that references `design/`.
     - _Requirements: 16.1 to 16.5_
 
-- [ ] 11. Configuration checks
-  - [ ] 11.1 Run the boundary and size checks
+- [x] 11. Configuration checks
+  - [x] 11.1 Run the boundary and size checks
     - Search `src/`, `index.html`, `gallery.html`, `e2e/`, `vite.config.ts`, `vitest.config.ts` and `playwright.config.ts` for `design/` and classify each hit (only ignore or exclude entries are allowed).
     - Search `dist/` for `gallery`. Check `dist/index.html` inline rules. Check `package-lock.json` Linux entries. Check `git diff` shows no change under `design/`, `raw_references/`, `.kiro/steering/`, `.kiro/skills/`, `.kiro/hooks/` or to `netlify.toml`.
     - Read the gzip sizes from `npm run build` output. Initial JavaScript must be 200 KB or less. Record JS and CSS sizes.
     - _Requirements: 4.8, 17.1 to 17.8, 18.2, 21.3_
 
-- [ ] 12. Update affected documentation
-  - [ ] 12.1 Write the decision record and update the docs
+- [x] 12. Update affected documentation
+  - [x] 12.1 Write the decision record and update the docs
     - Create `docs/decisions/0011-s0b-token-font-icon-gallery-choices.md` following the outline at the end of `design.md` and the format of `0010`. Status: Accepted (owner). Record also E1 and E2.
     - Update `docs/setup/getting-started.md`: `src/ui/` layout, token files, font and icon approach, how to add a component, the new dependencies with version, purpose and licence (including the OFL licence note for each font family), the Plinth and Uiverse attribution note, the Gallery commands (`npm run dev` then open `/gallery.html`, `npm run build:gallery`), the components deferred to later sprints, and that README and licence stay deferred. Replace the S0a statements that tokens, fonts, components and the shell are not created.
     - Update `docs/kiro-setup-overview.txt` with what S0b created.
