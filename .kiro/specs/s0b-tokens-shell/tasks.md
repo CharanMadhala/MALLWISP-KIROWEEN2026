@@ -137,8 +137,8 @@ Rules for every task:
     - Run `npm run test:e2e` and confirm both `mobile` and `desktop` projects pass.
     - _Requirements: 19.4, 19.7, 19.9_
 
-- [ ] 10. Preview comparison and measurements
-  - [ ] 10.1 Compare components with the previews
+- [x] 10. Preview comparison and measurements
+  - [x] 10.1 Compare components with the previews
     - Outside the committed tests (a throwaway script or manual Playwright session, not saved in the repo), open the real Gallery build and the matching preview files at 390px and 1280px. For each component group and for the Header light and night, record the computed values: face offset (rest, hover, active), border width, radius, minimum height, font family, weight and size, and colours. Follow the table in Requirement 16.
     - If a value differs and the Deviations table does not allow it, correct the app and repeat. Never edit `design/`. Keep the numbers for the verification report.
     - Do not leave any file under `src/`, `e2e/` or the configs that references `design/`.

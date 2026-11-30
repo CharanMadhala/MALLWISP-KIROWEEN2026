@@ -76,6 +76,7 @@
 :global([data-night]) .card.selected .face {
   background: var(--primary-soft);
   color: var(--ink);
+  --text-secondary: var(--mute);
 }
 
 :global([data-night]) .meta {

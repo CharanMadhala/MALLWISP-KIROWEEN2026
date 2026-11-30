@@ -113,8 +113,16 @@ test.describe('header variants and responsive behaviour', () => {
       const face = button.locator('> span');
       const box = await face.boundingBox();
       if (iconOnly) {
+        // Same face as the approved preview (44px wide, 40px tall) with a 44px tall hit area.
         expect(box?.width).toBe(44);
-        expect(box?.height).toBeGreaterThanOrEqual(44);
+        expect(box?.height).toBe(40);
+        const x = (box?.x ?? 0) + (box?.width ?? 0) / 2;
+        const belowFace = (box?.y ?? 0) + (box?.height ?? 0) + 1;
+        const hit = await page.evaluate(
+          ({ px, py }) => document.elementFromPoint(px, py)?.closest('button')?.getAttribute('aria-label') ?? null,
+          { px: x, py: belowFace },
+        );
+        expect(hit).toBe('Start over');
       } else {
         expect(box?.width).toBeGreaterThan(80);
       }
