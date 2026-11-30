@@ -60,13 +60,13 @@ Rules for every task:
     - _Requirements: 13.3_
   - [x] 6.3 Commit.
 
-- [ ] 7. Design fidelity and bundle check
-  - [ ] 7.1 Compare Start over dialog and pause dialog with the `mwConfirm` preview at 390px and 1280px (screenshots in a temporary folder, not committed). Confirm no horizontal scroll, 44px targets, no console or CSP errors. Record the size of `dist/` JS and CSS against the S0b budget in `docs/testing/s0b-verification.md`.
+- [x] 7. Design fidelity and bundle check
+  - [x] 7.1 Compare Start over dialog and pause dialog with the `mwConfirm` preview at 390px and 1280px (screenshots in a temporary folder, not committed). Confirm no horizontal scroll, 44px targets, no console or CSP errors. Record the size of `dist/` JS and CSS against the S0b budget in `docs/testing/s0b-verification.md`.
     - _Requirements: 12.1 to 12.3_
 
-- [ ] 8. Update affected documentation
-  - [ ] 8.1 Write `docs/decisions/0012-s0c-router-journey-choices.md` in the format of decision 0011 (Context, Options, Decision, Reasoning, Consequences, Status Accepted (owner), approved with the sprint plan).
-  - [ ] 8.2 Update `docs/setup/getting-started.md` (`src/app/` layout, dependency table with versions and licences, how to add a route and a placeholder replacement) and `docs/kiro-setup-overview.txt`. Remove statements that routing, state and the Start over dialog are not created.
+- [x] 8. Update affected documentation
+  - [x] 8.1 Write `docs/decisions/0012-s0c-router-journey-choices.md` in the format of decision 0011 (Context, Options, Decision, Reasoning, Consequences, Status Accepted (owner), approved with the sprint plan).
+  - [x] 8.2 Update `docs/setup/getting-started.md` (`src/app/` layout, dependency table with versions and licences, how to add a route and a placeholder replacement) and `docs/kiro-setup-overview.txt`. Remove statements that routing, state and the Start over dialog are not created.
     - _Requirements: 14.1, 14.2_
 
 - [ ] 9. Validate sprint and update roadmap

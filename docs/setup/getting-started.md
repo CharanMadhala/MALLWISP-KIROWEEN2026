@@ -1,6 +1,6 @@
 # Getting started
 
-Audience: a developer who has just cloned the repository. Scope: sprints S0a (I-02a, scaffold and tooling) and S0b (I-02b, tokens, fonts, shared UI and app shell). The app is one placeholder page inside the app shell. There is no router, data, AI code or Netlify Function yet.
+Audience: a developer who has just cloned the repository. Scope: sprints S0a (I-02a, scaffold and tooling), S0b (I-02b, tokens, fonts, shared UI and app shell) and S0c (I-02c, router, journey state, persistence, Start over). The app is a router with placeholder screens inside the app shell (S0c). There is no data, AI code or Netlify Function yet.
 
 ## 1. Prerequisites
 
@@ -70,13 +70,16 @@ Each stub prints "not implemented yet", names the roadmap task that replaces it,
 ## 5. Project layout
 
 ```text
-src/            application source: main.tsx, App.tsx (placeholder page); unit tests sit next to the code
+src/            application source: main.tsx, App.tsx (renders the router); unit tests sit next to the code
+src/app/        S0c: route-table.ts (single route table), journey.ts (pure journey machine), session-schema.ts (Zod),
+                session-persistence.ts, session-store.ts (Zustand), guards.ts, routes.tsx, router.tsx, RootLayout.tsx,
+                useLeaveNavigationPrompt.ts, navigation-state.ts, placeholders/ (disposable screens)
 src/ui/         shared UI library from S0b: tokens.css, fonts.css, icons.ts, cx.ts, render.ts (test helper),
                 one folder per component (Button, Field, Checkbox, RadioGroup, Switch, Chip, Tabs, Card, Tile,
-                Badge, Notice, Tooltip, Loader, Icon, BrandMark, Header, Footer, AppShell) and layout/ (PageFrame,
+                Badge, Notice, Tooltip, Loader, Icon, BrandMark, Header, Footer, AppShell, ConfirmDialog) and layout/ (PageFrame,
                 Main, Gutter, Stack, Row, Grid, Divider, Eyebrow, Highlight, NightScope)
 src/gallery/    the component Gallery page (not imported by the app)
-e2e/            Playwright end-to-end tests (smoke, shell, csp, gallery)
+e2e/            Playwright end-to-end tests (smoke, shell, csp, gallery, journey)
 gallery.html    second HTML entry for the component Gallery (noindex, built only in gallery mode)
 scripts/        stub scripts: validate-data/, generate-graph/, bix-cutout/
 docs/           roadmap, decision records, this setup guide
@@ -87,7 +90,14 @@ Config files at the repository root: `vite.config.ts`, `vitest.config.ts`, `play
 
 Source files use relative imports only; there is no path alias. Nothing in `src/`, `index.html` or the tool configs imports, links or loads files from `design/`. The Vitest config lists `design/**` and `raw_references/**` only as exclusions, and ESLint ignores both folders.
 
-Folders such as `src/app`, `src/features`, `src/domain`, `src/server`, `data/` and `netlify/functions` do not exist yet. They are created by the sprint that first needs them.
+Folders such as `src/features`, `src/domain`, `src/server`, `data/` and `netlify/functions` do not exist yet. They are created by the sprint that first needs them.
+
+### Router, journey and session (S0c)
+- **Add a route.** Add one entry to `ROUTE_TABLE` in `src/app/route-table.ts` (path, journey step, header step 0 to 7, header variant, title). If it is a new journey step, add it to `JOURNEY_STEPS` in `src/app/journey.ts` in order. Routes, guards, header step and variant and the page title all come from that table. Add the placeholder action in `src/app/placeholders/placeholder-actions.ts`.
+- **Replace a placeholder.** Build the screen in `src/features/<name>/`, point its route in `src/app/routes.tsx` at it, complete its step with `sessionStore.getState().completeStep(step)` and move on with `navigateWithoutPause`. Keep one `h1` with `tabIndex={-1}`: the layout focuses it after each route change.
+- **Session.** One key, `mallwisp.session`, `schemaVersion: 1`, holding completed steps, the selected store id and the paused flag. Stored text is parsed with the Zod schema in `src/app/session-schema.ts` before use. Changing the shape needs a new `SCHEMA_VERSION` and a migration or an accepted discard.
+- **Guards.** Each route has a loader that replaces the URL with the earliest incomplete step when the step is not allowed. `/store/:storeId` also checks the id.
+- **Dialogs.** `ConfirmDialog` (`src/ui/ConfirmDialog/`) is used for Start over and the pause prompt.
 
 ### Design system (S0b)
 
@@ -129,7 +139,7 @@ Notes:
 
 ## 8. Dependencies
 
-The manifest lists only the Locked_Stack tools that S0a uses. React Router, Zustand, Zod, Three.js, React Three Fiber, `sharp` and any background-removal library are not installed. Licences below were read from the `license` field of each installed package's `package.json`.
+The manifest lists the Locked_Stack tools used so far. Three.js, React Three Fiber, `sharp` and any background-removal library are not installed. Licences below were read from the `license` field of each installed package's `package.json`.
 
 Named in the requirements:
 
@@ -155,6 +165,14 @@ Added by S0b (owner approved with the design, decision 0011):
 | `@fontsource/space-grotesk` | 5.3.0 | Space Grotesk font files (self-hosted). Licence text ships in the package `LICENSE` file | OFL-1.1 (SIL Open Font License 1.1) |
 | `fast-check` | 4.11.0 | Development only. Property tests for two helper functions | MIT |
 
+Added by S0c (owner approved with the sprint plan, decision 0012). `zod` is also used by S4a:
+
+| Package | Version installed | Purpose | Licence |
+|---|---|---|---|
+| `react-router` | 8.5.3 | Routing: `createBrowserRouter`, loaders for guards, `useBlocker` for the pause prompt. Imported from `react-router` and `react-router/dom`; `react-router-dom` is not used | MIT |
+| `zustand` | 5.1.0 | Session store (vanilla store with a React hook) | MIT |
+| `zod` | 4.6.7 | Strict schema for the saved session. Runs with `jitless: true` because the CSP forbids `eval` | MIT |
+
 Support packages beyond the named set (recorded under requirement 2.7):
 
 | Package | Version installed | Purpose | Licence |
@@ -168,4 +186,4 @@ Support packages beyond the named set (recorded under requirement 2.7):
 ## 9. Deferred
 
 - No `LICENSE` file and no `README.md` yet. The licence decision and the README (with Plinth/Uiverse attribution) are deferred; the licence is listed under open decisions in `docs/roadmap.md`.
-- Router, journey state machine, persistence and the Start over confirmation dialog: sprint S0c. The link form of completed journey steps is demonstrated then.
+- Real screens: each placeholder in `src/app/placeholders/` is replaced by a feature sprint.
