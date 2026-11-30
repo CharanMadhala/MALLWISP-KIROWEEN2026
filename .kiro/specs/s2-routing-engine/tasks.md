@@ -58,17 +58,17 @@ Rules for every task:
     - _Requirements: 8_
   - [x] 7.4 Run `typecheck`, `lint`, `test`. Commit.
 
-- [ ] 8. Documentation
-  - [ ] 8.1 Create `docs/architecture/routing.md` (algorithms, cost table, data shape, tie rules, limits) and `docs/decisions/0013-s2-routing-engine-choices.md` (design section 13; status Accepted by the owner's approval of the sprint plan).
+- [x] 8. Documentation
+  - [x] 8.1 Create `docs/architecture/routing.md` (algorithms, cost table, data shape, tie rules, limits) and `docs/decisions/0013-s2-routing-engine-choices.md` (design section 13; status Accepted by the owner's approval of the sprint plan).
     - _Requirements: 9.1_
-  - [ ] 8.2 Update affected documentation: `docs/setup/getting-started.md` (how to run the routing tests and benchmark), `docs/kiro-setup-overview.txt` if it lists spec or domain folders, and any link list that names S2. Do not edit steering files.
+  - [x] 8.2 Update affected documentation: `docs/setup/getting-started.md` (how to run the routing tests and benchmark), `docs/kiro-setup-overview.txt` if it lists spec or domain folders, and any link list that names S2. Do not edit steering files.
     - _Requirements: 9.1_
 
-- [ ] 9. Update affected documentation
-  - [ ] 9.1 Search `docs/` and `README`-style files for statements about the routing engine, I-04 or `src/domain` that are now stale, and correct them. Record the files touched.
+- [x] 9. Update affected documentation
+  - [x] 9.1 Search `docs/` and `README`-style files for statements about the routing engine, I-04 or `src/domain` that are now stale, and correct them. Record the files touched.
 
-- [ ] 10. Validate sprint and update roadmap
-  - [ ] 10.1 Run on Node 24: `npm ci`, `npm run ci:build`, `npm run test:e2e`. All must exit 0.
-  - [ ] 10.2 Write `docs/testing/s2-verification.md` in the format of `docs/testing/s0c-verification.md`: commands with exit codes, results per requirement, benchmark numbers and machine, revert-check observations, and a section **Not yet done (waits for S1 / I-03)**: tests on the real `graph.json`, the benchmark on the real graph, demo journey routes, generator output shape check. State plainly that I-04 is verified on fixtures only.
-  - [ ] 10.3 Update `docs/roadmap.md` for I-04 only. Do **not** tick the checkbox and do **not** write Verified. Set status to "In review: verified on fixtures only, real-data check waits for S1 (I-03)", add `Spec: s2-routing-engine` and the report path. This is a deliberate exception to the `update-task-checkbox` hook, because that hook only ticks fully verified work and I-04 depends on the unbuilt I-03.
-  - [ ] 10.4 Tick tasks 1 to 10 here only for work that ran and passed. Commit.
+- [x] 10. Validate sprint and update roadmap
+  - [x] 10.1 Run on Node 24: `npm ci`, `npm run ci:build`, `npm run test:e2e`. All must exit 0.
+  - [x] 10.2 Write `docs/testing/s2-verification.md` in the format of `docs/testing/s0c-verification.md`: commands with exit codes, results per requirement, benchmark numbers and machine, revert-check observations, and a section **Not yet done (waits for S1 / I-03)**: tests on the real `graph.json`, the benchmark on the real graph, demo journey routes, generator output shape check. State plainly that I-04 is verified on fixtures only.
+  - [x] 10.3 Update `docs/roadmap.md` for I-04 only. Do **not** tick the checkbox and do **not** write Verified. Set status to "In review: verified on fixtures only, real-data check waits for S1 (I-03)", add `Spec: s2-routing-engine` and the report path. This is a deliberate exception to the `update-task-checkbox` hook, because that hook only ticks fully verified work and I-04 depends on the unbuilt I-03.
+  - [x] 10.4 Tick tasks 1 to 10 here only for work that ran and passed. Commit.

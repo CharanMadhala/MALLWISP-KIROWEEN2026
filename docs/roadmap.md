@@ -65,7 +65,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 
 - [ ] **I-04 Multi-floor routing engine.**
   - Outcome: shortest paths with connector costs and preference multipliers; exact stop ordering (up to 8 stops); cheapest facility insertion; checkpoint extraction and templated instructions; rerouting; disconnected-graph handling; unit tests; route calculation under 100 ms.
-  - Depends on: I-03. Status: Approved. Sprint: S2. Notes: multi-agent workflow allowed; Opus review of the algorithm design.
+  - Depends on: I-03. Status: In review: verified on fixtures only, real-data check waits for S1 (I-03). Sprint: S2. Spec: `s2-routing-engine`. Verification: on Node 24 only; report in `docs/testing/s2-verification.md`. Notes: multi-agent workflow allowed; Opus review of the algorithm design. Left unticked on purpose: the tests on the real `graph.json`, the 100 ms benchmark on the real graph and the generator shape check cannot run until I-03 exists.
 - [ ] **I-05 3D mall map proof of concept.**
   - Outcome: floors rendered from the layout files; three-quarter camera; active-floor detail; faded or hidden other floors; route line; Bix marker (placeholder allowed); facility markers; side multi-floor view; performance budget check on a mid-range phone; lazy loading; automatic SVG fallback decision and renderer interface.
   - Depends on: I-03, I-04. Status: Approved. Sprint: S3. Notes: multi-agent workflow allowed.
