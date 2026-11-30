@@ -69,14 +69,14 @@ Rules for every task:
   - [x] 8.2 Update `docs/setup/getting-started.md` (`src/app/` layout, dependency table with versions and licences, how to add a route and a placeholder replacement) and `docs/kiro-setup-overview.txt`. Remove statements that routing, state and the Start over dialog are not created.
     - _Requirements: 14.1, 14.2_
 
-- [ ] 9. Validate sprint and update roadmap
-  - [ ] 9.1 Run `node --version` first. If not 24, stop and update nothing. Then run, in order, `npm ci`, `npm run ci:build`, `npm run test:e2e`. Record command, Node version, exit status.
+- [x] 9. Validate sprint and update roadmap
+  - [x] 9.1 Run `node --version` first. If not 24, stop and update nothing. Then run, in order, `npm ci`, `npm run ci:build`, `npm run test:e2e`. Record command, Node version, exit status.
     - _Requirements: 14.4_
-  - [ ] 9.2 Write `docs/testing/s0c-verification.md` (command table; results per requirement group; the three revert observations; bundle size; D3 reported as closed with the e2e that shows the link; Not verified list including Netlify redirect delivery (I-16)). If anything failed, say so and mark the sprint incomplete.
+  - [x] 9.2 Write `docs/testing/s0c-verification.md` (command table; results per requirement group; the three revert observations; bundle size; D3 reported as closed with the e2e that shows the link; Not verified list including Netlify redirect delivery (I-16)). If anything failed, say so and mark the sprint incomplete.
     - _Requirements: 14.3_
-  - [ ] 9.3 Only if 9.1 and 9.2 passed on Node 24: in `docs/roadmap.md` tick I-02c, set status Verified, add spec folder `s0c-router-journey` and the link to the report; update the Stage 3 row text. Do not tick I-02. Keep all IDs.
+  - [x] 9.3 Only if 9.1 and 9.2 passed on Node 24: in `docs/roadmap.md` tick I-02c, set status Verified, add spec folder `s0c-router-journey` and the link to the report; update the Stage 3 row text. Do not tick I-02. Keep all IDs.
     - _Requirements: 14.5_
-  - [ ] 9.4 Manual reminder (not automated): the parent I-02 is ticked by hand only if I-02a, I-02b and I-02c are all ticked. This sprint does not tick I-02. State in the report whether all three sub-entries are now ticked so the owner can tick the parent.
+  - [x] 9.4 Manual reminder (not automated): the parent I-02 is ticked by hand only if I-02a, I-02b and I-02c are all ticked. This sprint does not tick I-02. State in the report whether all three sub-entries are now ticked so the owner can tick the parent.
     - _Requirements: 14.5_
 
 ## Notes
