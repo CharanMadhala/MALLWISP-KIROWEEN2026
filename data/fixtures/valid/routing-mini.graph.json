@@ -1,0 +1,976 @@
+{
+  "floors": [
+    {
+      "id": "LGF",
+      "name": "Lower Ground Floor",
+      "order": 0
+    },
+    {
+      "id": "UGF",
+      "name": "Upper Ground Floor",
+      "order": 1
+    },
+    {
+      "id": "FF",
+      "name": "First Floor",
+      "order": 2
+    }
+  ],
+  "nodes": [
+    {
+      "id": "LGF-N001",
+      "floor": "LGF",
+      "x": 0,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "LGF-N002",
+      "floor": "LGF",
+      "x": 30,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "LGF-N003",
+      "floor": "LGF",
+      "x": 30,
+      "y": 20,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "LGF-N004",
+      "floor": "LGF",
+      "x": 0,
+      "y": 20,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "LGF-N005",
+      "floor": "LGF",
+      "x": 15,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "LGF-N006",
+      "floor": "LGF",
+      "x": 15,
+      "y": 10,
+      "kind": "FACILITY"
+    },
+    {
+      "id": "LGF-N007",
+      "floor": "LGF",
+      "x": 15,
+      "y": 20,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "LGF-N008",
+      "floor": "LGF",
+      "x": 30,
+      "y": 10,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "LGF-N009",
+      "floor": "LGF",
+      "x": -5,
+      "y": 0,
+      "kind": "CONNECTOR"
+    },
+    {
+      "id": "LGF-N010",
+      "floor": "LGF",
+      "x": 35,
+      "y": 0,
+      "kind": "CONNECTOR"
+    },
+    {
+      "id": "LGF-N011",
+      "floor": "LGF",
+      "x": 35,
+      "y": 20,
+      "kind": "CONNECTOR"
+    },
+    {
+      "id": "LGF-N012",
+      "floor": "LGF",
+      "x": -5,
+      "y": 20,
+      "kind": "FIRE"
+    },
+    {
+      "id": "LGF-N013",
+      "floor": "LGF",
+      "x": 15,
+      "y": -5,
+      "kind": "ENTRANCE"
+    },
+    {
+      "id": "LGF-N014",
+      "floor": "LGF",
+      "x": 15,
+      "y": 25,
+      "kind": "ENTRANCE"
+    },
+    {
+      "id": "LGF-N015",
+      "floor": "LGF",
+      "x": 35,
+      "y": 10,
+      "kind": "FACILITY"
+    },
+    {
+      "id": "LGF-N016",
+      "floor": "LGF",
+      "x": 0,
+      "y": 10,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "LGF-N017",
+      "floor": "LGF",
+      "x": -5,
+      "y": 10,
+      "kind": "FACILITY"
+    },
+    {
+      "id": "UGF-N001",
+      "floor": "UGF",
+      "x": 0,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "UGF-N002",
+      "floor": "UGF",
+      "x": 30,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "UGF-N003",
+      "floor": "UGF",
+      "x": 30,
+      "y": 20,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "UGF-N004",
+      "floor": "UGF",
+      "x": 0,
+      "y": 20,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "UGF-N005",
+      "floor": "UGF",
+      "x": 15,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "UGF-N006",
+      "floor": "UGF",
+      "x": 15,
+      "y": 10,
+      "kind": "FACILITY"
+    },
+    {
+      "id": "UGF-N007",
+      "floor": "UGF",
+      "x": 15,
+      "y": 20,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "UGF-N008",
+      "floor": "UGF",
+      "x": 30,
+      "y": 10,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "UGF-N009",
+      "floor": "UGF",
+      "x": -5,
+      "y": 0,
+      "kind": "CONNECTOR"
+    },
+    {
+      "id": "UGF-N010",
+      "floor": "UGF",
+      "x": 35,
+      "y": 0,
+      "kind": "CONNECTOR"
+    },
+    {
+      "id": "UGF-N011",
+      "floor": "UGF",
+      "x": 35,
+      "y": 20,
+      "kind": "CONNECTOR"
+    },
+    {
+      "id": "UGF-N012",
+      "floor": "UGF",
+      "x": -5,
+      "y": 20,
+      "kind": "FIRE"
+    },
+    {
+      "id": "UGF-N013",
+      "floor": "UGF",
+      "x": 15,
+      "y": -5,
+      "kind": "ENTRANCE"
+    },
+    {
+      "id": "UGF-N014",
+      "floor": "UGF",
+      "x": 15,
+      "y": 25,
+      "kind": "ENTRANCE"
+    },
+    {
+      "id": "UGF-N015",
+      "floor": "UGF",
+      "x": 35,
+      "y": 10,
+      "kind": "FACILITY"
+    },
+    {
+      "id": "UGF-N016",
+      "floor": "UGF",
+      "x": 0,
+      "y": 10,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "UGF-N017",
+      "floor": "UGF",
+      "x": -5,
+      "y": 10,
+      "kind": "FACILITY"
+    },
+    {
+      "id": "FF-N001",
+      "floor": "FF",
+      "x": 0,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "FF-N002",
+      "floor": "FF",
+      "x": 30,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "FF-N003",
+      "floor": "FF",
+      "x": 30,
+      "y": 20,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "FF-N004",
+      "floor": "FF",
+      "x": 0,
+      "y": 20,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "FF-N005",
+      "floor": "FF",
+      "x": 15,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "FF-N006",
+      "floor": "FF",
+      "x": 15,
+      "y": 10,
+      "kind": "FACILITY"
+    },
+    {
+      "id": "FF-N007",
+      "floor": "FF",
+      "x": 15,
+      "y": 20,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "FF-N008",
+      "floor": "FF",
+      "x": 30,
+      "y": 10,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "FF-N009",
+      "floor": "FF",
+      "x": -5,
+      "y": 0,
+      "kind": "CONNECTOR"
+    },
+    {
+      "id": "FF-N010",
+      "floor": "FF",
+      "x": 35,
+      "y": 0,
+      "kind": "CONNECTOR"
+    },
+    {
+      "id": "FF-N011",
+      "floor": "FF",
+      "x": 35,
+      "y": 20,
+      "kind": "CONNECTOR"
+    },
+    {
+      "id": "FF-N012",
+      "floor": "FF",
+      "x": -5,
+      "y": 20,
+      "kind": "FIRE"
+    },
+    {
+      "id": "FF-N013",
+      "floor": "FF",
+      "x": 15,
+      "y": -5,
+      "kind": "ENTRANCE"
+    },
+    {
+      "id": "FF-N014",
+      "floor": "FF",
+      "x": 15,
+      "y": 25,
+      "kind": "ENTRANCE"
+    },
+    {
+      "id": "FF-N015",
+      "floor": "FF",
+      "x": 35,
+      "y": 10,
+      "kind": "FACILITY"
+    },
+    {
+      "id": "FF-N016",
+      "floor": "FF",
+      "x": 0,
+      "y": 10,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "FF-N017",
+      "floor": "FF",
+      "x": -5,
+      "y": 10,
+      "kind": "FACILITY"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E-LGF-N001-LGF-N005",
+      "from": "LGF-N001",
+      "to": "LGF-N005",
+      "lengthM": 15,
+      "corridorId": "CORR-T"
+    },
+    {
+      "id": "E-LGF-N005-LGF-N002",
+      "from": "LGF-N005",
+      "to": "LGF-N002",
+      "lengthM": 15,
+      "corridorId": "CORR-T"
+    },
+    {
+      "id": "E-LGF-N002-LGF-N008",
+      "from": "LGF-N002",
+      "to": "LGF-N008",
+      "lengthM": 10,
+      "corridorId": "CORR-E"
+    },
+    {
+      "id": "E-LGF-N008-LGF-N003",
+      "from": "LGF-N008",
+      "to": "LGF-N003",
+      "lengthM": 10,
+      "corridorId": "CORR-E"
+    },
+    {
+      "id": "E-LGF-N003-LGF-N007",
+      "from": "LGF-N003",
+      "to": "LGF-N007",
+      "lengthM": 15,
+      "corridorId": "CORR-B"
+    },
+    {
+      "id": "E-LGF-N007-LGF-N004",
+      "from": "LGF-N007",
+      "to": "LGF-N004",
+      "lengthM": 15,
+      "corridorId": "CORR-B"
+    },
+    {
+      "id": "E-LGF-N004-LGF-N016",
+      "from": "LGF-N004",
+      "to": "LGF-N016",
+      "lengthM": 10,
+      "corridorId": "CORR-W"
+    },
+    {
+      "id": "E-LGF-N016-LGF-N001",
+      "from": "LGF-N016",
+      "to": "LGF-N001",
+      "lengthM": 10,
+      "corridorId": "CORR-W"
+    },
+    {
+      "id": "E-LGF-N005-LGF-N006",
+      "from": "LGF-N005",
+      "to": "LGF-N006",
+      "lengthM": 10,
+      "corridorId": "CORR-M"
+    },
+    {
+      "id": "E-LGF-N006-LGF-N007",
+      "from": "LGF-N006",
+      "to": "LGF-N007",
+      "lengthM": 10,
+      "corridorId": "CORR-M"
+    },
+    {
+      "id": "E-LGF-N009-LGF-N001",
+      "from": "LGF-N009",
+      "to": "LGF-N001",
+      "lengthM": 5
+    },
+    {
+      "id": "E-LGF-N010-LGF-N002",
+      "from": "LGF-N010",
+      "to": "LGF-N002",
+      "lengthM": 5
+    },
+    {
+      "id": "E-LGF-N011-LGF-N003",
+      "from": "LGF-N011",
+      "to": "LGF-N003",
+      "lengthM": 5
+    },
+    {
+      "id": "E-LGF-N013-LGF-N005",
+      "from": "LGF-N013",
+      "to": "LGF-N005",
+      "lengthM": 5
+    },
+    {
+      "id": "E-LGF-N014-LGF-N007",
+      "from": "LGF-N014",
+      "to": "LGF-N007",
+      "lengthM": 5
+    },
+    {
+      "id": "E-LGF-N015-LGF-N008",
+      "from": "LGF-N015",
+      "to": "LGF-N008",
+      "lengthM": 5
+    },
+    {
+      "id": "E-LGF-N017-LGF-N016",
+      "from": "LGF-N017",
+      "to": "LGF-N016",
+      "lengthM": 5
+    },
+    {
+      "id": "E-UGF-N001-UGF-N005",
+      "from": "UGF-N001",
+      "to": "UGF-N005",
+      "lengthM": 15,
+      "corridorId": "CORR-T"
+    },
+    {
+      "id": "E-UGF-N005-UGF-N002",
+      "from": "UGF-N005",
+      "to": "UGF-N002",
+      "lengthM": 15,
+      "corridorId": "CORR-T"
+    },
+    {
+      "id": "E-UGF-N002-UGF-N008",
+      "from": "UGF-N002",
+      "to": "UGF-N008",
+      "lengthM": 10,
+      "corridorId": "CORR-E"
+    },
+    {
+      "id": "E-UGF-N008-UGF-N003",
+      "from": "UGF-N008",
+      "to": "UGF-N003",
+      "lengthM": 10,
+      "corridorId": "CORR-E"
+    },
+    {
+      "id": "E-UGF-N003-UGF-N007",
+      "from": "UGF-N003",
+      "to": "UGF-N007",
+      "lengthM": 15,
+      "corridorId": "CORR-B"
+    },
+    {
+      "id": "E-UGF-N007-UGF-N004",
+      "from": "UGF-N007",
+      "to": "UGF-N004",
+      "lengthM": 15,
+      "corridorId": "CORR-B"
+    },
+    {
+      "id": "E-UGF-N004-UGF-N016",
+      "from": "UGF-N004",
+      "to": "UGF-N016",
+      "lengthM": 10,
+      "corridorId": "CORR-W"
+    },
+    {
+      "id": "E-UGF-N016-UGF-N001",
+      "from": "UGF-N016",
+      "to": "UGF-N001",
+      "lengthM": 10,
+      "corridorId": "CORR-W"
+    },
+    {
+      "id": "E-UGF-N005-UGF-N006",
+      "from": "UGF-N005",
+      "to": "UGF-N006",
+      "lengthM": 10,
+      "corridorId": "CORR-M"
+    },
+    {
+      "id": "E-UGF-N006-UGF-N007",
+      "from": "UGF-N006",
+      "to": "UGF-N007",
+      "lengthM": 10,
+      "corridorId": "CORR-M"
+    },
+    {
+      "id": "E-UGF-N009-UGF-N001",
+      "from": "UGF-N009",
+      "to": "UGF-N001",
+      "lengthM": 5
+    },
+    {
+      "id": "E-UGF-N010-UGF-N002",
+      "from": "UGF-N010",
+      "to": "UGF-N002",
+      "lengthM": 5
+    },
+    {
+      "id": "E-UGF-N011-UGF-N003",
+      "from": "UGF-N011",
+      "to": "UGF-N003",
+      "lengthM": 5
+    },
+    {
+      "id": "E-UGF-N013-UGF-N005",
+      "from": "UGF-N013",
+      "to": "UGF-N005",
+      "lengthM": 5
+    },
+    {
+      "id": "E-UGF-N014-UGF-N007",
+      "from": "UGF-N014",
+      "to": "UGF-N007",
+      "lengthM": 5
+    },
+    {
+      "id": "E-UGF-N015-UGF-N008",
+      "from": "UGF-N015",
+      "to": "UGF-N008",
+      "lengthM": 5
+    },
+    {
+      "id": "E-UGF-N017-UGF-N016",
+      "from": "UGF-N017",
+      "to": "UGF-N016",
+      "lengthM": 5
+    },
+    {
+      "id": "E-FF-N001-FF-N005",
+      "from": "FF-N001",
+      "to": "FF-N005",
+      "lengthM": 15,
+      "corridorId": "CORR-T"
+    },
+    {
+      "id": "E-FF-N005-FF-N002",
+      "from": "FF-N005",
+      "to": "FF-N002",
+      "lengthM": 15,
+      "corridorId": "CORR-T"
+    },
+    {
+      "id": "E-FF-N002-FF-N008",
+      "from": "FF-N002",
+      "to": "FF-N008",
+      "lengthM": 10,
+      "corridorId": "CORR-E"
+    },
+    {
+      "id": "E-FF-N008-FF-N003",
+      "from": "FF-N008",
+      "to": "FF-N003",
+      "lengthM": 10,
+      "corridorId": "CORR-E"
+    },
+    {
+      "id": "E-FF-N003-FF-N007",
+      "from": "FF-N003",
+      "to": "FF-N007",
+      "lengthM": 15,
+      "corridorId": "CORR-B"
+    },
+    {
+      "id": "E-FF-N007-FF-N004",
+      "from": "FF-N007",
+      "to": "FF-N004",
+      "lengthM": 15,
+      "corridorId": "CORR-B"
+    },
+    {
+      "id": "E-FF-N004-FF-N016",
+      "from": "FF-N004",
+      "to": "FF-N016",
+      "lengthM": 10,
+      "corridorId": "CORR-W"
+    },
+    {
+      "id": "E-FF-N016-FF-N001",
+      "from": "FF-N016",
+      "to": "FF-N001",
+      "lengthM": 10,
+      "corridorId": "CORR-W"
+    },
+    {
+      "id": "E-FF-N005-FF-N006",
+      "from": "FF-N005",
+      "to": "FF-N006",
+      "lengthM": 10,
+      "corridorId": "CORR-M"
+    },
+    {
+      "id": "E-FF-N006-FF-N007",
+      "from": "FF-N006",
+      "to": "FF-N007",
+      "lengthM": 10,
+      "corridorId": "CORR-M"
+    },
+    {
+      "id": "E-FF-N009-FF-N001",
+      "from": "FF-N009",
+      "to": "FF-N001",
+      "lengthM": 5
+    },
+    {
+      "id": "E-FF-N010-FF-N002",
+      "from": "FF-N010",
+      "to": "FF-N002",
+      "lengthM": 5
+    },
+    {
+      "id": "E-FF-N011-FF-N003",
+      "from": "FF-N011",
+      "to": "FF-N003",
+      "lengthM": 5
+    },
+    {
+      "id": "E-FF-N013-FF-N005",
+      "from": "FF-N013",
+      "to": "FF-N005",
+      "lengthM": 5
+    },
+    {
+      "id": "E-FF-N014-FF-N007",
+      "from": "FF-N014",
+      "to": "FF-N007",
+      "lengthM": 5
+    },
+    {
+      "id": "E-FF-N015-FF-N008",
+      "from": "FF-N015",
+      "to": "FF-N008",
+      "lengthM": 5
+    },
+    {
+      "id": "E-FF-N017-FF-N016",
+      "from": "FF-N017",
+      "to": "FF-N016",
+      "lengthM": 5
+    }
+  ],
+  "connectors": [
+    {
+      "id": "CN-LIFT-01",
+      "type": "LIFT",
+      "from": "LGF-N009",
+      "to": "UGF-N009"
+    },
+    {
+      "id": "CN-LIFT-02",
+      "type": "LIFT",
+      "from": "UGF-N009",
+      "to": "FF-N009"
+    },
+    {
+      "id": "CN-LIFT-03",
+      "type": "LIFT",
+      "from": "UGF-N009",
+      "to": "LGF-N009"
+    },
+    {
+      "id": "CN-LIFT-04",
+      "type": "LIFT",
+      "from": "FF-N009",
+      "to": "UGF-N009"
+    },
+    {
+      "id": "CN-ESC-01",
+      "type": "ESC",
+      "from": "LGF-N010",
+      "to": "UGF-N010"
+    },
+    {
+      "id": "CN-ESC-02",
+      "type": "ESC",
+      "from": "UGF-N010",
+      "to": "FF-N010"
+    },
+    {
+      "id": "CN-ESC-03",
+      "type": "ESC",
+      "from": "UGF-N010",
+      "to": "LGF-N010"
+    },
+    {
+      "id": "CN-ESC-04",
+      "type": "ESC",
+      "from": "FF-N010",
+      "to": "UGF-N010"
+    },
+    {
+      "id": "CN-STAIR-01",
+      "type": "STAIR",
+      "from": "LGF-N011",
+      "to": "UGF-N011"
+    },
+    {
+      "id": "CN-STAIR-02",
+      "type": "STAIR",
+      "from": "UGF-N011",
+      "to": "FF-N011"
+    },
+    {
+      "id": "CN-STAIR-03",
+      "type": "STAIR",
+      "from": "UGF-N011",
+      "to": "LGF-N011"
+    },
+    {
+      "id": "CN-STAIR-04",
+      "type": "STAIR",
+      "from": "FF-N011",
+      "to": "UGF-N011"
+    }
+  ],
+  "places": [
+    {
+      "id": "LM-LGF-LIFT-01",
+      "name": "the lift lobby",
+      "kind": "facility",
+      "floor": "LGF",
+      "x": -5,
+      "y": 0,
+      "nodeId": "LGF-N009",
+      "facilityType": "lift"
+    },
+    {
+      "id": "LM-LGF-ESC-01",
+      "name": "the escalator",
+      "kind": "facility",
+      "floor": "LGF",
+      "x": 35,
+      "y": 0,
+      "nodeId": "LGF-N010",
+      "facilityType": "escalator"
+    },
+    {
+      "id": "LM-LGF-STAIR-01",
+      "name": "the stairs",
+      "kind": "facility",
+      "floor": "LGF",
+      "x": 35,
+      "y": 20,
+      "nodeId": "LGF-N011",
+      "facilityType": "stairs"
+    },
+    {
+      "id": "LM-UGF-LIFT-01",
+      "name": "the lift lobby",
+      "kind": "facility",
+      "floor": "UGF",
+      "x": -5,
+      "y": 0,
+      "nodeId": "UGF-N009",
+      "facilityType": "lift"
+    },
+    {
+      "id": "LM-UGF-ESC-01",
+      "name": "the escalator",
+      "kind": "facility",
+      "floor": "UGF",
+      "x": 35,
+      "y": 0,
+      "nodeId": "UGF-N010",
+      "facilityType": "escalator"
+    },
+    {
+      "id": "LM-UGF-STAIR-01",
+      "name": "the stairs",
+      "kind": "facility",
+      "floor": "UGF",
+      "x": 35,
+      "y": 20,
+      "nodeId": "UGF-N011",
+      "facilityType": "stairs"
+    },
+    {
+      "id": "LM-FF-LIFT-01",
+      "name": "the lift lobby",
+      "kind": "facility",
+      "floor": "FF",
+      "x": -5,
+      "y": 0,
+      "nodeId": "FF-N009",
+      "facilityType": "lift"
+    },
+    {
+      "id": "LM-FF-ESC-01",
+      "name": "the escalator",
+      "kind": "facility",
+      "floor": "FF",
+      "x": 35,
+      "y": 0,
+      "nodeId": "FF-N010",
+      "facilityType": "escalator"
+    },
+    {
+      "id": "LM-FF-STAIR-01",
+      "name": "the stairs",
+      "kind": "facility",
+      "floor": "FF",
+      "x": 35,
+      "y": 20,
+      "nodeId": "FF-N011",
+      "facilityType": "stairs"
+    },
+    {
+      "id": "ST-LGF-001",
+      "name": "Atlas Books",
+      "kind": "store",
+      "floor": "LGF",
+      "x": 20,
+      "y": -5,
+      "nodeId": "LGF-N013"
+    },
+    {
+      "id": "ST-UGF-001",
+      "name": "Birch Shoes",
+      "kind": "store",
+      "floor": "UGF",
+      "x": 10,
+      "y": -5,
+      "nodeId": "UGF-N013"
+    },
+    {
+      "id": "ST-UGF-002",
+      "name": "Cedar Watches",
+      "kind": "store",
+      "floor": "UGF",
+      "x": 10,
+      "y": 25,
+      "nodeId": "UGF-N014"
+    },
+    {
+      "id": "LM-UGF-WC-01",
+      "name": "the west washroom",
+      "kind": "facility",
+      "floor": "UGF",
+      "x": -5,
+      "y": 10,
+      "nodeId": "UGF-N017",
+      "facilityType": "washroom"
+    },
+    {
+      "id": "LM-UGF-WC-02",
+      "name": "the east washroom",
+      "kind": "facility",
+      "floor": "UGF",
+      "x": 35,
+      "y": 10,
+      "nodeId": "UGF-N015",
+      "facilityType": "washroom"
+    },
+    {
+      "id": "LM-UGF-FOOD-01",
+      "name": "Moon Cafe",
+      "kind": "facility",
+      "floor": "UGF",
+      "x": 15,
+      "y": 10,
+      "nodeId": "UGF-N006",
+      "facilityType": "cafe"
+    },
+    {
+      "id": "ST-FF-001",
+      "name": "Dune Toys",
+      "kind": "store",
+      "floor": "FF",
+      "x": 20,
+      "y": -5,
+      "nodeId": "FF-N013"
+    },
+    {
+      "id": "ST-FF-002",
+      "name": "Ember Gifts",
+      "kind": "store",
+      "floor": "FF",
+      "x": 20,
+      "y": 25,
+      "nodeId": "FF-N014"
+    },
+    {
+      "id": "ST-FF-003",
+      "name": "Fern Fashion",
+      "kind": "store",
+      "floor": "FF",
+      "x": 40,
+      "y": 10,
+      "nodeId": "FF-N015"
+    },
+    {
+      "id": "LM-FF-WC-01",
+      "name": "the FF washroom",
+      "kind": "facility",
+      "floor": "FF",
+      "x": -5,
+      "y": 10,
+      "nodeId": "FF-N017",
+      "facilityType": "washroom"
+    }
+  ]
+}

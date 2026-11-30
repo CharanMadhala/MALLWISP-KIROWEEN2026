@@ -16,16 +16,16 @@ Rules for every task:
 
 ## Tasks
 
-- [ ] 1. Node 24 gate and baseline
-  - [ ] 1.1 Run `node --version` first and record it. If the major is not 24, stop.
-  - [ ] 1.2 Run `npm ci` and `npm run ci:build`. Both must exit 0 before any change. Confirm the branch is `feature/s2-routing-engine`.
+- [x] 1. Node 24 gate and baseline
+  - [x] 1.1 Run `node --version` first and record it. If the major is not 24, stop.
+  - [x] 1.2 Run `npm ci` and `npm run ci:build`. Both must exit 0 before any change. Confirm the branch is `feature/s2-routing-engine`.
 
-- [ ] 2. Types, config, graph builder and fixtures
-  - [ ] 2.1 Create `src/domain/routing/types.ts` and `config.ts` as in design sections 3 and 4.
+- [x] 2. Types, config, graph builder and fixtures
+  - [x] 2.1 Create `src/domain/routing/types.ts` and `config.ts` as in design sections 3 and 4.
     - _Requirements: 1.1, 1.2, 2.1_
-  - [ ] 2.2 Create `build-graph.ts` and `build-graph.test.ts`. Create `data/fixtures/valid/routing-mini.graph.json` (three floors LGF, UGF, FF; a corridor loop per floor with a junction of degree 3; one lift pair, one escalator up and down pair, one stair pair; a fire stair node with no edges; stores and a washroom on each of two floors, a cafe) and the invalid fixtures from design section 2. Add `src/domain/routing/test-support/` fixture loader.
+  - [x] 2.2 Create `build-graph.ts` and `build-graph.test.ts`. Create `data/fixtures/valid/routing-mini.graph.json` (three floors LGF, UGF, FF; a corridor loop per floor with a junction of degree 3; one lift pair, one escalator up and down pair, one stair pair; a fire stair node with no edges; stores and a washroom on each of two floors, a cafe) and the invalid fixtures from design section 2. Add `src/domain/routing/test-support/` fixture loader.
     - _Requirements: 1.1 to 1.3, 8.3_
-  - [ ] 2.3 Run `npm run typecheck`, `npm run lint`, `npm run test`. Commit.
+  - [x] 2.3 Run `npm run typecheck`, `npm run lint`, `npm run test`. Commit.
 
 - [ ] 3. Shortest path
   - [ ] 3.1 Create `shortest-path.ts` (heap, state-based Dijkstra with the lift-ride flag, path reconstruction, tie rule) and `shortest-path.test.ts`: walking cost arithmetic; each preference; forbidden type; lift over one and two floors (one wait); escalator not usable backwards; fire node never on a path; unreachable result; determinism of equal-cost ties; start equals target; single-node graph.
