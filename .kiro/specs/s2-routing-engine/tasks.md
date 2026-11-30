@@ -32,10 +32,10 @@ Rules for every task:
     - _Requirements: 2.1 to 2.5, 8.1_
   - [x] 3.2 Run `typecheck`, `lint`, `test`. Commit.
 
-- [ ] 4. Stop ordering
-  - [ ] 4.1 Create `stop-order.ts` and `stop-order.test.ts`: Held-Karp with lexicographic tie rule; compare with a brute-force reference for 1 to 7 stops on the fixture graph and on generated grids; infinite entries; more than 8 stops is handled by the caller.
+- [x] 4. Stop ordering
+  - [x] 4.1 Create `stop-order.ts` and `stop-order.test.ts`: Held-Karp with lexicographic tie rule; compare with a brute-force reference for 1 to 7 stops on the fixture graph and on generated grids; infinite entries; more than 8 stops is handled by the caller.
     - _Requirements: 3.1, 8.1_
-  - [ ] 4.2 Run `typecheck`, `lint`, `test`. Commit.
+  - [x] 4.2 Run `typecheck`, `lint`, `test`. Commit.
 
 - [ ] 5. Planning, facility insertion and rerouting
   - [ ] 5.1 Create `plan-route.ts` (`planRoute`, `rerouteFrom`, `insertFacilityStop`) and `plan-route.test.ts`: all error types, manual order, partial route, duplicate stops, two stops on one node, zero stops, start equals a stop, unreachable stop, disconnected fixture, facility choice among several instances, facility position, reroute with and without manual order, unknown start.
