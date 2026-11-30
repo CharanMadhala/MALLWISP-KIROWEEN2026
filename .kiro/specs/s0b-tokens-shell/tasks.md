@@ -158,17 +158,17 @@ Rules for every task:
     - Update `docs/kiro-setup-overview.txt` with what S0b created.
     - _Requirements: 3.6, 4.7, 20.1, 20.2, 20.4, 20.5, 20.6_
 
-- [ ] 13. Validate sprint and update roadmap
-  - [ ] 13.1 Run the validation (skill `mallwisp-validation`)
+- [x] 13. Validate sprint and update roadmap
+  - [x] 13.1 Run the validation (skill `mallwisp-validation`)
     - Run `node --version` first and record it. If the major is not 24, stop and do not update anything.
     - Run, in this order: `npm ci`, `npm run ci:build`, `npm run test:e2e`. Record command, Node version and exit status for each.
     - Re-run the checks of Task 11.1 in this session.
     - _Requirements: 22.1 to 22.4_
-  - [ ] 13.2 Write the Verification_Report
+  - [x] 13.2 Write the Verification_Report
     - Create `docs/testing/s0b-verification.md`: one table of commands (command, Node version, exit status, notes); the check results of 4.8, 17.2, 17.3, 17.4, 17.7 and 18.2; the preview comparison table of Task 10.1; each Deviations row D1 to D8 reported as the design states (D3 as "implemented, demonstration deferred to S0c"); and a "Not verified" list (Netlify header delivery stays with I-16, Bix face art stays with I-14, link form of completed steps until S0c).
     - State a command as passed only if it ran in this session and exited 0. If anything failed or did not run, say so and mark the sprint incomplete.
     - _Requirements: 16.2, 22.4 to 22.8_
-  - [ ] 13.3 Update the roadmap for I-02b only
+  - [x] 13.3 Update the roadmap for I-02b only
     - Only if every item in 13.1 and 13.2 passed on Node 24: in `docs/roadmap.md` tick I-02b, set its status to Verified and add the spec folder `s0b-tokens-shell` and a link to `docs/testing/s0b-verification.md`. Update the Stage 3 row text to name S0c as next.
     - Do not tick I-02, I-02c or any other entry. Keep all IDs. If anything failed, change nothing in the roadmap and report why.
     - _Requirements: 20.3, 20.7_
