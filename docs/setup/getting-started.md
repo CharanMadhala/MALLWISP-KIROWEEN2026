@@ -1,6 +1,6 @@
 # Getting started
 
-Audience: a developer who has just cloned the repository. Scope: sprints S0a (I-02a, scaffold and tooling), S0b (I-02b, tokens, fonts, shared UI and app shell) and S0c (I-02c, router, journey state, persistence, Start over), plus the engine and data sprints S1 (dataset, I-03), S2 (routing) and S4a (AI layer). The app is a router with placeholder screens inside the app shell (S0c); the dataset, routing engine and AI layer are not wired into any screen yet.
+Audience: a developer who has just cloned the repository. Scope: sprints S0a (I-02a, scaffold and tooling), S0b (I-02b, tokens, fonts, shared UI and app shell) and S0c (I-02c, router, journey state, persistence, Start over), plus the engine and data sprints S1 (dataset, I-03), S2 (routing) and S4a (AI layer). The app is a router inside the app shell (S0c). Screens 1 to 5, 7 and 8 are real (Welcome, Assistant, Editable list, Discovery, Planning, Start location, Route summary, built in S4 to S6). Screens 9 to 12 (`/navigate`, `/store/:storeId`, `/done`) are still placeholders until S7 and S8.
 
 ## 1. Prerequisites
 
@@ -33,7 +33,7 @@ npx playwright install chromium
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Starts the Vite development server and serves the placeholder page. Vite prints the local URL. |
+| `npm run dev` | Starts the Vite development server and serves the app. Vite prints the local URL. |
 | `npm run build` | Runs `vite build` and writes `dist/`. It does not type-check; use `ci:build` for that. |
 | `npm run build:gallery` | Builds the component Gallery into `dist-gallery/` (`vite build --mode gallery`). Used by the end-to-end tests. Never part of `ci:build`. |
 | `npm run preview` | Serves the contents of `dist/` after a build. Default port is 4173, the same port the end-to-end tests use, so stop it before running `test:e2e`. |
@@ -104,8 +104,8 @@ Folders such as `src/features` do not exist yet. `src/domain/routing` and `data/
 
 ### Router, journey and session (S0c)
 - **Add a route.** Add one entry to `ROUTE_TABLE` in `src/app/route-table.ts` (path, journey step, header step 0 to 7, header variant, title). If it is a new journey step, add it to `JOURNEY_STEPS` in `src/app/journey.ts` in order. Routes, guards, header step and variant and the page title all come from that table. Add the placeholder action in `src/app/placeholders/placeholder-actions.ts`.
-- **Replace a placeholder.** Build the screen in `src/features/<name>/`, point its route in `src/app/routes.tsx` at it, complete its step with `sessionStore.getState().completeStep(step)` and move on with `navigateWithoutPause`. Keep one `h1` with `tabIndex={-1}`: the layout focuses it after each route change.
-- **Session.** One key, `mallwisp.session`, `schemaVersion: 3`, holding completed steps, the selected store id, the paused flag, the shopping list (up to 20 items), the assistant draft text (up to 1,000 characters) and the chosen product for each item (`chosenProducts`, item id to catalogue product id). A saved session from an older version is discarded with the notice. Stored text is parsed with the Zod schema in `src/app/session-schema.ts` before use. Changing the shape needs a new `SCHEMA_VERSION` and a migration or an accepted discard.
+- **Replace a placeholder.** Only `/navigate`, `/store/:storeId` and `/done` still use one. Build the screen in `src/features/<name>/`, point its route in `src/app/routes.tsx` at it, complete its step with `sessionStore.getState().completeStep(step)` and move on with `navigateWithoutPause`. Keep one `h1` with `tabIndex={-1}`: the layout focuses it after each route change.
+- **Session.** One key, `mallwisp.session`, `schemaVersion: 4`, holding completed steps, the selected store id, the paused flag, the shopping list (up to 20 items), the assistant draft text (up to 1,000 characters), the chosen product for each item (`chosenProducts`, item id to catalogue product id), the confirmed start (`start`: node id, label, floor), the lift, escalator or stairs `preference`, an optional `manualOrder` of store ids and the `removedStoreIds` (S6). A saved session from an older version is discarded with the notice. Stored text is parsed with the Zod schema in `src/app/session-schema.ts` before use. Changing the shape needs a new `SCHEMA_VERSION` and a migration or an accepted discard.
 - **Guards.** Each route has a loader that replaces the URL with the earliest incomplete step when the step is not allowed. `/store/:storeId` also checks the id.
 - **Dialogs.** `ConfirmDialog` (`src/ui/ConfirmDialog/`) is used for Start over and the pause prompt.
 
@@ -229,4 +229,4 @@ Added by S0d (owner approved; `sharp` only, no AI background-removal library):
 ## 9. Deferred
 
 - No `LICENSE` file and no `README.md` yet. The licence decision and the README (with Plinth/Uiverse attribution) are deferred; the licence is listed under open decisions in `docs/roadmap.md`.
-- Real screens: each placeholder in `src/app/placeholders/` is replaced by a feature sprint.
+- Screens 9 to 12: the remaining placeholders in `src/app/placeholders/` are replaced by S7 and S8.

@@ -6,7 +6,7 @@ import { snapToNode } from '../../domain/location';
 import type { Candidate } from '../../domain/location';
 import { getAssistantSessionId } from '../assistant/http-service';
 import type { Point } from '../navigation/map/types';
-import { listOptions } from './list-options';
+import { listOptionsPage } from './list-options';
 import { loadLocationData } from './location-data';
 import type { LocationData } from './location-data';
 import { resolveText } from './location-flow';
@@ -21,6 +21,8 @@ function prefersReducedMotion(): boolean {
   return typeof globalThis.matchMedia === 'function' && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+const MAX_TAP_LABEL_M = 15;
+
 function nearestName(data: LocationData, floor: string, x: number, y: number): string | undefined {
   let best: { name: string; d: number } | undefined;
   for (const entry of data.index.entries) {
@@ -29,7 +31,8 @@ function nearestName(data: LocationData, floor: string, x: number, y: number): s
     const d = Math.hypot(c.x - x, c.y - y);
     if (best === undefined || d < best.d) best = { name: c.name, d };
   }
-  return best?.name;
+  // A name more than 15 m away would mislead, so the label falls back to the floor.
+  return best !== undefined && best.d <= MAX_TAP_LABEL_M ? best.name : undefined;
 }
 
 function createService(): LocationService {
@@ -68,7 +71,7 @@ export function LocationScreen({ service }: { service?: LocationService }) {
 
   const status = data !== undefined ? 'ready' : failed ? 'error' : 'loading';
   const floors = useMemo(() => data?.index.floors ?? [], [data]);
-  const options = useMemo(() => (data === undefined ? [] : listOptions(data.index, state.floor, search)), [data, state.floor, search]);
+  const page = useMemo(() => (data === undefined ? { options: [], total: 0 } : listOptionsPage(data.index, state.floor, search)), [data, state.floor, search]);
 
   function find() {
     if (data === undefined) return;
@@ -136,7 +139,8 @@ export function LocationScreen({ service }: { service?: LocationService }) {
       status={status}
       state={state}
       floors={floors}
-      options={options}
+      options={page.options}
+      hiddenOptions={page.total - page.options.length}
       search={search}
       tapMessage={tapMessage}
       map={map}

@@ -20,9 +20,10 @@ function plural(n: number, one: string, many: string): string {
 }
 
 /**
- * Runs the four planning stages for real, in order. Each stage only reports a result when its own work is done:
- * 1 matches the chosen stores to places on the map, 2 asks the routing engine for the order, 3 reads the floor
- * changes from the route it found, 4 reads the checkpoints it produced. Stages after a failure are not reported.
+ * Plans the trip once (one synchronous call to the route-plan domain) and describes its result as four stages.
+ * The stages are a presentation of that single result, revealed on a timer by `usePlanner`; they are not four
+ * separate computations. Stage details come from real output (store count, floor changes, checkpoints). A failure
+ * is reported at stage 0 for "no stops" and "too many stops", otherwise at stage 1 (decision 0021).
  */
 export function runPlanner(graph: Graph, input: RoutePlanInput): PlannerRun {
   const outcomes: StageOutcome[] = [];

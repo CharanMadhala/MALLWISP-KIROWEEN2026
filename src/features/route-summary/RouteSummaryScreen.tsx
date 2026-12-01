@@ -69,6 +69,8 @@ export function RouteSummaryScreen() {
         : planFromChoices(data.graph, { stops, startNodeId: start.nodeId, preference, manualOrder, removedStoreIds });
     return { stops, remaining, colours, result };
   }, [data, items, chosen, start, preference, manualOrder, removedStoreIds]);
+  // Only stops that are on the route count towards the "last store cannot be removed" rule; an unrouted stop cannot carry a trip.
+  const routedCount = trip?.result?.ok === true ? trip.result.orderedStoreIds.length : (trip?.remaining.length ?? 0);
 
   // A stored start that is not on the map (data changed): send the shopper back to choose again.
   useEffect(() => {
@@ -138,7 +140,7 @@ export function RouteSummaryScreen() {
       itemNames={itemNames}
       colours={trip?.colours ?? {}}
       tripStops={tripStops}
-      remainingCount={trip?.remaining.length ?? 0}
+      remainingCount={routedCount}
       unroutedNames={trip?.result?.ok === true ? trip.result.unrouted.map((stop) => stop.storeName) : []}
       map={map}
       onPreference={(value: Preference) => {
@@ -153,7 +155,7 @@ export function RouteSummaryScreen() {
         });
       }}
       onRemove={(storeId) => {
-        if ((trip?.remaining.length ?? 0) <= 1) return;
+        if (routedCount <= 1) return;
         recalc(() => {
           sessionStore.getState().removeStop(storeId);
         });

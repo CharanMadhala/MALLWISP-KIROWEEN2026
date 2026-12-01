@@ -12,7 +12,7 @@ function byName(a: Candidate, b: Candidate): number {
  * Places the shopper may pick by hand on one floor. Stores and facilities always; individual pillars only when the
  * search text matches them. Fire stairs and fire exits are not in the index, so they can never appear.
  */
-export function listOptions(index: LocationIndex, floor: string, search: string): Candidate[] {
+export function listOptionsPage(index: LocationIndex, floor: string, search: string): { options: Candidate[]; total: number } {
   const query = normalise(search);
   const base = index.entries.map((entry) => entry.candidate).filter((c) => c.floor === floor);
   const pool = [...base];
@@ -21,5 +21,10 @@ export function listOptions(index: LocationIndex, floor: string, search: string)
     query === ''
       ? pool
       : pool.filter((c) => normalise(`${c.name} ${c.id.split('-').slice(-1)[0] ?? ''}`).includes(query));
-  return matched.sort(byName).slice(0, MAX_LIST_OPTIONS);
+  const sorted = matched.sort(byName);
+  return { options: sorted.slice(0, MAX_LIST_OPTIONS), total: sorted.length };
+}
+
+export function listOptions(index: LocationIndex, floor: string, search: string): Candidate[] {
+  return listOptionsPage(index, floor, search).options;
 }

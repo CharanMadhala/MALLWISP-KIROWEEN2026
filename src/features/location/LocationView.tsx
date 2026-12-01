@@ -30,6 +30,8 @@ export interface LocationViewProps {
   floors: readonly FloorInput[];
   /** Options for the manual list on `state.floor`, already filtered by `search`. */
   options: readonly Candidate[];
+  /** How many matches the list cut off; shows a hint to search. */
+  hiddenOptions?: number;
   search: string;
   /** Result of the last map tap, if the shopper tapped somewhere with no walkable point close by. */
   tapMessage: string | undefined;
@@ -296,6 +298,9 @@ export function LocationView(props: LocationViewProps): ReactNode {
                       </Card>
                     </label>
                   ))}
+                  {(props.hiddenOptions ?? 0) > 0 ? (
+                    <p className="body-sm">{props.hiddenOptions} more not shown. Type in the search box to narrow the list.</p>
+                  ) : null}
                 </fieldset>
               </Card>
             ) : null}

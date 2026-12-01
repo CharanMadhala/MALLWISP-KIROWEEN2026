@@ -39,8 +39,7 @@ Two request kinds (strict objects, extra fields are rejected):
 - Success `data`: `{ result: { items, unsupported }, meta, promptVersion }`.
   - Item: `name`, `category` (taxonomy ID or `unsupported`), optional `subcategory`, `brands`, optional `budgetRupees`, `attributes` (only keys and values the category allows), optional `useCase` and `notes`, `clarifications`.
   - `meta`: `provider`, `model`, `attempts`, `durationMs`, `fallbackUsed` (true when a later provider answered or the environment failed closed to scripted).
-- Budget per session: 1 extraction, 2 clarifications per `itemKey`. A call that fails because the AI timed out, was unavailable or was rate limited is given back, so a retry is possible. A reply that fails validation keeps the slot spent. A global per-instance cap (300 calls per 10 minutes) also applies, so new session IDs cannot bypass the budget; it answers a \
-ate_limited\ busy message.
+- Budget per session: 1 extraction, 2 clarifications per `itemKey`. A call that fails because the AI timed out, was unavailable or was rate limited is given back, so a retry is possible. A reply that fails validation keeps the slot spent. A global per-instance cap (300 calls per 10 minutes) also applies, so new session IDs cannot bypass the budget; it answers a `rate_limited` busy message.
 
 ## POST location
 

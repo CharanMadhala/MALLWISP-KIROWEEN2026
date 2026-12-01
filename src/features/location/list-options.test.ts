@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { listOptions } from './list-options';
+import { listOptions, listOptionsPage, MAX_LIST_OPTIONS } from './list-options';
 import { testIndex } from './test-index';
 
 describe('listOptions', () => {
@@ -21,5 +21,11 @@ describe('listOptions', () => {
     const lifts = listOptions(testIndex, 'FF', 'lift');
     expect(lifts.length).toBeGreaterThan(0);
     expect(lifts.every((c) => c.floor === 'FF' && /lift/i.test(c.name))).toBe(true);
+  });
+
+  it('reports how many matches the cap cut off', () => {
+    const page = listOptionsPage(testIndex, 'LGF', '');
+    expect(page.options.length).toBeLessThanOrEqual(MAX_LIST_OPTIONS);
+    expect(page.total).toBeGreaterThanOrEqual(page.options.length);
   });
 });

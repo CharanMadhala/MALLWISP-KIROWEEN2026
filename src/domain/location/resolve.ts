@@ -23,14 +23,43 @@ function questionFor(candidates: readonly Candidate[]): string {
   return 'Which of these is closest to you?';
 }
 
+/**
+ * Picks at most MAX_SHORTLIST candidates. When the list is longer, it is taken round-robin across floors so every
+ * floor stays represented (a plain slice by id dropped whole floors). The question then tells the shopper to add a floor.
+ */
+function capByFloor(candidates: Candidate[]): { list: Candidate[]; cut: boolean } {
+  if (candidates.length <= MAX_SHORTLIST) return { list: candidates, cut: false };
+  const byFloor = new Map<string, Candidate[]>();
+  for (const c of candidates) byFloor.set(c.floor, [...(byFloor.get(c.floor) ?? []), c]);
+  const groups = [...byFloor.values()];
+  const picked: Candidate[] = [];
+  for (let round = 0; picked.length < MAX_SHORTLIST; round += 1) {
+    let any = false;
+    for (const g of groups) {
+      const c = g[round];
+      if (c !== undefined && picked.length < MAX_SHORTLIST) {
+        picked.push(c);
+        any = true;
+      }
+    }
+    if (!any) break;
+  }
+  const order = new Map(candidates.map((c, i) => [c.id, i]));
+  picked.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+  return { list: picked, cut: true };
+}
+
+/** Ambiguous results go to the shopper as choices; they never call the AI (decision 0021, narrows spec 4.5). */
 function ambiguous(candidates: Candidate[]): Resolution {
-  const shortlist = candidates.slice(0, MAX_SHORTLIST);
-  return { confidence: 'ambiguous', candidates: shortlist, question: questionFor(shortlist), needsAi: shortlist.length > 0 };
+  const { list, cut } = capByFloor(candidates);
+  const base = questionFor(list);
+  const question = cut ? `${base} Not every one is listed. Add a floor, for example "on the second floor", to narrow it.` : base;
+  return { confidence: 'ambiguous', candidates: list, question, needsAi: false };
 }
 
 /**
  * Deterministic resolution (ai-and-data-integrity section 6). Never returns an id that is not in the index.
- * `exact` never needs the AI; `probable` and `ambiguous` may use it on the returned shortlist.
+ * Only a single `probable` fuzzy hit may use the AI (`needsAi`); `exact` and `ambiguous` never do.
  */
 export function resolveLocation(text: string, index: LocationIndex): Resolution {
   if (text.length > MAX_LOCATION_TEXT) return none('That is too long. Please use a short description.');

@@ -12,7 +12,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 |---|---|---|
 | 1 | Plan only: lock product, steering, skills, hooks; wireframes and component previews | **Done** (design locked 30 November 2026, decision 0009) |
 | 2 | Master task list | Done (this file) |
-| 3 | Spec-driven sprints | Started (S0a to S5 verified; S4 `s4-assistant` covers I-07 and I-13; S5 `s5-discovery` covers I-08) |
+| 3 | Spec-driven sprints | Started (S0a to S6 verified; S4 `s4-assistant` covers I-07 and I-13; S5 `s5-discovery` covers I-08; S6 `s6-location-and-route` covers I-09, I-10 and I-17a; I-17b is open) |
 | 4 | Deployment | Not started (owner approval required) |
 
 ## Sprint grouping (proposed; the owner approves each sprint)
@@ -30,7 +30,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 | S4a | `s4a-ai-adapter` | I-06 | AI provider adapter and scripted fallback (split from S4, approved by the owner) |
 | S4 | `s4-assistant` | I-07, I-13 | Assistant, editable list, welcome screen |
 | S5 | `s5-discovery` | I-08 | Discovery and selection |
-| S6 | `s6-location-and-route` | I-09, I-10, I-17 | Location resolution, route summary, planning animation, taxonomy wiring and live AI check |
+| S6 | `s6-location-and-route` | I-09, I-10, I-17a (verified); I-17b open | Location resolution, route summary, planning animation, taxonomy wiring; the live AI check (I-17b) waits for the owner's key |
 | S7 | `s7-navigation` | I-11 | Navigation experience and controls |
 | S8 | `s8-checklist-completion` | I-12 | Checklist and completion |
 | S9 | `s9-quality-and-readiness` | I-15, I-16 | End-to-end testing and deployment readiness |
@@ -88,17 +88,20 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 
 ### Location and route (S6)
 
-- [ ] **I-09 Starting location resolution (Screen 7).**
+- [x] **I-09 Starting location resolution (Screen 7).**
   - Outcome: deterministic-first resolution pipeline with AI on a shortlist; confidence handling; candidates; map confirmation; manual fallbacks (landmark list, map tap; no QR).
-  - Depends on: I-03, I-05, I-06. Status: Approved. Sprint: S6.
-- [ ] **I-10 Route summary and planning animation (Screens 8, 5).**
+  - Depends on: I-03, I-05, I-06. Status: **Verified** (automated checks on Node 24; no live AI call). Sprint: S6. Spec: `s6-location-and-route`. Verification: report in `docs/testing/s6-verification.md`; decision `docs/decisions/0021-s6-location-and-route-choices.md`. Notes: AI is asked only for a single probable fuzzy match (spec 4.5 narrowed, decision 0021); no real phone, screen reader or other browsers.
+- [x] **I-10 Route summary and planning animation (Screens 8, 5).**
   - Outcome: order, distance, time, preferences (lift, escalator, public stairs), recalculation, progress-linked planning animation.
-  - Depends on: I-04, I-08, I-09. Status: Approved. Sprint: S6.
+  - Depends on: I-04, I-08, I-09. Status: **Verified** (automated checks on Node 24; no live AI call). Sprint: S6. Spec: `s6-location-and-route`. Verification: report in `docs/testing/s6-verification.md`; decision `docs/decisions/0021-s6-location-and-route-choices.md`. Notes: planning stages are a timed presentation of one synchronous computation, not separate work; no facility stops yet (S7).
 
-- [ ] **I-17 Wire the real taxonomy into extraction and run a live-provider check.**
-  - Outcome: 
-etlify/functions/extract.mts loads the approved real taxonomy; one live-provider extraction and clarification check (own Gemini key first, then the AI Gateway) confirms schema conformance and the scripted fallback; no live model call in tests or CI.
-  - Depends on: I-06, I-07. Status: Approved. Sprint: S6. Notes: carried over from the S4 note on I-07 (owner decision, S5 planning). The live call needs the owner's key and approval; follow i-and-data-integrity.md.
+- [ ] **I-17 Wire the real taxonomy into extraction and run a live-provider check.** Split into I-17a and I-17b; the parent stays unticked until I-17b is done.
+  - [x] **I-17a Taxonomy and known-id wiring.**
+    - Outcome: `netlify/functions/extract.mts` and `health.mts` load the approved real taxonomy (`src/server/ai/taxonomy-source.ts`); `location.mts` passes the known landmark and store ids; tests use the scripted provider only.
+    - Depends on: I-06, I-07. Status: **Verified** (offline, scripted provider). Sprint: S6. Spec: `s6-location-and-route`. Verification: `docs/testing/s6-verification.md`.
+  - [ ] **I-17b Live-provider check.**
+    - Outcome: one live-provider extraction, clarification and location check (own Gemini key first, then the AI Gateway) confirms schema conformance and the scripted fallback; no live model call in tests or CI.
+    - Depends on: I-17a. Status: Approved, **not done**. Sprint: to be planned. Notes: needs the owner's key and approval; follow `ai-and-data-integrity.md`.
 
 ### Navigation experience (S7, S8)
 

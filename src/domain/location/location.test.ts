@@ -87,7 +87,11 @@ describe('resolveLocation', () => {
     expect(r.candidates.length).toBeLessThanOrEqual(15);
     expect(r.candidates.every((c) => c.id.includes('-LIFT-'))).toBe(true);
     expect(r.question).toMatch(/lift/i);
-    expect(r.needsAi).toBe(true);
+    expect(r.needsAi).toBe(false);
+    // Every floor with lifts stays represented even though the list is capped (regression: UGF lifts were dropped).
+    const allLiftFloors = new Set(landmarks.filter((l) => l.type === 'LIFT' && l.routable).map((l) => l.floor));
+    expect(new Set(r.candidates.map((c) => c.floor))).toEqual(allLiftFloors);
+    expect(r.question).toMatch(/floor/i);
     expect(ids(resolveLocation('I am near the lift on the second floor', index)).every((id) => id.startsWith('LM-SF-LIFT'))).toBe(true);
   });
   it('resolves a store name with its floor and uses the store entrance', () => {

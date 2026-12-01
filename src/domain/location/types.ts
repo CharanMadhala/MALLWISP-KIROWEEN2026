@@ -18,7 +18,7 @@ export interface Resolution {
   /** At most `MAX_SHORTLIST`, best first, ties broken by id. */
   candidates: Candidate[];
   question?: string;
-  /** True only when the app may ask the AI to pick from `candidates` (1 to 15 entries). */
+  /** True only for a single `probable` fuzzy candidate, where the app may ask the AI to confirm it. */
   needsAi: boolean;
 }
 

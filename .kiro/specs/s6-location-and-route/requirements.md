@@ -29,7 +29,7 @@ Assumptions (stated so they can be corrected):
 4.2 Deterministic resolution pipeline in `src/domain/location/` (pure TypeScript): normalise text; detect floor words; detect pillar patterns (`B12`, `b-12`, `pillar B 12`) on the detected floor; match store names, facility names and landmark aliases (token and fuzzy) to build candidates; classify confidence (exact, probable, ambiguous, none).
 4.3 Exactly one high-confidence candidate: resolve with no AI call. A pillar without a floor resolves only if one floor has that pillar, otherwise it is ambiguous and asks for the floor ("basement" maps to LGF).
 4.4 A store on several floors, an ambiguous lift or landmark, or an approximate description yields candidates shown as radio cards (name, floor, description). The shopper picks one.
-4.5 Otherwise, and only when the shortlist has 1 to 15 candidates, call `/.netlify/functions/location` once per attempt with the text and the shortlist. The response is Zod-validated; any ID not in the shortlist is rejected; failures (timeout, rate limit, invalid, unavailable) fall back to the manual alternatives with a plain message and keep the typed text.
+4.5 Otherwise, when there is a single probable fuzzy candidate (amended in decision 0021: ambiguous lists are shown to the shopper without an AI call), call `/.netlify/functions/location` once per attempt with the text and the shortlist. The response is Zod-validated; any ID not in the shortlist is rejected; failures (timeout, rate limit, invalid, unavailable) fall back to the manual alternatives with a plain message and keep the typed text.
 4.6 No match: ask for more detail and offer the manual alternatives.
 4.7 Confirmation: a resolved location is shown as a landmark card (name, floor, description) with a marker on a map (S3 renderer, active floor) and the actions "Yes, this is me" and "Not right". No route without confirmation. Confirming stores the start in the session and completes the `start` step.
 4.8 Manual fallbacks work without AI: a landmark list grouped by floor (excluding fire stairs and fire exits and individual pillars shown only through a search box), and a tap on the floor map that snaps to the nearest walkable node (not fire nodes).
@@ -38,7 +38,7 @@ Assumptions (stated so they can be corrected):
 4.11 The AI-unavailable state, the resolving state, candidates, needs-more-detail and confirmed states exist as in the preview.
 
 ### Screen 5 Planning animation (I-10)
-4.12 Entering `/planning` (after confirming the start) runs the real planner in stages: finding stores, arranging destinations, planning floor changes, preparing checkpoints. Each stage is ticked only when the corresponding computation has finished; no fake percentages.
+4.12 Entering `/planning` (after confirming the start) runs the real planner in stages: finding stores, arranging destinations, planning floor changes, preparing checkpoints. The trip is planned in one synchronous call; the four stages show that real result (store count, order, floor changes, checkpoints) and are revealed one by one with a 600 ms minimum so the shopper can read them. A failure stops the display at the stage where it is reported. No fake percentages. (Amended in decision 0021.)
 4.13 The "Your stops, in order" lane fills as stops are ordered (store sticker, floor, added distance). The animation never delays beyond real planning time except a fixed minimum of 600 ms per stage so the stage is readable, and the "Skip animation" link ends it immediately.
 4.14 On success the "See my route" action completes `planning` and opens `/route`. On failure (disconnected route, data problem) a clear message and next actions (change start, change stores) are shown and `planning` is not completed.
 4.15 Reduced motion: stages change without movement; the progress bar is static.
@@ -81,7 +81,7 @@ Empty text; very long text (limit 1000); control characters; pillar that does no
 9.4 The demo scenario (start `LM-LGF-P-B12`, stops `ST-FF-001`, `ST-FF-007`, `ST-SF-008`) produces a connected route across LGF, FF and SF whose distance and time match the S2 engine output, in under 100 ms.
 9.5 Changing preference, reordering and removing a stop each recalculate; manual order is kept on preference change.
 9.6 No route or navigation without a confirmed start; guards enforce it.
-9.7 Planning stages tick only when work completes; Skip animation works; failure shows next actions.
+9.7 Planning stages show the real planning result stage by stage (one computation, timed reveal); Skip animation works; failure shows next actions.
 9.8 Screens match the previews at 390 px and 1280 px (screenshots recorded in the verification report).
 9.9 `netlify/functions/extract.mts` loads the real taxonomy; handler tests with the real taxonomy pass with the scripted provider; no network access in tests.
 9.10 `npm run ci:build` and `npm run test:e2e` exit 0 on Node 24.
