@@ -75,7 +75,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 
 - [ ] **I-06 AI provider adapter and scripted fallback.**
   - Outcome: adapter interface; Gemini, Netlify AI Gateway, local and scripted adapters; failover order; environment variables as in `ai-and-data-integrity.md`; schemas generated from the taxonomy; 8 s timeouts; bounded retries; rate limiting; AI-call budget logging; local model chosen.
-  - Depends on: I-02, I-03 (taxonomy). Status: Approved. Sprint: S4a. Notes: multi-agent workflow allowed.
+  - Depends on: I-02, I-03 (taxonomy). Status: In review: verified on fixtures only, real-taxonomy check waits for S1 (I-03). Sprint: S4a. Spec: `s4a-ai-adapter`. Verification: on Node 24 only; report in `docs/testing/s4a-verification.md`. Notes: multi-agent workflow allowed. Left unticked on purpose: the schema test against the real `categories.json` and the scripted answers against the real catalogue cannot run until I-03 exists. No live provider was ever called.
 - [ ] **I-07 Shopping assistant and editable list (Screens 2, 3).**
   - Outcome: extraction of the fixed demo prompt; clarification (max two rounds); unmatched requests; manual entry; demo list; edit and confirm.
   - Depends on: I-06, I-03. Status: Approved. Sprint: S4.

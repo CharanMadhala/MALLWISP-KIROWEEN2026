@@ -53,8 +53,8 @@ Rules for every task:
 - [x] 6. Update affected documentation
   - [x] 6.1 Search `docs/` for stale statements about the AI layer, I-06, S4 or the env module ("Nothing reads these yet") and correct them. Record files touched.
 
-- [ ] 7. Validate sprint and update roadmap
-  - [ ] 7.1 Run on Node 24: `npm ci`, `npm run ci:build`, `npm run test:e2e`. All must exit 0.
-  - [ ] 7.2 Write `docs/testing/s4a-verification.md` in the format of `docs/testing/s2-verification.md`: commands with exit codes, results per requirement, revert-check observations, and a section **Not yet done (waits for S1 / I-03)**: real `categories.json` schema test and scripted answers against the real catalogue. State plainly that I-06 is verified on fixtures only and no live provider was ever called.
-  - [ ] 7.3 Update `docs/roadmap.md` for I-06 only: do not tick, status "In review: verified on fixtures only, real-taxonomy check waits for S1 (I-03)", add `Spec: s4a-ai-adapter` and the report path.
-  - [ ] 7.4 Tick tasks here only for work that ran and passed. Commit.
+- [x] 7. Validate sprint and update roadmap
+  - [x] 7.1 Run on Node 24: `npm ci`, `npm run ci:build`, `npm run test:e2e`. All must exit 0.
+  - [x] 7.2 Write `docs/testing/s4a-verification.md` in the format of `docs/testing/s2-verification.md`: commands with exit codes, results per requirement, revert-check observations, and a section **Not yet done (waits for S1 / I-03)**: real `categories.json` schema test and scripted answers against the real catalogue. State plainly that I-06 is verified on fixtures only and no live provider was ever called.
+  - [x] 7.3 Update `docs/roadmap.md` for I-06 only: do not tick, status "In review: verified on fixtures only, real-taxonomy check waits for S1 (I-03)", add `Spec: s4a-ai-adapter` and the report path.
+  - [x] 7.4 Tick tasks here only for work that ran and passed. Commit.
