@@ -1,6 +1,6 @@
 # Getting started
 
-Audience: a developer who has just cloned the repository. Scope: sprints S0a (I-02a, scaffold and tooling), S0b (I-02b, tokens, fonts, shared UI and app shell) and S0c (I-02c, router, journey state, persistence, Start over). The app is a router with placeholder screens inside the app shell (S0c). There is no data, AI code or Netlify Function yet.
+Audience: a developer who has just cloned the repository. Scope: sprints S0a (I-02a, scaffold and tooling), S0b (I-02b, tokens, fonts, shared UI and app shell) and S0c (I-02c, router, journey state, persistence, Start over), plus the engine and data sprints S1 (dataset, I-03), S2 (routing) and S4a (AI layer). The app is a router with placeholder screens inside the app shell (S0c); the dataset, routing engine and AI layer are not wired into any screen yet.
 
 ## 1. Prerequisites
 
@@ -59,13 +59,14 @@ If port 4173 is already in use the run fails instead of testing a stale server. 
 | Script | Status | Replaced by |
 |---|---|---|
 | `dev`, `build`, `preview`, `typecheck`, `lint`, `test`, `test:e2e`, `ci:build` | Implemented | n/a |
-| `validate:data` | **Stub** | I-03 (real dataset validator) |
-| `generate:graph` | **Stub** | I-03 (graph generator) |
+| `validate:data` | Implemented (S1, I-03) | n/a. Checks every file in `data/mall/hollow-moon`, the valid fixtures and that generated files and JSON schemas are current. Exits 1 on any error. |
+| `generate:graph` | Implemented (S1, I-03) | n/a. Writes `graph.json` and `landmarks.json` from the layouts. |
+| `generate:schemas` | Implemented (S1, I-03) | n/a. Writes `data/schemas/*.schema.json` from the Zod schemas. |
 | `bix:cutout` | **Stub** | I-14 (Bix cutout pipeline) |
 
-Each stub prints "not implemented yet", names the roadmap task that replaces it, writes no files and exits with status 0. The stub sources are `scripts/validate-data/index.mjs`, `scripts/generate-graph/index.mjs` and `scripts/bix-cutout/index.mjs`, each starting with a comment that marks it as a stub.
+`bix:cutout` prints "not implemented yet", names the roadmap task that replaces it, writes no files and exits with status 0 (`scripts/bix-cutout/index.mjs`). The dataset scripts are TypeScript run directly by Node 24 (type stripping), so use Node 24. See `docs/data/mall-dataset.md`.
 
-**Important:** because `validate:data` is a stub that exits 0, `npm run ci:build` passes while no data is validated. I-03 must replace the `validate:data` stub with the real validator. The `validate-dataset-on-change` hook runs `npm run --if-present validate:data` when a data JSON file is saved, so it currently reaches only the stub.
+`npm run ci:build` now validates the dataset. The `validate-dataset-on-change` hook runs `npm run --if-present validate:data` when a data JSON file is saved.
 
 ## 5. Project layout
 
@@ -82,11 +83,12 @@ src/domain/routing/  S2: pure routing engine (graph build, Dijkstra, Held-Karp, 
                 see docs/architecture/routing.md
 src/server/     S4a: AI layer (providers, schemas, retry, handlers, prompts) with colocated offline tests; see docs/architecture/ai.md
 netlify/functions/  S4a: thin .mts wrappers around the AI handlers (extract, location, health)
-data/fixtures/  small test data: S2 routing graphs (valid/ and invalid/) and S4a taxonomy fixtures (valid/taxonomy-*.json)
+data/fixtures/  small test data: S2 routing graphs, S4a taxonomy fixtures, S1 layout and graph fixtures (valid/ and invalid/)
+data/mall/hollow-moon/  S1: the proposed mall dataset (authored files plus generated graph.json and landmarks.json); data/schemas/ holds the Zod and JSON schemas
 src/gallery/    the component Gallery page (not imported by the app)
 e2e/            Playwright end-to-end tests (smoke, shell, csp, gallery, journey)
 gallery.html    second HTML entry for the component Gallery (noindex, built only in gallery mode)
-scripts/        stub scripts: validate-data/, generate-graph/, bix-cutout/
+scripts/        S1: validate-data/, generate-graph/, lib/, author-data/ (one-off authoring tool), test-support/; bix-cutout/ is still a stub
 docs/           roadmap, decision records, this setup guide
 design/         approved wireframes and static previews; NOT part of the app build
 ```

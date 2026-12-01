@@ -38,4 +38,4 @@ Keys come only from the environment object, go only in request headers, and neve
 
 ## Not done yet
 
-The extraction endpoint has no taxonomy until `categories.json` exists (I-03), so it answers `config` when deployed. The scripted answers use categories from the test fixture and must be re-checked against the real taxonomy after S1. No live provider, model name, Gateway request shape or function timeout has been checked.
+The proposed `data/mall/hollow-moon/categories.json` now exists and passes the real-taxonomy tests (`src/server/ai/real-taxonomy.test.ts`), including the scripted answers. The extraction handler is not wired to load it yet (planned for S4), so it still answers `config` when deployed. No live provider, model name, Gateway request shape or function timeout has been checked.
