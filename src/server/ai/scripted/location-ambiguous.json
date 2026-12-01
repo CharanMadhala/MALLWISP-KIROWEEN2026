@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "note": "An ambiguous start location. The ids must be in the candidate set the caller supplies.",
+  "entries": [
+    {
+      "prompt": "location",
+      "input": "I am near the lift",
+      "answer": {
+        "candidates": [
+          { "id": "LM-UGF-LIFT-01", "confidence": "ambiguous" },
+          { "id": "LM-UGF-LIFT-02", "confidence": "ambiguous" }
+        ],
+        "question": "Which lift are you next to: the west lift or the east lift?"
+      }
+    }
+  ]
+}

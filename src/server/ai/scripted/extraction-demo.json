@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "note": "Recorded answer for the fixed demo prompt (product.md screen 2). Categories match the test taxonomy fixture only.",
+  "entries": [
+    {
+      "prompt": "extraction",
+      "input": "I need running shoes under ₹4,000, preferably Nike or Adidas, a formal shirt for office and a birthday gift under ₹2,000.",
+      "answer": {
+        "items": [
+          { "name": "Running shoes", "category": "footwear.running-shoes", "brands": ["Nike", "Adidas"], "budgetRupees": 4000, "attributes": {}, "clarifications": [] },
+          { "name": "Formal shirt", "category": "apparel.formal-shirts", "brands": [], "attributes": { "occasion": "office" }, "useCase": "office", "clarifications": [] },
+          { "name": "Birthday gift", "category": "gifts.birthday", "brands": [], "budgetRupees": 2000, "attributes": {}, "useCase": "birthday", "clarifications": [] }
+        ],
+        "unsupported": []
+      }
+    }
+  ]
+}

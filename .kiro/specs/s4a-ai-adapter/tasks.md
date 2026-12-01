@@ -21,12 +21,12 @@ Rules for every task:
     - _Requirements: 4.1 to 4.3, 5.1_
   - [x] 1.3 Run `typecheck`, `lint`, `test`. Commit.
 
-- [ ] 2. Providers, retry and failover
-  - [ ] 2.1 Create `http.ts`, `retry.ts`, the Gemini, Gateway, local and scripted providers, scripted JSON answers, and tests with a fake `fetch` for success, 429, 500, timeout, malformed JSON and schema-invalid output.
+- [x] 2. Providers, retry and failover
+  - [x] 2.1 Create `http.ts`, `retry.ts`, the Gemini, Gateway, local and scripted providers, scripted JSON answers, and tests with a fake `fetch` for success, 429, 500, timeout, malformed JSON and schema-invalid output.
     - _Requirements: 2.1, 2.2, 3.2, 9.1, 9.2_
-  - [ ] 2.2 Create `generate.ts` with the failover chain and `meta`; tests for order, Gateway skip, retry bounds, `fallbackUsed`, scripted last.
+  - [x] 2.2 Create `generate.ts` with the failover chain and `meta`; tests for order, Gateway skip, retry bounds, `fallbackUsed`, scripted last.
     - _Requirements: 1.1, 3.1 to 3.3_
-  - [ ] 2.3 Run `typecheck`, `lint`, `test`. Commit.
+  - [x] 2.3 Run `typecheck`, `lint`, `test`. Commit.
 
 - [ ] 3. Prompts, handlers, limits and wrappers
   - [ ] 3.1 Create the three prompt templates with version constants, and recorded input and output fixtures.
