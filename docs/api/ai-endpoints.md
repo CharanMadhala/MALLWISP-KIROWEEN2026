@@ -1,6 +1,6 @@
 # AI endpoints (S4a, roadmap I-06)
 
-Status: built and verified offline on fixtures. No live provider has ever been called. The extraction endpoint answers `config` until the real taxonomy exists (I-03). Code: `src/server/handlers/`. Wrappers: `netlify/functions/*.mts`. Choices: `docs/decisions/0014-s4a-ai-adapter-choices.md`.
+Status: built and verified offline on fixtures. No live provider has ever been called. The extraction endpoint answers `config` until the taxonomy (`data/mall/hollow-moon/categories.json`, proposed in S1) is wired into the handler in S4. Code: `src/server/handlers/`. Wrappers: `netlify/functions/*.mts`. Choices: `docs/decisions/0014-s4a-ai-adapter-choices.md`.
 
 Netlify serves each wrapper at its default path: `/.netlify/functions/extract`, `/.netlify/functions/location` and `/.netlify/functions/health`. No `netlify.toml` change was made, so there is no `/api/...` alias yet.
 
