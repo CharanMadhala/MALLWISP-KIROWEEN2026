@@ -1,0 +1,17 @@
+{
+  "note": "Representative inputs and expected outputs per prompt (requirement 6.2). The expected outputs are validated by handlers.test.ts.",
+  "extraction": {
+    "promptVersion": "extraction-1",
+    "input": "I need running shoes under ₹4,000, preferably Nike or Adidas, a formal shirt for office and a birthday gift under ₹2,000.",
+    "expectedCategories": ["footwear.running-shoes", "apparel.formal-shirts", "gifts.birthday"]
+  },
+  "location": {
+    "promptVersion": "location-1",
+    "input": "I am near the lift",
+    "candidates": [
+      { "id": "LM-UGF-LIFT-01", "name": "West lift", "floor": "UGF", "description": "West lift lobby" },
+      { "id": "LM-UGF-LIFT-02", "name": "East lift", "floor": "UGF", "description": "East lift lobby" }
+    ],
+    "expectedIds": ["LM-UGF-LIFT-01", "LM-UGF-LIFT-02"]
+  }
+}

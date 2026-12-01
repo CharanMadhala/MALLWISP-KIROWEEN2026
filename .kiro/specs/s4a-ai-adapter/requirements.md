@@ -1,7 +1,9 @@
 Roadmap: I-06
 Mode: Initial
 
-> **Status: DRAFT. Not approved.** Written during planning on 2026-12-03 for batch review (see `docs/plans/2026-12-03-sprint-plan-i04-i05-i06.md`). It proposes splitting roadmap sprint S4 (`s4-assistant`, I-06, I-07, I-13) so that I-06 gets its own spec, `s4a-ai-adapter`. That split changes the sprint table and needs owner approval (plan question 4). No design or tasks exist yet.
+> **Status: Approved by the owner** (batch approval of the sprint plan and "yes, continue", 2026-12-03). Decisions: S4 is split so I-06 is its own sprint `s4a-ai-adapter`; scripted provider only in tests and autonomous runs; `zod` only, no Gemini SDK, no `@netlify/functions` (plain `fetch`, `Request`, `Response`); rate-limit variable names `AI_RATE_LIMIT_MAX_REQUESTS` and `AI_RATE_LIMIT_WINDOW_SECONDS` finalised here (defaults 20 requests per 60 s per client, in-memory soft limit only); local model documented only (owner has 16 GB RAM, no GPU: Ollama with a 3B to 4B instruct model on CPU; an 8B model is too slow; nothing is downloaded or run in this sprint). Record: `docs/decisions/0014-s4a-ai-adapter-choices.md`.
+
+**Verification scope.** I-03 (taxonomy) is not built. Schemas are verified against a small test taxonomy fixture only. I-06 is verified on fixtures only and stays unticked until the real-taxonomy test passes after S1.
 
 # Requirements Document: S4a AI Provider Adapter and Scripted Fallback
 
@@ -17,7 +19,7 @@ Give the app a safe, testable way to call a language model for extraction and cl
 
 - I-02 parent: needs S0c (I-02c) for the app side only. The server code under `src/server/` does not need the router, so it can start after S0b.
 - Taxonomy (`categories.json`, from I-03). **Planned approach (plan question 3):** the schema generator takes any taxonomy object. This sprint uses a small valid taxonomy fixture in `data/fixtures/valid/` and switches to the real file when S1 is verified. The sprint is not ticked until the real-taxonomy test passes.
-- **Open decision: local development model** (plan question 5). The spec records the choice after the owner answers.
+- **Local development model:** documented only (see status note). Never downloaded or run here.
 - New dependencies: `zod` (locked stack). No Gemini SDK: providers use `fetch` against REST endpoints, to keep the dependency list small and to make the scripted and fake-fetch tests simple (plan question 7).
 - No live AI call in any test, CI run or autonomous run. Live checks are manual and owner-run.
 - Netlify function timeout, credit quota and rate-limit availability are unverified (I-16). This sprint uses the 8 s default and a code-level rate limiter, and records both as unverified.
@@ -66,7 +68,7 @@ The assistant UI and screens (I-07), the welcome screen (I-13), landmark resolut
 
 1. THE module SHALL provide handlers `(Request) => Promise<Response>` in `src/server/handlers/` for extraction and for location interpretation, with thin wrappers in `netlify/functions/*.mts` and the response shape `{ ok: true, data }` or `{ ok: false, error: { code, message } }`.
 2. THE handlers SHALL validate payloads with Zod, limit body size and text length, strip control characters, and render nothing as HTML.
-3. THE module SHALL rate limit per client in code (best effort, in memory, documented as not durable across function instances), using the variable names proposed in `.env.example`, which the owner confirms (plan question 10).
+3. THE module SHALL rate limit per client in code (best effort, in memory, documented as not durable across function instances), using the variable names proposed in `.env.example`, `AI_RATE_LIMIT_MAX_REQUESTS` (default 20) and `AI_RATE_LIMIT_WINDOW_SECONDS` (default 60), finalised in this sprint.
 4. THE module SHALL validate required environment variables at startup with Zod and fail closed.
 
 ### Requirement 8: AI-call budget
@@ -90,4 +92,4 @@ Gemini key absent; Gateway variables absent; provider returns an empty string; p
 
 ## Open items for the owner
 
-Plan questions 3, 4, 5, 6, 7 and 10.
+None blocking. Confirm later: the Gemini model name for `AI_MODEL` (unverified here; no live call is made), the Netlify function timeout and rate-limit availability (I-16), and the real-taxonomy check after S1.

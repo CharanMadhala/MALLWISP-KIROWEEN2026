@@ -39,6 +39,21 @@
   --cat-entertainment: #B99AF0;
   --cat-services: #9ED2C6;
 
+  /* Map (design-system-screens.md section 4, added by sprint S3). map-bg, map-selected and
+     map-route repeat night, accent and route; map-wall-line repeats border-soft. */
+  --map-bg: #1B1533;
+  --map-corridor: #E7C3A5;
+  --map-shop-floor: #F6EBD3;
+  --map-atrium: #9CC58A;
+  --map-wall: #FFFFFF;
+  --map-wall-line: #CFC6B8;
+  --map-void: #2B1F47;
+  --map-void-opacity: 0.6;
+  --map-selected: #FF9F4A;
+  --map-route: #2FD6E6;
+  --map-faded-opacity: 0.18;
+  --map-desaturate: 0.7;
+
   /* Other values used by in-scope components */
   --border-soft: #CFC6B8;
   --night-hairline: #3A2E5C;

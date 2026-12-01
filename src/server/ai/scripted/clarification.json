@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "note": "One recorded clarification: a vague request that asks a question, then the answer.",
+  "entries": [
+    {
+      "prompt": "extraction",
+      "input": "I need a gift",
+      "answer": {
+        "items": [
+          { "name": "Gift", "category": "gifts.birthday", "brands": [], "attributes": {}, "clarifications": ["Who is the gift for, and what is your budget?"] }
+        ],
+        "unsupported": []
+      }
+    },
+    {
+      "prompt": "clarification",
+      "input": "Gift | for my sister, under 2000 rupees",
+      "answer": {
+        "items": [
+          { "name": "Gift", "category": "gifts.birthday", "brands": [], "budgetRupees": 2000, "attributes": { "recipient": "her" }, "clarifications": [] }
+        ],
+        "unsupported": []
+      }
+    }
+  ]
+}

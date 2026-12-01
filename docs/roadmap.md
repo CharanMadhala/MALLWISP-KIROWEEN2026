@@ -12,7 +12,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 |---|---|---|
 | 1 | Plan only: lock product, steering, skills, hooks; wireframes and component previews | **Done** (design locked 30 November 2026, decision 0009) |
 | 2 | Master task list | Done (this file) |
-| 3 | Spec-driven sprints | Started (S0a and S0b verified, specs `s0a-scaffold-tooling` and `s0b-tokens-shell`; next: S0c, spec `s0c-router-journey`, I-02c) |
+| 3 | Spec-driven sprints | Started (S0a, S0b and S0c verified, specs `s0a-scaffold-tooling`, `s0b-tokens-shell` and `s0c-router-journey`; parent I-02 awaits the owner's manual tick) |
 | 4 | Deployment | Not started (owner approval required) |
 
 ## Sprint grouping (proposed; the owner approves each sprint)
@@ -27,7 +27,8 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 | S1 | `s1-mall-dataset` | I-03 | Mall dataset foundation |
 | S2 | `s2-routing-engine` | I-04 | Multi-floor routing engine |
 | S3 | `s3-map-poc` | I-05 | 3D map proof of concept |
-| S4 | `s4-assistant` | I-06, I-07, I-13 | AI adapter, assistant, editable list, welcome screen |
+| S4a | `s4a-ai-adapter` | I-06 | AI provider adapter and scripted fallback (split from S4, approved by the owner) |
+| S4 | `s4-assistant` | I-07, I-13 | Assistant, editable list, welcome screen |
 | S5 | `s5-discovery` | I-08 | Discovery and selection |
 | S6 | `s6-location-and-route` | I-09, I-10 | Location resolution, route summary, planning animation |
 | S7 | `s7-navigation` | I-11 | Navigation experience and controls |
@@ -51,30 +52,30 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
   - [x] **I-02b Tokens, fonts, shared UI and app shell.**
     - Outcome: design tokens ported from `design/previews/assets/mallwisp.css`; self-hosted fonts; shared UI components from the approved previews; app shell (header with brand mark and progress indicator, footer with honesty labels).
     - Depends on: I-02a. Status: **Verified**. Sprint: S0b. Spec: `s0b-tokens-shell`. Verification: on Node 24 only (`node --version` checked first); report in `docs/testing/s0b-verification.md`.
-  - [ ] **I-02c Router, guards, journey state machine, persistence, Start over dialog.**
+  - [x] **I-02c Router, guards, journey state machine, persistence, Start over dialog.**
     - Outcome: React Router with one route per screen; route guards; journey state machine skeleton; Zustand persistence with versioned, validated restore; Start over confirmation dialog.
-    - Depends on: I-02b. Status: Approved. Sprint: S0c. Spec: `s0c-router-journey`. Notes: the final tasks of this spec must include a manual reminder to tick parent I-02 only if I-02a, I-02b and I-02c are all ticked.
+    - Depends on: I-02b. Status: **Verified**. Sprint: S0c. Spec: `s0c-router-journey`. Verification: on Node 24 only (`node --version` checked first); report in `docs/testing/s0c-verification.md`. Notes: the final tasks of this spec must include a manual reminder to tick parent I-02 only if I-02a, I-02b and I-02c are all ticked.
 - [ ] **I-14 Bix cutout pipeline.**
   - Outcome: `scripts/bix-cutout/` with crop config, background removal, Apple-logo patch, shadow removal, WebP export without upscaling, alt text; owner-reviewed sprites in `src/assets/bix/`; placeholders used until review passes.
   - Depends on: I-02. Status: Approved. Sprint: own sprint, to be named when selected (spec folder not yet chosen). Notes: rules in `bix.md` section 9; check the background-removal library licence in the spec.
 - [ ] **I-03 Mall dataset foundation.**
   - Outcome: approved blueprint (`mall-data.md`); taxonomy (`categories.json`); authored floor layouts; graph generator; store roster; catalogue; landmarks and aliases; facilities including public stairs; validator; valid and invalid fixtures; scenarios.
-  - Depends on: blueprint approval, I-02. Status: Awaiting approval (blueprint). Sprint: S1. Notes: approval-gated workflow in `dataset-engineering.md`; run `validate:data` explicitly.
+  - Depends on: blueprint approval, I-02. Status: In review: structure built and verified (schemas, layouts, generator, validator, fixtures, scenarios); the store roster, catalogue and taxonomy are PROPOSED and **awaiting owner approval**. Sprint: S1. Spec: `s1-mall-dataset`. Verification: on Node 24 only; report in `docs/testing/s1-verification.md`. Notes: approval-gated workflow in `dataset-engineering.md`; run `validate:data` explicitly. Left unticked on purpose: the owner ticks it after approving `docs/data/s1-roster-proposal.md` and the `status` fields in `stores.json` and `products.json` change to `approved`. Decision 0015.
 
 ### Hard engineering challenges (S2, S3)
 
 - [ ] **I-04 Multi-floor routing engine.**
   - Outcome: shortest paths with connector costs and preference multipliers; exact stop ordering (up to 8 stops); cheapest facility insertion; checkpoint extraction and templated instructions; rerouting; disconnected-graph handling; unit tests; route calculation under 100 ms.
-  - Depends on: I-03. Status: Approved. Sprint: S2. Notes: multi-agent workflow allowed; Opus review of the algorithm design.
+  - Depends on: I-03. Status: In review: verified on fixtures and on the proposed real graph (S1, `src/domain/routing/real-data.test.ts`); stays unticked until the I-03 roster is approved. Sprint: S2. Spec: `s2-routing-engine`. Verification: on Node 24 only; report in `docs/testing/s2-verification.md`. Notes: multi-agent workflow allowed; Opus review of the algorithm design. Left unticked on purpose: the real-graph tests, the 100 ms benchmark and the generator shape check now pass on the proposed data, but I-03 is not approved yet.
 - [ ] **I-05 3D mall map proof of concept.**
   - Outcome: floors rendered from the layout files; three-quarter camera; active-floor detail; faded or hidden other floors; route line; Bix marker (placeholder allowed); facility markers; side multi-floor view; performance budget check on a mid-range phone; lazy loading; automatic SVG fallback decision and renderer interface.
-  - Depends on: I-03, I-04. Status: Approved. Sprint: S3. Notes: multi-agent workflow allowed.
+  - Depends on: I-03, I-04. Status: In review: verified on proposed data (I-03 roster awaiting approval); real-phone frame-rate check pending (owner). Sprint: S3. Spec: `s3-map-poc`. Verification: on Node 24 only; report in `docs/testing/s3-verification.md`; decision `docs/decisions/0016-s3-map-choices.md`; architecture `docs/architecture/map.md`. Notes: multi-agent workflow allowed. Left unticked on purpose: the 30 fps budget was measured only on a throttled headless proxy (28.3 fps stacked, 43 fps active-only at 1x), the phone check is an owner step, and I-03 is not approved yet. View it at `/map.html` (gallery mode).
 
 ### Shopping experience (S4, S5)
 
 - [ ] **I-06 AI provider adapter and scripted fallback.**
   - Outcome: adapter interface; Gemini, Netlify AI Gateway, local and scripted adapters; failover order; environment variables as in `ai-and-data-integrity.md`; schemas generated from the taxonomy; 8 s timeouts; bounded retries; rate limiting; AI-call budget logging; local model chosen.
-  - Depends on: I-02, I-03 (taxonomy). Status: Approved. Sprint: S4. Notes: multi-agent workflow allowed.
+  - Depends on: I-02, I-03 (taxonomy). Status: In review: verified on fixtures and on the proposed real taxonomy (S1, `src/server/ai/real-taxonomy.test.ts`); stays unticked until the I-03 roster is approved. Sprint: S4a. Spec: `s4a-ai-adapter`. Verification: on Node 24 only; report in `docs/testing/s4a-verification.md`. Notes: multi-agent workflow allowed. Left unticked on purpose: the schema test against the real `categories.json` and the scripted answers now pass on the proposed data, but I-03 is not approved yet. The extraction handler is not yet wired to load the taxonomy (S4). No live provider was ever called.
 - [ ] **I-07 Shopping assistant and editable list (Screens 2, 3).**
   - Outcome: extraction of the fixed demo prompt; clarification (max two rounds); unmatched requests; manual entry; demo list; edit and confirm.
   - Depends on: I-06, I-03. Status: Approved. Sprint: S4.

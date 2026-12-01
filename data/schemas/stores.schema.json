@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "mallId": {
+      "type": "string",
+      "pattern": "^MALL-[A-Z0-9-]+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["awaiting-owner-approval","approved"]
+    },
+    "statusNote": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "stores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(ST-[A-Z]+-\\d{3}|KS-[A-Z]+-\\d{2})$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["store","kiosk"]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "floor": {
+            "type": "string",
+            "enum": ["LGF","UGF","FF","SF","TF"]
+          },
+          "categoryGroup": {
+            "type": "string",
+            "enum": [
+              "fashion",
+              "footwear-sports",
+              "accessories-jewellery",
+              "beauty",
+              "electronics",
+              "home-gifts",
+              "books-stationery",
+              "toys-entertainment",
+              "supermarket",
+              "food-beverage",
+              "services",
+              "cinema"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "facilityType": {
+            "type": "string",
+            "const": "refreshments"
+          },
+          "provenance": {
+            "type": "string",
+            "enum": ["layout-reference","created-demo","assumed"]
+          }
+        },
+        "required": ["id","kind","name","floor","categoryGroup","description","keywords","provenance"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schemaVersion","mallId","status","statusNote","stores"],
+  "additionalProperties": false
+}

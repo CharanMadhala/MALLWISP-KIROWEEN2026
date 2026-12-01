@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "floor": {
+      "type": "string",
+      "enum": ["LGF","UGF","FF","SF","TF"]
+    },
+    "corridors": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^CR-(LGF|UGF|FF|SF|TF)-\\d{2}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "widthM": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "points": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {"type":"number"},
+                {"type":"number"}
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "required": ["id","name","widthM","points"],
+        "additionalProperties": false
+      }
+    },
+    "voids": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^VD-(LGF|UGF|FF|SF|TF)-\\d{2}$"
+          },
+          "rect": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "h": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": ["x","y","w","h"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id","rect"],
+        "additionalProperties": false
+      }
+    },
+    "gardens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^GD-(LGF|UGF|FF|SF|TF)-\\d{2}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "rect": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "h": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": ["x","y","w","h"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id","name","rect"],
+        "additionalProperties": false
+      }
+    },
+    "fireCores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^FC-(LGF|UGF|FF|SF|TF)-\\d{2}$"
+          },
+          "rect": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "h": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": ["x","y","w","h"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id","rect"],
+        "additionalProperties": false
+      }
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(ST-[A-Z]+-\\d{3}|KS-[A-Z]+-\\d{2})$"
+          },
+          "rect": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "h": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": ["x","y","w","h"],
+            "additionalProperties": false
+          },
+          "entrance": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": ["x","y"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id","rect","entrance"],
+        "additionalProperties": false
+      }
+    },
+    "landmarks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^LM-(LGF|UGF|FF|SF|TF)-(LIFT|ESC|STAIR|FSTAIR|WC|SEAT|FOOD|EXIT|ENT|ATRIUM|BRIDGE)-\\d{2}$"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["LIFT","ESC","STAIR","FSTAIR","WC","SEAT","FOOD","EXIT","ENT","ATRIUM","BRIDGE"]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "at": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": ["x","y"],
+            "additionalProperties": false
+          },
+          "rect": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "h": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": ["x","y","w","h"],
+            "additionalProperties": false
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "provenance": {
+            "type": "string",
+            "enum": ["layout-reference","created-demo","assumed"]
+          }
+        },
+        "required": ["id","type","name","at","aliases","description","provenance"],
+        "additionalProperties": false
+      }
+    },
+    "pillars": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "col": {
+            "type": "string",
+            "pattern": "^[A-H]$"
+          },
+          "row": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 14
+          },
+          "at": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": ["x","y"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["col","row","at"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schemaVersion","floor","corridors","voids","gardens","fireCores","units","landmarks","pillars"],
+  "additionalProperties": false
+}

@@ -1,7 +1,7 @@
 Roadmap: I-05
 Mode: Initial
 
-> **Status: DRAFT. Not approved.** Written during planning on 2026-12-03 for batch review (see `docs/plans/2026-12-03-sprint-plan-i04-i05-i06.md`). No design or tasks exist yet.
+> **Status: APPROVED** by the owner with the batch of 2026-12-03 (plan questions 3, 7, 8, 11, 12 and 13). Finalised for implementation after S1 (layout files, `graph.json`, `landmarks.json`) and S2 (`src/domain/routing`) were built. Decisions: packages `three` and `@react-three/fiber` only (no drei); SVG renderer not built (interface, WebGL2 check and decision record only); throttled headless Chromium is the performance proxy; no separate static preview, screenshots at validation. The mall roster is still awaiting owner approval, so every result is "verified on proposed data".
 
 # Requirements Document: S3 3D Mall Map Proof of Concept
 
@@ -15,9 +15,9 @@ Prove the 3D map works with real layout data, hits the performance budget, and c
 
 ### Dependencies and blockers
 
-- **I-03 layout files** (`data/mall/hollow-moon/layout/{floor}.json`, schema in `data/schemas/`) are the only geometry input. Blueprint `mall-data.md` is PROPOSED, so no real layout exists yet. Until S1 is verified, development uses a small valid layout fixture in `data/fixtures/valid/` that follows the schema from S1's data model proposal. This sprint starts after the S1 layout schema is approved (plan question 3).
-- **I-04 route output** (node path and floor per leg). The route line renders from the engine's `Route` type. Before S2 is verified the map uses a fixture route.
-- S3 needs new runtime dependencies `three` and `@react-three/fiber` (locked stack in `engineering-standards.md` section 1). Owner approval for the exact packages and versions is plan question 7.
+- **I-03 layout files** exist (`data/mall/hollow-moon/layout/{LGF,UGF,FF,SF,TF}.json`, schema `data/schemas/layout.schema.json`, Zod in `data/schemas/index.ts`) plus generated `graph.json` and `landmarks.json`. They are PROPOSED data (roster awaiting owner approval). The map renders only from these files and store names from `stores.json`. A small valid layout fixture in `data/fixtures/valid/` proves that a second layout renders without code changes.
+- **I-04 route output**: the route line renders from the S2 `Route` type (`src/domain/routing`), computed on `graph.json`. Tests may also use `data/fixtures/valid/routing-mini.graph.json`.
+- S3 needs new runtime dependencies `three` and `@react-three/fiber` (locked stack in `engineering-standards.md` section 1). Approved (plan question 7): exactly `three` and `@react-three/fiber`; versions and licences are recorded from the installed packages. No `@react-three/drei`.
 - S0b tokens and shared UI exist. Map tokens (`map-*`, listed in `design-system-screens.md` section 4 and `design/previews/palette.html`) are added by this sprint to `src/ui/tokens.css`, as S0b left them out on purpose.
 - Real mid-range phone measurements cannot be made in the sandbox (plan question 11).
 
@@ -87,6 +87,10 @@ Navigation screen layout and controls (I-11), floor-transition animation (F-01),
 
 A floor with no stores; a layout with an atrium void under a bridge; a route that changes floors twice; a start on a floor not in the route; very long store names; device context lost; reduced motion; viewport 390px and 1280px; layout with overlapping stores (rejected by the S1 validator, not rendered).
 
+## Viewing the map
+
+There is no product screen yet (navigation screen is I-11). The map is shown on a dev page `map.html` (entry `src/features/navigation/map/dev/main.tsx`), built only in the `gallery` Vite mode like `gallery.html`, so it is never part of the production build. This page is the only place the sprint adds UI.
+
 ## Open items for the owner
 
-Plan questions 3, 7, 8, 11 and 12.
+The mall roster is awaiting approval (I-05 status must say "verified on proposed data"). The real mid-range phone frame-rate check is an owner step.

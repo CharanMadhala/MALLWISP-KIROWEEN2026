@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {
+      "id": "SC-DEMO-01",
+      "kind": "demo-journey",
+      "title": "Fixed demo journey",
+      "description": "The demo prompt from product.md screen 2: running shoes, a formal office shirt and a birthday gift, then a three-store route.",
+      "input": "I need running shoes under ₹4,000, preferably Nike or Adidas, a formal shirt for office and a birthday gift under ₹2,000.",
+      "categories": ["footwear.running-shoes","apparel.formal-shirts","gifts.birthday"],
+      "startLandmarkId": "LM-LGF-P-B12",
+      "stopIds": ["ST-FF-001","ST-FF-007","ST-SF-008"],
+      "storeIds": ["ST-FF-001","ST-FF-002","ST-FF-007","ST-SF-008"],
+      "preference": "escalator",
+      "expect": "Three items extracted; Nike and Adidas listed first for running shoes under ₹4,000; a route from LGF pillar B12 across LGF, FF and SF."
+    },
+    {
+      "id": "SC-PILLAR-01",
+      "kind": "pillar-start",
+      "title": "Start near a pillar",
+      "description": "A pillar-based start on the lower ground floor.",
+      "input": "I'm in the basement near pillar B12",
+      "startLandmarkId": "LM-LGF-P-B12",
+      "expect": "Resolves to LM-LGF-P-B12 on LGF without an AI call, then asks the shopper to confirm."
+    },
+    {
+      "id": "SC-AMBIG-01",
+      "kind": "ambiguous-start",
+      "title": "Start near a lift",
+      "description": "Two lifts match; the app must ask which one.",
+      "input": "I am near the lift",
+      "landmarkIds": ["LM-UGF-LIFT-01","LM-UGF-LIFT-02"],
+      "expect": "Presents the west and east lifts as candidates and asks the shopper to choose."
+    },
+    {
+      "id": "SC-ROUTE-01",
+      "kind": "multi-floor-route",
+      "title": "Lower ground to first and second floor",
+      "description": "A route from the LGF pillar start to a store on FF and a store on SF.",
+      "startLandmarkId": "LM-LGF-P-B12",
+      "stopIds": ["ST-FF-001","ST-SF-008"],
+      "preference": "lift",
+      "expect": "A connected route with at least two floor changes, each through a valid connector."
+    },
+    {
+      "id": "SC-FACIL-01",
+      "kind": "facility-stop",
+      "title": "Add a cafe stop",
+      "description": "Insert a refreshments stop between two stores where it adds the least walking.",
+      "startLandmarkId": "LM-LGF-P-B12",
+      "stopIds": ["ST-FF-001","ST-SF-008"],
+      "facilityType": "refreshments",
+      "expect": "The cafe or kiosk with the smallest added cost is inserted; a washroom stop works the same way."
+    },
+    {
+      "id": "SC-UNSUP-01",
+      "kind": "unsupported-request",
+      "title": "Item with no catalogue match",
+      "description": "A request that is outside the taxonomy.",
+      "input": "I want a unicorn saddle",
+      "expect": "Category unsupported; the app says no matching demonstration catalogue entry was found."
+    },
+    {
+      "id": "SC-DUPE-01",
+      "kind": "duplicate-store-name",
+      "title": "Same store name on two floors",
+      "description": "Hollow Brew Cafe exists on LGF and UGF, and a similar Hollow Brew Express kiosk exists on SF.",
+      "input": "I'm outside Hollow Brew Cafe",
+      "storeIds": ["ST-LGF-007","ST-UGF-008","KS-SF-02"],
+      "expect": "Asks which floor before using a store entrance as the start."
+    },
+    {
+      "id": "SC-DISC-01",
+      "kind": "disconnected-graph",
+      "title": "Disconnected graph",
+      "description": "A deliberately broken graph used to test error handling. It is excluded from validate:data.",
+      "fixture": "data/fixtures/invalid/routing-disconnected.graph.json",
+      "expect": "The route planner reports the unreachable stops and does not start navigation."
+    }
+  ]
+}

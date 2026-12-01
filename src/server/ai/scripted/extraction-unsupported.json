@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "note": "A request that has no catalogue category.",
+  "entries": [
+    {
+      "prompt": "extraction",
+      "input": "I want a unicorn saddle",
+      "answer": {
+        "items": [
+          { "name": "Unicorn saddle", "category": "unsupported", "brands": [], "attributes": {}, "clarifications": [] }
+        ],
+        "unsupported": ["unicorn saddle"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "floors": [
+    {
+      "id": "LGF",
+      "name": "Lower Ground Floor",
+      "order": 0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "LGF-N001",
+      "floor": "LGF",
+      "x": 0,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "LGF-N002",
+      "floor": "LGF",
+      "x": 10,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "LGF-N003",
+      "floor": "LGF",
+      "x": 20,
+      "y": 0,
+      "kind": "ENTRANCE"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E-LGF-N001-LGF-N002",
+      "from": "LGF-N001",
+      "to": "LGF-N002",
+      "lengthM": 0
+    },
+    {
+      "id": "E-LGF-N002-LGF-N003",
+      "from": "LGF-N002",
+      "to": "LGF-N003",
+      "lengthM": 10
+    }
+  ],
+  "connectors": [],
+  "places": [
+    {
+      "id": "ST-LGF-001",
+      "name": "Store LGF",
+      "kind": "store",
+      "floor": "LGF",
+      "x": 20,
+      "y": 5,
+      "nodeId": "LGF-N003"
+    }
+  ]
+}

@@ -1,0 +1,688 @@
+{
+  "schemaVersion": 1,
+  "mallId": "MALL-HOLLOW-MOON",
+  "status": "awaiting-owner-approval",
+  "statusNote": "PROPOSED by Kiro in sprint S1. Awaiting owner approval; see docs/data/s1-roster-proposal.md.",
+  "stores": [
+    {
+      "id": "ST-LGF-001",
+      "kind": "store",
+      "name": "Voltline Digital",
+      "floor": "LGF",
+      "categoryGroup": "electronics",
+      "description": "Electronics and appliances anchor next to the west lobby.",
+      "keywords": ["electronics","phones","laptops","appliances","chargers"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-LGF-002",
+      "kind": "store",
+      "name": "Harvest Hyper Market",
+      "floor": "LGF",
+      "categoryGroup": "supermarket",
+      "description": "Hypermarket anchor in the south-east for groceries and household items.",
+      "keywords": ["supermarket","grocery","hypermarket","household"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-LGF-003",
+      "kind": "store",
+      "name": "Glow Lab",
+      "floor": "LGF",
+      "categoryGroup": "beauty",
+      "description": "Skincare and personal care counter.",
+      "keywords": ["skincare","beauty","moisturiser","sunscreen"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-LGF-004",
+      "kind": "store",
+      "name": "Lensly Eyewear",
+      "floor": "LGF",
+      "categoryGroup": "services",
+      "description": "Eyewear, sunglasses and eye tests.",
+      "keywords": ["eyewear","glasses","sunglasses","eye test"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-LGF-005",
+      "kind": "store",
+      "name": "Giftwala",
+      "floor": "LGF",
+      "categoryGroup": "home-gifts",
+      "description": "Gifts, cards and small presents.",
+      "keywords": ["gifts","birthday","cards","presents"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-LGF-006",
+      "kind": "store",
+      "name": "Pocket Gadgets",
+      "floor": "LGF",
+      "categoryGroup": "electronics",
+      "description": "Phone accessories, earphones and chargers.",
+      "keywords": ["earphones","chargers","power bank","phone case"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-LGF-007",
+      "kind": "store",
+      "name": "Hollow Brew Cafe",
+      "floor": "LGF",
+      "categoryGroup": "food-beverage",
+      "description": "Coffee, tea and light bites.",
+      "keywords": ["cafe","coffee","tea","snacks"],
+      "facilityType": "refreshments",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-LGF-008",
+      "kind": "store",
+      "name": "Burger Barn",
+      "floor": "LGF",
+      "categoryGroup": "food-beverage",
+      "description": "Burgers and fries.",
+      "keywords": ["burger","fries","fast food"],
+      "facilityType": "refreshments",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-LGF-009",
+      "kind": "store",
+      "name": "Noodle Nest",
+      "floor": "LGF",
+      "categoryGroup": "food-beverage",
+      "description": "Noodles and rice bowls.",
+      "keywords": ["noodles","rice","asian"],
+      "facilityType": "refreshments",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-LGF-010",
+      "kind": "store",
+      "name": "Wing Shack",
+      "floor": "LGF",
+      "categoryGroup": "food-beverage",
+      "description": "Chicken wings and rolls.",
+      "keywords": ["wings","chicken","rolls"],
+      "facilityType": "refreshments",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-LGF-011",
+      "kind": "store",
+      "name": "Smoke & Spice Deli",
+      "floor": "LGF",
+      "categoryGroup": "food-beverage",
+      "description": "Smoked meats, sandwiches and salads.",
+      "keywords": ["deli","sandwich","salad"],
+      "facilityType": "refreshments",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "KS-LGF-01",
+      "kind": "kiosk",
+      "name": "Filter Kaapi Kiosk",
+      "floor": "LGF",
+      "categoryGroup": "food-beverage",
+      "description": "South Indian filter coffee.",
+      "keywords": ["coffee","filter coffee"],
+      "facilityType": "refreshments",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "KS-LGF-02",
+      "kind": "kiosk",
+      "name": "Phone Fix Kiosk",
+      "floor": "LGF",
+      "categoryGroup": "services",
+      "description": "Screen guards and quick phone repairs.",
+      "keywords": ["phone repair","screen guard"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-UGF-001",
+      "kind": "store",
+      "name": "Lumen Lifestyle",
+      "floor": "UGF",
+      "categoryGroup": "fashion",
+      "description": "Fashion anchor for men, women and kids.",
+      "keywords": ["fashion","clothing","family","apparel"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-UGF-002",
+      "kind": "store",
+      "name": "Westgate Fashion",
+      "floor": "UGF",
+      "categoryGroup": "fashion",
+      "description": "Large fashion anchor in the north-east with formal and casual wear.",
+      "keywords": ["fashion","shirts","formal wear","apparel"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-UGF-003",
+      "kind": "store",
+      "name": "Nordic Basics",
+      "floor": "UGF",
+      "categoryGroup": "fashion",
+      "description": "Everyday basics and trend pieces.",
+      "keywords": ["basics","casual wear","apparel","tees"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-UGF-004",
+      "kind": "store",
+      "name": "Jewel Junction",
+      "floor": "UGF",
+      "categoryGroup": "accessories-jewellery",
+      "description": "Silver, gold plated and diamond jewellery.",
+      "keywords": ["jewellery","silver","earrings","rings"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-UGF-005",
+      "kind": "store",
+      "name": "Gem & Gold",
+      "floor": "UGF",
+      "categoryGroup": "accessories-jewellery",
+      "description": "Gold jewellery and gift pieces.",
+      "keywords": ["jewellery","gold","pendant","bangle"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-UGF-006",
+      "kind": "store",
+      "name": "Bloom Beauty",
+      "floor": "UGF",
+      "categoryGroup": "beauty",
+      "description": "Make-up, fragrance and beauty gifts.",
+      "keywords": ["beauty","make-up","perfume","lipstick"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-UGF-007",
+      "kind": "store",
+      "name": "Skin Ritual",
+      "floor": "UGF",
+      "categoryGroup": "beauty",
+      "description": "Skincare and body care.",
+      "keywords": ["skincare","serum","moisturiser","body mist"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-UGF-008",
+      "kind": "store",
+      "name": "Hollow Brew Cafe",
+      "floor": "UGF",
+      "categoryGroup": "food-beverage",
+      "description": "Coffee, tea and pastries on the upper ground floor.",
+      "keywords": ["cafe","coffee","tea","pastry"],
+      "facilityType": "refreshments",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-UGF-009",
+      "kind": "store",
+      "name": "Sound Studio",
+      "floor": "UGF",
+      "categoryGroup": "electronics",
+      "description": "Headphones, speakers and audio gear.",
+      "keywords": ["headphones","speakers","audio","earbuds"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-UGF-010",
+      "kind": "store",
+      "name": "Watch Works",
+      "floor": "UGF",
+      "categoryGroup": "accessories-jewellery",
+      "description": "Analog, digital and smart watches.",
+      "keywords": ["watch","watches","smart watch"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-UGF-011",
+      "kind": "store",
+      "name": "Leather Lane",
+      "floor": "UGF",
+      "categoryGroup": "accessories-jewellery",
+      "description": "Bags, wallets and travel accessories.",
+      "keywords": ["bags","wallet","backpack","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "KS-UGF-01",
+      "kind": "kiosk",
+      "name": "Sweet Tooth Kiosk",
+      "floor": "UGF",
+      "categoryGroup": "food-beverage",
+      "description": "Sweets and chocolates.",
+      "keywords": ["sweets","chocolate"],
+      "facilityType": "refreshments",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "KS-UGF-02",
+      "kind": "kiosk",
+      "name": "Gift Gadgets Kiosk",
+      "floor": "UGF",
+      "categoryGroup": "electronics",
+      "description": "Small gadgets that make easy gifts.",
+      "keywords": ["gadgets","gifts"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "KS-UGF-03",
+      "kind": "kiosk",
+      "name": "Silver Charms Kiosk",
+      "floor": "UGF",
+      "categoryGroup": "accessories-jewellery",
+      "description": "Silver charms, pendants and cufflinks.",
+      "keywords": ["silver","charms","gifts"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-FF-001",
+      "kind": "store",
+      "name": "Nike Store",
+      "floor": "FF",
+      "categoryGroup": "footwear-sports",
+      "description": "Running, training and lifestyle shoes.",
+      "keywords": ["nike","running shoes","sports","sneakers"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-FF-002",
+      "kind": "store",
+      "name": "Adidas Store",
+      "floor": "FF",
+      "categoryGroup": "footwear-sports",
+      "description": "Running, training and lifestyle shoes.",
+      "keywords": ["adidas","running shoes","sports","sneakers"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-FF-003",
+      "kind": "store",
+      "name": "Puma Store",
+      "floor": "FF",
+      "categoryGroup": "footwear-sports",
+      "description": "Sports shoes and casual footwear.",
+      "keywords": ["puma","running shoes","sports","sneakers"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-FF-004",
+      "kind": "store",
+      "name": "Skechers",
+      "floor": "FF",
+      "categoryGroup": "footwear-sports",
+      "description": "Walking and running shoes with cushioned soles.",
+      "keywords": ["skechers","walking shoes","running shoes"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-FF-005",
+      "kind": "store",
+      "name": "Bata",
+      "floor": "FF",
+      "categoryGroup": "footwear-sports",
+      "description": "Everyday, formal and sports footwear.",
+      "keywords": ["bata","formal shoes","sandals","running shoes"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-FF-006",
+      "kind": "store",
+      "name": "Metro Shoes",
+      "floor": "FF",
+      "categoryGroup": "footwear-sports",
+      "description": "Formal shoes, sandals and party footwear.",
+      "keywords": ["metro","formal shoes","sandals","loafers"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-FF-007",
+      "kind": "store",
+      "name": "Van Heusen",
+      "floor": "FF",
+      "categoryGroup": "fashion",
+      "description": "Formal shirts and office wear for men.",
+      "keywords": ["van heusen","formal shirts","office wear","menswear"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-FF-008",
+      "kind": "store",
+      "name": "Louis Philippe",
+      "floor": "FF",
+      "categoryGroup": "fashion",
+      "description": "Premium formal shirts and suits.",
+      "keywords": ["louis philippe","formal shirts","suits","menswear"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-FF-009",
+      "kind": "store",
+      "name": "Allen Solly",
+      "floor": "FF",
+      "categoryGroup": "fashion",
+      "description": "Smart formal and casual shirts.",
+      "keywords": ["allen solly","shirts","casual wear","menswear"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-FF-010",
+      "kind": "store",
+      "name": "Jockey",
+      "floor": "FF",
+      "categoryGroup": "fashion",
+      "description": "Innerwear and loungewear.",
+      "keywords": ["jockey","innerwear","loungewear"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-FF-011",
+      "kind": "store",
+      "name": "Zeal Value Fashion",
+      "floor": "FF",
+      "categoryGroup": "fashion",
+      "description": "Value fashion anchor with budget shirts, tees and basics.",
+      "keywords": ["value fashion","budget","shirts","basics"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "KS-FF-01",
+      "kind": "kiosk",
+      "name": "Cookie Corner Kiosk",
+      "floor": "FF",
+      "categoryGroup": "food-beverage",
+      "description": "Fresh cookies.",
+      "keywords": ["cookies","snacks"],
+      "facilityType": "refreshments",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "KS-FF-02",
+      "kind": "kiosk",
+      "name": "Beardwell Grooming Kiosk",
+      "floor": "FF",
+      "categoryGroup": "beauty",
+      "description": "Beard care and grooming gifts.",
+      "keywords": ["grooming","beard","gifts"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "KS-FF-03",
+      "kind": "kiosk",
+      "name": "Gelato Gap Kiosk",
+      "floor": "FF",
+      "categoryGroup": "food-beverage",
+      "description": "Gelato and sorbet.",
+      "keywords": ["gelato","ice cream"],
+      "facilityType": "refreshments",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-SF-001",
+      "kind": "store",
+      "name": "Trendly Family Fashion",
+      "floor": "SF",
+      "categoryGroup": "fashion",
+      "description": "Family fashion anchor, including Peter England shirts.",
+      "keywords": ["family fashion","peter england","shirts","apparel"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-SF-002",
+      "kind": "store",
+      "name": "Hearth & Home Centre",
+      "floor": "SF",
+      "categoryGroup": "home-gifts",
+      "description": "Home anchor for decor, candles, planters and wall art.",
+      "keywords": ["home","decor","candles","wall art"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-SF-003",
+      "kind": "store",
+      "name": "Ethnic Threads",
+      "floor": "SF",
+      "categoryGroup": "fashion",
+      "description": "Sarees and kurtis for women.",
+      "keywords": ["ethnic wear","saree","kurti","women"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-SF-004",
+      "kind": "store",
+      "name": "Royal Ethnics",
+      "floor": "SF",
+      "categoryGroup": "fashion",
+      "description": "Kurtas and sherwanis for men.",
+      "keywords": ["ethnic wear","kurta","sherwani","men"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-SF-005",
+      "kind": "store",
+      "name": "Little Wonders",
+      "floor": "SF",
+      "categoryGroup": "fashion",
+      "description": "Clothes for babies and children.",
+      "keywords": ["kids","children","baby","kidswear"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-SF-006",
+      "kind": "store",
+      "name": "Accessory Avenue",
+      "floor": "SF",
+      "categoryGroup": "accessories-jewellery",
+      "description": "Everyday bags, purses and accessories.",
+      "keywords": ["accessories","bags","purse"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-SF-007",
+      "kind": "store",
+      "name": "Decor & Divine",
+      "floor": "SF",
+      "categoryGroup": "home-gifts",
+      "description": "Idols, gift decor and showpieces.",
+      "keywords": ["idols","ganesha","decor","gifts","showpiece"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-SF-008",
+      "kind": "store",
+      "name": "Gift Garden",
+      "floor": "SF",
+      "categoryGroup": "home-gifts",
+      "description": "Gift hampers, frames and personalised presents.",
+      "keywords": ["gifts","birthday","hamper","decor"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-SF-009",
+      "kind": "store",
+      "name": "Spice Terrace Restaurant",
+      "floor": "SF",
+      "categoryGroup": "food-beverage",
+      "description": "Sit-down restaurant on the east side.",
+      "keywords": ["restaurant","dinner","lunch","family dining"],
+      "facilityType": "refreshments",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-SF-010",
+      "kind": "store",
+      "name": "Page Turner Books",
+      "floor": "SF",
+      "categoryGroup": "books-stationery",
+      "description": "Books, notebooks and pens.",
+      "keywords": ["books","stationery","notebook","pens"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "KS-SF-01",
+      "kind": "kiosk",
+      "name": "Fab Gifts Kiosk",
+      "floor": "SF",
+      "categoryGroup": "home-gifts",
+      "description": "Small beauty and gift boxes.",
+      "keywords": ["gifts","gift box","beauty"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "KS-SF-02",
+      "kind": "kiosk",
+      "name": "Hollow Brew Express",
+      "floor": "SF",
+      "categoryGroup": "food-beverage",
+      "description": "Grab-and-go coffee from the Hollow Brew team.",
+      "keywords": ["coffee","takeaway"],
+      "facilityType": "refreshments",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "KS-SF-03",
+      "kind": "kiosk",
+      "name": "Silver Shines Kiosk",
+      "floor": "SF",
+      "categoryGroup": "accessories-jewellery",
+      "description": "Silver accessories.",
+      "keywords": ["silver","accessories"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-TF-001",
+      "kind": "store",
+      "name": "Moonlight Cinemas",
+      "floor": "TF",
+      "categoryGroup": "cinema",
+      "description": "Multiplex lobby and ticket counters on the east side.",
+      "keywords": ["cinema","movies","tickets","theatre"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-TF-002",
+      "kind": "store",
+      "name": "Toy Kingdom",
+      "floor": "TF",
+      "categoryGroup": "toys-entertainment",
+      "description": "Toy anchor with games, soft toys and building sets.",
+      "keywords": ["toys","games","kids","gifts"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-TF-003",
+      "kind": "store",
+      "name": "Fox Hollow Microbrewery",
+      "floor": "TF",
+      "categoryGroup": "food-beverage",
+      "description": "Microbrewery with a bar and kitchen.",
+      "keywords": ["brewery","beer","bar","dinner"],
+      "facilityType": "refreshments",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "ST-TF-004",
+      "kind": "store",
+      "name": "Pixel Burger",
+      "floor": "TF",
+      "categoryGroup": "food-beverage",
+      "description": "Food court burgers.",
+      "keywords": ["food court","burger"],
+      "facilityType": "refreshments",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-TF-005",
+      "kind": "store",
+      "name": "Wok This Way",
+      "floor": "TF",
+      "categoryGroup": "food-beverage",
+      "description": "Food court noodles and stir fry.",
+      "keywords": ["food court","noodles"],
+      "facilityType": "refreshments",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-TF-006",
+      "kind": "store",
+      "name": "Dosa Deli",
+      "floor": "TF",
+      "categoryGroup": "food-beverage",
+      "description": "Food court South Indian snacks.",
+      "keywords": ["food court","dosa","south indian"],
+      "facilityType": "refreshments",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-TF-007",
+      "kind": "store",
+      "name": "Pizza Parlour",
+      "floor": "TF",
+      "categoryGroup": "food-beverage",
+      "description": "Food court pizza.",
+      "keywords": ["food court","pizza"],
+      "facilityType": "refreshments",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-TF-008",
+      "kind": "store",
+      "name": "Frozen Treats",
+      "floor": "TF",
+      "categoryGroup": "food-beverage",
+      "description": "Food court ice cream and shakes.",
+      "keywords": ["food court","ice cream","shakes"],
+      "facilityType": "refreshments",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-TF-009",
+      "kind": "store",
+      "name": "Dessert Works",
+      "floor": "TF",
+      "categoryGroup": "food-beverage",
+      "description": "Food court cakes and waffles.",
+      "keywords": ["food court","dessert","waffles"],
+      "facilityType": "refreshments",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "ST-TF-010",
+      "kind": "store",
+      "name": "Game Zone Arcade",
+      "floor": "TF",
+      "categoryGroup": "toys-entertainment",
+      "description": "Arcade games and family play area.",
+      "keywords": ["arcade","games","kids"],
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "KS-TF-01",
+      "kind": "kiosk",
+      "name": "Popcorn Pop Kiosk",
+      "floor": "TF",
+      "categoryGroup": "food-beverage",
+      "description": "Popcorn and soft drinks for the cinema.",
+      "keywords": ["popcorn","snacks"],
+      "facilityType": "refreshments",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "KS-TF-02",
+      "kind": "kiosk",
+      "name": "Comic Corner Kiosk",
+      "floor": "TF",
+      "categoryGroup": "books-stationery",
+      "description": "Comics, stickers and small collectibles.",
+      "keywords": ["comics","stickers","gifts"],
+      "provenance": "created-demo"
+    }
+  ]
+}

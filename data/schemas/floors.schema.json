@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "mallId": {
+      "type": "string",
+      "pattern": "^MALL-[A-Z0-9-]+$"
+    },
+    "extent": {
+      "type": "object",
+      "properties": {
+        "widthM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "depthM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": ["widthM","depthM"],
+      "additionalProperties": false
+    },
+    "heights": {
+      "type": "object",
+      "properties": {
+        "floorToFloorM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "partitionWallM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "shellWallM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": ["floorToFloorM","partitionWallM","shellWallM"],
+      "additionalProperties": false
+    },
+    "pillarGrid": {
+      "type": "object",
+      "properties": {
+        "columns": {
+          "minItems": 8,
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-H]$"
+          }
+        },
+        "rows": {
+          "type": "number",
+          "const": 14
+        },
+        "originX": {
+          "type": "number"
+        },
+        "originY": {
+          "type": "number"
+        },
+        "spacingX": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "spacingY": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": ["columns","rows","originX","originY","spacingX","spacingY"],
+      "additionalProperties": false
+    },
+    "floors": {
+      "minItems": 5,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": ["LGF","UGF","FF","SF","TF"]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "shortName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["id","name","shortName","order"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schemaVersion","mallId","extent","heights","pillarGrid","floors"],
+  "additionalProperties": false
+}

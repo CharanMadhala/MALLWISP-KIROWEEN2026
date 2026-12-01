@@ -1,6 +1,6 @@
 # Getting started
 
-Audience: a developer who has just cloned the repository. Scope: sprints S0a (I-02a, scaffold and tooling) and S0b (I-02b, tokens, fonts, shared UI and app shell). The app is one placeholder page inside the app shell. There is no router, data, AI code or Netlify Function yet.
+Audience: a developer who has just cloned the repository. Scope: sprints S0a (I-02a, scaffold and tooling), S0b (I-02b, tokens, fonts, shared UI and app shell) and S0c (I-02c, router, journey state, persistence, Start over), plus the engine and data sprints S1 (dataset, I-03), S2 (routing) and S4a (AI layer). The app is a router with placeholder screens inside the app shell (S0c); the dataset, routing engine and AI layer are not wired into any screen yet.
 
 ## 1. Prerequisites
 
@@ -41,13 +41,14 @@ npx playwright install chromium
 | `npm run lint` | `eslint . --max-warnings 0`. A warning fails the run. |
 | `npm test` | Vitest, once (non-watch). |
 | `npm run test:e2e` | Playwright tests in two projects (see below). Local only; not part of `ci:build`. |
+| `npm run check:sizes` | After `npm run build` and `npm run build:gallery`: prints the gzip size of the lazy map chunk (budget 600 KB) and of the production initial JavaScript (budget 200 KB, no Three.js), and exits 1 over budget. |
 | `npm run ci:build` | `typecheck`, `lint`, `test`, `validate:data`, `build`, in that order, stopping at the first failure. Netlify will run this command. |
 
 Run `npm run ci:build` before declaring work done, and `npm run test:e2e` locally before any deploy.
 
 ### End-to-end test
 
-`npm run test:e2e` builds the app with the Gallery (`npm run build:gallery`), starts `vite preview` on `127.0.0.1:4173` by itself, runs the specs and stops the server. The specs are `smoke.spec.ts` (S0a), `shell.spec.ts` (page frame, header, footer, breakpoints), `csp.spec.ts` (applies the CSP from `netlify.toml`, fails on any violation or request to another origin) and `gallery.spec.ts` (keyboard use, focus rings, press offsets, reduced motion). The smoke test opens `/`, checks the page title and the visible `h1` containing "MallWisp", and fails on any console error or page error. It runs in two Chromium projects:
+`npm run test:e2e` builds the app with the Gallery (`npm run build:gallery`), starts `vite preview` on `127.0.0.1:4173` by itself, runs the specs and stops the server. The specs are `smoke.spec.ts` (S0a), `shell.spec.ts` (page frame, header, footer, breakpoints), `csp.spec.ts` (applies the CSP from `netlify.toml`, fails on any violation or request to another origin) and `gallery.spec.ts` (keyboard use, focus rings, press offsets, reduced motion) and `map.spec.ts` (S3: map dev page, five floor tabs, route, WebGL-blocked fallback, CSP). Two more S3 specs run only on request: `S3_SHOTS=1 npx playwright test map-screenshots` writes review screenshots to `docs/testing/s3-screenshots/`; `S3_PERF=1 npx playwright test map-perf --project=desktop` writes `docs/testing/s3-perf.json`. The smoke test opens `/`, checks the page title and the visible `h1` containing "MallWisp", and fails on any console error or page error. It runs in two Chromium projects:
 
 - `mobile`: 390 x 844 viewport, touch enabled.
 - `desktop`: 1280 x 800 viewport.
@@ -59,26 +60,38 @@ If port 4173 is already in use the run fails instead of testing a stale server. 
 | Script | Status | Replaced by |
 |---|---|---|
 | `dev`, `build`, `preview`, `typecheck`, `lint`, `test`, `test:e2e`, `ci:build` | Implemented | n/a |
-| `validate:data` | **Stub** | I-03 (real dataset validator) |
-| `generate:graph` | **Stub** | I-03 (graph generator) |
+| `validate:data` | Implemented (S1, I-03) | n/a. Checks every file in `data/mall/hollow-moon`, the valid fixtures and that generated files and JSON schemas are current. Exits 1 on any error. |
+| `generate:graph` | Implemented (S1, I-03) | n/a. Writes `graph.json` and `landmarks.json` from the layouts. |
+| `generate:schemas` | Implemented (S1, I-03) | n/a. Writes `data/schemas/*.schema.json` from the Zod schemas. |
 | `bix:cutout` | **Stub** | I-14 (Bix cutout pipeline) |
 
-Each stub prints "not implemented yet", names the roadmap task that replaces it, writes no files and exits with status 0. The stub sources are `scripts/validate-data/index.mjs`, `scripts/generate-graph/index.mjs` and `scripts/bix-cutout/index.mjs`, each starting with a comment that marks it as a stub.
+`bix:cutout` prints "not implemented yet", names the roadmap task that replaces it, writes no files and exits with status 0 (`scripts/bix-cutout/index.mjs`). The dataset scripts are TypeScript run directly by Node 24 (type stripping), so use Node 24. See `docs/data/mall-dataset.md`.
 
-**Important:** because `validate:data` is a stub that exits 0, `npm run ci:build` passes while no data is validated. I-03 must replace the `validate:data` stub with the real validator. The `validate-dataset-on-change` hook runs `npm run --if-present validate:data` when a data JSON file is saved, so it currently reaches only the stub.
+`npm run ci:build` now validates the dataset. The `validate-dataset-on-change` hook runs `npm run --if-present validate:data` when a data JSON file is saved.
 
 ## 5. Project layout
 
 ```text
-src/            application source: main.tsx, App.tsx (placeholder page); unit tests sit next to the code
+src/            application source: main.tsx, App.tsx (renders the router); unit tests sit next to the code
+src/app/        S0c: route-table.ts (single route table), journey.ts (pure journey machine), session-schema.ts (Zod),
+                session-persistence.ts, session-store.ts (Zustand), guards.ts, routes.tsx, router.tsx, RootLayout.tsx,
+                useLeaveNavigationPrompt.ts, navigation-state.ts, placeholders/ (disposable screens)
 src/ui/         shared UI library from S0b: tokens.css, fonts.css, icons.ts, cx.ts, render.ts (test helper),
                 one folder per component (Button, Field, Checkbox, RadioGroup, Switch, Chip, Tabs, Card, Tile,
-                Badge, Notice, Tooltip, Loader, Icon, BrandMark, Header, Footer, AppShell) and layout/ (PageFrame,
+                Badge, Notice, Tooltip, Loader, Icon, BrandMark, Header, Footer, AppShell, ConfirmDialog) and layout/ (PageFrame,
                 Main, Gutter, Stack, Row, Grid, Divider, Eyebrow, Highlight, NightScope)
+src/domain/routing/  S2: pure routing engine (graph build, Dijkstra, Held-Karp, planner, checkpoints, instructions) with colocated tests;
+                see docs/architecture/routing.md
+src/server/     S4a: AI layer (providers, schemas, retry, handlers, prompts) with colocated offline tests; see docs/architecture/ai.md
+netlify/functions/  S4a: thin .mts wrappers around the AI handlers (extract, location, health)
+data/fixtures/  small test data: S2 routing graphs, S4a taxonomy fixtures, S1 layout and graph fixtures (valid/ and invalid/)
+data/mall/hollow-moon/  S1: the proposed mall dataset (authored files plus generated graph.json and landmarks.json); data/schemas/ holds the Zod and JSON schemas
 src/gallery/    the component Gallery page (not imported by the app)
-e2e/            Playwright end-to-end tests (smoke, shell, csp, gallery)
+e2e/            Playwright end-to-end tests (smoke, shell, csp, gallery, journey)
+src/features/navigation/map/  S3: 3D map proof of concept (pure modules, lazy three/ renderer, dev page); see docs/architecture/map.md
+map.html        third HTML entry: the map dev page (noindex, gallery mode only; open /map.html after `npm run build:gallery` or `npm run dev`)
 gallery.html    second HTML entry for the component Gallery (noindex, built only in gallery mode)
-scripts/        stub scripts: validate-data/, generate-graph/, bix-cutout/
+scripts/        S1: validate-data/, generate-graph/, lib/, author-data/ (one-off authoring tool), test-support/; bix-cutout/ is still a stub
 docs/           roadmap, decision records, this setup guide
 design/         approved wireframes and static previews; NOT part of the app build
 ```
@@ -87,7 +100,29 @@ Config files at the repository root: `vite.config.ts`, `vitest.config.ts`, `play
 
 Source files use relative imports only; there is no path alias. Nothing in `src/`, `index.html` or the tool configs imports, links or loads files from `design/`. The Vitest config lists `design/**` and `raw_references/**` only as exclusions, and ESLint ignores both folders.
 
-Folders such as `src/app`, `src/features`, `src/domain`, `src/server`, `data/` and `netlify/functions` do not exist yet. They are created by the sprint that first needs them.
+Folders such as `src/features` do not exist yet. `src/domain/routing` and `data/fixtures` exist from S2, `src/server` and `netlify/functions` from S4a; the real mall data under `data/mall/` does not (I-03). They are created by the sprint that first needs them.
+
+### Router, journey and session (S0c)
+- **Add a route.** Add one entry to `ROUTE_TABLE` in `src/app/route-table.ts` (path, journey step, header step 0 to 7, header variant, title). If it is a new journey step, add it to `JOURNEY_STEPS` in `src/app/journey.ts` in order. Routes, guards, header step and variant and the page title all come from that table. Add the placeholder action in `src/app/placeholders/placeholder-actions.ts`.
+- **Replace a placeholder.** Build the screen in `src/features/<name>/`, point its route in `src/app/routes.tsx` at it, complete its step with `sessionStore.getState().completeStep(step)` and move on with `navigateWithoutPause`. Keep one `h1` with `tabIndex={-1}`: the layout focuses it after each route change.
+- **Session.** One key, `mallwisp.session`, `schemaVersion: 1`, holding completed steps, the selected store id and the paused flag. Stored text is parsed with the Zod schema in `src/app/session-schema.ts` before use. Changing the shape needs a new `SCHEMA_VERSION` and a migration or an accepted discard.
+- **Guards.** Each route has a loader that replaces the URL with the earliest incomplete step when the step is not allowed. `/store/:storeId` also checks the id.
+- **Dialogs.** `ConfirmDialog` (`src/ui/ConfirmDialog/`) is used for Start over and the pause prompt.
+
+### Routing engine (S2)
+
+- **Run the routing tests.** `npx vitest run src/domain` runs the unit and property tests (`npm test` runs them too, as part of `ci:build`).
+- **Run the benchmark.** `npx vitest run src/domain/routing/routing.benchmark.test.ts` plans an 8-stop route on a generated five-floor graph of 2,000 nodes, 30 runs after 5 warm-ups, and fails if the median is 100 ms or more. It prints median, maximum, Node version and CPU model. It does not use the real mall graph, which does not exist yet (I-03).
+- **Code and docs.** The engine has no React, DOM, file system or network imports. Algorithms, costs and limits: `docs/architecture/routing.md`. Report: `docs/testing/s2-verification.md`.
+
+### AI layer (S4a)
+
+- **Run the AI tests.** `npx vitest run src/server` runs every AI test (`npm test` runs them too). All of them use the scripted provider or an injected fake `fetch`; a test stubs the global `fetch` to throw, and a boundary test fails if any server test uses the real network. No API key and no network are needed.
+- **No live call is made by any test or by CI.** To try a provider by hand, set the variables in `.env` yourself and call a handler from your own script. That check is the owner's (see `docs/decisions/0014-s4a-ai-adapter-choices.md`, unverified facts).
+- **Taxonomy.** The extraction schema is built from a taxonomy object. Until `categories.json` exists (I-03), tests use `data/fixtures/valid/taxonomy-mini.json` and `taxonomy-alt.json`, and the deployed extract endpoint answers `config`.
+- **Local model (documented only, nothing downloaded here).** The owner's machine has 16 GB RAM and no GPU. Recommended: install [Ollama](https://ollama.com), pull a 3B to 4B instruct model (an 8B model is too slow on CPU), then set `AI_PROVIDER=local`, `LOCAL_AI_BASE_URL=http://localhost:11434` and `AI_MODEL=<the tag you pulled>` in `.env`. The exact tag is yours to choose. Local runs do not spend free-tier credits.
+- **Scripted demo.** `AI_PROVIDER=scripted` (or no variables at all) answers the fixed demo prompt and a few recorded examples with no AI.
+- **Code and docs.** Architecture: `docs/architecture/ai.md`. Endpoint contracts: `docs/api/ai-endpoints.md`. Report: `docs/testing/s4a-verification.md`.
 
 ### Design system (S0b)
 
@@ -101,7 +136,7 @@ Folders such as `src/app`, `src/features`, `src/domain`, `src/server`, `data/` a
 
 ## 6. Environment variables
 
-`.env.example` lists the names the AI sprint (I-06) will use. All values are blank. Copy it to `.env` for local use; `.env` and `.env.local` are git-ignored, `.env.example` is not.
+`.env.example` lists the names the AI layer (S4a, I-06) reads. All values are blank. Copy it to `.env` for local use; `.env` and `.env.local` are git-ignored, `.env.example` is not.
 
 | Variable | Purpose |
 |---|---|
@@ -111,11 +146,12 @@ Folders such as `src/app`, `src/features`, `src/domain`, `src/server`, `data/` a
 | `LOCAL_AI_BASE_URL` | OpenAI-compatible local endpoint for development |
 | `AI_RATE_LIMIT_MAX_REQUESTS` | Rate limit: maximum requests per window |
 | `AI_RATE_LIMIT_WINDOW_SECONDS` | Rate limit: window length in seconds |
+| `AI_TIMEOUT_MS` | Provider request timeout in milliseconds (default 8000) |
 
 Notes:
 
-- **Nothing reads these variables yet.** The Zod-validated environment module is deferred to I-06, because no S0a code reads an environment variable.
-- The two rate-limit names are a proposal from the S0a design, to be confirmed in I-06.
+- **`src/server/ai/env.ts` reads and validates these variables** (Zod) and fails closed to the scripted provider when `AI_PROVIDER` is missing, unknown or incomplete. Defaults: 20 requests per 60 seconds, 8000 ms timeout. The rate limit is in memory, per function instance, a soft limit only.
+- The rate-limit names were confirmed in S4a (decision 0014).
 - No secret may use the `VITE_` prefix: such variables are bundled into client code and become public.
 - `NETLIFY_AI_GATEWAY_KEY` and `NETLIFY_AI_GATEWAY_URL` are injected by Netlify. Do not set them.
 
@@ -125,11 +161,11 @@ Notes:
 
 - **Nothing has been deployed.** No Netlify site was linked or changed, and no Netlify command was run. Deployment needs the owner's explicit approval (`deployment.md`).
 - **Headers are not verified locally.** `vite preview` does not apply the headers in `netlify.toml`. Header delivery is verified during deployment readiness (roadmap task I-16).
-- **Missing functions directory.** `netlify.toml` points `[functions] directory` at `netlify/functions`, which does not exist yet. A local `netlify-cli build` test during design completed with exit status 0 and printed a notice that the directory does not exist, so the notice is expected until I-06 creates the first function. That test used the CLI, not Netlify's hosted build; the first deploy preview (I-16) confirms it. If the hosted build fails on the missing directory, remove the `[functions]` block until I-06 rather than adding a placeholder file.
+- **Functions directory.** `netlify.toml` points `[functions] directory` at `netlify/functions`, which S4a created with three wrappers (`extract.mts`, `location.mts`, `health.mts`). They have not been built or run by Netlify; the first deploy preview (I-16) confirms that. `netlify.toml` was not changed, so no `/api` alias exists yet and the functions answer at `/.netlify/functions/<name>`.
 
 ## 8. Dependencies
 
-The manifest lists only the Locked_Stack tools that S0a uses. React Router, Zustand, Zod, Three.js, React Three Fiber, `sharp` and any background-removal library are not installed. Licences below were read from the `license` field of each installed package's `package.json`.
+The manifest lists the Locked_Stack tools used so far. `sharp` and any background-removal library are not installed. Licences below were read from the `license` field of each installed package's `package.json`.
 
 Named in the requirements:
 
@@ -155,6 +191,22 @@ Added by S0b (owner approved with the design, decision 0011):
 | `@fontsource/space-grotesk` | 5.3.0 | Space Grotesk font files (self-hosted). Licence text ships in the package `LICENSE` file | OFL-1.1 (SIL Open Font License 1.1) |
 | `fast-check` | 4.11.0 | Development only. Property tests for two helper functions | MIT |
 
+Added by S0c (owner approved with the sprint plan, decision 0012). `zod` is also used by the S4a AI layer (no new package was added in S4a):
+
+| Package | Version installed | Purpose | Licence |
+|---|---|---|---|
+| `react-router` | 8.5.3 | Routing: `createBrowserRouter`, loaders for guards, `useBlocker` for the pause prompt. Imported from `react-router` and `react-router/dom`; `react-router-dom` is not used | MIT |
+| `zustand` | 5.1.0 | Session store (vanilla store with a React hook) | MIT |
+| `zod` | 4.6.7 | Strict schema for the saved session. Runs with `jitless: true` because the CSP forbids `eval` | MIT |
+
+Added by S3 (owner approved, plan question 7; `@react-three/drei` deliberately not used). Versions and licences read from the installed packages:
+
+| Package | Version installed | Purpose | Licence |
+|---|---|---|---|
+| `three` | 0.187.0 | 3D engine for the map (lazy-loaded chunk only) | MIT |
+| `@react-three/fiber` | 9.8.2 | React renderer for Three.js | MIT |
+| `@types/three` | 0.187.0 | Development only. Type definitions | MIT |
+
 Support packages beyond the named set (recorded under requirement 2.7):
 
 | Package | Version installed | Purpose | Licence |
@@ -168,4 +220,4 @@ Support packages beyond the named set (recorded under requirement 2.7):
 ## 9. Deferred
 
 - No `LICENSE` file and no `README.md` yet. The licence decision and the README (with Plinth/Uiverse attribution) are deferred; the licence is listed under open decisions in `docs/roadmap.md`.
-- Router, journey state machine, persistence and the Start over confirmation dialog: sprint S0c. The link form of completed journey steps is demonstrated then.
+- Real screens: each placeholder in `src/app/placeholders/` is replaced by a feature sprint.

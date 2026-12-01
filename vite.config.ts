@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => ({
     assetsInlineLimit: 0,
     // The component gallery is a second HTML entry that only the `gallery` mode builds.
     outDir: mode === 'gallery' ? 'dist-gallery' : 'dist',
-    rollupOptions: mode === 'gallery' ? { input: { main: 'index.html', gallery: 'gallery.html' } } : {},
+    // The gallery build writes a manifest so scripts/check-sizes.mjs can find the lazy map chunk.
+    manifest: mode === 'gallery',
+    rollupOptions: mode === 'gallery' ? { input: { main: 'index.html', gallery: 'gallery.html', map: 'map.html' } } : {},
   },
 }));

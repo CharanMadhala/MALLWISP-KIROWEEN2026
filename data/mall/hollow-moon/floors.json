@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "mallId": "MALL-HOLLOW-MOON",
+  "extent": {
+    "widthM": 140,
+    "depthM": 90
+  },
+  "heights": {
+    "floorToFloorM": 5,
+    "partitionWallM": 3,
+    "shellWallM": 4
+  },
+  "pillarGrid": {
+    "columns": ["A","B","C","D","E","F","G","H"],
+    "rows": 14,
+    "originX": 5,
+    "originY": 3,
+    "spacingX": 17,
+    "spacingY": 6.5
+  },
+  "floors": [
+    {"id":"LGF","name":"Lower Ground Floor","shortName":"Lower Ground","order":0},
+    {"id":"UGF","name":"Upper Ground Floor","shortName":"Upper Ground","order":1},
+    {"id":"FF","name":"First Floor","shortName":"First","order":2},
+    {"id":"SF","name":"Second Floor","shortName":"Second","order":3},
+    {"id":"TF","name":"Third Floor","shortName":"Third","order":4}
+  ]
+}

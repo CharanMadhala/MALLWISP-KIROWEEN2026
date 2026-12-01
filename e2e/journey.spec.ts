@@ -1,0 +1,291 @@
+/// <reference lib="dom" />
+import { expect, test as base } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+const SESSION_KEY = 'mallwisp.session';
+const STEPS = ['welcome', 'assistant', 'list', 'discover', 'start', 'planning', 'route', 'navigate', 'done'];
+const NOTICE = 'We could not restore your saved session, so we started a new one.';
+
+// Every test fails on a console error or a page error.
+const test = base.extend<{ watch: undefined }>({
+  watch: [
+    async ({ page }, use) => {
+      const problems: string[] = [];
+      page.on('console', (message) => {
+        if (message.type() === 'error') problems.push(message.text());
+      });
+      page.on('pageerror', (error) => problems.push(error.message));
+      await use(undefined);
+      expect(problems).toEqual([]);
+    },
+    { auto: true },
+  ],
+});
+
+/** Opens the app, writes a session for the first `count` steps, then opens `path`. */
+async function openWithProgress(page: Page, count: number, path: string, extra: object = {}) {
+  await page.goto('/');
+  await page.evaluate(
+    ([key, value]) => {
+      localStorage.setItem(key, value);
+    },
+    [
+      SESSION_KEY,
+      JSON.stringify({
+        schemaVersion: 1,
+        completedSteps: STEPS.slice(0, count),
+        selectedStoreId: null,
+        paused: false,
+        ...extra,
+      }),
+    ] as const,
+  );
+  await page.goto(path);
+}
+
+async function readSession(page: Page): Promise<unknown> {
+  return page.evaluate((key) => {
+    const raw = localStorage.getItem(key);
+    return raw === null ? null : (JSON.parse(raw) as unknown);
+  }, SESSION_KEY);
+}
+
+const heading = (page: Page) => page.getByRole('heading', { level: 1 });
+
+test('a deep link to /route redirects to / and shows the welcome screen', async ({ page }) => {
+  await page.goto('/route');
+  await expect(page).toHaveURL(/\/$/);
+  await expect(heading(page)).toHaveText('Welcome');
+});
+
+test('a deep link redirects with replace, so Back does not return to the blocked URL', async ({ page }) => {
+  await page.goto('/');
+  await page.goto('/route');
+  await expect(page).toHaveURL(/\/$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('the placeholder journey runs from / to /done and Start a new list resets it', async ({ page }) => {
+  await page.goto('/');
+  const expected: [string, string, string][] = [
+    ['Start shopping', '/assistant', 'Shopping assistant'],
+    ['Continue', '/list', 'Your list'],
+    ['Continue', '/discover', 'Discover products'],
+    ['Continue', '/start', 'Starting location'],
+    ['Continue', '/planning', 'Planning your route'],
+    ['Continue', '/route', 'Route summary'],
+    ['Continue', '/navigate', 'Navigation'],
+    ['Continue', '/store/placeholder-store', 'Store arrival'],
+    ['Continue', '/done', 'All done'],
+  ];
+  for (const [button, path, name] of expected) {
+    await page.getByRole('button', { name: button, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+    await expect(heading(page)).toHaveText(name);
+  }
+  // Moving forward from the store screen never asks to pause.
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  expect(await readSession(page)).toEqual({
+    schemaVersion: 1,
+    completedSteps: STEPS.slice(0, 8),
+    selectedStoreId: 'placeholder-store',
+    paused: false,
+  });
+
+  await page.getByRole('button', { name: 'Start a new list' }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(heading(page)).toHaveText('Welcome');
+  expect(await readSession(page)).toBeNull();
+});
+
+test('refresh on /list stays on /list', async ({ page }) => {
+  await openWithProgress(page, 2, '/list');
+  await expect(heading(page)).toHaveText('Your list');
+  await page.reload();
+  await expect(page).toHaveURL(/\/list$/);
+  await expect(heading(page)).toHaveText('Your list');
+});
+
+test('a corrupted saved session shows the notice, starts fresh and removes the data', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate((key) => {
+    localStorage.setItem(key, '{"schemaVersion":1,"completedSteps":["route"]');
+  }, SESSION_KEY);
+  await page.goto('/list');
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByText(NOTICE)).toBeVisible();
+  expect(await readSession(page)).toBeNull();
+  await page.getByRole('button', { name: 'Dismiss' }).click();
+  await expect(page.getByText(NOTICE)).toHaveCount(0);
+});
+
+test('a session with the wrong schema version is discarded with the notice', async ({ page }) => {
+  await openWithProgress(page, 2, '/', { schemaVersion: 2 });
+  await expect(page.getByText(NOTICE)).toBeVisible();
+});
+
+test('a saved session with steps out of order is discarded with the notice', async ({ page }) => {
+  await openWithProgress(page, 0, '/', { completedSteps: ['route'] });
+  await expect(page.getByText(NOTICE)).toBeVisible();
+  expect(await readSession(page)).toBeNull();
+  await page.goto('/route');
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test.describe('Start over', () => {
+  test('Cancel and Esc change nothing and return focus to the Start over button', async ({ page }) => {
+    await openWithProgress(page, 2, '/list');
+    const startOver = page.locator('header').getByRole('button', { name: 'Start over' });
+    const dialog = page.getByRole('dialog', { name: 'Start over?' });
+
+    await startOver.click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText('This clears your list and journey on this device.')).toBeVisible();
+    await dialog.getByRole('button', { name: 'Cancel' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(startOver).toBeFocused();
+    await expect(page).toHaveURL(/\/list$/);
+
+    await startOver.click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(startOver).toBeFocused();
+    await expect(page).toHaveURL(/\/list$/);
+    expect(await readSession(page)).toMatchObject({ completedSteps: ['welcome', 'assistant'] });
+  });
+
+  test('Confirm clears the session and opens /', async ({ page }) => {
+    await openWithProgress(page, 3, '/discover');
+    await page.locator('header').getByRole('button', { name: 'Start over' }).click();
+    await page.getByRole('dialog', { name: 'Start over?' }).getByRole('button', { name: 'Start over' }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(heading(page)).toHaveText('Welcome');
+    expect(await readSession(page)).toBeNull();
+    await page.goto('/list');
+    await expect(page).toHaveURL(/\/$/);
+  });
+
+  test('Confirm from the navigation group does not ask to pause', async ({ page }) => {
+    await openWithProgress(page, 7, '/navigate');
+    await page.locator('header').getByRole('button', { name: 'Start over' }).click();
+    await page.getByRole('dialog', { name: 'Start over?' }).getByRole('button', { name: 'Start over' }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
+});
+
+test.describe('leaving navigation', () => {
+  test('Back from /navigate asks to pause: Stay keeps the page, Pause continues', async ({ page }) => {
+    await openWithProgress(page, 6, '/planning');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/\/route$/);
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/\/navigate$/);
+
+    const dialog = page.getByRole('dialog', { name: 'Pause your journey?' });
+    await page.goBack();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText('You can come back and resume where you left off.')).toBeVisible();
+    await dialog.getByRole('button', { name: 'Stay' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page).toHaveURL(/\/navigate$/);
+    await expect(heading(page)).toHaveText('Navigation');
+    expect(await readSession(page)).toMatchObject({ paused: false });
+
+    await page.goBack();
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: 'Pause' }).click();
+    await expect(page).toHaveURL(/\/route$/);
+    await expect(heading(page)).toHaveText('Route summary');
+    expect(await readSession(page)).toMatchObject({ paused: true });
+  });
+
+  test('the brand link asks to pause and Stay cancels it', async ({ page }) => {
+    await openWithProgress(page, 8, '/navigate');
+    await page.getByRole('link', { name: 'MallWisp home' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Pause your journey?' });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: 'Stay' }).click();
+    await expect(page).toHaveURL(/\/navigate$/);
+  });
+
+  test('moving between /navigate and /store/:id does not ask', async ({ page }) => {
+    await openWithProgress(page, 7, '/navigate');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/\/store\/placeholder-store$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/navigate$/);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
+});
+
+test('a completed step in the header is a link that opens its route without a reload', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 901, 'The progress list is replaced by compact text on narrow screens.');
+  await openWithProgress(page, 3, '/discover');
+  await page.evaluate(() => {
+    (window as unknown as { marker: string }).marker = 'same page';
+  });
+  const progress = page.getByRole('list', { name: 'Journey progress' });
+  const describe = progress.getByRole('link', { name: 'Describe' });
+  await expect(describe).toHaveAttribute('href', '/assistant');
+  await expect(progress.getByRole('link', { name: 'Discover' })).toHaveCount(0);
+  await describe.click();
+  await expect(page).toHaveURL(/\/assistant$/);
+  await expect(heading(page)).toHaveText('Shopping assistant');
+  expect(await page.evaluate(() => (window as unknown as { marker?: string }).marker)).toBe('same page');
+});
+
+test('the brand link opens / without clearing the session or reloading', async ({ page }) => {
+  await openWithProgress(page, 3, '/discover');
+  await page.evaluate(() => {
+    (window as unknown as { marker: string }).marker = 'same page';
+  });
+  await page.getByRole('link', { name: 'MallWisp home' }).click();
+  await expect(page).toHaveURL(/\/$/);
+  expect(await page.evaluate(() => (window as unknown as { marker?: string }).marker)).toBe('same page');
+  expect(await readSession(page)).toMatchObject({ completedSteps: ['welcome', 'assistant', 'list'] });
+});
+
+test('an unknown URL and an invalid store id show the not-found page with a link home', async ({ page }) => {
+  await page.goto('/nowhere');
+  await expect(heading(page)).toHaveText('Page not found');
+  await expect(page).toHaveTitle('Page not found - MallWisp');
+  await page.getByRole('link', { name: 'Back to the start' }).click();
+  await expect(page).toHaveURL(/\/$/);
+
+  await openWithProgress(page, 7, '/store/bad%20id!');
+  await expect(heading(page)).toHaveText('Page not found');
+});
+
+test('the document title and focus follow each route change', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle('Welcome - MallWisp');
+  await page.getByRole('button', { name: 'Start shopping' }).click();
+  await expect(page).toHaveTitle('Shopping assistant - MallWisp');
+  await expect(heading(page)).toBeFocused();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page).toHaveTitle('Your list - MallWisp');
+  await expect(heading(page)).toBeFocused();
+});
+
+test('there is no horizontal scroll and the Start over dialog fits the viewport', async ({ page }) => {
+  await openWithProgress(page, 2, '/list');
+  await page.locator('header').getByRole('button', { name: 'Start over' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Start over?' });
+  await expect(dialog).toBeVisible();
+  const sizes = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollWidth,
+    client: document.documentElement.clientWidth,
+  }));
+  expect(sizes.scroll).toBeLessThanOrEqual(sizes.client);
+  const box = await dialog.boundingBox();
+  const viewport = page.viewportSize();
+  expect(box?.width ?? 0).toBeGreaterThan(0);
+  expect((box?.x ?? -1) + (box?.width ?? 0)).toBeLessThanOrEqual(viewport?.width ?? 0);
+  for (const name of ['Cancel', 'Start over']) {
+    const button = await dialog.getByRole('button', { name }).boundingBox();
+    expect(button?.height ?? 0).toBeGreaterThanOrEqual(44);
+  }
+});

@@ -1,7 +1,7 @@
 Roadmap: I-04
 Mode: Initial
 
-> **Status: DRAFT. Not approved.** Written during planning on 2026-12-03 so the owner can review it in one batch (see `docs/plans/2026-12-03-sprint-plan-i04-i05-i06.md`). No design or tasks exist yet. No implementation before requirements, design and tasks are each approved.
+> **Status: Approved by the owner** (requirements, design and tasks, together with the sprint plan `docs/plans/2026-12-03-sprint-plan-i04-i05-i06.md`, questions 3, 9 and 13). Finalised on branch `feature/s2-routing-engine`. The owner also approved fixture-first work: I-04 is built and verified on small test fixtures, and the real-data checks wait for S1 (I-03) and are listed as **not yet done**.
 
 # Requirements Document: S2 Multi-floor Routing Engine
 
@@ -19,10 +19,16 @@ Shoppers need the shortest sensible route across five floors, with clear steps a
 
 ### Dependencies and blockers
 
-- I-03 (S1) provides the real graph and landmarks. **Planned approach (needs owner approval, plan question 3):** build and verify the engine against small hand-made valid and invalid fixtures in `data/fixtures/`, using the graph types that S1 will also use, then run the same tests on the real graph once S1 is verified. The sprint is not ticked until the real-graph checks pass.
+- I-03 (S1) provides the real graph and landmarks and is **not built**. **Approved approach:** build and verify the engine against small hand-made valid and invalid fixtures in `data/fixtures/`, using the graph types that S1 will also use, then run the same tests on the real graph once S1 is verified. Until then the roadmap entry for I-04 is **not ticked** and its status says "verified on fixtures only". Real-data checks not yet done: tests on `data/mall/hollow-moon/graph.json`, the 100 ms benchmark on the real graph, the demo-journey routes, and confirmation that the S1 generator output matches the graph types.
 - I-02 (parent) is not required: `src/domain` has no React, DOM or Netlify imports (`engineering-standards.md` section 2).
 - `fast-check` (approved in S0b design E1) is used for property tests.
 - Node 24 is required for verification.
+
+### Fixed design decisions (see `design.md`)
+
+- Costs are integer milliseconds internally, so sums are exact. Optimisation uses the **penalised cost** (with the preference multiplier). The time shown to the shopper uses the **real time** (no multiplier).
+- Connectors are directed records. Escalators are listed as up and down pairs. A lift wait of 60 s is charged once per ride, not per floor.
+- Fixture format is a plain JSON `GraphData` (floors, nodes, edges, connectors, places). Connector costs come from the config object, never from the data.
 
 ### Out of scope
 
@@ -80,7 +86,7 @@ The map, any UI, landmark resolution (I-09), catalogue matching (I-08), AI, pers
 
 ### Requirement 7: Performance
 
-1. THE route calculation with 8 stops SHALL take under 100 ms. A Vitest benchmark SHALL measure it on the fixture graph now and on the real graph after S1, and the report SHALL state the measured median and the machine.
+1. THE route calculation with 8 stops SHALL take under 100 ms. A Vitest benchmark test SHALL measure it on a generated five-floor benchmark graph (about 2,000 nodes, larger than the planned real graph) now, and on the real graph after S1. The report SHALL state the measured median, the number of runs and the machine, and SHALL say the real-graph measurement is not yet done.
 
 ### Requirement 8: Tests
 
@@ -90,7 +96,8 @@ The map, any UI, landmark resolution (I-09), catalogue matching (I-08), AI, pers
 
 ### Requirement 9: Documentation and roadmap
 
-1. THE sprint SHALL document the algorithms and connector costs in `docs/architecture/routing.md`, add a decision record for any tuned cost, and update `docs/roadmap.md` (I-04 only) after verification.
+1. THE sprint SHALL document the algorithms and connector costs in `docs/architecture/routing.md`, add decision record `docs/decisions/0013-s2-routing-engine-choices.md`, write `docs/testing/s2-verification.md`, and update `docs/roadmap.md` (I-04 only) after verification.
+2. THE roadmap SHALL NOT tick I-04 and SHALL NOT set it to Verified while the real-graph checks are not done. It SHALL state "verified on fixtures only, real-data check waits for S1 (I-03)" using the status rules in `project-planning.md`. The verification report SHALL repeat this and list the real-data checks as not yet done.
 
 ## Edge cases
 
@@ -98,4 +105,4 @@ Start equals a destination; two destinations at one node; destination on the sta
 
 ## Open items for the owner
 
-Listed in the plan file, questions 3, 7 and 9.
+None blocking. Carried to S1: the generator must emit graph data in the `GraphData` shape in `design.md` and must not rely on per-connector costs in the data (the engine reads costs from its config).
