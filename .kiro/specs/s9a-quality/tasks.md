@@ -7,9 +7,9 @@ Roadmap: I-15. Mode: Initial. No push, no deploy, no live AI call. Node 24 only.
   - [x] 2.1 Unit tests for the remove-stop guard and the tap-label cap (extract pure helpers).
   - [x] 2.2 Exit marks remaining stores skipped; fix stop N of M; tests.
 - [ ] 3. End-to-end
-  - [ ] 3.1 Add `@axe-core/playwright` (dev).
-  - [ ] 3.2 Full unseeded demo journey at 390 and 1280; error paths.
-  - [ ] 3.3 Axe pass per screen; keyboard-only; reduced motion; tap targets; focus rings. Fix real defects minimally with regression tests.
+  - [x] 3.1 Add `@axe-core/playwright` (dev).
+  - [x] 3.2 Full unseeded demo journey at 390 and 1280; error paths.
+  - [x] 3.3 Axe pass per screen; keyboard-only; reduced motion; tap targets; focus rings. Fix real defects minimally with regression tests.
 - [ ] 4. Performance
   - [ ] 4.1 Measure budgets; throttled proxy for LCP and frames; record results.
 - [ ] 5. Update affected documentation

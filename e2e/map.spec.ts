@@ -36,7 +36,7 @@ test('the map loads, shows five floor tabs, switches floor and draws the route',
   await expect(wrap).toHaveAttribute('data-route-points', '0');
 
   // The side view slab buttons switch floors too.
-  await page.getByRole('button', { name: 'First Floor, has stops' }).click();
+  await page.getByRole('button', { name: 'FF has stops, First Floor' }).click();
   await expect(wrap).toHaveAttribute('data-active-floor', 'FF');
 
   // Route toggle removes the line.

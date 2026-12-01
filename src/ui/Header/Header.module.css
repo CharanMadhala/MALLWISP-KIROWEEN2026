@@ -49,12 +49,26 @@
   color: var(--hdr-fg);
   flex: 0 0 auto;
   border-radius: var(--r-sm);
+  align-items: center;
+  min-height: 44px;
 }
 
 .brandLink:focus-visible,
 .progress .done a:focus-visible {
   outline: var(--focus-w) solid var(--focus-ring);
   outline-offset: 3px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .spacer {

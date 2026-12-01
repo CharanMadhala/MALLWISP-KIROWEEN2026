@@ -30,11 +30,11 @@
   min-height: 40px;
 }
 
-/* 44px hit area around the 40px face. */
+/* 44px hit area around the 40px face. The inset is measured from the padding box, inside the 2px border. */
 .tab::after {
   content: '';
   position: absolute;
-  inset: -2px 0;
+  inset: -4px 0;
 }
 
 .tab:hover {

@@ -37,11 +37,17 @@ export function FloorSideView({ floors, activeFloor, stopFloors, onActiveFloorCh
             data-active={s.active ? 'true' : undefined}
             style={{ opacity: s.opacity }}
             aria-pressed={s.active}
-            aria-label={`${nameOf.get(s.floor) ?? s.floor}${s.hasStops ? ', has stops' : ''}`}
+            // The name starts with the visible text (code, then "has stops") so it satisfies WCAG 2.5.3 label in name.
+            aria-label={`${s.floor}${s.hasStops ? ' has stops' : ''}, ${nameOf.get(s.floor) ?? s.floor}`}
             onClick={() => onActiveFloorChange(s.floor)}
           >
             <span className={styles.code}>{s.floor}</span>
-            {s.hasStops ? <span className={styles.stops}>has stops</span> : null}
+            {s.hasStops ? (
+              <>
+                {' '}
+                <span className={styles.stops}>has stops</span>
+              </>
+            ) : null}
           </button>
         </li>
       ))}

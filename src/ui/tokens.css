@@ -138,6 +138,13 @@ body {
   padding: 0;
 }
 
+/* Plain links and disclosure toggles get the same 3 px ring as every other control (the browser default is 1 px). */
+a:focus-visible,
+summary:focus-visible {
+  outline: var(--focus-w) solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
 body {
   background: var(--canvas);
   color: var(--text-primary);
@@ -199,6 +206,12 @@ a {
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
+}
+
+.tap-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .lede {

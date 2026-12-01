@@ -163,6 +163,14 @@
   cursor: pointer;
   color: var(--bix-violet);
   min-height: 24px;
+  position: relative;
+}
+
+/* 44px hit area around the 24px line; the visible size does not change. */
+.details summary::after {
+  content: '';
+  position: absolute;
+  inset: -10px 0;
 }
 
 .details summary::-webkit-details-marker {
