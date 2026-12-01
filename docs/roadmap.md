@@ -33,7 +33,8 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 | S6 | `s6-location-and-route` | I-09, I-10, I-17a (verified); I-17b open | Location resolution, route summary, planning animation, taxonomy wiring; the live AI check (I-17b) waits for the owner's key |
 | S7 | `s7-navigation` | I-11 | Navigation experience and controls |
 | S8 | `s8-checklist-completion` | I-12 | Checklist and completion |
-| S9 | `s9-quality-and-readiness` | I-15, I-16 | End-to-end testing and deployment readiness |
+| S9a | `s9a-quality` | I-15 | End-to-end testing and responsive pass (Chromium only; the owner's checks are listed in `docs/testing/s9a-verification.md`) |
+| S9b | `s9b-deployment-readiness` | I-16 | Deployment readiness (not started; needs the owner) |
 | F-sprints | `f<n>-<slug>` | F-01 to F-06 | Final Mode refinement |
 
 ## Initial Mode tasks (priority order)
@@ -116,10 +117,10 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 
 - [ ] **I-15 End-to-end testing and responsive pass.**
   - Outcome: demo scenario end to end; edge cases; mobile viewport; accessibility basics; performance budgets; browser matrix; regression; Initial Mode declared complete by the owner.
-  - Depends on: all I- tasks above. Status: Approved. Sprint: S9.
+  - Depends on: all I- tasks above. Status: In review (Initial Mode). Sprint: S9a. Spec: `.kiro/specs/s9a-quality`. Report: `docs/testing/s9a-verification.md`; decision 0024. Every automated check that can run here passed (ci:build, test:e2e 334 passed, validate:data, check:sizes). Not ticked because the map frame rate has only a throttled-Chromium proxy (23 fps unthrottled, below the 30 fps budget) and the owner checks are open: real phones, Safari, Firefox, Edge, Samsung Internet, a screen reader, and the owner declaring Initial Mode complete.
 - [ ] **I-16 Deployment readiness (deploy only with owner approval).**
   - Outcome: Netlify config verified locally; env documentation; readiness checklist; verify the function timeout, credit quota and rate-limit availability; India latency measurement; preview deploy if approved.
-  - Depends on: I-15. Status: Approved. Sprint: S9. Skill: `deployment-workflow`.
+  - Depends on: I-15. Status: Approved (not started). Sprint: S9b. Skill: `deployment-workflow`.
 
 ## Final Mode tasks
 

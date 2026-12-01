@@ -2,7 +2,7 @@
 // S9a (I-15): reduced motion, tap targets and focus rings on every screen, and a keyboard-only walk to /done.
 import type { Page } from '@playwright/test';
 import { visitPaused, visitScreens } from './quality-support';
-import { expect, test } from './trip-support';
+import { expect, startButton, test } from './trip-support';
 
 test.describe('reduced motion', () => {
   test('transitions collapse and nothing loops on any screen', async ({ page }) => {
@@ -212,6 +212,8 @@ test.describe('keyboard only', () => {
     await activate(page, /^Skip animation$/);
     await activate(page, /^See my route$/);
     await expect(page).toHaveURL(/\/route$/);
+    // The button stays blocked while the route is being recalculated; a key press then does nothing.
+    await expect(startButton(page)).not.toHaveAttribute('aria-disabled', 'true');
     await activate(page, /^Start( navigation)?$/);
     await expect(page).toHaveURL(/\/navigate$/);
     await expect(page.getByTestId('instruction')).toBeVisible({ timeout: 20_000 });
