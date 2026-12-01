@@ -28,14 +28,14 @@ Rules for every task:
     - _Requirements: 1.1, 3.1 to 3.3_
   - [x] 2.3 Run `typecheck`, `lint`, `test`. Commit.
 
-- [ ] 3. Prompts, handlers, limits and wrappers
-  - [ ] 3.1 Create the three prompt templates with version constants, and recorded input and output fixtures.
+- [x] 3. Prompts, handlers, limits and wrappers
+  - [x] 3.1 Create the three prompt templates with version constants, and recorded input and output fixtures.
     - _Requirements: 6.1, 6.2_
-  - [ ] 3.2 Create `budget.ts`, `rate-limit.ts`, `respond.ts` and handlers `extract.ts`, `location.ts`, `health.ts`; tests for body and text limits, bad payloads, rate limit, budget, two clarification rounds, injection text, abort.
+  - [x] 3.2 Create `budget.ts`, `rate-limit.ts`, `respond.ts` and handlers `extract.ts`, `location.ts`, `health.ts`; tests for body and text limits, bad payloads, rate limit, budget, two clarification rounds, injection text, abort.
     - _Requirements: 5.3, 7.1 to 7.3, 8.1_
-  - [ ] 3.3 Create `netlify/functions/*.mts` thin wrappers; add `netlify` to `tsconfig.node.json` `include`; confirm `typecheck` covers them.
+  - [x] 3.3 Create `netlify/functions/*.mts` thin wrappers; add `netlify` to `tsconfig.node.json` `include`; confirm `typecheck` covers them.
     - _Requirements: 7.1_
-  - [ ] 3.4 Run `typecheck`, `lint`, `test`. Commit.
+  - [x] 3.4 Run `typecheck`, `lint`, `test`. Commit.
 
 - [ ] 4. Property and boundary tests
   - [ ] 4.1 Add the `fast-check` property test (any generated taxonomy: accepted values are allowed values, `numRuns` at least 100), the test that `src/domain` does not import `src/server`, and the test that no test uses the real network.
