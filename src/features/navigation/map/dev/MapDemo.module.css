@@ -1,0 +1,25 @@
+.page {
+  max-width: var(--layout-max);
+  margin: 0 auto;
+  padding: var(--s-lg) var(--gutter) var(--s-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-md);
+}
+
+.title {
+  margin: 0;
+  font: 700 1.5rem/1.2 var(--font-display);
+}
+
+.note {
+  margin: 0;
+  color: var(--text-secondary);
+  font: 400 0.875rem/1.5 var(--font-body);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-sm);
+}

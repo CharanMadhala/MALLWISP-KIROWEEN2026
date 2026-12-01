@@ -34,6 +34,15 @@ const approved: Record<string, string> = {
   'cat-food': '#F08A6C',
   'cat-entertainment': '#B99AF0',
   'cat-services': '#9ED2C6',
+  'map-bg': '#1B1533',
+  'map-corridor': '#E7C3A5',
+  'map-shop-floor': '#F6EBD3',
+  'map-atrium': '#9CC58A',
+  'map-wall': '#FFFFFF',
+  'map-wall-line': '#CFC6B8',
+  'map-void': '#2B1F47',
+  'map-selected': '#FF9F4A',
+  'map-route': '#2FD6E6',
   'border-soft': '#CFC6B8',
   'night-hairline': '#3A2E5C',
   'tint-error': '#FBE3E0',
@@ -65,8 +74,10 @@ describe('tokens.css colours', () => {
     expect(tokensCss).not.toMatch(/\b(rgba?|hsla?)\(/);
   });
 
-  it('defines no map token', () => {
-    expect(tokensCss).not.toMatch(/--map-/);
+  it('defines the map opacity values', () => {
+    expect(declared('map-void-opacity')).toBe('0.6');
+    expect(declared('map-faded-opacity')).toBe('0.18');
+    expect(declared('map-desaturate')).toBe('0.7');
   });
 
   it('starts with the Plinth attribution comment and no link', () => {
