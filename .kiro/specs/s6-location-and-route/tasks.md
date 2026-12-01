@@ -3,13 +3,13 @@ Roadmap: I-09, I-10, I-17a. Mode: Initial. No push by this work, no deploy, no l
 
 - [ ] 1. Preparation
   - [ ] 1.1 Check Node 24; read `design/previews/05-planning.html`, `07-start.html`, `08-route.html` and list their states; list `src/ui/` exports; read `src/features/discover/` and `src/features/navigation/map/` public surface.
-- [ ] 2. I-17a taxonomy wiring
-  - [ ] 2.1 Add `src/server/ai/taxonomy-source.ts`; wire `netlify/functions/extract.mts`, `location.mts` (and `health.mts` if it reports config); location handler `knownIds` check; tests with the real taxonomy and scripted provider; update `docs/api/`.
-- [ ] 3. Location domain
-  - [ ] 3.1 `src/domain/location/` (normalise, floor words, pillar, search, resolve, validateAiChoice, snapToNode) with unit tests incl. scenarios SC-PILLAR-01 and SC-AMBIG-01.
+- [x] 2. I-17a taxonomy wiring
+  - [x] 2.1 Add `src/server/ai/taxonomy-source.ts`; wire `netlify/functions/extract.mts`, `location.mts` (and `health.mts` if it reports config); location handler `knownIds` check; tests with the real taxonomy and scripted provider; update `docs/api/`.
+- [x] 3. Location domain
+  - [x] 3.1 `src/domain/location/` (normalise, floor words, pillar, search, resolve, validateAiChoice, snapToNode) with unit tests incl. scenarios SC-PILLAR-01 and SC-AMBIG-01.
 - [ ] 4. Route plan domain and session
-  - [ ] 4.1 `src/domain/route-plan/` with tests (demo scenario, preferences, manual order, remove, too many, unreachable, under 100 ms).
-  - [ ] 4.2 Session schema v4, store actions, truncation; update all unit and e2e tests that seed v3.
+  - [x] 4.1 `src/domain/route-plan/` with tests (demo scenario, preferences, manual order, remove, too many, unreachable, under 100 ms).
+  - [x] 4.2 Session schema v4, store actions, truncation; update all unit and e2e tests that seed v3.
 - [ ] 5. Screen 7
   - [ ] 5.1 Loader, state reducer, HTTP and fake services, views (input, candidates, confirm map, landmark list, map tap); register `/start`; tests.
 - [ ] 6. Screens 5 and 8

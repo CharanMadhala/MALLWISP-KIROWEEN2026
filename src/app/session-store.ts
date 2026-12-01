@@ -7,6 +7,7 @@ import type { CompletedSteps, JourneyStepId } from './journey';
 import { clearSession, getDefaultStorage, loadSession, saveSession } from './session-persistence';
 import type { StorageLike } from './session-persistence';
 import { emptySession } from './session-schema';
+import type { Preference, Start } from './session-schema';
 
 export interface SessionState {
   completedSteps: CompletedSteps;
@@ -16,6 +17,12 @@ export interface SessionState {
   assistantDraft: string;
   /** The product chosen for each item, by item id. At most one per item. */
   chosenProducts: Readonly<Record<string, string>>;
+  /** The confirmed start, or null. Node and store ids are re-validated against the data on use. */
+  start: Start | null;
+  preference: Preference;
+  /** The shopper's own stop order as store ids, or null for the optimised order. */
+  manualOrder: readonly string[] | null;
+  removedStoreIds: readonly string[];
   /** In memory only. True when stored data was discarded at start. */
   restoreNotice: boolean;
   completeStep: (step: JourneyStepId) => void;
@@ -38,6 +45,19 @@ export interface SessionState {
   pruneChoices: (validProductIds: ReadonlySet<string>) => void;
   /** Marks discovery complete when at least one product is chosen. Returns whether it did. */
   continueFromDiscovery: () => boolean;
+  /** Stores the start and completes `start`. Planning and later steps are cleared. */
+  setStart: (start: Start) => void;
+  /** Forgets the start and clears `start` and later steps. */
+  clearStart: () => void;
+  /** Changes the lift, escalator or stairs preference. The route and later steps are cleared. */
+  setPreference: (preference: Preference) => void;
+  /** Sets the shopper's order (null returns to the optimised order). The route and later steps are cleared. */
+  setManualOrder: (order: readonly string[] | null) => void;
+  /** Takes a store off the route without touching the list. */
+  removeStop: (storeId: string) => void;
+  restoreStop: (storeId: string) => void;
+  completePlanning: () => void;
+  confirmRoute: () => void;
   dismissRestoreNotice: () => void;
   reset: () => void;
 }
@@ -45,6 +65,11 @@ export interface SessionState {
 export type SessionStore = StoreApi<SessionState>;
 /** Shared empty value, so a list edit with no choices keeps the same reference. */
 const NO_CHOICES: Readonly<Record<string, string>> = Object.freeze({});
+const NO_STORES: readonly string[] = Object.freeze([]);
+const MAX_REMOVED = 20;
+
+/** Route inputs that depend on which stores are chosen. Cleared whenever the list or the choices change. */
+const CLEARED_ROUTE_INPUTS = { manualOrder: null, removedStoreIds: NO_STORES } as const;
 
 /** Creates a store that restores a validated session at creation and saves the persisted slice after each change. */
 export function createSessionStore(storage: StorageLike): SessionStore {
@@ -58,6 +83,10 @@ export function createSessionStore(storage: StorageLike): SessionStore {
     shoppingList: initial.shoppingList,
     assistantDraft: initial.assistantDraft,
     chosenProducts: initial.chosenProducts,
+    start: initial.start,
+    preference: initial.preference,
+    manualOrder: initial.manualOrder,
+    removedStoreIds: initial.removedStoreIds,
     restoreNotice: loaded.status === 'discarded',
     completeStep: (step) => {
       set((state) => ({ completedSteps: completeJourneyStep(state.completedSteps, step) }));
@@ -76,6 +105,7 @@ export function createSessionStore(storage: StorageLike): SessionStore {
         shoppingList: items.slice(0, MAX_ITEMS),
         completedSteps: truncateFrom(state.completedSteps, 'list'),
         chosenProducts: NO_CHOICES,
+        ...CLEARED_ROUTE_INPUTS,
       }));
     },
     addItem: (item) => {
@@ -84,6 +114,7 @@ export function createSessionStore(storage: StorageLike): SessionStore {
         shoppingList: [...state.shoppingList, item],
         completedSteps: truncateFrom(state.completedSteps, 'list'),
         chosenProducts: NO_CHOICES,
+        ...CLEARED_ROUTE_INPUTS,
       }));
       return true;
     },
@@ -92,6 +123,7 @@ export function createSessionStore(storage: StorageLike): SessionStore {
         shoppingList: state.shoppingList.map((item) => (item.id === id ? { ...item, ...patch } : item)),
         completedSteps: truncateFrom(state.completedSteps, 'list'),
         chosenProducts: NO_CHOICES,
+        ...CLEARED_ROUTE_INPUTS,
       }));
     },
     removeItem: (id) => {
@@ -99,6 +131,7 @@ export function createSessionStore(storage: StorageLike): SessionStore {
         shoppingList: state.shoppingList.filter((item) => item.id !== id),
         completedSteps: truncateFrom(state.completedSteps, 'list'),
         chosenProducts: NO_CHOICES,
+        ...CLEARED_ROUTE_INPUTS,
       }));
     },
     confirmList: () => {
@@ -111,6 +144,7 @@ export function createSessionStore(storage: StorageLike): SessionStore {
       set((state) => ({
         chosenProducts: { ...state.chosenProducts, [itemId]: productId },
         completedSteps: truncateFrom(state.completedSteps, 'discover'),
+        ...CLEARED_ROUTE_INPUTS,
       }));
     },
     clearChoice: (itemId) => {
@@ -118,6 +152,7 @@ export function createSessionStore(storage: StorageLike): SessionStore {
       set((state) => ({
         chosenProducts: Object.fromEntries(Object.entries(state.chosenProducts).filter(([id]) => id !== itemId)),
         completedSteps: truncateFrom(state.completedSteps, 'discover'),
+        ...CLEARED_ROUTE_INPUTS,
       }));
     },
     pruneChoices: (validProductIds) => {
@@ -130,12 +165,49 @@ export function createSessionStore(storage: StorageLike): SessionStore {
       set((state) => ({
         chosenProducts: Object.fromEntries(kept),
         completedSteps: truncateFrom(state.completedSteps, 'discover'),
+        ...CLEARED_ROUTE_INPUTS,
       }));
     },
     continueFromDiscovery: () => {
       if (Object.keys(get().chosenProducts).length === 0) return false;
       set((state) => ({ completedSteps: completeJourneyStep(state.completedSteps, 'discover') }));
       return get().completedSteps.includes('discover');
+    },
+    setStart: (start) => {
+      set((state) => ({ start, completedSteps: truncateFrom(state.completedSteps, 'planning') }));
+      set((state) => ({ completedSteps: completeJourneyStep(state.completedSteps, 'start') }));
+    },
+    clearStart: () => {
+      set((state) => ({ start: null, completedSteps: truncateFrom(state.completedSteps, 'start') }));
+    },
+    setPreference: (preference) => {
+      if (get().preference === preference) return;
+      set((state) => ({ preference, completedSteps: truncateFrom(state.completedSteps, 'route') }));
+    },
+    setManualOrder: (order) => {
+      set((state) => ({ manualOrder: order === null ? null : order.slice(0, 8), completedSteps: truncateFrom(state.completedSteps, 'route') }));
+    },
+    removeStop: (storeId) => {
+      const { removedStoreIds, manualOrder } = get();
+      if (removedStoreIds.includes(storeId) || removedStoreIds.length >= MAX_REMOVED) return;
+      set((state) => ({
+        removedStoreIds: [...removedStoreIds, storeId],
+        manualOrder: manualOrder === null ? null : manualOrder.filter((id) => id !== storeId),
+        completedSteps: truncateFrom(state.completedSteps, 'route'),
+      }));
+    },
+    restoreStop: (storeId) => {
+      if (!get().removedStoreIds.includes(storeId)) return;
+      set((state) => ({
+        removedStoreIds: state.removedStoreIds.filter((id) => id !== storeId),
+        completedSteps: truncateFrom(state.completedSteps, 'route'),
+      }));
+    },
+    completePlanning: () => {
+      set((state) => ({ completedSteps: completeJourneyStep(state.completedSteps, 'planning') }));
+    },
+    confirmRoute: () => {
+      set((state) => ({ completedSteps: completeJourneyStep(state.completedSteps, 'route') }));
     },
     dismissRestoreNotice: () => {
       set({ restoreNotice: false });
@@ -149,6 +221,10 @@ export function createSessionStore(storage: StorageLike): SessionStore {
         shoppingList: fresh.shoppingList,
         assistantDraft: fresh.assistantDraft,
         chosenProducts: fresh.chosenProducts,
+        start: fresh.start,
+        preference: fresh.preference,
+        manualOrder: fresh.manualOrder,
+        removedStoreIds: fresh.removedStoreIds,
         restoreNotice: false,
       });
       clearSession(storage);
@@ -163,7 +239,11 @@ export function createSessionStore(storage: StorageLike): SessionStore {
       state.paused !== previous.paused ||
       state.shoppingList !== previous.shoppingList ||
       state.assistantDraft !== previous.assistantDraft ||
-      state.chosenProducts !== previous.chosenProducts;
+      state.chosenProducts !== previous.chosenProducts ||
+      state.start !== previous.start ||
+      state.preference !== previous.preference ||
+      state.manualOrder !== previous.manualOrder ||
+      state.removedStoreIds !== previous.removedStoreIds;
     previous = state;
     if (changed) {
       saveSession(storage, {
@@ -173,6 +253,10 @@ export function createSessionStore(storage: StorageLike): SessionStore {
         shoppingList: [...state.shoppingList],
         assistantDraft: state.assistantDraft,
         chosenProducts: { ...state.chosenProducts },
+        start: state.start,
+        preference: state.preference,
+        manualOrder: state.manualOrder === null ? null : [...state.manualOrder],
+        removedStoreIds: [...state.removedStoreIds],
       });
     }
   });

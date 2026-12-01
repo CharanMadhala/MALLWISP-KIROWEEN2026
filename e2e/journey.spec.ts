@@ -32,13 +32,17 @@ async function openWithProgress(page: Page, count: number, path: string, extra: 
     [
       SESSION_KEY,
       JSON.stringify({
-        schemaVersion: 3,
+        schemaVersion: 4,
         completedSteps: STEPS.slice(0, count),
         selectedStoreId: null,
         paused: false,
         shoppingList: [],
         assistantDraft: '',
         chosenProducts: {},
+        start: null,
+        preference: 'escalator',
+        manualOrder: null,
+        removedStoreIds: [],
         ...extra,
       }),
     ] as const,
@@ -98,7 +102,7 @@ test('the placeholder journey runs from / to /done and Start a new list resets i
   // Moving forward from the store screen never asks to pause.
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(await readSession(page)).toMatchObject({
-    schemaVersion: 3,
+    schemaVersion: 4,
     completedSteps: STEPS.slice(0, 8),
     selectedStoreId: 'placeholder-store',
     paused: false,

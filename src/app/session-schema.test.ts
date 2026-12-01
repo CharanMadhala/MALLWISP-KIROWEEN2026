@@ -3,13 +3,17 @@ import { describe, expect, it } from 'vitest';
 import { emptySession, parseSession } from './session-schema';
 
 const valid = {
-  schemaVersion: 3,
+  schemaVersion: 4,
   completedSteps: ['welcome', 'assistant'],
   selectedStoreId: 'store_1',
   paused: false,
   shoppingList: [],
   assistantDraft: '',
   chosenProducts: {},
+  start: { nodeId: 'LGF-N075', label: 'Pillar B12', floor: 'LGF' },
+  preference: 'lift',
+  manualOrder: ['ST-FF-001'],
+  removedStoreIds: [],
 };
 
 describe('Session_Schema', () => {
@@ -25,7 +29,13 @@ describe('Session_Schema', () => {
   it.each([
     ['version 1', { ...valid, schemaVersion: 1 }],
     ['version 2 (before chosen products)', { ...valid, schemaVersion: 2 }],
-    ['a missing version', { completedSteps: [], selectedStoreId: null, paused: false, shoppingList: [], assistantDraft: '', chosenProducts: {} }],
+    ['version 3 (before the start and route inputs)', { ...valid, schemaVersion: 3 }],
+    ['an unknown preference', { ...valid, preference: 'teleport' }],
+    ['a start with an extra key', { ...valid, start: { nodeId: 'LGF-N075', label: 'x', floor: 'LGF', x: 1 } }],
+    ['a bad start node id', { ...valid, start: { nodeId: 'nope', label: 'x', floor: 'LGF' } }],
+    ['more than 8 manual stops', { ...valid, manualOrder: Array.from({ length: 9 }, (_, i) => `ST-FF-00${String(i)}`) }],
+    ['a bad removed store id', { ...valid, removedStoreIds: ['a b'] }],
+    ['a missing version', { completedSteps: [], selectedStoreId: null, paused: false, shoppingList: [], assistantDraft: '', chosenProducts: {}, start: null, preference: 'escalator', manualOrder: null, removedStoreIds: [] }],
     ['an extra key', { ...valid, extra: 1 }],
     ['a wrong type for paused', { ...valid, paused: 'no' }],
     ['a wrong type for completedSteps', { ...valid, completedSteps: 'welcome' }],
