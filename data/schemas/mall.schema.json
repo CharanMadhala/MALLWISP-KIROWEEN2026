@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^MALL-[A-Z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "currency": {
+      "type": "string",
+      "const": "INR"
+    },
+    "locale": {
+      "type": "string",
+      "const": "en-IN"
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "prototypeData": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "demoPrice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "schematicMap": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": ["prototypeData","demoPrice","schematicMap"],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "string",
+      "enum": ["layout-reference","created-demo","assumed"]
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 400
+    }
+  },
+  "required": ["schemaVersion","id","name","slug","currency","locale","labels","provenance","note"],
+  "additionalProperties": false
+}

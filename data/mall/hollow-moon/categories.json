@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "mallId": "MALL-HOLLOW-MOON",
+  "note": "PROPOSED taxonomy. Awaiting owner approval. Single list of category IDs the AI layer may use.",
+  "categories": [
+    {
+      "id": "footwear.running-shoes",
+      "subcategories": ["road","trail"],
+      "attributes": {
+        "gender": ["men","women","unisex"],
+        "colour": ["black","white","blue","red","grey","green"],
+        "material": ["mesh","knit","synthetic"]
+      },
+      "aliases": ["running shoes","sports shoes","trainers","jogging shoes"]
+    },
+    {
+      "id": "footwear.formal-shoes",
+      "subcategories": ["oxford","derby","loafer"],
+      "attributes": {
+        "gender": ["men","women"],
+        "colour": ["black","brown","tan"],
+        "material": ["leather","synthetic"]
+      },
+      "aliases": ["formal shoes","office shoes","dress shoes"]
+    },
+    {
+      "id": "footwear.casual-shoes",
+      "subcategories": ["sneakers","slip-ons"],
+      "attributes": {
+        "gender": ["men","women","unisex"],
+        "colour": ["black","white","blue","grey","brown"],
+        "material": ["canvas","leather","mesh","synthetic"]
+      },
+      "aliases": ["casual shoes","sneakers","everyday shoes"]
+    },
+    {
+      "id": "footwear.sandals",
+      "subcategories": ["sandals","slides","clogs"],
+      "attributes": {
+        "gender": ["men","women","unisex"],
+        "colour": ["black","brown","blue","white"],
+        "material": ["leather","rubber","synthetic"]
+      },
+      "aliases": ["sandals","slippers","flip flops"]
+    },
+    {
+      "id": "apparel.formal-shirts",
+      "subcategories": ["full-sleeve","half-sleeve"],
+      "attributes": {
+        "fit": ["slim","regular"],
+        "material": ["cotton","linen","blend"],
+        "occasion": ["office","casual","party"],
+        "colour": ["white","blue","grey","pink","black","green"]
+      },
+      "aliases": ["formal shirt","office shirt","dress shirt"]
+    },
+    {
+      "id": "apparel.casual-shirts",
+      "subcategories": ["full-sleeve","half-sleeve"],
+      "attributes": {
+        "fit": ["slim","regular"],
+        "material": ["cotton","linen","blend","denim"],
+        "occasion": ["casual","party"],
+        "colour": ["white","blue","grey","pink","black","green"]
+      },
+      "aliases": ["casual shirt","weekend shirt","tee shirt"]
+    },
+    {
+      "id": "apparel.ethnic-wear",
+      "subcategories": ["kurta","sherwani","saree","kurti"],
+      "attributes": {
+        "gender": ["men","women"],
+        "material": ["cotton","silk","linen","blend"],
+        "occasion": ["festive","wedding","casual"]
+      },
+      "aliases": ["ethnic wear","traditional wear","kurta","saree"]
+    },
+    {
+      "id": "apparel.kids-wear",
+      "subcategories": ["tops","dresses","sets"],
+      "attributes": {
+        "ageGroup": ["0-2","3-6","7-12"],
+        "gender": ["boys","girls","unisex"],
+        "material": ["cotton","blend"]
+      },
+      "aliases": ["kids wear","children clothes","baby clothes"]
+    },
+    {
+      "id": "gifts.birthday",
+      "subcategories": [],
+      "attributes": {
+        "recipient": ["him","her","kid"],
+        "giftType": ["accessories","home-decor","toys","beauty"],
+        "priceBand": ["under-500","500-1000","1000-2000","above-2000"]
+      },
+      "aliases": ["birthday gift","present","gift idea"]
+    },
+    {
+      "id": "decor.idols",
+      "subcategories": ["ganesha","lakshmi","buddha","other"],
+      "attributes": {
+        "material": ["metal","wood","marble","clay","resin"],
+        "size": ["small","medium","large"],
+        "style": ["traditional","modern","handmade"]
+      },
+      "aliases": ["idol","statue","ganesha idol","murti"]
+    },
+    {
+      "id": "decor.home-decor",
+      "subcategories": ["showpieces","wall-art","candles","planters"],
+      "attributes": {
+        "material": ["ceramic","glass","metal","wood","resin"],
+        "style": ["modern","traditional","minimal"]
+      },
+      "aliases": ["home decor","decor","showpiece"]
+    },
+    {
+      "id": "accessories.watches",
+      "subcategories": ["analog","digital","smart"],
+      "attributes": {
+        "gender": ["men","women","unisex"],
+        "material": ["steel","leather","silicone"]
+      },
+      "aliases": ["watch","wrist watch","smart watch"]
+    },
+    {
+      "id": "accessories.bags",
+      "subcategories": ["backpacks","handbags","wallets"],
+      "attributes": {
+        "gender": ["men","women","unisex"],
+        "material": ["leather","canvas","nylon"]
+      },
+      "aliases": ["bag","backpack","handbag","wallet"]
+    },
+    {
+      "id": "accessories.jewellery",
+      "subcategories": ["earrings","pendants","bracelets","rings"],
+      "attributes": {
+        "material": ["silver","gold-plated","gold","diamond"],
+        "gender": ["women","men","unisex"]
+      },
+      "aliases": ["jewellery","jewelry","earrings","necklace"]
+    },
+    {
+      "id": "beauty.skincare",
+      "subcategories": ["moisturiser","sunscreen","face-wash","serum"],
+      "attributes": {
+        "skinType": ["dry","oily","normal","all"]
+      },
+      "aliases": ["skincare","face cream","sunscreen"]
+    },
+    {
+      "id": "beauty.fragrance",
+      "subcategories": ["perfume","deodorant","gift-set"],
+      "attributes": {
+        "gender": ["men","women","unisex"]
+      },
+      "aliases": ["perfume","fragrance","deodorant","body mist"]
+    },
+    {
+      "id": "electronics.accessories",
+      "subcategories": ["earphones","chargers","cases","power-banks"],
+      "attributes": {
+        "connectivity": ["wired","wireless","none"]
+      },
+      "aliases": ["phone accessories","earphones","charger","power bank"]
+    },
+    {
+      "id": "electronics.speakers",
+      "subcategories": ["portable","soundbar"],
+      "attributes": {
+        "connectivity": ["bluetooth","wired"]
+      },
+      "aliases": ["speaker","bluetooth speaker","soundbar"]
+    },
+    {
+      "id": "toys.games",
+      "subcategories": ["soft-toys","board-games","building-sets","puzzles"],
+      "attributes": {
+        "ageGroup": ["3-6","7-12","13+"]
+      },
+      "aliases": ["toys","games","board game","puzzle"]
+    },
+    {
+      "id": "books.stationery",
+      "subcategories": ["notebooks","pens","novels"],
+      "attributes": {
+        "kind": ["fiction","non-fiction","office","school"]
+      },
+      "aliases": ["books","stationery","notebook","pen"]
+    }
+  ]
+}

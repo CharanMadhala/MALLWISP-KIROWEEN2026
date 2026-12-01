@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^SC-[A-Z]+-\\d{2}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "demo-journey",
+              "pillar-start",
+              "ambiguous-start",
+              "multi-floor-route",
+              "facility-stop",
+              "unsupported-request",
+              "duplicate-store-name",
+              "disconnected-graph"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "input": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "startLandmarkId": {
+            "type": "string"
+          },
+          "stopIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "landmarkIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "storeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "preference": {
+            "type": "string",
+            "enum": ["lift","escalator","stairs"]
+          },
+          "facilityType": {
+            "type": "string"
+          },
+          "fixture": {
+            "type": "string"
+          },
+          "expect": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          }
+        },
+        "required": ["id","kind","title","description","expect"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schemaVersion","scenarios"],
+  "additionalProperties": false
+}

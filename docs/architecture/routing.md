@@ -1,6 +1,6 @@
 # Routing engine (S2, roadmap I-04)
 
-Status: built and verified on fixtures only. The real mall graph (I-03, sprint S1) does not exist yet, so nothing here has run on `data/mall/hollow-moon/graph.json`. See `docs/testing/s2-verification.md`.
+Status: built and verified on fixtures, and since sprint S1 also tested on the proposed real graph `data/mall/hollow-moon/graph.json` (`src/domain/routing/real-data.test.ts`, see `docs/testing/s1-verification.md`). The roster behind that graph still awaits owner approval. Original report: `docs/testing/s2-verification.md`.
 
 Code: `src/domain/routing/`. It is pure TypeScript with no React, DOM, file system or network imports. Spec: `.kiro/specs/s2-routing-engine/`. Choices: `docs/decisions/0013-s2-routing-engine-choices.md`.
 
