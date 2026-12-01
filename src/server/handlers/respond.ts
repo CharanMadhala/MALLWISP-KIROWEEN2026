@@ -14,7 +14,7 @@ const STATUS: Record<ApiErrorCode, number> = {
   timeout: 504,
 };
 
-const HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
+const HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
 
 export function ok(data: unknown): Response {
   return new Response(JSON.stringify({ ok: true, data }), { status: 200, headers: HEADERS });

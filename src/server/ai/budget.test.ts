@@ -5,6 +5,23 @@ import { createCallBudget } from './budget';
 afterEach(() => vi.restoreAllMocks());
 
 describe('call budget', () => {
+  it('caps all sessions together, so new session IDs cannot bypass the limit', () => {
+    vi.spyOn(console, 'info').mockImplementation(() => undefined);
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    let t = 0;
+    const budget = createCallBudget({ globalMax: 3, globalWindowMs: 1000, now: () => t });
+    for (const id of ['aaaaaaaa', 'bbbbbbbb', 'cccccccc']) expect(budget.consume(id, { type: 'extraction' }).ok).toBe(true);
+    expect(budget.consume('dddddddd', { type: 'extraction' })).toEqual({ ok: false, reason: 'global' });
+    t = 1001;
+    expect(budget.consume('dddddddd', { type: 'extraction' }).ok).toBe(true);
+  });
+  it('gives the global slot back on refund', () => {
+    vi.spyOn(console, 'info').mockImplementation(() => undefined);
+    const budget = createCallBudget({ globalMax: 1, globalWindowMs: 1000, now: () => 0 });
+    const first = budget.consume('aaaaaaaa', { type: 'extraction' });
+    if (first.ok) first.refund();
+    expect(budget.consume('bbbbbbbb', { type: 'extraction' }).ok).toBe(true);
+  });
   it('allows 1 extraction per session and counts sessions separately', () => {
     vi.spyOn(console, 'info').mockImplementation(() => undefined);
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);

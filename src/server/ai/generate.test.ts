@@ -24,7 +24,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 function env(partial: Partial<AiEnv> = {}): AiEnv {
-  return { provider: 'scripted', rateLimitMax: 20, rateLimitWindowSeconds: 60, timeoutMs: 8000, failedClosed: false, ...partial };
+  return { provider: 'scripted', rateLimitMax: 20, rateLimitWindowSeconds: 60, timeoutMs: 8000, totalTimeoutMs: 20000, failedClosed: false, ...partial };
 }
 
 function stub(name: AiProvider['name'], replies: (() => ReturnType<AiProvider['complete']>)[]): AiProvider & { calls: number } {
@@ -52,6 +52,7 @@ describe('buildChain order', () => {
     geminiKey: 'k',
     gatewayKey: 'gk',
     gatewayUrl: 'https://gw.example/v1',
+    gatewayModel: 'gw-model',
     localBaseUrl: 'http://localhost:11434',
   });
   const fetchImpl = createFakeFetch([]).fetchImpl;
@@ -75,7 +76,7 @@ describe('buildChain order', () => {
 
   it('is only scripted for the scripted or fail-closed environment', () => {
     expect(buildChain(env(), fetchImpl).map((p) => p.name)).toEqual(['scripted']);
-    expect(buildChain(env({ gatewayKey: 'gk', gatewayUrl: 'https://gw.example', model: 'm' }), fetchImpl).map((p) => p.name)).toEqual(['scripted']);
+    expect(buildChain(env({ gatewayKey: 'gk', gatewayUrl: 'https://gw.example', gatewayModel: 'm' }), fetchImpl).map((p) => p.name)).toEqual(['scripted']);
   });
 });
 
@@ -113,6 +114,30 @@ describe('generateStructured', () => {
     expect(result).toMatchObject({ ok: true, meta: { provider: 'scripted', fallbackUsed: true } });
   });
 
+  it('stops live providers at the total deadline but still lets scripted answer', async () => {
+    let clock = 0;
+    const slow: AiProvider & { calls: number } = Object.assign({ calls: 0 }, {
+      name: 'gemini' as const,
+      model: 'm',
+      complete: () => {
+        slow.calls += 1;
+        clock += 8000;
+        return Promise.resolve({ ok: false as const, error: { code: 'timeout' as const, message: 'timeout' } });
+      },
+    });
+    const gateway = stub('gateway', [answer(validAnswer)]);
+    const scripted = stub('scripted', [answer(validAnswer)]);
+    const result = await generateStructured(schema, prompt, { ...opts, now: () => clock, totalTimeoutMs: 20000, chain: [slow, gateway, scripted] });
+    expect(slow.calls).toBe(3);
+    expect(gateway.calls).toBe(0);
+    expect(result).toMatchObject({ ok: true, meta: { provider: 'scripted', fallbackUsed: true } });
+  });
+  it('shortens an attempt timeout to the time left before the deadline', async () => {
+    let seen = 0;
+    const probe: AiProvider = { name: 'gemini', model: 'm', complete: (r) => { seen = r.timeoutMs; return Promise.resolve({ ok: true as const, text: validAnswer }); } };
+    await generateStructured(schema, prompt, { ...opts, now: () => 0, timeoutMs: 8000, totalTimeoutMs: 3000, chain: [probe] });
+    expect(seen).toBe(3000);
+  });
   it('never retries the scripted provider', async () => {
     const scripted = stub('scripted', [fail('unavailable')]);
     const result = await generateStructured(schema, prompt, { ...opts, chain: [scripted] });
@@ -167,7 +192,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('end to end through fake fetch and the real chain', () => {
   it('Gemini 500 three times, Gateway answers', async () => {
-    const environment = env({ provider: 'gemini', model: 'm', geminiKey: 'k', gatewayKey: 'gk', gatewayUrl: 'https://gw.example/v1' });
+    const environment = env({ provider: 'gemini', model: 'm', geminiKey: 'k', gatewayKey: 'gk', gatewayUrl: 'https://gw.example/v1', gatewayModel: 'gw-model' });
     // One fake serves both providers: route by URL.
     const routed = createFakeFetch([
       (url) => (url.includes('googleapis') ? new Response('x', { status: 500 }) : jsonResponse(openAiBody(validAnswer))),

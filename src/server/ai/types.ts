@@ -24,7 +24,10 @@ export interface AiMeta {
   fallbackUsed: boolean;
 }
 
-export type AiResult<T> = { ok: true; data: T; meta: AiMeta } | { ok: false; error: AiError };
+export type AiResult<T> =
+  | { ok: true; data: T; meta: AiMeta }
+  /** adReply is true when any provider answered with output that failed validation, even if another error came last. */
+  | { ok: false; error: AiError; badReply?: boolean };
 
 /** A versioned prompt. `input` is the sanitised user text; the scripted provider keys on it. */
 export interface Prompt {
@@ -62,6 +65,8 @@ export interface GenerateOptions {
   /** Providers in failover order. */
   chain: readonly AiProvider[];
   timeoutMs?: number;
+  /** Deadline for the whole request across retries and failover. Scripted still answers after it. */
+  totalTimeoutMs?: number;
   maxRetries?: number;
   signal?: AbortSignal;
   /** Injected for tests. */
@@ -71,4 +76,5 @@ export interface GenerateOptions {
 }
 
 export const DEFAULT_TIMEOUT_MS = 8000;
+export const DEFAULT_TOTAL_TIMEOUT_MS = 20000;
 export const DEFAULT_MAX_RETRIES = 2;

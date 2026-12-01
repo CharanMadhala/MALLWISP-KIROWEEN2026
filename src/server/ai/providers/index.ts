@@ -8,13 +8,13 @@ import { createLocalProvider } from './local';
 import { createScriptedProvider } from './scripted';
 
 function gatewayFromEnv(env: AiEnv, fetchImpl: FetchLike): AiProvider | undefined {
-  if (env.gatewayKey === undefined || env.gatewayUrl === undefined || env.model === undefined) return undefined;
-  return createGatewayProvider({ apiKey: env.gatewayKey, baseUrl: env.gatewayUrl, model: env.model, fetchImpl });
+  if (env.gatewayKey === undefined || env.gatewayUrl === undefined || env.gatewayModel === undefined) return undefined;
+  return createGatewayProvider({ apiKey: env.gatewayKey, baseUrl: env.gatewayUrl, model: env.gatewayModel, fetchImpl });
 }
 
 /**
  * Failover chain: the primary provider, then the Gateway (only when both Gateway variables
- * and a model exist and it is not already primary), then scripted.
+ * and a Gateway model exist and it is not already primary), then scripted.
  */
 export function buildChain(env: AiEnv, fetchImpl: FetchLike): AiProvider[] {
   const chain: AiProvider[] = [];

@@ -2,7 +2,7 @@ import { logAi } from './log';
 import { withRetries } from './retry';
 import type { AttemptResult } from './retry';
 import type { AiError, AiProvider, AiResult, GenerateOptions, Prompt, StructuredSchema } from './types';
-import { DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_MS } from './types';
+import { DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_MS, DEFAULT_TOTAL_TIMEOUT_MS } from './types';
 
 const defaultSleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -32,6 +32,7 @@ export async function generateStructured<T>(
   const now = options.now ?? Date.now;
   const started = now();
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  const deadline = started + (options.totalTimeoutMs ?? DEFAULT_TOTAL_TIMEOUT_MS);
   const maxRetries = options.maxRetries ?? DEFAULT_MAX_RETRIES;
   const sleep = options.sleep ?? defaultSleep;
   const random = options.random ?? Math.random;
@@ -39,17 +40,24 @@ export async function generateStructured<T>(
 
   let lastError: AiError = { code: 'config', message: 'No AI provider is configured' };
   let totalAttempts = 0;
+  let badReply = false;
 
   for (const [index, provider] of options.chain.entries()) {
     if (cancelled()) return { ok: false, error: { code: 'unavailable', message: 'The request was cancelled' } };
+    // Scripted is local and instant, so the deadline never blocks it. Live providers stop at the deadline.
+    const live = provider.name !== 'scripted';
+    if (live && now() >= deadline) {
+      lastError = { code: 'timeout', message: 'The AI took too long' };
+      continue;
+    }
     const outcome = await runProvider(provider, schema, prompt, {
-      timeoutMs,
+      timeoutMs: () => (live ? Math.max(1, Math.min(timeoutMs, deadline - now())) : timeoutMs),
       // The scripted provider is deterministic, so retrying it cannot help.
       maxRetries: provider.name === 'scripted' ? 0 : maxRetries,
       sleep,
       random,
       signal: options.signal,
-      shouldStop: cancelled,
+      shouldStop: () => cancelled() || (live && now() >= deadline),
     });
     totalAttempts += outcome.attempts;
     if (outcome.result.ok) {
@@ -66,6 +74,7 @@ export async function generateStructured<T>(
       };
     }
     lastError = outcome.result.error;
+    if (lastError.code === 'invalid_output') badReply = true;
     logAi({
       event: 'provider_failed',
       code: lastError.code,
@@ -77,7 +86,7 @@ export async function generateStructured<T>(
     });
     if (cancelled()) return { ok: false, error: { code: 'unavailable', message: 'The request was cancelled' } };
   }
-  return { ok: false, error: lastError };
+  return { ok: false, error: lastError, badReply };
 }
 
 async function runProvider<T>(
@@ -85,7 +94,7 @@ async function runProvider<T>(
   schema: StructuredSchema<T>,
   prompt: Prompt,
   options: {
-    timeoutMs: number;
+    timeoutMs: () => number;
     maxRetries: number;
     sleep: (ms: number) => Promise<void>;
     random: () => number;
@@ -99,7 +108,7 @@ async function runProvider<T>(
         prompt,
         schemaName: schema.name,
         jsonSchema: schema.json,
-        timeoutMs: options.timeoutMs,
+        timeoutMs: options.timeoutMs(),
         signal: options.signal,
       });
       if (!reply.ok) return { ok: false, error: reply.error };

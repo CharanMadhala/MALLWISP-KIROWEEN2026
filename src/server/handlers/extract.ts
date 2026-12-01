@@ -58,6 +58,7 @@ export function createExtractHandler(deps: AiDeps): (request: Request) => Promis
       payload.kind === 'extract' ? { type: 'extraction' } : { type: 'clarification', itemKey: payload.itemKey },
     );
     if (!slot.ok) {
+      if (slot.reason === 'global') return fail('rate_limited', 'The assistant is busy right now. Please try again in a few minutes or edit manually.');
       return fail(
         'rate_limited',
         payload.kind === 'extract'
@@ -73,7 +74,7 @@ export function createExtractHandler(deps: AiDeps): (request: Request) => Promis
         : buildClarificationPrompt(first, second, deps.taxonomy);
     const result = await runAi(deps, request, schema, prompt);
     if (!result.ok) {
-      slot.refund();
+      if (result.refundable) slot.refund();
       return result.response;
     }
     return ok({

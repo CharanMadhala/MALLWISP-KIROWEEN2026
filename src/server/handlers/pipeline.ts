@@ -1,7 +1,7 @@
 import { generateStructured } from '../ai/generate';
 import { buildChain } from '../ai/providers';
 import type { AiDeps } from '../ai/runtime';
-import type { AiMeta, Prompt, StructuredSchema } from '../ai/types';
+import type { AiErrorCode, AiMeta, Prompt, StructuredSchema } from '../ai/types';
 
 import { clientKey, fail, readJsonBody } from './respond';
 
@@ -40,19 +40,27 @@ export async function runAi<T>(
   request: Request,
   schema: StructuredSchema<T>,
   prompt: Prompt,
-): Promise<{ ok: true; data: T; meta: PublicMeta } | { ok: false; response: Response }> {
+): Promise<{ ok: true; data: T; meta: PublicMeta } | { ok: false; response: Response; refundable: boolean }> {
   const result = await generateStructured(schema, prompt, {
     chain: buildChain(deps.env, deps.fetchImpl),
     timeoutMs: deps.env.timeoutMs,
+    totalTimeoutMs: deps.env.totalTimeoutMs,
     signal: request.signal,
     sleep: deps.sleep,
     random: deps.random,
     now: deps.now,
   });
-  if (!result.ok) return { ok: false, response: fail(result.error.code, result.error.message) };
+  if (!result.ok) {
+    return { ok: false, response: fail(result.error.code, result.error.message), refundable: result.badReply !== true && isRefundable(result.error.code) };
+  }
   return {
     ok: true,
     data: result.data,
     meta: { ...result.meta, fallbackUsed: result.meta.fallbackUsed || deps.env.failedClosed },
   };
+}
+
+/** Only failures that are not the shopper's input give the budget slot back. Bad replies keep it spent so they cannot burn credits for free. */
+export function isRefundable(code: AiErrorCode): boolean {
+  return code === 'timeout' || code === 'unavailable' || code === 'rate_limited';
 }
