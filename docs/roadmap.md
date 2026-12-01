@@ -12,7 +12,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 |---|---|---|
 | 1 | Plan only: lock product, steering, skills, hooks; wireframes and component previews | **Done** (design locked 30 November 2026, decision 0009) |
 | 2 | Master task list | Done (this file) |
-| 3 | Spec-driven sprints | Started (S0a to S4 verified; S4 `s4-assistant` covers I-07 and I-13) |
+| 3 | Spec-driven sprints | Started (S0a to S5 verified; S4 `s4-assistant` covers I-07 and I-13; S5 `s5-discovery` covers I-08) |
 | 4 | Deployment | Not started (owner approval required) |
 
 ## Sprint grouping (proposed; the owner approves each sprint)
@@ -82,9 +82,9 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 - [x] **I-13 Welcome screen (Screen 1).**
   - Outcome: welcome hero with Bix, Start shopping, Try demo list, midnight theme, error and reduced-motion states.
   - Depends on: I-02, I-14 (or placeholders). Status: **Verified**. Sprint: S4. Spec: `s4-assistant`. Verification: on Node 24 only; report in `docs/testing/s4-verification.md`.
-- [ ] **I-08 Product discovery and selection (Screen 4).**
+- [x] **I-08 Product discovery and selection (Screen 4).**
   - Outcome: deterministic matching on the taxonomy; attribute and brand ordering; templated explanations; comparison; explicit destination selection; same-store grouping.
-  - Depends on: I-03, I-07. Status: Approved. Sprint: S5.
+  - Depends on: I-03, I-07. Status: **Verified** (automated checks; no AI used). Sprint: S5. Spec: `s5-discovery`. Verification: on Node 24 (Linux); report in `docs/testing/s5-verification.md`; decision `docs/decisions/0020-s5-discovery-choices.md`. Notes: screen reader testing, a human keyboard pass and browsers other than Chromium were not done; product pictures are placeholders until F-04; `stopsFromChoices` has no consumer until S6.
 
 ### Location and route (S6)
 
