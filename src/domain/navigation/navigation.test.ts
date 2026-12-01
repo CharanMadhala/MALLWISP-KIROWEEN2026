@@ -1,0 +1,267 @@
+import { describe, expect, it } from 'vitest';
+
+import { buildGraph } from '../routing';
+import type { Graph, GraphData } from '../routing';
+import {
+  addFacilityStop,
+  changeNext,
+  confirmCheckpoint,
+  confirmInstruction,
+  continueAfterArrival,
+  deriveView,
+  describeNode,
+  facilityOptions,
+  progressMatchesData,
+  relocate,
+  skipStop,
+  startNavigation,
+} from './index';
+import type { NavProgress } from './index';
+
+const graphFiles = import.meta.glob<GraphData>('/data/mall/hollow-moon/graph.json', { eager: true, import: 'default' });
+const landmarkFiles = import.meta.glob<{ landmarks: { id: string; nodeId: string }[] }>('/data/mall/hollow-moon/landmarks.json', {
+  eager: true,
+  import: 'default',
+});
+
+function load(): Graph {
+  const data = Object.values(graphFiles)[0];
+  if (data === undefined) throw new Error('graph.json missing');
+  const built = buildGraph(structuredClone(data));
+  if (!built.ok) throw new Error('graph.json rejected');
+  return built.graph;
+}
+
+const graph = load();
+const landmarks = Object.values(landmarkFiles)[0]?.landmarks ?? [];
+const START = landmarks.find((l) => l.id === 'LM-LGF-P-B12')?.nodeId ?? 'LGF-N010';
+const STOPS = ['ST-FF-001', 'ST-FF-007', 'ST-SF-001'];
+
+function begin(order: string[] = STOPS): NavProgress {
+  const started = startNavigation(graph, START, order, 'escalator');
+  if (!started.ok) throw new Error(started.message);
+  return started.progress;
+}
+
+function view(progress: NavProgress) {
+  const derived = deriveView(graph, progress, 'escalator');
+  if (!derived.ok) throw new Error(derived.message);
+  return derived.view;
+}
+
+/** Confirms checkpoints until the first stop is reached. */
+function reachFirstStop(progress: NavProgress): NavProgress {
+  let current = progress;
+  for (let guard = 0; guard < 60 && current.arrivedStopId === null; guard += 1) {
+    const next = confirmCheckpoint(graph, current, 'escalator', current.confirmedCheckpoints);
+    if (!next.ok) throw new Error(next.message);
+    current = next.progress;
+  }
+  return current;
+}
+
+describe('start and view', () => {
+  it('derives a multi-floor route with a current instruction at the confirmed start', () => {
+    const progress = begin();
+    const v = view(progress);
+    expect(v.positionNodeId).toBe(START);
+    expect(v.current?.text).toBeTruthy();
+    expect(v.steps.length).toBeGreaterThan(3);
+    expect(v.steps.some((s) => s.kind === 'connector')).toBe(true);
+    expect(v.nextStopId).toBe(STOPS[0]);
+    expect(v.remaining.minutes).toBeGreaterThan(0);
+    expect(v.finished).toBe(false);
+  });
+
+  it('rejects a start that is not on the map', () => {
+    expect(startNavigation(graph, 'LGF-N999', STOPS, 'escalator').ok).toBe(false);
+  });
+
+  it('plans a trip that starts at a store entrance without failing', () => {
+    const place = graph.places.get('ST-FF-001');
+    const started = startNavigation(graph, place?.nodeId ?? '', STOPS, 'escalator');
+    expect(started.ok).toBe(true);
+  });
+});
+
+describe('instruction and arrival are distinct (FR2)', () => {
+  it('completing an instruction never moves the position', () => {
+    const progress = begin();
+    const done = confirmInstruction(progress, 0);
+    expect(done.instructionsDone).toBe(1);
+    expect(done.confirmedCheckpoints).toBe(0);
+    const v = view(done);
+    expect(v.positionNodeId).toBe(START);
+    expect(v.instructionAcknowledged).toBe(true);
+  });
+
+  it('reaching the checkpoint moves the position to that checkpoint and advances', () => {
+    const progress = begin();
+    const first = view(progress).current;
+    const next = confirmCheckpoint(graph, progress, 'escalator', 0);
+    if (!next.ok) throw new Error(next.message);
+    expect(next.progress.confirmedCheckpoints).toBe(1);
+    const v = view(next.progress);
+    expect(v.positionNodeId).toBe(first?.checkpointNodeId);
+    expect(v.instructionAcknowledged).toBe(false);
+  });
+
+  it('is idempotent: a repeated tap with the same index changes nothing', () => {
+    const progress = begin();
+    const once = confirmCheckpoint(graph, progress, 'escalator', 0);
+    if (!once.ok) throw new Error(once.message);
+    const twice = confirmCheckpoint(graph, once.progress, 'escalator', 0);
+    if (!twice.ok) throw new Error(twice.message);
+    expect(twice.progress).toEqual(once.progress);
+    expect(confirmInstruction(once.progress, 0)).toBe(once.progress);
+  });
+
+  it('reaching a destination marks the stop reached, plans on from there and shows the arrival', () => {
+    const arrived = reachFirstStop(begin());
+    expect(arrived.arrivedStopId).toBe(STOPS[0]);
+    expect(arrived.reachedStopIds).toEqual([STOPS[0]]);
+    expect(arrived.order).toEqual(STOPS.slice(1));
+    expect(arrived.confirmedCheckpoints).toBe(0);
+    expect(arrived.anchorNodeId).toBe(graph.places.get(STOPS[0] ?? '')?.nodeId);
+    expect(continueAfterArrival(arrived).arrivedStopId).toBeNull();
+  });
+
+  it('finishes when every stop is reached', () => {
+    let progress = begin(['ST-FF-001']);
+    progress = reachFirstStop(progress);
+    expect(view(progress).finished).toBe(true);
+    expect(view(progress).current).toBeUndefined();
+  });
+
+  it('marks floor-change checkpoints for confirmation', () => {
+    const v = view(begin());
+    const connector = v.steps.find((s) => s.kind === 'connector');
+    expect(connector?.confirmFloorChange).toBe(true);
+    expect(connector?.floorId).not.toBe(connector?.fromFloorId);
+  });
+});
+
+describe('arrival at the destination checkpoint', () => {
+  it('treats reaching the walk that ends at the destination as the arrival (no second press)', () => {
+    const progress = begin(['ST-FF-001']);
+    const steps = view(progress).steps;
+    const arrivals = steps.filter((s) => s.isArrival);
+    expect(arrivals.length).toBeGreaterThanOrEqual(1);
+    // The first step that ends at the destination checkpoint is already an arrival.
+    const first = steps.find((s) => s.isArrival);
+    const reachedAt = first === undefined ? -1 : steps.indexOf(first);
+    expect(reachedAt).toBeGreaterThanOrEqual(0);
+    let current = progress;
+    for (let n = 0; n < reachedAt; n += 1) {
+      const next = confirmCheckpoint(graph, current, 'escalator', current.confirmedCheckpoints);
+      if (!next.ok) throw new Error(next.message);
+      current = next.progress;
+    }
+    expect(current.arrivedStopId).toBeNull();
+    const last = confirmCheckpoint(graph, current, 'escalator', current.confirmedCheckpoints);
+    if (!last.ok) throw new Error(last.message);
+    expect(last.progress.arrivedStopId).toBe('ST-FF-001');
+  });
+});
+
+describe('route changes', () => {
+  it('skips the next stop and plans the rest from the confirmed position', () => {
+    const progress = begin();
+    const moved = confirmCheckpoint(graph, progress, 'escalator', 0);
+    if (!moved.ok) throw new Error(moved.message);
+    const skipped = skipStop(graph, moved.progress, 'escalator');
+    if (!skipped.ok) throw new Error(skipped.message);
+    expect(skipped.progress.order).toEqual(STOPS.slice(1));
+    expect(skipped.progress.skippedStopIds).toEqual([STOPS[0]]);
+    expect(skipped.progress.anchorNodeId).toBe(view(moved.progress).positionNodeId);
+    expect(skipped.progress.confirmedCheckpoints).toBe(0);
+  });
+
+  it('skipping the last stop leaves a finished trip', () => {
+    const skipped = skipStop(graph, begin(['ST-FF-001']), 'escalator');
+    if (!skipped.ok) throw new Error(skipped.message);
+    expect(view(skipped.progress).finished).toBe(true);
+  });
+
+  it('changes the next destination and keeps the rest in order', () => {
+    const changed = changeNext(graph, begin(), 'escalator', 'ST-SF-001');
+    if (!changed.ok) throw new Error(changed.message);
+    expect(changed.progress.order).toEqual(['ST-SF-001', 'ST-FF-001', 'ST-FF-007']);
+    expect(changeNext(graph, begin(), 'escalator', 'ST-LGF-999').ok).toBe(false);
+  });
+
+  it('adds the cheapest facility stop as an extra beyond the store limit', () => {
+    const added = addFacilityStop(graph, begin(), 'escalator', 'washroom');
+    if (!added.ok) throw new Error(added.message);
+    expect(added.progress.order).toHaveLength(STOPS.length + 1);
+    expect(added.progress.order).toContain(added.facilityId);
+    expect(added.progress.facilityStopIds).toEqual([added.facilityId]);
+    expect(added.addedMinutes).toBeGreaterThanOrEqual(1);
+    expect(deriveView(graph, added.progress, 'escalator').ok).toBe(true);
+  });
+
+  it('allows a facility stop on top of a full set of 8 stores', () => {
+    const stores = [...graph.placeList].filter((p) => p.kind === 'store' && p.floor === 'FF').slice(0, 8).map((p) => p.id);
+    expect(stores).toHaveLength(8);
+    const added = addFacilityStop(graph, begin(stores), 'escalator', 'seating');
+    expect(added.ok).toBe(true);
+  });
+
+  it('refuses an unknown facility type and caps extra stops', () => {
+    expect(addFacilityStop(graph, begin(), 'escalator', 'spa').ok).toBe(false);
+    let progress = begin();
+    for (const type of ['washroom', 'seating', 'refreshments', 'washroom']) {
+      const next = addFacilityStop(graph, progress, 'escalator', type);
+      if (next.ok) progress = next.progress;
+    }
+    expect(progress.order.filter((id) => progress.facilityStopIds.includes(id)).length).toBeLessThanOrEqual(4);
+  });
+
+  it('relocates: plans the remaining stops from the new node, keeping or re-optimising the order', () => {
+    const target = graph.places.get('ST-SF-001')?.nodeId ?? '';
+    const kept = relocate(graph, begin(), 'escalator', target, false);
+    if (!kept.ok) throw new Error(kept.message);
+    expect(kept.progress.order).toEqual(STOPS);
+    expect(kept.progress.anchorNodeId).toBe(target);
+    const best = relocate(graph, begin(), 'escalator', target, true);
+    if (!best.ok) throw new Error(best.message);
+    expect(best.progress.order[0]).toBe('ST-SF-001');
+    expect(relocate(graph, begin(), 'escalator', 'LGF-N999', false).ok).toBe(false);
+  });
+
+  it('reroutes in well under 100 ms', () => {
+    const progress = begin();
+    const t0 = performance.now();
+    skipStop(graph, progress, 'escalator');
+    expect(performance.now() - t0).toBeLessThan(100);
+  });
+});
+
+describe('restore validation', () => {
+  it('rejects stored ids that are not in the data', () => {
+    const progress = begin();
+    expect(progressMatchesData(graph, progress)).toBe(true);
+    expect(progressMatchesData(graph, { ...progress, anchorNodeId: 'LGF-N999' })).toBe(false);
+    expect(progressMatchesData(graph, { ...progress, order: ['ST-XX-999'] })).toBe(false);
+    expect(progressMatchesData(graph, { ...progress, reachedStopIds: ['ST-XX-999'] })).toBe(false);
+    expect(progressMatchesData(graph, { ...progress, order: ['ST-FF-001', 'ST-FF-001'] })).toBe(false);
+    expect(deriveView(graph, { ...progress, anchorNodeId: 'LGF-N999' }, 'escalator').ok).toBe(false);
+  });
+
+  it('rejects a confirmed count past the end of the first leg', () => {
+    expect(deriveView(graph, { ...begin(), confirmedCheckpoints: 500, instructionsDone: 500 }, 'escalator').ok).toBe(false);
+  });
+});
+
+describe('helpers', () => {
+  it('lists the facility types the data offers', () => {
+    const types = facilityOptions(graph).map((o) => o.type);
+    expect(types).toEqual(expect.arrayContaining(['refreshments', 'washroom', 'seating']));
+    expect(types).not.toContain('entrance');
+  });
+
+  it('describes a position by a nearby place or the floor', () => {
+    expect(describeNode(graph, START)).toMatch(/Lower Ground|near/);
+    expect(describeNode(graph, 'XX-N000')).toBe('an unknown place');
+  });
+});

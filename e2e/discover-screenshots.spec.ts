@@ -21,7 +21,7 @@ async function open(page: Page, list: object[]) {
     [
       'mallwisp.session',
       JSON.stringify({
-        schemaVersion: 4,
+        schemaVersion: 5,
         completedSteps: ['welcome', 'assistant', 'list'],
         selectedStoreId: null,
         paused: false,
@@ -32,6 +32,7 @@ async function open(page: Page, list: object[]) {
         preference: 'escalator',
         manualOrder: null,
         removedStoreIds: [],
+        navigation: null,
       }),
     ] as const,
   );

@@ -32,6 +32,17 @@ export interface StoredSession {
   removedStoreIds: string[];
   chosenProducts: Record<string, string>;
   shoppingList: { id: string; name: string }[];
+  paused: boolean;
+  navigation: {
+    anchorNodeId: string;
+    order: string[];
+    confirmedCheckpoints: number;
+    instructionsDone: number;
+    reachedStopIds: string[];
+    skippedStopIds: string[];
+    facilityStopIds: string[];
+    arrivedStopId: string | null;
+  } | null;
 }
 
 export async function readSession(page: Page): Promise<StoredSession | null> {
@@ -77,3 +88,17 @@ export async function openRoute(page: Page) {
 
 /** The visible "Start navigation" (desktop) or "Start" (phone) button. */
 export const startButton = (page: Page) => page.getByRole('button', { name: /^Start( navigation)?$/ });
+
+/** From a confirmed route: start navigation and wait for the first instruction. */
+export async function openNavigation(page: Page) {
+  await startButton(page).click();
+  await expect(page).toHaveURL(/\/navigate$/);
+  await expect(page.getByTestId('instruction')).toBeVisible({ timeout: 20_000 });
+}
+
+/** Welcome to the first navigation instruction, using the demo list and a pillar start. */
+export async function reachNavigation(page: Page) {
+  await reachPlanning(page);
+  await openRoute(page);
+  await openNavigation(page);
+}

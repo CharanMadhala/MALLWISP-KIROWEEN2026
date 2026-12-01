@@ -82,7 +82,7 @@ export function RootLayout() {
           }}
         />
       }
-      footer={<Footer />}
+      footer={pathname === '/navigate' ? undefined : <Footer />}
     >
       {restoreNotice ? (
         <Stack size="sm">

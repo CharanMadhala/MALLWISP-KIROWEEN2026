@@ -33,7 +33,7 @@ async function openWithProgress(page: Page, count: number, path: string, extra: 
     [
       SESSION_KEY,
       JSON.stringify({
-        schemaVersion: 4,
+        schemaVersion: 5,
         completedSteps: STEPS.slice(0, count),
         selectedStoreId: null,
         paused: false,
@@ -44,6 +44,7 @@ async function openWithProgress(page: Page, count: number, path: string, extra: 
         preference: 'escalator',
         manualOrder: null,
         removedStoreIds: [],
+        navigation: null,
         ...extra,
       }),
     ] as const,
@@ -114,9 +115,17 @@ test('the placeholder journey runs from / to /done and Start a new list resets i
       continue;
     }
     if (path === '/navigate') {
-      // Screen 8 is built: Start navigation opens the navigation placeholder.
+      // Screens 8 and 9 are built: Start navigation opens the real navigation screen.
       await startButton(page).click();
       await expect(page).toHaveURL(/\/navigate$/);
+      await expect(heading(page)).toHaveText(name);
+      await expect(page.getByTestId('instruction')).toBeVisible({ timeout: 15_000 });
+      continue;
+    }
+    if (path.startsWith('/store/')) {
+      // Screen 11 is a placeholder until S8: open it by address, the saved session keeps the journey.
+      await page.goto(path);
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
       await expect(heading(page)).toHaveText(name);
       continue;
     }
@@ -127,9 +136,8 @@ test('the placeholder journey runs from / to /done and Start a new list resets i
   // Moving forward from the store screen never asks to pause.
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(await readSession(page)).toMatchObject({
-    schemaVersion: 4,
+    schemaVersion: 5,
     completedSteps: STEPS.slice(0, 8),
-    selectedStoreId: 'placeholder-store',
     paused: false,
     assistantDraft: '',
   });
@@ -251,12 +259,10 @@ test.describe('leaving navigation', () => {
     await expect(page).toHaveURL(/\/navigate$/);
   });
 
-  test('moving between /navigate and /store/:id does not ask', async ({ page }) => {
-    await openWithProgress(page, 7, '/navigate');
+  test('moving forward from /store/:id to /done never asks to pause', async ({ page }) => {
+    await openWithProgress(page, 8, '/store/placeholder-store');
     await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page).toHaveURL(/\/store\/placeholder-store$/);
-    await page.goBack();
-    await expect(page).toHaveURL(/\/navigate$/);
+    await expect(page).toHaveURL(/\/done$/);
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 });

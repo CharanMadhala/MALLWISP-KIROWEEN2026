@@ -94,12 +94,15 @@ function ContextWatcher({ onLost }: { onLost: () => void }) {
   return null;
 }
 
+const NO_HIDDEN: readonly string[] = [];
+
 export default function ThreeMapRenderer({
   data,
   activeFloor,
   floorMode,
   route,
   markers,
+  hiddenFacilityKinds = NO_HIDDEN,
   selectedStoreIds,
   cameraResetToken,
   reducedMotion,
@@ -191,6 +194,7 @@ export default function ThreeMapRenderer({
           selectedStoreIds={selected}
           hasRoute={route !== undefined}
           markers={markers}
+          hiddenFacilityKinds={hiddenFacilityKinds}
           view={view}
           fontsReady={fontsReady}
         />

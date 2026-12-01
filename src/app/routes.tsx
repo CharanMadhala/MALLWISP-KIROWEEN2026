@@ -3,6 +3,7 @@ import type { RouteObject } from 'react-router';
 
 import { AssistantScreen } from '../features/assistant/AssistantScreen';
 import { DiscoverScreen } from '../features/discover/DiscoverScreen';
+import { NavigationScreen } from '../features/navigation/NavigationScreen';
 import { LocationScreen } from '../features/location/LocationScreen';
 import { PlanningScreen } from '../features/planning/PlanningScreen';
 import { RouteSummaryScreen } from '../features/route-summary/RouteSummaryScreen';
@@ -25,6 +26,7 @@ const SCREENS: Readonly<Record<string, () => ReactElement>> = {
   '/start': () => <LocationScreen />,
   '/planning': () => <PlanningScreen />,
   '/route': () => <RouteSummaryScreen />,
+  '/navigate': () => <NavigationScreen />,
 };
 
 /** The route objects: one RootLayout, one guarded route per Route_Table entry, and a not-found catch-all. */
