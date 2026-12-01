@@ -1,0 +1,139 @@
+.btn {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  font: 600 1.0625rem/1 var(--font-body);
+  letter-spacing: -0.005em;
+  background: var(--press-base);
+  color: var(--ink);
+  border: 0;
+  border-radius: var(--r-md);
+  padding: 0;
+  cursor: pointer;
+  isolation: isolate;
+  text-decoration: none;
+}
+
+:global([data-night]) .btn {
+  box-shadow: 0 0 0 2px var(--night-line);
+}
+
+.face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-xs);
+  width: 100%;
+  min-height: 44px;
+  padding: 0.85em 1.6em;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-md);
+  transform: translateY(calc(-1 * var(--press-rest)));
+  transition:
+    transform var(--dur-press) var(--ease),
+    background-color var(--dur-base) var(--ease);
+}
+
+.face svg {
+  width: 1.05em;
+  height: 1.05em;
+  flex: 0 0 auto;
+}
+
+.btn:hover .face {
+  transform: translateY(calc(-1 * var(--press-hover)));
+}
+
+.btn:active .face {
+  transform: translateY(var(--press-active));
+}
+
+.btn:focus-visible {
+  outline: var(--focus-w) solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.primary .face {
+  background: var(--primary);
+  color: var(--text-on-primary);
+}
+
+.ghost {
+  background: transparent;
+}
+
+:global([data-night]) .ghost {
+  box-shadow: none;
+}
+
+.ghost .face {
+  background: var(--canvas);
+  transform: none;
+}
+
+.ghost:hover .face {
+  background: var(--paper);
+  transform: none;
+}
+
+.ghost:active .face {
+  background: var(--primary-soft);
+  transform: none;
+}
+
+.sm {
+  font-size: 0.875rem;
+}
+
+.sm .face {
+  padding: 0.6em 1.05em;
+  min-height: 40px;
+}
+
+/* 44px hit area around the 40px face; the visible size does not change. */
+.sm::after {
+  content: '';
+  position: absolute;
+  inset: -2px 0;
+}
+
+.lg {
+  font-size: 1.125rem;
+}
+
+.lg .face {
+  padding: 1em 1.85em;
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.btn:disabled .face,
+.btn[aria-disabled='true'] .face {
+  transform: translateY(calc(-1 * var(--press-rest)));
+}
+
+.ghost:disabled .face,
+.ghost[aria-disabled='true'] .face {
+  transform: none;
+}
+
+.selected .face {
+  background: var(--primary-soft);
+}
+
+.iconOnly .face {
+  padding: 0;
+  width: 44px;
+  height: 44px;
+}

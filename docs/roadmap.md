@@ -12,7 +12,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 |---|---|---|
 | 1 | Plan only: lock product, steering, skills, hooks; wireframes and component previews | **Done** (design locked 30 November 2026, decision 0009) |
 | 2 | Master task list | Done (this file) |
-| 3 | Spec-driven sprints | Started (S0a verified, spec `s0a-scaffold-tooling`; next: S0b, spec `s0b-tokens-shell`, I-02b) |
+| 3 | Spec-driven sprints | Started (S0a and S0b verified, specs `s0a-scaffold-tooling` and `s0b-tokens-shell`; next: S0c, spec `s0c-router-journey`, I-02c) |
 | 4 | Deployment | Not started (owner approval required) |
 
 ## Sprint grouping (proposed; the owner approves each sprint)
@@ -48,9 +48,9 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
   - [x] **I-02a Scaffold and tooling.**
     - Outcome: repository files and ignore checks (no `LICENSE`, deferred); Node 24 pin (`.nvmrc`, `engines`, `NODE_VERSION`); Vite + React + TypeScript strict app rendering a plain placeholder page; ESLint, `tsc`, Vitest and Playwright (mobile and desktop smoke test); all scripts from `engineering-practices.md` section 12, with `validate:data`, `generate:graph` and `bix:cutout` as plain stubs that print "not implemented yet" and exit 0 (real implementations in I-03 and I-14; `validate:data` must be replaced by the real validator in I-03); `netlify.toml`; `.env.example`; setup documentation in `docs/setup/`.
     - Depends on: I-01. Status: **Verified**. Sprint: S0a. Spec: `s0a-scaffold-tooling`. Verification: on Node 24 only (`node --version` checked first); report in `docs/testing/s0a-verification.md`.
-  - [ ] **I-02b Tokens, fonts, shared UI and app shell.**
+  - [x] **I-02b Tokens, fonts, shared UI and app shell.**
     - Outcome: design tokens ported from `design/previews/assets/mallwisp.css`; self-hosted fonts; shared UI components from the approved previews; app shell (header with brand mark and progress indicator, footer with honesty labels).
-    - Depends on: I-02a. Status: Approved. Sprint: S0b. Spec: `s0b-tokens-shell`.
+    - Depends on: I-02a. Status: **Verified**. Sprint: S0b. Spec: `s0b-tokens-shell`. Verification: on Node 24 only (`node --version` checked first); report in `docs/testing/s0b-verification.md`.
   - [ ] **I-02c Router, guards, journey state machine, persistence, Start over dialog.**
     - Outcome: React Router with one route per screen; route guards; journey state machine skeleton; Zustand persistence with versioned, validated restore; Start over confirmation dialog.
     - Depends on: I-02b. Status: Approved. Sprint: S0c. Spec: `s0c-router-journey`. Notes: the final tasks of this spec must include a manual reminder to tick parent I-02 only if I-02a, I-02b and I-02c are all ticked.

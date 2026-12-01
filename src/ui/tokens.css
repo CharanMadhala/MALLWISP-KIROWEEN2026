@@ -1,0 +1,223 @@
+/* Structural pattern: Plinth by Uiverse (raw_references/website_design/css/system.css).
+   Palette, scale and component values copied from design/previews/assets/mallwisp.css
+   (approved MallWisp adaptation, design locked 2026-11-30, decision 0009).
+   This file is a copy, not a link: see decision 0007. */
+
+:root {
+  /* Neutrals */
+  --canvas: #FFFFFF;
+  --paper: #FAF7F2;
+  --ink: #111111;
+  --mute: #5A5A5A;
+  --hairline: #EBE6DD;
+
+  /* MallWisp palette */
+  --primary: #B7A4F5;
+  --primary-soft: #E6DEFF;
+  --bix-violet: #5F4679;
+  --accent: #FF9F4A;
+  --route: #2FD6E6;
+  --cream: #F3DDB0;
+  --error: #C0392B;
+  --success: #2E7D5B;
+
+  /* Night */
+  --night: #1B1533;
+  --night-raised: #2B1F47;
+  --night-base: #0B0816;
+  --night-line: #8C7AAA;
+  --night-text: #F4F0FF;
+  --night-text-muted: #C9BEEA;
+
+  /* Store categories */
+  --cat-fashion: #E8A0BF;
+  --cat-footwear: #7FB3E6;
+  --cat-beauty: #F4B183;
+  --cat-electronics: #8E9BEF;
+  --cat-home: #E6C86E;
+  --cat-food: #F08A6C;
+  --cat-entertainment: #B99AF0;
+  --cat-services: #9ED2C6;
+
+  /* Other values used by in-scope components */
+  --border-soft: #CFC6B8;
+  --night-hairline: #3A2E5C;
+  --tint-error: #FBE3E0;
+  --tint-warning-badge: #FFE9D4;
+  --tint-ok-badge: #DDF2E7;
+  --tint-warning: #FFF1E3;
+  --tint-success: #E3F4EA;
+
+  /* Semantic aliases */
+  --surface-page: var(--canvas);
+  --surface-face: var(--paper);
+  --surface-tint: var(--primary-soft);
+  --text-primary: var(--ink);
+  --text-secondary: var(--mute);
+  --text-on-primary: var(--ink);
+  --border-strong: var(--ink);
+  --border-quiet: var(--hairline);
+  --focus-ring: var(--bix-violet);
+  --press-base: var(--ink);
+
+  /* Type */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Space */
+  --s-2xs: 0.25rem;
+  --s-xs: 0.5rem;
+  --s-sm: 0.75rem;
+  --s-md: 1rem;
+  --s-lg: 1.5rem;
+  --s-xl: 2rem;
+  --s-2xl: 3rem;
+  --s-3xl: 4.5rem;
+  --layout-max: 1180px;
+  --gutter: 1.5rem;
+
+  /* Shape */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-full: 999px;
+  --bw: 2px;
+  --bw-hair: 1px;
+  --focus-w: 3px;
+
+  /* Press and motion */
+  --press-rest: 4px;
+  --press-hover: 6px;
+  --press-active: 0px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-press: 120ms;
+  --dur-base: 180ms;
+}
+
+@media (max-width: 560px) {
+  :root {
+    --gutter: 1rem;
+  }
+}
+
+/* Night scope: the six token overrides. */
+[data-night] {
+  --surface-page: var(--night);
+  --text-primary: var(--night-text);
+  --text-secondary: var(--night-text-muted);
+  --border-quiet: var(--night-hairline);
+  --focus-ring: var(--primary);
+  --press-base: var(--night-base);
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--ink);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Typography */
+.display,
+.h1,
+.h2,
+.title {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.display {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 700;
+}
+
+.h1 {
+  font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  font-size: 1.0625rem;
+  color: var(--text-secondary);
+  max-width: 62ch;
+  margin: 0;
+}
+
+.body-sm {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Visually hidden, still available to assistive technology */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

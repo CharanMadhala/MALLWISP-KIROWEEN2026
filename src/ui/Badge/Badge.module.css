@@ -1,0 +1,40 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.35em 0.7em;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-full);
+  white-space: nowrap;
+}
+
+.accent {
+  background: var(--primary-soft);
+}
+
+.dot::before {
+  content: '';
+  width: 0.45em;
+  height: 0.45em;
+  background: var(--bix-violet);
+  border-radius: var(--r-full);
+}
+
+.warning {
+  background: var(--tint-warning-badge);
+}
+
+.ok {
+  background: var(--tint-ok-badge);
+}
+
+:global([data-night]) .badge {
+  background: var(--night-raised);
+  color: var(--night-text);
+  border-color: var(--night-line);
+}

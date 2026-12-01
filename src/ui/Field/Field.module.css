@@ -1,0 +1,132 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-xs);
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.hintError {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--error);
+}
+
+.input,
+.textarea {
+  appearance: none;
+  font: 400 1rem/1.45 var(--font-body);
+  color: var(--ink);
+  background: var(--canvas);
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-md);
+  padding: 0.85em 1em;
+  width: 100%;
+  transition:
+    box-shadow var(--dur-base) var(--ease),
+    background-color var(--dur-base) var(--ease);
+}
+
+.textarea {
+  min-height: 7.5em;
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--mute);
+}
+
+.input:hover,
+.textarea:hover {
+  background: var(--paper);
+}
+
+.input:focus,
+.textarea:focus {
+  outline: 0;
+  box-shadow: 0 0 0 var(--focus-w) var(--focus-ring);
+  background: var(--canvas);
+}
+
+.input[aria-invalid='true'],
+.textarea[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.input:disabled,
+.textarea:disabled {
+  opacity: 0.6;
+  background: var(--paper);
+  cursor: not-allowed;
+}
+
+.input:disabled:hover,
+.textarea:disabled:hover {
+  background: var(--paper);
+}
+
+.shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--canvas);
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-md);
+  padding: 0 0.9em;
+  transition: box-shadow var(--dur-base) var(--ease);
+}
+
+.shell:hover {
+  background: var(--paper);
+}
+
+.shell:focus-within {
+  box-shadow: 0 0 0 var(--focus-w) var(--focus-ring);
+  background: var(--canvas);
+}
+
+.shell:has(.input:disabled) {
+  opacity: 0.6;
+  background: var(--paper);
+  cursor: not-allowed;
+}
+
+.shellIcon {
+  color: var(--mute);
+}
+
+.shell .input,
+.shell .input:hover,
+.shell .input:focus {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding-inline: 0.6em;
+}
+
+.shell .input:disabled {
+  opacity: 1;
+}
+
+.kbd {
+  white-space: nowrap;
+  flex: 0 0 auto;
+  font: 600 12px/1 var(--font-body);
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 0.35em 0.45em;
+  color: var(--ink);
+}

@@ -1,6 +1,6 @@
 # Getting started
 
-Audience: a developer who has just cloned the repository. Scope: sprint S0a (roadmap I-02a), which created the scaffold and tooling only. The app is one plain placeholder page. There is no router, design system, data, AI code or Netlify Function yet.
+Audience: a developer who has just cloned the repository. Scope: sprints S0a (I-02a, scaffold and tooling) and S0b (I-02b, tokens, fonts, shared UI and app shell). The app is one placeholder page inside the app shell. There is no router, data, AI code or Netlify Function yet.
 
 ## 1. Prerequisites
 
@@ -35,18 +35,19 @@ npx playwright install chromium
 |---|---|
 | `npm run dev` | Starts the Vite development server and serves the placeholder page. Vite prints the local URL. |
 | `npm run build` | Runs `vite build` and writes `dist/`. It does not type-check; use `ci:build` for that. |
+| `npm run build:gallery` | Builds the component Gallery into `dist-gallery/` (`vite build --mode gallery`). Used by the end-to-end tests. Never part of `ci:build`. |
 | `npm run preview` | Serves the contents of `dist/` after a build. Default port is 4173, the same port the end-to-end tests use, so stop it before running `test:e2e`. |
 | `npm run typecheck` | `tsc -b` over `src/` and the config and e2e files. No files are emitted. |
 | `npm run lint` | `eslint . --max-warnings 0`. A warning fails the run. |
 | `npm test` | Vitest, once (non-watch). |
-| `npm run test:e2e` | Playwright smoke test in two projects (see below). Local only; not part of `ci:build`. |
+| `npm run test:e2e` | Playwright tests in two projects (see below). Local only; not part of `ci:build`. |
 | `npm run ci:build` | `typecheck`, `lint`, `test`, `validate:data`, `build`, in that order, stopping at the first failure. Netlify will run this command. |
 
 Run `npm run ci:build` before declaring work done, and `npm run test:e2e` locally before any deploy.
 
 ### End-to-end test
 
-`npm run test:e2e` builds the app, starts `vite preview` on `127.0.0.1:4173` by itself, runs `e2e/smoke.spec.ts` and stops the server. The smoke test opens `/`, checks the page title and the visible `h1` containing "MallWisp", and fails on any console error or page error. It runs in two Chromium projects:
+`npm run test:e2e` builds the app with the Gallery (`npm run build:gallery`), starts `vite preview` on `127.0.0.1:4173` by itself, runs the specs and stops the server. The specs are `smoke.spec.ts` (S0a), `shell.spec.ts` (page frame, header, footer, breakpoints), `csp.spec.ts` (applies the CSP from `netlify.toml`, fails on any violation or request to another origin) and `gallery.spec.ts` (keyboard use, focus rings, press offsets, reduced motion). The smoke test opens `/`, checks the page title and the visible `h1` containing "MallWisp", and fails on any console error or page error. It runs in two Chromium projects:
 
 - `mobile`: 390 x 844 viewport, touch enabled.
 - `desktop`: 1280 x 800 viewport.
@@ -69,8 +70,14 @@ Each stub prints "not implemented yet", names the roadmap task that replaces it,
 ## 5. Project layout
 
 ```text
-src/            application source: main.tsx, App.tsx (placeholder page); unit tests sit next to the code (App.test.tsx)
-e2e/            Playwright end-to-end tests (smoke.spec.ts)
+src/            application source: main.tsx, App.tsx (placeholder page); unit tests sit next to the code
+src/ui/         shared UI library from S0b: tokens.css, fonts.css, icons.ts, cx.ts, render.ts (test helper),
+                one folder per component (Button, Field, Checkbox, RadioGroup, Switch, Chip, Tabs, Card, Tile,
+                Badge, Notice, Tooltip, Loader, Icon, BrandMark, Header, Footer, AppShell) and layout/ (PageFrame,
+                Main, Gutter, Stack, Row, Grid, Divider, Eyebrow, Highlight, NightScope)
+src/gallery/    the component Gallery page (not imported by the app)
+e2e/            Playwright end-to-end tests (smoke, shell, csp, gallery)
+gallery.html    second HTML entry for the component Gallery (noindex, built only in gallery mode)
 scripts/        stub scripts: validate-data/, generate-graph/, bix-cutout/
 docs/           roadmap, decision records, this setup guide
 design/         approved wireframes and static previews; NOT part of the app build
@@ -80,7 +87,17 @@ Config files at the repository root: `vite.config.ts`, `vitest.config.ts`, `play
 
 Source files use relative imports only; there is no path alias. Nothing in `src/`, `index.html` or the tool configs imports, links or loads files from `design/`. The Vitest config lists `design/**` and `raw_references/**` only as exclusions, and ESLint ignores both folders.
 
-Folders such as `src/app`, `src/features`, `src/domain`, `src/server`, `src/ui`, `data/` and `netlify/functions` do not exist yet. They are created by the sprint that first needs them.
+Folders such as `src/app`, `src/features`, `src/domain`, `src/server`, `data/` and `netlify/functions` do not exist yet. They are created by the sprint that first needs them.
+
+### Design system (S0b)
+
+- **Tokens.** `src/ui/tokens.css` holds every colour, spacing, radius, border, press, motion and font token as a CSS variable, plus the base styles and the reduced-motion rule. Components use `var(--token)` and never raw values. A midnight area is made with `NightScope`, which sets `data-night` and changes six tokens. Do not add a colour that is not in the approved table. The file starts with a comment that credits Plinth by Uiverse as the structural source and the approved MallWisp preview as the copied source.
+- **Fonts.** `src/ui/fonts.css` has 12 `@font-face` rules: Space Grotesk 500, 600, 700 and Inter 400, 500, 600, each in `latin` and `latin-ext`, `woff2` only, `font-display: swap`. Vite copies the files to `dist/assets/` and no font is inlined, because the CSP allows `font-src 'self'` only. The rupee sign comes from the `latin-ext` files.
+- **Icons.** Import only through `src/ui/icons.ts`, which uses deep paths such as `lucide-react/icons/check`. Never import the `lucide-react` root. Use the `Icon` component (2px stroke, 1.1em, hidden from assistive technology unless it has a label).
+- **Add a component.** Create `src/ui/<Name>/<Name>.tsx`, `<Name>.module.css` and `<Name>.test.tsx`. One exported component per file, named export, relative imports, no inline `style`, no `dangerouslySetInnerHTML`. Test it with the `render` helper from `src/ui/render.ts`. Add every state to `src/gallery/Gallery.tsx`.
+- **Gallery.** Run `npm run dev` and open `/gallery.html`, or run `npm run build:gallery`. The default `build` does not contain it.
+- **Attribution.** The structure is based on Plinth by Uiverse. The README and the full attribution stay deferred with the licence decision.
+- **Deferred components.** Confirm dialog (S0c), action sheet, radio card, steps list, sticky action bar, store sticker, Bix placeholder and speech bubble, and map tokens. Each is built by the first sprint that uses it. Real Bix art for the brand mark comes with I-14.
 
 ## 6. Environment variables
 
@@ -129,6 +146,15 @@ Named in the requirements:
 | `@playwright/test` | 1.65.1 | End-to-end tests | Apache-2.0 |
 | `@types/react`, `@types/react-dom` | 19.3.3, 19.3.0 | Type definitions for React | MIT |
 
+Added by S0b (owner approved with the design, decision 0011):
+
+| Package | Version installed | Purpose | Licence |
+|---|---|---|---|
+| `lucide-react` | 1.84.0 | Icons. This is the approved icon library of `design-system.md` section 8 | ISC |
+| `@fontsource/inter` | 5.3.0 | Inter font files (self-hosted). Licence text ships in the package `LICENSE` file | OFL-1.1 (SIL Open Font License 1.1) |
+| `@fontsource/space-grotesk` | 5.3.0 | Space Grotesk font files (self-hosted). Licence text ships in the package `LICENSE` file | OFL-1.1 (SIL Open Font License 1.1) |
+| `fast-check` | 4.11.0 | Development only. Property tests for two helper functions | MIT |
+
 Support packages beyond the named set (recorded under requirement 2.7):
 
 | Package | Version installed | Purpose | Licence |
@@ -142,4 +168,4 @@ Support packages beyond the named set (recorded under requirement 2.7):
 ## 9. Deferred
 
 - No `LICENSE` file and no `README.md` yet. The licence decision and the README (with Plinth/Uiverse attribution) are deferred; the licence is listed under open decisions in `docs/roadmap.md`.
-- Design tokens, fonts, shared components and the app shell: sprint S0b. Router, journey state machine and persistence: sprint S0c.
+- Router, journey state machine, persistence and the Start over confirmation dialog: sprint S0c. The link form of completed journey steps is demonstrated then.

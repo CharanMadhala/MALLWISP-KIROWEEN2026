@@ -26,9 +26,9 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
     },
   ],
-  // Tests the built app, not the dev server. A stale server on the port fails the run.
+  // Tests the built app (with the component gallery included), not the dev server. A stale server on the port fails the run.
   webServer: {
-    command: `npm run build && npm run preview -- --host 127.0.0.1 --port ${PORT} --strictPort`,
+    command: `npm run build:gallery && npm run preview -- --outDir dist-gallery --host 127.0.0.1 --port ${PORT} --strictPort`,
     url: BASE_URL,
     reuseExistingServer: false,
     timeout: 120_000,

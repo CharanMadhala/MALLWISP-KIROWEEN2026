@@ -1,0 +1,66 @@
+.chip {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 0.8125rem/1 var(--font-body);
+  padding: 0.55em 0.85em;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-full);
+  background: var(--canvas);
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 36px;
+}
+
+/* 44px hit area around the 36px face; the visible size does not change. */
+.chip::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.chip:hover {
+  background: var(--paper);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--primary-soft);
+}
+
+.chip:focus-visible {
+  outline: var(--focus-w) solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.chip:disabled:hover {
+  background: var(--canvas);
+}
+
+.chip[aria-pressed='true']:disabled:hover {
+  background: var(--primary-soft);
+}
+
+:global([data-night]) .chip {
+  background: var(--night-raised);
+  color: var(--night-text);
+  border-color: var(--night-line);
+}
+
+:global([data-night]) .chip[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.chip svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: 0 0 auto;
+}

@@ -1,0 +1,71 @@
+.tip {
+  position: relative;
+  display: inline-block;
+}
+
+.trigger {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.45em 0.85em;
+  font: 600 0.8125rem/1 var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-full);
+  cursor: pointer;
+  min-height: 32px;
+}
+
+/* 44px hit area around the 32px trigger. */
+.trigger::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
+.trigger:hover {
+  background: var(--primary-soft);
+}
+
+.trigger:focus-visible {
+  outline: var(--focus-w) solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+  transform: translate(-50%, 6px);
+  width: max-content;
+  max-width: 240px;
+  background: var(--press-base);
+  border-radius: var(--r-md);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-base) var(--ease),
+    transform var(--dur-base) var(--ease);
+  z-index: 20;
+}
+
+.face {
+  display: block;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--canvas);
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-md);
+  transform: translateY(calc(-1 * var(--press-rest)));
+}
+
+.open {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}

@@ -1,0 +1,22 @@
+.ftr {
+  border-top: 1px solid var(--hairline);
+  padding-block: var(--s-lg);
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-sm) var(--s-lg);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Long labels wrap inside the badge instead of forcing horizontal scroll on narrow screens. */
+.labels > span {
+  white-space: normal;
+}
