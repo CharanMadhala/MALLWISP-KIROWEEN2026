@@ -24,7 +24,8 @@ describe('labels', () => {
   });
   it('scope by zoom', () => {
     expect(labelScope(50, 100)).toBe('all');
-    expect(labelScope(100, 100)).toBe('selected-only');
-    expect(labelScope(140, 100)).toBe('none');
+    expect(labelScope(100, 100)).toBe('all');
+    expect(labelScope(130, 100)).toBe('selected-only');
+    expect(labelScope(170, 100)).toBe('none');
   });
 });

@@ -1,0 +1,48 @@
+.stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 2px 8px;
+  font: 600 0.75rem/1.1 var(--font-body);
+  color: var(--ink);
+  background: var(--canvas);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  /* A flat parallelogram suggests a floor slab seen from the side. */
+  transform: skewX(-18deg);
+}
+
+.slab > * {
+  transform: skewX(18deg);
+}
+
+.slab[data-active='true'] {
+  background: var(--primary);
+}
+
+.slab:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.code {
+  font-weight: 700;
+}
+
+.stops {
+  font-size: 0.625rem;
+  font-weight: 600;
+}

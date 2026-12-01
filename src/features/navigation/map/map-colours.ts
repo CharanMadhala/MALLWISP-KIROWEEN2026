@@ -13,7 +13,7 @@ export const MAP_COLOURS = {
   route: '#2FD6E6',
   ink: '#111111',
   bixViolet: '#5F4679',
-  fireCore: '#E7C3A5',
+  error: '#C0392B',
 } as const;
 
 export const MAP_VOID_OPACITY = 0.6;

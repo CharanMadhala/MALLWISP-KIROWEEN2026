@@ -20,10 +20,10 @@ export function labelReadable(screenPx: number): boolean {
 
 export type LabelScope = 'all' | 'selected-only' | 'none';
 
-/** Far away only destination labels show; beyond that none. Distances are relative to the fit distance. */
+/** Far away only destination labels show; further still none. Distances are relative to the fit distance. */
 export function labelScope(distance: number, fitDistance: number): LabelScope {
   const ratio = distance / fitDistance;
-  if (ratio > 1.25) return 'none';
-  if (ratio > 0.95) return 'selected-only';
+  if (ratio > 1.6) return 'none';
+  if (ratio > 1.25) return 'selected-only';
   return 'all';
 }

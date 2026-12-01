@@ -31,6 +31,7 @@ describe('map-colours mirrors tokens.css', () => {
     ['map-selected', MAP_COLOURS.selected],
     ['map-route', MAP_COLOURS.route],
     ['ink', MAP_COLOURS.ink],
+    ['error', MAP_COLOURS.error],
     ['bix-violet', MAP_COLOURS.bixViolet],
   ])('%s', (name, value) => {
     expect(token(name)?.toUpperCase()).toBe(value);
