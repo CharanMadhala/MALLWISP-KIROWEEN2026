@@ -44,14 +44,14 @@ Rules for every task:
     - _Requirements: 9_
   - [x] 4.3 Run `typecheck`, `lint`, `test`. Commit.
 
-- [ ] 5. Documentation
-  - [ ] 5.1 Create `docs/api/ai-endpoints.md` (contracts, error codes, limits), `docs/architecture/ai.md`, `docs/decisions/0014-s4a-ai-adapter-choices.md` (design section 8 unverified items, rate-limit names and defaults, local model recommendation, no SDK).
+- [x] 5. Documentation
+  - [x] 5.1 Create `docs/api/ai-endpoints.md` (contracts, error codes, limits), `docs/architecture/ai.md`, `docs/decisions/0014-s4a-ai-adapter-choices.md` (design section 8 unverified items, rate-limit names and defaults, local model recommendation, no SDK).
     - _Requirements: 10.1_
-  - [ ] 5.2 Update `.env.example` (blank values, drop the "proposal" wording, document defaults in comments), `docs/setup/getting-started.md` (running AI tests, local model instructions), `docs/kiro-setup-overview.txt` if it lists specs.
+  - [x] 5.2 Update `.env.example` (blank values, drop the "proposal" wording, document defaults in comments), `docs/setup/getting-started.md` (running AI tests, local model instructions), `docs/kiro-setup-overview.txt` if it lists specs.
     - _Requirements: 10.1_
 
-- [ ] 6. Update affected documentation
-  - [ ] 6.1 Search `docs/` for stale statements about the AI layer, I-06, S4 or the env module ("Nothing reads these yet") and correct them. Record files touched.
+- [x] 6. Update affected documentation
+  - [x] 6.1 Search `docs/` for stale statements about the AI layer, I-06, S4 or the env module ("Nothing reads these yet") and correct them. Record files touched.
 
 - [ ] 7. Validate sprint and update roadmap
   - [ ] 7.1 Run on Node 24: `npm ci`, `npm run ci:build`, `npm run test:e2e`. All must exit 0.

@@ -80,7 +80,9 @@ src/ui/         shared UI library from S0b: tokens.css, fonts.css, icons.ts, cx.
                 Main, Gutter, Stack, Row, Grid, Divider, Eyebrow, Highlight, NightScope)
 src/domain/routing/  S2: pure routing engine (graph build, Dijkstra, Held-Karp, planner, checkpoints, instructions) with colocated tests;
                 see docs/architecture/routing.md
-data/fixtures/  S2: small test graphs (valid/ and invalid/), used by the routing tests only
+src/server/     S4a: AI layer (providers, schemas, retry, handlers, prompts) with colocated offline tests; see docs/architecture/ai.md
+netlify/functions/  S4a: thin .mts wrappers around the AI handlers (extract, location, health)
+data/fixtures/  small test data: S2 routing graphs (valid/ and invalid/) and S4a taxonomy fixtures (valid/taxonomy-*.json)
 src/gallery/    the component Gallery page (not imported by the app)
 e2e/            Playwright end-to-end tests (smoke, shell, csp, gallery, journey)
 gallery.html    second HTML entry for the component Gallery (noindex, built only in gallery mode)
@@ -93,7 +95,7 @@ Config files at the repository root: `vite.config.ts`, `vitest.config.ts`, `play
 
 Source files use relative imports only; there is no path alias. Nothing in `src/`, `index.html` or the tool configs imports, links or loads files from `design/`. The Vitest config lists `design/**` and `raw_references/**` only as exclusions, and ESLint ignores both folders.
 
-Folders such as `src/features`, `src/server` and `netlify/functions` do not exist yet. `src/domain/routing` and `data/fixtures` exist from S2; the real mall data under `data/mall/` does not (I-03). They are created by the sprint that first needs them.
+Folders such as `src/features` do not exist yet. `src/domain/routing` and `data/fixtures` exist from S2, `src/server` and `netlify/functions` from S4a; the real mall data under `data/mall/` does not (I-03). They are created by the sprint that first needs them.
 
 ### Router, journey and session (S0c)
 - **Add a route.** Add one entry to `ROUTE_TABLE` in `src/app/route-table.ts` (path, journey step, header step 0 to 7, header variant, title). If it is a new journey step, add it to `JOURNEY_STEPS` in `src/app/journey.ts` in order. Routes, guards, header step and variant and the page title all come from that table. Add the placeholder action in `src/app/placeholders/placeholder-actions.ts`.
@@ -108,6 +110,15 @@ Folders such as `src/features`, `src/server` and `netlify/functions` do not exis
 - **Run the benchmark.** `npx vitest run src/domain/routing/routing.benchmark.test.ts` plans an 8-stop route on a generated five-floor graph of 2,000 nodes, 30 runs after 5 warm-ups, and fails if the median is 100 ms or more. It prints median, maximum, Node version and CPU model. It does not use the real mall graph, which does not exist yet (I-03).
 - **Code and docs.** The engine has no React, DOM, file system or network imports. Algorithms, costs and limits: `docs/architecture/routing.md`. Report: `docs/testing/s2-verification.md`.
 
+### AI layer (S4a)
+
+- **Run the AI tests.** `npx vitest run src/server` runs every AI test (`npm test` runs them too). All of them use the scripted provider or an injected fake `fetch`; a test stubs the global `fetch` to throw, and a boundary test fails if any server test uses the real network. No API key and no network are needed.
+- **No live call is made by any test or by CI.** To try a provider by hand, set the variables in `.env` yourself and call a handler from your own script. That check is the owner's (see `docs/decisions/0014-s4a-ai-adapter-choices.md`, unverified facts).
+- **Taxonomy.** The extraction schema is built from a taxonomy object. Until `categories.json` exists (I-03), tests use `data/fixtures/valid/taxonomy-mini.json` and `taxonomy-alt.json`, and the deployed extract endpoint answers `config`.
+- **Local model (documented only, nothing downloaded here).** The owner's machine has 16 GB RAM and no GPU. Recommended: install [Ollama](https://ollama.com), pull a 3B to 4B instruct model (an 8B model is too slow on CPU), then set `AI_PROVIDER=local`, `LOCAL_AI_BASE_URL=http://localhost:11434` and `AI_MODEL=<the tag you pulled>` in `.env`. The exact tag is yours to choose. Local runs do not spend free-tier credits.
+- **Scripted demo.** `AI_PROVIDER=scripted` (or no variables at all) answers the fixed demo prompt and a few recorded examples with no AI.
+- **Code and docs.** Architecture: `docs/architecture/ai.md`. Endpoint contracts: `docs/api/ai-endpoints.md`. Report: `docs/testing/s4a-verification.md`.
+
 ### Design system (S0b)
 
 - **Tokens.** `src/ui/tokens.css` holds every colour, spacing, radius, border, press, motion and font token as a CSS variable, plus the base styles and the reduced-motion rule. Components use `var(--token)` and never raw values. A midnight area is made with `NightScope`, which sets `data-night` and changes six tokens. Do not add a colour that is not in the approved table. The file starts with a comment that credits Plinth by Uiverse as the structural source and the approved MallWisp preview as the copied source.
@@ -120,7 +131,7 @@ Folders such as `src/features`, `src/server` and `netlify/functions` do not exis
 
 ## 6. Environment variables
 
-`.env.example` lists the names the AI sprint (I-06) will use. All values are blank. Copy it to `.env` for local use; `.env` and `.env.local` are git-ignored, `.env.example` is not.
+`.env.example` lists the names the AI layer (S4a, I-06) reads. All values are blank. Copy it to `.env` for local use; `.env` and `.env.local` are git-ignored, `.env.example` is not.
 
 | Variable | Purpose |
 |---|---|
@@ -130,11 +141,12 @@ Folders such as `src/features`, `src/server` and `netlify/functions` do not exis
 | `LOCAL_AI_BASE_URL` | OpenAI-compatible local endpoint for development |
 | `AI_RATE_LIMIT_MAX_REQUESTS` | Rate limit: maximum requests per window |
 | `AI_RATE_LIMIT_WINDOW_SECONDS` | Rate limit: window length in seconds |
+| `AI_TIMEOUT_MS` | Provider request timeout in milliseconds (default 8000) |
 
 Notes:
 
-- **Nothing reads these variables yet.** The Zod-validated environment module is deferred to I-06, because no S0a code reads an environment variable.
-- The two rate-limit names are a proposal from the S0a design, to be confirmed in I-06.
+- **`src/server/ai/env.ts` reads and validates these variables** (Zod) and fails closed to the scripted provider when `AI_PROVIDER` is missing, unknown or incomplete. Defaults: 20 requests per 60 seconds, 8000 ms timeout. The rate limit is in memory, per function instance, a soft limit only.
+- The rate-limit names were confirmed in S4a (decision 0014).
 - No secret may use the `VITE_` prefix: such variables are bundled into client code and become public.
 - `NETLIFY_AI_GATEWAY_KEY` and `NETLIFY_AI_GATEWAY_URL` are injected by Netlify. Do not set them.
 
@@ -144,7 +156,7 @@ Notes:
 
 - **Nothing has been deployed.** No Netlify site was linked or changed, and no Netlify command was run. Deployment needs the owner's explicit approval (`deployment.md`).
 - **Headers are not verified locally.** `vite preview` does not apply the headers in `netlify.toml`. Header delivery is verified during deployment readiness (roadmap task I-16).
-- **Missing functions directory.** `netlify.toml` points `[functions] directory` at `netlify/functions`, which does not exist yet. A local `netlify-cli build` test during design completed with exit status 0 and printed a notice that the directory does not exist, so the notice is expected until I-06 creates the first function. That test used the CLI, not Netlify's hosted build; the first deploy preview (I-16) confirms it. If the hosted build fails on the missing directory, remove the `[functions]` block until I-06 rather than adding a placeholder file.
+- **Functions directory.** `netlify.toml` points `[functions] directory` at `netlify/functions`, which S4a created with three wrappers (`extract.mts`, `location.mts`, `health.mts`). They have not been built or run by Netlify; the first deploy preview (I-16) confirms that. `netlify.toml` was not changed, so no `/api` alias exists yet and the functions answer at `/.netlify/functions/<name>`.
 
 ## 8. Dependencies
 
@@ -174,7 +186,7 @@ Added by S0b (owner approved with the design, decision 0011):
 | `@fontsource/space-grotesk` | 5.3.0 | Space Grotesk font files (self-hosted). Licence text ships in the package `LICENSE` file | OFL-1.1 (SIL Open Font License 1.1) |
 | `fast-check` | 4.11.0 | Development only. Property tests for two helper functions | MIT |
 
-Added by S0c (owner approved with the sprint plan, decision 0012). `zod` is also used by S4a:
+Added by S0c (owner approved with the sprint plan, decision 0012). `zod` is also used by the S4a AI layer (no new package was added in S4a):
 
 | Package | Version installed | Purpose | Licence |
 |---|---|---|---|
