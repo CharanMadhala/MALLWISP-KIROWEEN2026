@@ -41,13 +41,14 @@ npx playwright install chromium
 | `npm run lint` | `eslint . --max-warnings 0`. A warning fails the run. |
 | `npm test` | Vitest, once (non-watch). |
 | `npm run test:e2e` | Playwright tests in two projects (see below). Local only; not part of `ci:build`. |
+| `npm run check:sizes` | After `npm run build` and `npm run build:gallery`: prints the gzip size of the lazy map chunk (budget 600 KB) and of the production initial JavaScript (budget 200 KB, no Three.js), and exits 1 over budget. |
 | `npm run ci:build` | `typecheck`, `lint`, `test`, `validate:data`, `build`, in that order, stopping at the first failure. Netlify will run this command. |
 
 Run `npm run ci:build` before declaring work done, and `npm run test:e2e` locally before any deploy.
 
 ### End-to-end test
 
-`npm run test:e2e` builds the app with the Gallery (`npm run build:gallery`), starts `vite preview` on `127.0.0.1:4173` by itself, runs the specs and stops the server. The specs are `smoke.spec.ts` (S0a), `shell.spec.ts` (page frame, header, footer, breakpoints), `csp.spec.ts` (applies the CSP from `netlify.toml`, fails on any violation or request to another origin) and `gallery.spec.ts` (keyboard use, focus rings, press offsets, reduced motion). The smoke test opens `/`, checks the page title and the visible `h1` containing "MallWisp", and fails on any console error or page error. It runs in two Chromium projects:
+`npm run test:e2e` builds the app with the Gallery (`npm run build:gallery`), starts `vite preview` on `127.0.0.1:4173` by itself, runs the specs and stops the server. The specs are `smoke.spec.ts` (S0a), `shell.spec.ts` (page frame, header, footer, breakpoints), `csp.spec.ts` (applies the CSP from `netlify.toml`, fails on any violation or request to another origin) and `gallery.spec.ts` (keyboard use, focus rings, press offsets, reduced motion) and `map.spec.ts` (S3: map dev page, five floor tabs, route, WebGL-blocked fallback, CSP). Two more S3 specs run only on request: `S3_SHOTS=1 npx playwright test map-screenshots` writes review screenshots to `docs/testing/s3-screenshots/`; `S3_PERF=1 npx playwright test map-perf --project=desktop` writes `docs/testing/s3-perf.json`. The smoke test opens `/`, checks the page title and the visible `h1` containing "MallWisp", and fails on any console error or page error. It runs in two Chromium projects:
 
 - `mobile`: 390 x 844 viewport, touch enabled.
 - `desktop`: 1280 x 800 viewport.
@@ -87,6 +88,8 @@ data/fixtures/  small test data: S2 routing graphs, S4a taxonomy fixtures, S1 la
 data/mall/hollow-moon/  S1: the proposed mall dataset (authored files plus generated graph.json and landmarks.json); data/schemas/ holds the Zod and JSON schemas
 src/gallery/    the component Gallery page (not imported by the app)
 e2e/            Playwright end-to-end tests (smoke, shell, csp, gallery, journey)
+src/features/navigation/map/  S3: 3D map proof of concept (pure modules, lazy three/ renderer, dev page); see docs/architecture/map.md
+map.html        third HTML entry: the map dev page (noindex, gallery mode only; open /map.html after `npm run build:gallery` or `npm run dev`)
 gallery.html    second HTML entry for the component Gallery (noindex, built only in gallery mode)
 scripts/        S1: validate-data/, generate-graph/, lib/, author-data/ (one-off authoring tool), test-support/; bix-cutout/ is still a stub
 docs/           roadmap, decision records, this setup guide
@@ -162,7 +165,7 @@ Notes:
 
 ## 8. Dependencies
 
-The manifest lists the Locked_Stack tools used so far. Three.js, React Three Fiber, `sharp` and any background-removal library are not installed. Licences below were read from the `license` field of each installed package's `package.json`.
+The manifest lists the Locked_Stack tools used so far. `sharp` and any background-removal library are not installed. Licences below were read from the `license` field of each installed package's `package.json`.
 
 Named in the requirements:
 
@@ -195,6 +198,14 @@ Added by S0c (owner approved with the sprint plan, decision 0012). `zod` is also
 | `react-router` | 8.5.3 | Routing: `createBrowserRouter`, loaders for guards, `useBlocker` for the pause prompt. Imported from `react-router` and `react-router/dom`; `react-router-dom` is not used | MIT |
 | `zustand` | 5.1.0 | Session store (vanilla store with a React hook) | MIT |
 | `zod` | 4.6.7 | Strict schema for the saved session. Runs with `jitless: true` because the CSP forbids `eval` | MIT |
+
+Added by S3 (owner approved, plan question 7; `@react-three/drei` deliberately not used). Versions and licences read from the installed packages:
+
+| Package | Version installed | Purpose | Licence |
+|---|---|---|---|
+| `three` | 0.187.0 | 3D engine for the map (lazy-loaded chunk only) | MIT |
+| `@react-three/fiber` | 9.8.2 | React renderer for Three.js | MIT |
+| `@types/three` | 0.187.0 | Development only. Type definitions | MIT |
 
 Support packages beyond the named set (recorded under requirement 2.7):
 

@@ -69,7 +69,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
   - Depends on: I-03. Status: In review: verified on fixtures and on the proposed real graph (S1, `src/domain/routing/real-data.test.ts`); stays unticked until the I-03 roster is approved. Sprint: S2. Spec: `s2-routing-engine`. Verification: on Node 24 only; report in `docs/testing/s2-verification.md`. Notes: multi-agent workflow allowed; Opus review of the algorithm design. Left unticked on purpose: the real-graph tests, the 100 ms benchmark and the generator shape check now pass on the proposed data, but I-03 is not approved yet.
 - [ ] **I-05 3D mall map proof of concept.**
   - Outcome: floors rendered from the layout files; three-quarter camera; active-floor detail; faded or hidden other floors; route line; Bix marker (placeholder allowed); facility markers; side multi-floor view; performance budget check on a mid-range phone; lazy loading; automatic SVG fallback decision and renderer interface.
-  - Depends on: I-03, I-04. Status: Approved. Sprint: S3. Notes: multi-agent workflow allowed.
+  - Depends on: I-03, I-04. Status: In review: verified on proposed data (I-03 roster awaiting approval); real-phone frame-rate check pending (owner). Sprint: S3. Spec: `s3-map-poc`. Verification: on Node 24 only; report in `docs/testing/s3-verification.md`; decision `docs/decisions/0016-s3-map-choices.md`; architecture `docs/architecture/map.md`. Notes: multi-agent workflow allowed. Left unticked on purpose: the 30 fps budget was measured only on a throttled headless proxy (28.3 fps stacked, 43 fps active-only at 1x), the phone check is an owner step, and I-03 is not approved yet. View it at `/map.html` (gallery mode).
 
 ### Shopping experience (S4, S5)
 
