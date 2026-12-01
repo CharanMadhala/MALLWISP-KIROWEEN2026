@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 
 import styles from './Tabs.module.css';
 import { nextTabIndex } from './useTabsKeyboard';
@@ -7,7 +7,9 @@ import type { TabKey } from './useTabsKeyboard';
 
 interface TabItem {
   id: string;
-  label: string;
+  label: ReactNode;
+  /** Accessible name when the label is more than text (icons, status). Defaults to the visible text. */
+  ariaLabel?: string;
 }
 
 interface TabsProps {
@@ -57,6 +59,7 @@ export function Tabs({ ariaLabel, items, selectedId, onChange, panelIdFor, idPre
           type="button"
           role="tab"
           aria-selected={item.id === selectedId}
+          aria-label={item.ariaLabel}
           aria-controls={panelIdFor?.(item.id)}
           tabIndex={index === tabbableIndex ? 0 : -1}
           onClick={() => onChange(item.id)}

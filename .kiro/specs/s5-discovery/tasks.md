@@ -1,0 +1,40 @@
+# S5 Tasks: Product Discovery and Selection (Screen 4)
+Roadmap: I-08. Mode: Initial. No git commits and no push (owner commits). Run everything on Node 24 (`node --version` first). No AI, no network, no live model.
+
+- [ ] 1. Preparation
+  - [ ] 1.1 Check `node --version` is 24.x; read `design/previews/04-discover.html` and list its states; read `src/ui/` exports (Tabs, Sheet, Checkbox, Badge) and `data/schemas`; confirm JSON modules can be dynamically imported by Vite and `tsc`. Record any preview state that is missing.
+    - _Requirements: 5.4, design 1_
+- [ ] 2. Domain
+  - [ ] 2.1 Add `src/domain/discovery/` types, `candidates`, `gradeProduct`, `orderMatches`, `explain` with unit tests against the real catalogue (demo-list order, stability, brand and attribute effects, `unknown` and `unsupported`).
+    - _Requirements: 4.10 to 4.14, 9.1, 9.2_
+  - [ ] 2.2 Add `stopsFromChoices` (same-store merge, stale ids ignored, unrouted list) with tests; add the test that every product in the scenarios exists in the catalogue.
+    - _Requirements: 4.18, 4.21, 9.5, 9.9_
+- [ ] 3. Session
+  - [ ] 3.1 Schema version 3 with `chosenProducts`; store state and actions (`chooseProduct`, `clearChoice`, `pruneChoices`, `continueFromDiscovery`, drops on removal and reset); schema and store tests including v2 discarded and truncation.
+    - _Requirements: 6.1, 4.17, 4.20, 9.7_
+  - [ ] 3.2 Update existing unit and Playwright tests that write `schemaVersion: 2` sessions; run `typecheck`, `lint`, `test`.
+- [ ] 4. Catalogue and screen
+  - [ ] 4.1 `catalogue.ts` lazy loader with schema validation and missing-store drop; tests including failure.
+    - _Requirements: 4.5, 4.7, 4.15, 6.3_
+  - [ ] 4.2 `use-discovery.ts` screen state hook with tests (selection, sort, compare limit of 4, show more).
+    - _Requirements: 4.4, 4.8, 4.13, 4.16_
+  - [ ] 4.3 `ItemTabs`, `ProductTile`, `ActionBar`, `NoMatchCard` from the preview, with component tests (details toggle, choose replace and clear, counts, disabled Continue, no-match, same-store badge).
+    - _Requirements: 4.1 to 4.4, 4.6, 4.17 to 4.19, 9.4 to 9.6_
+  - [ ] 4.4 `CompareView` (side by side and phone sheet) with tests.
+    - _Requirements: 4.16, 9.3_
+  - [ ] 4.5 `DiscoverScreen`: loader, error and retry, prune on load, Continue and Back; register `/discover` in `routes.tsx`; run `typecheck`, `lint`, `test`.
+    - _Requirements: 4.5, 4.7, 4.19, 4.20, 9.8_
+- [ ] 5. End-to-end and visual checks
+  - [ ] 5.1 Playwright tests from design 10 on the mobile and desktop projects; console errors fail the test.
+    - _Requirements: 9.1 to 9.8_
+  - [ ] 5.2 Compare the screen and each state with its preview at 390px and 1280px (screenshots in the report); fix differences. Measure the catalogue chunk size (gzip) and the matching time for 20 items.
+    - _Requirements: 5.4, 5.6_
+  - [ ] 5.3 Accessibility pass: keyboard path, tabs, live region, focus return from the sheet, labels, contrast of badges, reduced motion.
+    - _Requirements: 5.2_
+- [ ] 6. Update affected documentation
+  - [ ] 6.1 Write `docs/decisions/0020-s5-discovery-choices.md` (one destination per item, grading and ordering rules, `unknown` name matching, session v3). Search `docs/` for statements that call Screen 4 a placeholder or the session schema version 2 and correct them. Record files touched.
+- [ ] 7. Validate sprint and update roadmap
+  - [ ] 7.1 Run on Node 24: `npm ci` only if dependencies changed (otherwise skip and say so), `npm run ci:build`, `npm run test:e2e`. All must exit 0. On the owner's Windows machine follow the CRLF notes in the existing reports if schema-stale or `.env.example` tests fail.
+  - [ ] 7.2 Run the `mallwisp-validation` skill checks for this sprint (critical journey from Welcome to Screen 4 to `/start`, regressions in shell, router, assistant, list, map and dataset, responsive 390 and 1280, accessibility basics, data integrity: no fabricated stores or products).
+  - [ ] 7.3 Write `docs/testing/s5-verification.md`: commands with exit codes, result per requirement, preview comparison, bundle and timing figures, and a section **Not done (later sprints)**: location, route and planning (S6), the I-17 taxonomy wiring and live AI check (S6). State plainly that no AI is used in this sprint.
+  - [ ] 7.4 Update `docs/roadmap.md`: tick I-08 (status Verified, spec `s5-discovery`, report path, decision 0020) only if every check above passed; update the Stage status line to mention S5; touch no other task. Remind the owner that nothing is committed.

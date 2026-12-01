@@ -19,12 +19,8 @@ function completeAndOpenNext(step: JourneyStepId): PlaceholderAction['perform'] 
   };
 }
 
-/** What each placeholder's one action does, keyed by route path. Replaced as feature sprints land. */
+/** What each remaining placeholder's one action does, keyed by route path. Entries go as feature sprints land (Screens 1 to 4 are built). */
 export const PLACEHOLDER_ACTIONS: Readonly<Record<string, PlaceholderAction>> = {
-  '/': { label: 'Start shopping', perform: completeAndOpenNext('welcome') },
-  '/assistant': { label: 'Continue', perform: completeAndOpenNext('assistant') },
-  '/list': { label: 'Continue', perform: completeAndOpenNext('list') },
-  '/discover': { label: 'Continue', perform: completeAndOpenNext('discover') },
   '/start': { label: 'Continue', perform: completeAndOpenNext('start') },
   '/planning': { label: 'Continue', perform: completeAndOpenNext('planning') },
   '/route': { label: 'Continue', perform: completeAndOpenNext('route') },

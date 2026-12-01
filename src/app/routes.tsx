@@ -1,5 +1,10 @@
+import type { ReactElement } from 'react';
 import type { RouteObject } from 'react-router';
 
+import { AssistantScreen } from '../features/assistant/AssistantScreen';
+import { DiscoverScreen } from '../features/discover/DiscoverScreen';
+import { ListScreen } from '../features/list-review/ListScreen';
+import { WelcomeScreen } from '../features/welcome/WelcomeScreen';
 import { createGuard } from './guards';
 import { NotFound } from './placeholders/NotFound';
 import { RouteError } from './placeholders/RouteError';
@@ -7,6 +12,14 @@ import { RoutePlaceholder } from './placeholders/RoutePlaceholder';
 import { RootLayout } from './RootLayout';
 import { ROUTE_TABLE } from './route-table';
 import type { SessionStore } from './session-store';
+
+/** Screens that are built. Every other route still shows a placeholder until its sprint lands. */
+const SCREENS: Readonly<Record<string, () => ReactElement>> = {
+  '/': () => <WelcomeScreen />,
+  '/assistant': () => <AssistantScreen />,
+  '/list': () => <ListScreen />,
+  '/discover': () => <DiscoverScreen />,
+};
 
 /** The route objects: one RootLayout, one guarded route per Route_Table entry, and a not-found catch-all. */
 export function createRoutes(store: SessionStore): RouteObject[] {
@@ -21,7 +34,7 @@ export function createRoutes(store: SessionStore): RouteObject[] {
               (entry): RouteObject => ({
                 path: entry.path,
                 loader: createGuard(store, entry.step),
-                element: <RoutePlaceholder path={entry.path} />,
+                element: SCREENS[entry.path]?.() ?? <RoutePlaceholder path={entry.path} />,
               }),
             ),
             { path: '*', element: <NotFound /> },

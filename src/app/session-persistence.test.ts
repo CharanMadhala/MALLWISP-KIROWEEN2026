@@ -10,7 +10,14 @@ import {
 } from './session-persistence';
 import type { StorageLike } from './session-persistence';
 
-const session = { completedSteps: ['welcome', 'assistant'] as const, selectedStoreId: null, paused: true };
+const session = {
+  completedSteps: ['welcome', 'assistant'] as const,
+  selectedStoreId: null,
+  paused: true,
+  shoppingList: [],
+  assistantDraft: 'running shoes',
+  chosenProducts: { 'item-1': 'PR-SHOE-0001' },
+};
 
 function throwingStorage(): StorageLike {
   return {
@@ -34,8 +41,8 @@ describe('session persistence', () => {
   it('round trips a session under the mallwisp.session key with a version', () => {
     const storage = createMemoryStorage();
     saveSession(storage, session);
-    expect(JSON.parse(storage.getItem(SESSION_KEY) ?? 'null')).toEqual({ ...session, schemaVersion: 1 });
-    expect(loadSession(storage)).toEqual({ status: 'restored', session: { ...session, schemaVersion: 1 } });
+    expect(JSON.parse(storage.getItem(SESSION_KEY) ?? 'null')).toEqual({ ...session, schemaVersion: 3 });
+    expect(loadSession(storage)).toEqual({ status: 'restored', session: { ...session, schemaVersion: 3 } });
   });
 
   it('discards invalid JSON and removes the key', () => {
@@ -47,7 +54,7 @@ describe('session persistence', () => {
 
   it('discards data that fails the schema and removes the key', () => {
     const storage = createMemoryStorage();
-    storage.setItem(SESSION_KEY, JSON.stringify({ schemaVersion: 2, completedSteps: [], selectedStoreId: null, paused: false }));
+    storage.setItem(SESSION_KEY, JSON.stringify({ schemaVersion: 1, completedSteps: [], selectedStoreId: null, paused: false }));
     expect(loadSession(storage)).toEqual({ status: 'discarded' });
     expect(storage.getItem(SESSION_KEY)).toBeNull();
   });
@@ -56,7 +63,7 @@ describe('session persistence', () => {
     const storage = createMemoryStorage();
     storage.setItem(
       SESSION_KEY,
-      JSON.stringify({ schemaVersion: 1, completedSteps: ['route'], selectedStoreId: null, paused: false }),
+      JSON.stringify({ schemaVersion: 3, completedSteps: ['route'], selectedStoreId: null, paused: false, shoppingList: [], assistantDraft: '', chosenProducts: {} }),
     );
     expect(loadSession(storage).status).toBe('discarded');
   });

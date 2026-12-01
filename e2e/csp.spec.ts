@@ -73,7 +73,7 @@ test('journey screens and both dialogs raise no CSP violation, console error or 
 
   await page.goto('/');
   await page.getByRole('button', { name: 'Start shopping' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Shopping assistant' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'What do you need today?' })).toBeVisible();
   await page.locator('header').getByRole('button', { name: 'Start over' }).click();
   await expect(page.getByRole('dialog', { name: 'Start over?' })).toBeVisible();
   await page.keyboard.press('Escape');

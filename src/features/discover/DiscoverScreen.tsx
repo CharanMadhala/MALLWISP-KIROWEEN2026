@@ -1,0 +1,169 @@
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { navigateWithoutPause } from '../../app/navigation-state';
+import { sessionStore, useSession } from '../../app/session-store';
+import { matchesForItem, stopsFromChoices } from '../../domain/discovery';
+import type { Catalogue, SortKey } from '../../domain/discovery';
+import { useIsPhone } from '../../ui/useIsPhone';
+import { loadCatalogue } from './catalogue';
+import {
+  closeCompare,
+  initialState,
+  openCompare,
+  selectItem,
+  setSort,
+  showMore,
+  skipItem,
+  toggleCompare,
+  visibleCount,
+  MAX_COMPARE,
+} from './discovery-state';
+import type { DiscoveryState } from './discovery-state';
+import { DiscoverView } from './DiscoverView';
+
+/** Screen 4: connects the session list and choices to the view. Only chosen products reach routing. */
+export function DiscoverScreen() {
+  const navigate = useNavigate();
+  const items = useSession((state) => state.shoppingList);
+  const chosen = useSession((state) => state.chosenProducts);
+  const phone = useIsPhone();
+  const [catalogue, setCatalogue] = useState<Catalogue | undefined>(undefined);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState<DiscoveryState>(() => initialState(items[0]?.id));
+  const [announcement, setAnnouncement] = useState('');
+  const [staleChoiceRemoved, setStaleChoiceRemoved] = useState(false);
+
+  useEffect(() => {
+    let current = true;
+    loadCatalogue().then(
+      (loaded) => {
+        if (!current) return;
+        const known = new Set(loaded.products.map((product) => product.id));
+        const before = Object.keys(sessionStore.getState().chosenProducts).length;
+        sessionStore.getState().pruneChoices(known);
+        if (Object.keys(sessionStore.getState().chosenProducts).length < before) setStaleChoiceRemoved(true);
+        setCatalogue(loaded);
+        setFailed(false);
+      },
+      () => {
+        if (current) setFailed(true);
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [attempt]);
+
+  const status = catalogue !== undefined ? 'ready' : failed ? 'error' : 'loading';
+  const item = items.find((candidate) => candidate.id === state.selectedItemId) ?? items[0];
+
+  const matchCounts = useMemo(() => {
+    if (catalogue === undefined) return {};
+    return Object.fromEntries(items.map((entry) => [entry.id, matchesForItem(entry, catalogue, 'best').length]));
+  }, [items, catalogue]);
+
+  const matches = useMemo(
+    () => (catalogue === undefined || item === undefined ? [] : matchesForItem(item, catalogue, state.sort)),
+    [catalogue, item, state.sort],
+  );
+
+  const { stops, unrouted } = useMemo(
+    () => (catalogue === undefined ? { stops: [], unrouted: [] } : stopsFromChoices(items, chosen, catalogue)),
+    [items, chosen, catalogue],
+  );
+
+  const sharedByStore = useMemo(() => {
+    const shared: Record<string, string[]> = {};
+    for (const stop of stops) {
+      const names = stop.itemIds
+        .filter((id) => id !== item?.id)
+        .map((id) => items.find((entry) => entry.id === id)?.name)
+        .filter((name): name is string => name !== undefined);
+      if (names.length > 0) shared[stop.storeId] = names;
+    }
+    return shared;
+  }, [stops, items, item?.id]);
+
+  function update(next: DiscoveryState, message = '') {
+    setState(next);
+    setAnnouncement(message);
+  }
+
+  function choose(itemId: string, productId: string) {
+    const product = catalogue?.products.find((candidate) => candidate.id === productId);
+    if (sessionStore.getState().chosenProducts[itemId] === productId) {
+      sessionStore.getState().clearChoice(itemId);
+      setAnnouncement('Choice removed');
+      return;
+    }
+    sessionStore.getState().chooseProduct(itemId, productId);
+    setAnnouncement(product === undefined ? 'Chosen' : `Chosen: ${product.name}`);
+  }
+
+  function toggle(productId: string) {
+    const result = toggleCompare(state, productId);
+    update(
+      result.state,
+      result.refused ? `You can compare up to ${String(MAX_COMPARE)} products. Remove one first.` : '',
+    );
+  }
+
+  function continueToStart() {
+    if (!sessionStore.getState().continueFromDiscovery()) return;
+    navigateWithoutPause(() => void navigate('/start'));
+  }
+
+  return (
+    <DiscoverView
+      status={status}
+      items={items}
+      selectedItemId={item?.id}
+      sort={state.sort}
+      matches={matches}
+      matchCounts={matchCounts}
+      visibleCount={item === undefined ? 0 : visibleCount(state, item.id)}
+      compare={state.compare}
+      compareOpen={state.compareOpen}
+      chosen={chosen}
+      skipped={state.skipped}
+      sharedByStore={sharedByStore}
+      stopCount={stops.length}
+      unroutedNames={unrouted.map((entry) => entry.name)}
+      phone={phone}
+      announcement={announcement}
+      staleChoiceRemoved={staleChoiceRemoved}
+      onSelectItem={(id) => {
+        update(selectItem(state, id));
+      }}
+      onSort={(sort: SortKey) => {
+        update(setSort(state, sort));
+      }}
+      onToggleCompare={toggle}
+      onOpenCompare={() => {
+        update(openCompare(state));
+      }}
+      onCloseCompare={() => {
+        update(closeCompare(state));
+      }}
+      onChoose={choose}
+      onShowMore={() => {
+        if (item !== undefined) update(showMore(state, item.id));
+      }}
+      onSkip={(id) => {
+        update(skipItem(state, id), 'Item skipped. It will not be routed.');
+      }}
+      onEditList={() => {
+        void navigate('/list');
+      }}
+      onBack={() => {
+        void navigate('/list');
+      }}
+      onContinue={continueToStart}
+      onRetry={() => {
+        setFailed(false);
+        setAttempt((count) => count + 1);
+      }}
+    />
+  );
+}

@@ -12,7 +12,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 |---|---|---|
 | 1 | Plan only: lock product, steering, skills, hooks; wireframes and component previews | **Done** (design locked 30 November 2026, decision 0009) |
 | 2 | Master task list | Done (this file) |
-| 3 | Spec-driven sprints | Started (S0a, S0b and S0c verified, specs `s0a-scaffold-tooling`, `s0b-tokens-shell` and `s0c-router-journey`; parent I-02 ticked 1 December 2026) |
+| 3 | Spec-driven sprints | Started (S0a to S4 verified; S4 `s4-assistant` covers I-07 and I-13) |
 | 4 | Deployment | Not started (owner approval required) |
 
 ## Sprint grouping (proposed; the owner approves each sprint)
@@ -23,14 +23,14 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 | S0a | `s0a-scaffold-tooling` | I-02a | Repository, scaffold and tooling |
 | S0b | `s0b-tokens-shell` | I-02b | Tokens, fonts, shared UI and app shell |
 | S0c | `s0c-router-journey` | I-02c | Router, guards, journey state machine, persistence, Start over dialog |
-| I-14 sprint | to be named when selected | I-14 | Bix cutouts |
+| S0d | `s0d-bix-cutouts` | I-14 | Bix cutouts (verified) |
 | S1 | `s1-mall-dataset` | I-03 | Mall dataset foundation |
 | S2 | `s2-routing-engine` | I-04 | Multi-floor routing engine |
 | S3 | `s3-map-poc` | I-05 | 3D map proof of concept |
 | S4a | `s4a-ai-adapter` | I-06 | AI provider adapter and scripted fallback (split from S4, approved by the owner) |
 | S4 | `s4-assistant` | I-07, I-13 | Assistant, editable list, welcome screen |
 | S5 | `s5-discovery` | I-08 | Discovery and selection |
-| S6 | `s6-location-and-route` | I-09, I-10 | Location resolution, route summary, planning animation |
+| S6 | `s6-location-and-route` | I-09, I-10, I-17 | Location resolution, route summary, planning animation, taxonomy wiring and live AI check |
 | S7 | `s7-navigation` | I-11 | Navigation experience and controls |
 | S8 | `s8-checklist-completion` | I-12 | Checklist and completion |
 | S9 | `s9-quality-and-readiness` | I-15, I-16 | End-to-end testing and deployment readiness |
@@ -55,9 +55,9 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
   - [x] **I-02c Router, guards, journey state machine, persistence, Start over dialog.**
     - Outcome: React Router with one route per screen; route guards; journey state machine skeleton; Zustand persistence with versioned, validated restore; Start over confirmation dialog.
     - Depends on: I-02b. Status: **Verified**. Sprint: S0c. Spec: `s0c-router-journey`. Verification: on Node 24 only (`node --version` checked first); report in `docs/testing/s0c-verification.md`. Notes: the final tasks of this spec must include a manual reminder to tick parent I-02 only if I-02a, I-02b and I-02c are all ticked.
-- [ ] **I-14 Bix cutout pipeline.**
+- [x] **I-14 Bix cutout pipeline.**
   - Outcome: `scripts/bix-cutout/` with crop config, background removal, Apple-logo patch, shadow removal, WebP export without upscaling, alt text; owner-reviewed sprites in `src/assets/bix/`; placeholders used until review passes.
-  - Depends on: I-02. Status: Approved. Sprint: own sprint, to be named when selected (spec folder not yet chosen). Notes: rules in `bix.md` section 9; check the background-removal library licence in the spec.
+  - Depends on: I-02. Status: **Verified** (owner approved all eight poses on white and soft lilac and four poses on night, 1 December 2026). Sprint: S0d. Spec: `s0d-bix-cutouts`. Verification: on Node 24 only; report in `docs/testing/s0d-verification.md`; decision `docs/decisions/0018-s0d-bix-cutout-choices.md`. Notes: background removal uses `sharp` only (the imgly library is AGPL-3.0). Use sprites through `BixSprite` with `surface="night"` only for friendly-wave, flying-wave, flying and thinking. Follow-ups: brand mark tile and map Bix marker still use placeholders; I-13 and I-07 use the sprites.
 - [x] **I-03 Mall dataset foundation.**
   - Outcome: approved blueprint (`mall-data.md`); taxonomy (`categories.json`); authored floor layouts; graph generator; store roster; catalogue; landmarks and aliases; facilities including public stairs; validator; valid and invalid fixtures; scenarios.
   - Depends on: blueprint approval, I-02. Status: Verified. Structure built and verified (schemas, layouts, generator, validator, fixtures, scenarios); the store roster, catalogue, taxonomy, layout and honesty labels were **approved by the owner on 1 December 2026**. Sprint: S1. Spec: `s1-mall-dataset`. Verification: on Node 24 only; report in `docs/testing/s1-verification.md`. Notes: approval-gated workflow in `dataset-engineering.md`; run `validate:data` explicitly. Approval recorded: `status` is `approved` in `stores.json` and `products.json`; `validate:data` passes with 0 warnings. `scripts/author-data/` is kept as history only (rerunning it overwrites the approved files). Decision 0015.
@@ -76,12 +76,12 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 - [x] **I-06 AI provider adapter and scripted fallback.**
   - Outcome: adapter interface; Gemini, Netlify AI Gateway, local and scripted adapters; failover order; environment variables as in `ai-and-data-integrity.md`; schemas generated from the taxonomy; 8 s timeouts; bounded retries; rate limiting; AI-call budget logging; local model chosen.
   - Depends on: I-02, I-03 (taxonomy). Status: Verified on fixtures and on the approved real taxonomy (S1, `src/server/ai/real-taxonomy.test.ts`); I-03 approved 1 December 2026. Sprint: S4a. Spec: `s4a-ai-adapter`. Verification: on Node 24 only; report in `docs/testing/s4a-verification.md`. Notes: multi-agent workflow allowed. Ticked after the I-03 approval. The extraction handler is not yet wired to load the taxonomy (S4). No live provider was ever called.
-- [ ] **I-07 Shopping assistant and editable list (Screens 2, 3).**
+- [x] **I-07 Shopping assistant and editable list (Screens 2, 3).**
   - Outcome: extraction of the fixed demo prompt; clarification (max two rounds); unmatched requests; manual entry; demo list; edit and confirm.
-  - Depends on: I-06, I-03. Status: Approved. Sprint: S4.
-- [ ] **I-13 Welcome screen (Screen 1).**
+  - Depends on: I-06, I-03. Status: **Verified** (fakes and the demo fallback; no live AI call). Sprint: S4. Spec: `s4-assistant`. Verification: on Node 24 only; report in `docs/testing/s4-verification.md`; decision `docs/decisions/0019-s4-assistant-choices.md`. Notes: taxonomy wiring and the live-provider check moved to I-17 (S6); S5 matches manual (`unknown` category) items by name.
+- [x] **I-13 Welcome screen (Screen 1).**
   - Outcome: welcome hero with Bix, Start shopping, Try demo list, midnight theme, error and reduced-motion states.
-  - Depends on: I-02, I-14 (or placeholders). Status: Approved. Sprint: S4.
+  - Depends on: I-02, I-14 (or placeholders). Status: **Verified**. Sprint: S4. Spec: `s4-assistant`. Verification: on Node 24 only; report in `docs/testing/s4-verification.md`.
 - [ ] **I-08 Product discovery and selection (Screen 4).**
   - Outcome: deterministic matching on the taxonomy; attribute and brand ordering; templated explanations; comparison; explicit destination selection; same-store grouping.
   - Depends on: I-03, I-07. Status: Approved. Sprint: S5.
@@ -94,6 +94,11 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 - [ ] **I-10 Route summary and planning animation (Screens 8, 5).**
   - Outcome: order, distance, time, preferences (lift, escalator, public stairs), recalculation, progress-linked planning animation.
   - Depends on: I-04, I-08, I-09. Status: Approved. Sprint: S6.
+
+- [ ] **I-17 Wire the real taxonomy into extraction and run a live-provider check.**
+  - Outcome: 
+etlify/functions/extract.mts loads the approved real taxonomy; one live-provider extraction and clarification check (own Gemini key first, then the AI Gateway) confirms schema conformance and the scripted fallback; no live model call in tests or CI.
+  - Depends on: I-06, I-07. Status: Approved. Sprint: S6. Notes: carried over from the S4 note on I-07 (owner decision, S5 planning). The live call needs the owner's key and approval; follow i-and-data-integrity.md.
 
 ### Navigation experience (S7, S8)
 
@@ -136,7 +141,7 @@ Start only after Initial Mode is complete and the whole app is verified. Separat
 
 - ~~Hollow Moon Mall store roster and blueprint approval (I-03).~~ Approved 1 December 2026.
 - Local AI model for development (I-06 spec).
-- Background-removal library licence (I-14 spec).
+- ~~Background-removal library licence (I-14 spec).~~ Resolved: `sharp` only, no AI library (decision 0018).
 - Netlify function timeout, credit quota, rate-limit availability and India latency (I-16).
 - **Licence (deferred):** whether to use MIT or another licence, the copyright holder and year, and whether the hackathon rules allow it. The owner will look into it later. No `LICENSE` file is created until then (affects I-02a and any publishing step).
 - Hackathon publishing rules: public repo, `.kiro` inclusion (owner; see `raw_references/TEMP-publishing-explained.md`). The licence part is tracked in the item above.

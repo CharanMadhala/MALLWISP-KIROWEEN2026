@@ -32,10 +32,13 @@ async function openWithProgress(page: Page, count: number, path: string, extra: 
     [
       SESSION_KEY,
       JSON.stringify({
-        schemaVersion: 1,
+        schemaVersion: 3,
         completedSteps: STEPS.slice(0, count),
         selectedStoreId: null,
         paused: false,
+        shoppingList: [],
+        assistantDraft: '',
+        chosenProducts: {},
         ...extra,
       }),
     ] as const,
@@ -55,7 +58,7 @@ const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 test('a deep link to /route redirects to / and shows the welcome screen', async ({ page }) => {
   await page.goto('/route');
   await expect(page).toHaveURL(/\/$/);
-  await expect(heading(page)).toHaveText('Welcome');
+  await expect(heading(page)).toContainText('Your personal mall guide');
 });
 
 test('a deep link redirects with replace, so Back does not return to the blocked URL', async ({ page }) => {
@@ -69,9 +72,9 @@ test('a deep link redirects with replace, so Back does not return to the blocked
 test('the placeholder journey runs from / to /done and Start a new list resets it', async ({ page }) => {
   await page.goto('/');
   const expected: [string, string, string][] = [
-    ['Start shopping', '/assistant', 'Shopping assistant'],
-    ['Continue', '/list', 'Your list'],
-    ['Continue', '/discover', 'Discover products'],
+    ['Start shopping', '/assistant', 'What do you need today?'],
+    ['Use demo list', '/list', 'Check your list'],
+    ['Confirm and continue', '/discover', 'Matches for your list'],
     ['Continue', '/start', 'Starting location'],
     ['Continue', '/planning', 'Planning your route'],
     ['Continue', '/route', 'Route summary'],
@@ -80,31 +83,40 @@ test('the placeholder journey runs from / to /done and Start a new list resets i
     ['Continue', '/done', 'All done'],
   ];
   for (const [button, path, name] of expected) {
+    if (path === '/start') {
+      // Screen 4 is built: nothing is routed until a product is chosen.
+      await page.getByRole('button', { name: /^Choose /i }).first().click();
+      await page.getByRole('button', { name: /^Continue/ }).click();
+      await expect(page).toHaveURL(/\/start$/);
+      await expect(heading(page)).toHaveText(name);
+      continue;
+    }
     await page.getByRole('button', { name: button, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${path}$`));
     await expect(heading(page)).toHaveText(name);
   }
   // Moving forward from the store screen never asks to pause.
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  expect(await readSession(page)).toEqual({
-    schemaVersion: 1,
+  expect(await readSession(page)).toMatchObject({
+    schemaVersion: 3,
     completedSteps: STEPS.slice(0, 8),
     selectedStoreId: 'placeholder-store',
     paused: false,
+    assistantDraft: '',
   });
 
   await page.getByRole('button', { name: 'Start a new list' }).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(heading(page)).toHaveText('Welcome');
+  await expect(heading(page)).toContainText('Your personal mall guide');
   expect(await readSession(page)).toBeNull();
 });
 
 test('refresh on /list stays on /list', async ({ page }) => {
   await openWithProgress(page, 2, '/list');
-  await expect(heading(page)).toHaveText('Your list');
+  await expect(heading(page)).toHaveText('Check your list');
   await page.reload();
   await expect(page).toHaveURL(/\/list$/);
-  await expect(heading(page)).toHaveText('Your list');
+  await expect(heading(page)).toHaveText('Check your list');
 });
 
 test('a corrupted saved session shows the notice, starts fresh and removes the data', async ({ page }) => {
@@ -121,7 +133,7 @@ test('a corrupted saved session shows the notice, starts fresh and removes the d
 });
 
 test('a session with the wrong schema version is discarded with the notice', async ({ page }) => {
-  await openWithProgress(page, 2, '/', { schemaVersion: 2 });
+  await openWithProgress(page, 2, '/', { schemaVersion: 1 });
   await expect(page.getByText(NOTICE)).toBeVisible();
 });
 
@@ -161,7 +173,7 @@ test.describe('Start over', () => {
     await page.locator('header').getByRole('button', { name: 'Start over' }).click();
     await page.getByRole('dialog', { name: 'Start over?' }).getByRole('button', { name: 'Start over' }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(heading(page)).toHaveText('Welcome');
+    await expect(heading(page)).toContainText('Your personal mall guide');
     expect(await readSession(page)).toBeNull();
     await page.goto('/list');
     await expect(page).toHaveURL(/\/$/);
@@ -233,7 +245,7 @@ test('a completed step in the header is a link that opens its route without a re
   await expect(progress.getByRole('link', { name: 'Discover' })).toHaveCount(0);
   await describe.click();
   await expect(page).toHaveURL(/\/assistant$/);
-  await expect(heading(page)).toHaveText('Shopping assistant');
+  await expect(heading(page)).toHaveText('What do you need today?');
   expect(await page.evaluate(() => (window as unknown as { marker?: string }).marker)).toBe('same page');
 });
 
@@ -265,7 +277,7 @@ test('the document title and focus follow each route change', async ({ page }) =
   await page.getByRole('button', { name: 'Start shopping' }).click();
   await expect(page).toHaveTitle('Shopping assistant - MallWisp');
   await expect(heading(page)).toBeFocused();
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Use demo list' }).click();
   await expect(page).toHaveTitle('Your list - MallWisp');
   await expect(heading(page)).toBeFocused();
 });

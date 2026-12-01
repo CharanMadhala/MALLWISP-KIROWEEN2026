@@ -105,7 +105,7 @@ Folders such as `src/features` do not exist yet. `src/domain/routing` and `data/
 ### Router, journey and session (S0c)
 - **Add a route.** Add one entry to `ROUTE_TABLE` in `src/app/route-table.ts` (path, journey step, header step 0 to 7, header variant, title). If it is a new journey step, add it to `JOURNEY_STEPS` in `src/app/journey.ts` in order. Routes, guards, header step and variant and the page title all come from that table. Add the placeholder action in `src/app/placeholders/placeholder-actions.ts`.
 - **Replace a placeholder.** Build the screen in `src/features/<name>/`, point its route in `src/app/routes.tsx` at it, complete its step with `sessionStore.getState().completeStep(step)` and move on with `navigateWithoutPause`. Keep one `h1` with `tabIndex={-1}`: the layout focuses it after each route change.
-- **Session.** One key, `mallwisp.session`, `schemaVersion: 1`, holding completed steps, the selected store id and the paused flag. Stored text is parsed with the Zod schema in `src/app/session-schema.ts` before use. Changing the shape needs a new `SCHEMA_VERSION` and a migration or an accepted discard.
+- **Session.** One key, `mallwisp.session`, `schemaVersion: 3`, holding completed steps, the selected store id, the paused flag, the shopping list (up to 20 items), the assistant draft text (up to 1,000 characters) and the chosen product for each item (`chosenProducts`, item id to catalogue product id). A saved session from an older version is discarded with the notice. Stored text is parsed with the Zod schema in `src/app/session-schema.ts` before use. Changing the shape needs a new `SCHEMA_VERSION` and a migration or an accepted discard.
 - **Guards.** Each route has a loader that replaces the URL with the earliest incomplete step when the step is not allowed. `/store/:storeId` also checks the id.
 - **Dialogs.** `ConfirmDialog` (`src/ui/ConfirmDialog/`) is used for Start over and the pause prompt.
 
@@ -165,7 +165,7 @@ Notes:
 
 ## 8. Dependencies
 
-The manifest lists the Locked_Stack tools used so far. `sharp` and any background-removal library are not installed. Licences below were read from the `license` field of each installed package's `package.json`.
+The manifest lists the Locked_Stack tools used so far. `sharp` is added by S0d (see below); no background-removal library is installed. Licences below were read from the `license` field of each installed package's `package.json`.
 
 Named in the requirements:
 
@@ -216,6 +216,15 @@ Support packages beyond the named set (recorded under requirement 2.7):
 | `@eslint/js` | 10.0.1 | ESLint's recommended base rule set | MIT |
 
 `eslint-plugin-react` is deliberately not used; its declared ESLint support stops before ESLint 10. No DOM test library is installed: the unit test renders the component to a string with `react-dom/server`, and the Playwright smoke test covers real rendering.
+
+Added by S0d (owner approved; `sharp` only, no AI background-removal library):
+| Package | Version installed | Purpose | Licence |
+|---|---|---|---|
+| `sharp` | 0.35.6 | Development only. Image decoding, resizing and WebP export for `npm run bix:cutout` | Apache-2.0 |
+
+### Re-running the Bix cutouts
+
+`npm run bix:cutout` rebuilds every sprite in `src/assets/bix/`, the generated `manifest.ts` and the review sheet `design/previews/bix-cutouts.html` from `raw_references/image_references/bix/` (the private folder must be present). Add `-- --pose <name>` to rebuild one pose, or `-- --measure` to print component boxes for pinning crops. Crops and options live in `scripts/bix-cutout/config.ts`. Approval flags in the manifest are kept across runs. Details: `bix.md` section 9 and decision 0018.
 
 ## 9. Deferred
 

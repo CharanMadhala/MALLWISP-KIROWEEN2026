@@ -1,0 +1,91 @@
+.split {
+  display: grid;
+  gap: var(--s-lg);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 821px) {
+  .split {
+    grid-template-columns: 340px 1fr;
+    align-items: start;
+  }
+  .editorDesk {
+    position: sticky;
+    top: 92px;
+  }
+}
+.pick {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pick [role='listitem'] > * {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-md);
+}
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-xs);
+  min-width: 0;
+}
+.headBix {
+  flex: 0 0 auto;
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-sm);
+  text-align: left;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-xs);
+}
+.twoUp {
+  display: grid;
+  gap: var(--s-sm);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 561px) {
+  .twoUp {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-sm);
+  text-align: center;
+}
+.actionbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 9;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 2px solid var(--ink);
+  padding-block: var(--s-sm);
+  display: flex;
+  gap: var(--s-sm);
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+}
+.status {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+.statusError {
+  color: var(--error);
+}
