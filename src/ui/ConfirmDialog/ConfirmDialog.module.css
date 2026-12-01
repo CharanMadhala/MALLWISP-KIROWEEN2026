@@ -1,0 +1,52 @@
+.dialog {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  background: transparent;
+  color: var(--ink);
+  max-width: min(92vw, 440px);
+  width: 100%;
+}
+
+/* The ink scrim is the ink token at 55%, as in the mwConfirm preview. */
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.base {
+  background: var(--ink);
+  border-radius: var(--r-md);
+}
+
+.face {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-md);
+  padding: var(--s-lg);
+  background: var(--canvas);
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-md);
+  transform: translateY(calc(-1 * var(--press-rest)));
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.message {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-sm);
+  justify-content: flex-end;
+}

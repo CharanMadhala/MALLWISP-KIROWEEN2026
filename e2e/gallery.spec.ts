@@ -60,6 +60,22 @@ for (const zone of ZONES) {
       await expect(tab('LGF')).toHaveAttribute('aria-selected', 'true');
     });
 
+    test('Confirm dialog: opens on cancel focus, Esc closes and focus returns to the trigger', async ({ page }) => {
+      const trigger = zoneOf(page, zone).getByRole('button', { name: 'Open confirm dialog' });
+      const dialog = zoneOf(page, zone).getByRole('dialog', { name: 'Start over?' });
+      await expect(dialog).toBeHidden();
+      await trigger.click();
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(dialog.getByRole('button', { name: 'Start over' })).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(dialog).toBeHidden();
+      await expect(trigger).toBeFocused();
+    });
+
     test('Tabs: click selects one tab', async ({ page }) => {
       const tabs = zoneOf(page, zone).getByRole('tablist');
       await tabs.getByRole('tab', { name: 'SF', exact: true }).click();

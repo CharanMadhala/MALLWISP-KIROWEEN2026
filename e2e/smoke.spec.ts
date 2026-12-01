@@ -9,9 +9,9 @@ test('placeholder page renders without console errors', async ({ page }) => {
 
   await page.goto('/');
 
-  await expect(page).toHaveTitle(/MallWisp/);
+  await expect(page).toHaveTitle('Welcome - MallWisp');
   const heading = page.getByRole('heading', { level: 1 });
   await expect(heading).toBeVisible();
-  await expect(heading).toContainText('MallWisp');
+  await expect(heading).toHaveText('Welcome');
   expect(problems).toEqual([]);
 });
