@@ -14,12 +14,12 @@ Rules for every task:
 
 ## Tasks
 
-- [ ] 1. Types, env, taxonomy fixtures and schemas
-  - [ ] 1.1 Create `src/server/ai/types.ts`, `env.ts`, `taxonomy.ts`, `sanitise.ts`, `log.ts` and tests (fail closed to scripted, allow-listed log fields, control character stripping, no key in logs).
+- [x] 1. Types, env, taxonomy fixtures and schemas
+  - [x] 1.1 Create `src/server/ai/types.ts`, `env.ts`, `taxonomy.ts`, `sanitise.ts`, `log.ts` and tests (fail closed to scripted, allow-listed log fields, control character stripping, no key in logs).
     - _Requirements: 1.1, 2.3, 5.2, 7.2, 7.4_
-  - [ ] 1.2 Create `data/fixtures/valid/taxonomy-mini.json` and `taxonomy-alt.json`; create `schemas.ts` with the extraction and location builders and the JSON-schema form; tests including unknown category, attribute key and value, and ID outside the candidate set.
+  - [x] 1.2 Create `data/fixtures/valid/taxonomy-mini.json` and `taxonomy-alt.json`; create `schemas.ts` with the extraction and location builders and the JSON-schema form; tests including unknown category, attribute key and value, and ID outside the candidate set.
     - _Requirements: 4.1 to 4.3, 5.1_
-  - [ ] 1.3 Run `typecheck`, `lint`, `test`. Commit.
+  - [x] 1.3 Run `typecheck`, `lint`, `test`. Commit.
 
 - [ ] 2. Providers, retry and failover
   - [ ] 2.1 Create `http.ts`, `retry.ts`, the Gemini, Gateway, local and scripted providers, scripted JSON answers, and tests with a fake `fetch` for success, 429, 500, timeout, malformed JSON and schema-invalid output.

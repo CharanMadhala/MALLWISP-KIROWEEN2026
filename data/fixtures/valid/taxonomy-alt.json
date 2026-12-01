@@ -1,0 +1,22 @@
+{
+  "note": "Second test taxonomy for the AI layer (S4a), different from taxonomy-mini. Fixture data only.",
+  "categories": [
+    {
+      "id": "decor.idols",
+      "subcategories": ["ganesha", "lakshmi"],
+      "attributes": {
+        "material": ["metal", "wood", "marble", "clay", "resin"],
+        "size": ["small", "medium", "large"]
+      },
+      "aliases": ["idol", "murti"]
+    },
+    {
+      "id": "electronics.accessories",
+      "subcategories": [],
+      "attributes": {
+        "kind": ["earphones", "charger", "cable"]
+      },
+      "aliases": ["gadget accessories"]
+    }
+  ]
+}

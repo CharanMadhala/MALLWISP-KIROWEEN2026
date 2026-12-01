@@ -1,0 +1,34 @@
+{
+  "note": "Test taxonomy for the AI layer (S4a). Not the real categories.json (I-03). Fixture data only.",
+  "categories": [
+    {
+      "id": "footwear.running-shoes",
+      "subcategories": ["road", "trail"],
+      "attributes": {
+        "gender": ["men", "women", "unisex"],
+        "colour": ["black", "white", "blue", "red"],
+        "material": ["mesh", "knit", "synthetic"]
+      },
+      "aliases": ["running shoes", "sports shoes", "trainers"]
+    },
+    {
+      "id": "apparel.formal-shirts",
+      "subcategories": ["full-sleeve", "half-sleeve"],
+      "attributes": {
+        "fit": ["slim", "regular"],
+        "material": ["cotton", "linen", "blend"],
+        "occasion": ["office", "casual", "party"]
+      },
+      "aliases": ["formal shirt", "office shirt"]
+    },
+    {
+      "id": "gifts.birthday",
+      "subcategories": [],
+      "attributes": {
+        "recipient": ["him", "her", "kid"],
+        "giftType": ["accessories", "home-decor", "toys", "beauty"]
+      },
+      "aliases": ["birthday gift", "present"]
+    }
+  ]
+}
