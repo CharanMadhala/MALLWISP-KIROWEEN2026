@@ -27,7 +27,8 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 | S1 | `s1-mall-dataset` | I-03 | Mall dataset foundation |
 | S2 | `s2-routing-engine` | I-04 | Multi-floor routing engine |
 | S3 | `s3-map-poc` | I-05 | 3D map proof of concept |
-| S4 | `s4-assistant` | I-06, I-07, I-13 | AI adapter, assistant, editable list, welcome screen |
+| S4a | `s4a-ai-adapter` | I-06 | AI provider adapter and scripted fallback (split from S4, approved by the owner) |
+| S4 | `s4-assistant` | I-07, I-13 | Assistant, editable list, welcome screen |
 | S5 | `s5-discovery` | I-08 | Discovery and selection |
 | S6 | `s6-location-and-route` | I-09, I-10 | Location resolution, route summary, planning animation |
 | S7 | `s7-navigation` | I-11 | Navigation experience and controls |
@@ -74,7 +75,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 
 - [ ] **I-06 AI provider adapter and scripted fallback.**
   - Outcome: adapter interface; Gemini, Netlify AI Gateway, local and scripted adapters; failover order; environment variables as in `ai-and-data-integrity.md`; schemas generated from the taxonomy; 8 s timeouts; bounded retries; rate limiting; AI-call budget logging; local model chosen.
-  - Depends on: I-02, I-03 (taxonomy). Status: Approved. Sprint: S4. Notes: multi-agent workflow allowed.
+  - Depends on: I-02, I-03 (taxonomy). Status: Approved. Sprint: S4a. Notes: multi-agent workflow allowed.
 - [ ] **I-07 Shopping assistant and editable list (Screens 2, 3).**
   - Outcome: extraction of the fixed demo prompt; clarification (max two rounds); unmatched requests; manual entry; demo list; edit and confirm.
   - Depends on: I-06, I-03. Status: Approved. Sprint: S4.
