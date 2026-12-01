@@ -1,10 +1,11 @@
 /// <reference types="node" />
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-const SRC = new URL('../../../', import.meta.url).pathname;
+const SRC = fileURLToPath(new URL('../../../', import.meta.url));
 const MAP = join(SRC, 'features', 'navigation', 'map') + sep;
 
 function files(dir: string): string[] {
@@ -44,6 +45,6 @@ describe('map module boundaries', () => {
 
   it('only the map dev entry reads the real mall data files', () => {
     const readers = all.filter((f) => readFileSync(f, 'utf8').includes('import.meta.glob') && f.startsWith(MAP) && !f.endsWith('.test.ts'));
-    expect(readers.map((f) => relative(MAP, f)).sort()).toEqual(['dev/demo-route.ts', 'load-real-map-data.ts']);
+    expect(readers.map((f) => relative(MAP, f).split(sep).join('/')).sort()).toEqual(['dev/demo-route.ts', 'load-real-map-data.ts']);
   });
 });
