@@ -1,0 +1,19 @@
+# S9a Tasks: End-to-end testing and responsive pass
+Roadmap: I-15. Mode: Initial. No push, no deploy, no live AI call. Node 24 only. I-16 is not part of this sprint.
+
+- [ ] 1. Preparation
+  - [ ] 1.1 Check Node 24; read roadmap, decisions up to 0023, existing e2e specs and support files.
+- [ ] 2. Review notes
+  - [ ] 2.1 Unit tests for the remove-stop guard and the tap-label cap (extract pure helpers).
+  - [ ] 2.2 Exit marks remaining stores skipped; fix stop N of M; tests.
+- [ ] 3. End-to-end
+  - [ ] 3.1 Add `@axe-core/playwright` (dev).
+  - [ ] 3.2 Full unseeded demo journey at 390 and 1280; error paths.
+  - [ ] 3.3 Axe pass per screen; keyboard-only; reduced motion; tap targets; focus rings. Fix real defects minimally with regression tests.
+- [ ] 4. Performance
+  - [ ] 4.1 Measure budgets; throttled proxy for LCP and frames; record results.
+- [ ] 5. Update affected documentation
+  - [ ] 5.1 Decision 0024; `docs/testing/s9a-verification.md` with "Owner checks left" and "Open items"; roadmap sprint table (S9a / S9b) and getting-started notes.
+- [ ] 6. Validate sprint and update roadmap
+  - [ ] 6.1 `npm run ci:build`, `npm run test:e2e`, `npm run validate:data`, `npm run check:sizes` on Node 24.
+  - [ ] 6.2 `mallwisp-validation` checks; tick I-15 only if every check doable here passed, owner checks listed; otherwise leave In review with the reason.
