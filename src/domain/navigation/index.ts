@@ -8,8 +8,11 @@ export {
   deriveView,
   describeNode,
   facilityOptions,
+  guideToExit,
   progressMatchesData,
   relocate,
+  setPurchased,
+  setStoreDone,
   skipStop,
   startNavigation,
 } from './progress';

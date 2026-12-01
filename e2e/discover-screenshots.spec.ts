@@ -21,7 +21,7 @@ async function open(page: Page, list: object[]) {
     [
       'mallwisp.session',
       JSON.stringify({
-        schemaVersion: 5,
+        schemaVersion: 6,
         completedSteps: ['welcome', 'assistant', 'list'],
         selectedStoreId: null,
         paused: false,

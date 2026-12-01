@@ -109,11 +109,14 @@ describe('NavigationView', () => {
   });
 
   it('shows the arrival state with Next stop, or Finish on the last stop', () => {
-    const arrived = { stopName: 'Nike Store', floorName: 'First Floor', colour: undefined, facility: false, last: false };
+    const arrived = { stopName: 'Nike Store', floorName: 'First Floor', colour: undefined, facility: false, exit: false, last: false };
     expect(view({ panel: { ...panel, arrived } })).toContain('Next stop');
     const last = view({ panel: { ...panel, arrived: { ...arrived, last: true } } });
     expect(last).toContain('Finish');
     expect(last).toContain('Store reached');
+    const exit = view({ panel: { ...panel, arrived: { ...arrived, exit: true, last: true } } });
+    expect(exit).toContain('Exit reached');
+    expect(exit).toContain('Back to summary');
   });
 
   it('uses the flying Bix for a floor change', () => {

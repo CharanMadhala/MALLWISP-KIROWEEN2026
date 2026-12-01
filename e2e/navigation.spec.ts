@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import type { Page } from '@playwright/test';
 import { blockWebGl } from './map-support';
-import { expect, heading, reachNavigation, readSession, test } from './trip-support';
+import { advance, expect, heading, onStoreScreen, reachCheckpoint, reachNavigation, readSession, test } from './trip-support';
 
 const reachedButton = (page: Page) => page.getByRole('button', { name: "I've reached the checkpoint" });
 const completedButton = (page: Page) => page.getByRole('button', { name: "I've completed this instruction" });
@@ -9,23 +9,12 @@ const moreButton = (page: Page) => page.getByRole('button', { name: 'More action
 const instruction = (page: Page) => page.getByTestId('instruction');
 const nav = async (page: Page) => (await readSession(page))?.navigation ?? null;
 
-/** Presses "I've reached the checkpoint" and answers the floor-change question when it appears. */
-async function reachCheckpoint(page: Page) {
-  const before = await nav(page);
-  await reachedButton(page).click();
-  const floor = page.getByRole('dialog', { name: /Are you on/ });
-  if (await floor.isVisible().catch(() => false)) await floor.getByRole('button', { name: "Yes, I'm here" }).click();
-  await expect.poll(async () => JSON.stringify(await nav(page))).not.toBe(JSON.stringify(before));
-}
-
 /** Moves on until the shopper is part-way along a leg (a checkpoint confirmed, no arrival pending). */
 async function reachMidLeg(page: Page) {
   for (let n = 0; n < 60; n += 1) {
     const saved = await nav(page);
     if (saved !== null && saved.confirmedCheckpoints >= 1 && saved.arrivedStopId === null) return;
-    const next = page.getByRole('button', { name: 'Next stop' });
-    if (await next.isVisible()) await next.click();
-    else await reachCheckpoint(page);
+    await advance(page);
   }
   throw new Error('No leg with a confirmed checkpoint was found.');
 }
@@ -65,9 +54,8 @@ test.describe('Screen 9 navigation', () => {
     const floor = page.getByRole('dialog', { name: /Are you on/ });
     let asked = false;
     for (let n = 0; n < 80 && !asked; n += 1) {
-      const next = page.getByRole('button', { name: 'Next stop' });
-      if (await next.isVisible()) {
-        await next.click();
+      if (onStoreScreen(page) || (await page.getByRole('button', { name: 'Next stop' }).isVisible())) {
+        await advance(page);
         continue;
       }
       const before = (await nav(page))?.confirmedCheckpoints;
@@ -102,25 +90,19 @@ test.describe('Screen 9 navigation', () => {
     await expect(page.getByRole('list', { name: 'Steps' }).locator('[aria-current="step"]')).toHaveCount(1);
   });
 
-  test('reaching every stop ends with Finish and opens the end screen (FR13, FR14)', async ({ page }) => {
-    test.setTimeout(180_000);
+  test('reaching a store opens its checklist, and Next destination returns to navigation (FR13)', async ({ page }) => {
+    test.setTimeout(120_000);
     await reachNavigation(page);
-    const total = (await nav(page))?.order.length ?? 0;
-    for (let guard = 0; guard < 400; guard += 1) {
-      if (await page.getByRole('button', { name: 'Finish' }).isVisible()) break;
-      const next = page.getByRole('button', { name: 'Next stop' });
-      if (await next.isVisible()) {
-        await expect(page.getByTestId('arrived')).toContainText(/reached/);
-        await next.click();
-        continue;
-      }
-      await reachCheckpoint(page);
-    }
-    await expect(page.getByTestId('arrived')).toBeVisible();
-    expect((await nav(page))?.reachedStopIds).toHaveLength(total);
-    await page.getByRole('button', { name: 'Finish' }).click();
-    await expect(page).toHaveURL(/\/done$/);
-    await expect(page.getByRole('dialog')).toHaveCount(0);
+    const first = (await nav(page))?.order[0] ?? '';
+    for (let guard = 0; guard < 200 && !onStoreScreen(page); guard += 1) await reachCheckpoint(page);
+    await expect(page).toHaveURL(new RegExp(`/store/${first}$`));
+    await expect(heading(page)).not.toHaveText('Navigation');
+    await expect(page.getByTestId('arrived-badge')).toBeVisible();
+    expect((await nav(page))?.reachedStopIds).toEqual([first]);
+    await page.getByRole('button', { name: 'Next destination' }).click();
+    await expect(page).toHaveURL(/\/navigate$/);
+    await expect(page.getByTestId('instruction')).toBeVisible();
+    expect((await nav(page))?.arrivedStopId).toBeNull();
   });
 });
 

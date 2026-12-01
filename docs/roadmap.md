@@ -108,9 +108,9 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 - [x] **I-11 Navigation screen and in-journey controls (Screens 9, 10).**
   - Outcome: checkpoint instructions; instruction vs arrival; steps list; I'm somewhere else; skip; change next; facility stop; pause; resume with location confirmation; facility filters; floor transitions; Bix guidance.
   - Depends on: I-04, I-05, I-10. Status: Verified (Initial Mode). Sprint: S7. Spec: `.kiro/specs/s7-navigation`. Report: `docs/testing/s7-verification.md`; decision 0022.
-- [ ] **I-12 Store checklist and completion (Screens 11, 12).**
+- [x] **I-12 Store checklist and completion (Screens 11, 12).**
   - Outcome: purchase marking; store done; summary; optional "Guide me to an exit".
-  - Depends on: I-11. Status: Approved. Sprint: S8.
+  - Depends on: I-11. Status: Verified (Initial Mode). Sprint: S8. Spec: `.kiro/specs/s8-checklist-completion`. Report: `docs/testing/s8-verification.md`; decision 0023.
 
 ### Quality (S9)
 

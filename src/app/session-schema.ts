@@ -13,7 +13,7 @@ import { isValidStoreId } from './route-table';
 // Zod 4 compiles parsers with `new Function`, which a strict CSP (no unsafe-eval) reports as a violation.
 z.config({ jitless: true });
 
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 /** One shopping item as stored. Stored data is untrusted, so every field is bounded. */
 export const ShoppingItemSchema = z.strictObject({
@@ -46,7 +46,7 @@ const PlaceIdSchema = z.string().regex(/^[A-Z]{2}-[A-Za-z0-9-]{1,40}$/);
 const NodeIdSchema = z.string().regex(/^[A-Z]{2,3}-N\d{3,4}$/);
 
 /**
- * Navigation progress (S7). Only compact progress is stored; the route is derived from the graph on use,
+ * Navigation progress (S7), with the store checklist, walking totals and exit guidance (S8). Only compact progress is stored; the route is derived from the graph on use,
  * and the ids are checked against the data again there (decision 0022).
  */
 export const NavigationSchema = z
@@ -59,9 +59,16 @@ export const NavigationSchema = z
     skippedStopIds: z.array(PlaceIdSchema).max(20),
     facilityStopIds: z.array(PlaceIdSchema).max(20),
     arrivedStopId: PlaceIdSchema.nullable(),
+    purchasedItemIds: z.array(z.string().regex(/^item-\d{1,4}$/)).max(MAX_ITEMS),
+    doneStoreIds: z.array(PlaceIdSchema).max(14),
+    walkedM: z.number().min(0).max(100_000),
+    walkedMs: z.number().int().min(0).max(100_000_000),
+    exiting: z.boolean(),
   })
   .refine((n) => n.instructionsDone === n.confirmedCheckpoints || n.instructionsDone === n.confirmedCheckpoints + 1)
-  .refine((n) => new Set(n.order).size === n.order.length);
+  .refine((n) => new Set(n.order).size === n.order.length)
+  .refine((n) => new Set(n.purchasedItemIds).size === n.purchasedItemIds.length)
+  .refine((n) => new Set(n.doneStoreIds).size === n.doneStoreIds.length);
 
 export const PREFERENCES = ['lift', 'escalator', 'stairs'] as const;
 const StoreIdSchema = z.string().refine(isValidStoreId);

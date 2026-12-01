@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect, test as base } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openRoute, reachPlanning, startButton } from './trip-support';
+import { advance, openRoute, reachPlanning, startButton } from './trip-support';
 
 const SESSION_KEY = 'mallwisp.session';
 const STEPS = ['welcome', 'assistant', 'list', 'discover', 'start', 'planning', 'route', 'navigate', 'done'];
@@ -33,7 +33,7 @@ async function openWithProgress(page: Page, count: number, path: string, extra: 
     [
       SESSION_KEY,
       JSON.stringify({
-        schemaVersion: 5,
+        schemaVersion: 6,
         completedSteps: STEPS.slice(0, count),
         selectedStoreId: null,
         paused: false,
@@ -75,69 +75,52 @@ test('a deep link redirects with replace, so Back does not return to the blocked
   await expect(page).toHaveURL(/\/$/);
 });
 
-test('the placeholder journey runs from / to /done and Start a new list resets it', async ({ page }) => {
+test('the journey runs from / to /done through the real screens and Start a new list resets it', async ({ page }) => {
+  test.setTimeout(300_000);
   await page.goto('/');
-  const expected: [string, string, string][] = [
-    ['Start shopping', '/assistant', 'What do you need today?'],
-    ['Use demo list', '/list', 'Check your list'],
-    ['Confirm and continue', '/discover', 'Matches for your list'],
-    ['Continue', '/start', 'Starting location'],
-    ['Continue', '/planning', 'Planning your route'],
-    ['Continue', '/route', 'Your shopping route'],
-    ['Continue', '/navigate', 'Navigation'],
-    ['Continue', '/store/placeholder-store', 'Store arrival'],
-    ['Continue', '/done', 'All done'],
-  ];
-  for (const [button, path, name] of expected) {
-    if (path === '/start') {
-      // Screen 4 is built: nothing is routed until a product is chosen.
-      await page.getByRole('button', { name: /^Choose /i }).first().click();
-      await page.getByRole('button', { name: /^Continue/ }).click();
-      await expect(page).toHaveURL(/\/start$/);
-      await expect(heading(page)).toHaveText('Where are you in the mall right now?');
-      // Screen 7 is built: a start has to be found and confirmed before planning.
-      await page.getByLabel('Describe where you are').fill("I'm in the basement near pillar B12");
-      await page.getByRole('button', { name: 'Find me' }).click();
-      await page.getByRole('button', { name: 'Yes, this is me' }).click();
-      continue;
+  await page.getByRole('button', { name: 'Start shopping' }).click();
+  await expect(page).toHaveURL(/\/assistant$/);
+  await expect(heading(page)).toHaveText('What do you need today?');
+  await page.getByRole('button', { name: 'Use demo list' }).click();
+  await expect(page).toHaveURL(/\/list$/);
+  await expect(heading(page)).toHaveText('Check your list');
+  await page.getByRole('button', { name: 'Confirm and continue' }).click();
+  await expect(page).toHaveURL(/\/discover$/);
+  await expect(heading(page)).toHaveText('Matches for your list');
+  // Nothing is routed until a product is chosen.
+  await page.getByRole('button', { name: /^Choose /i }).first().click();
+  await page.getByRole('button', { name: /^Continue/ }).click();
+  await expect(page).toHaveURL(/\/start$/);
+  await expect(heading(page)).toHaveText('Where are you in the mall right now?');
+  await page.getByLabel('Describe where you are').fill("I'm in the basement near pillar B12");
+  await page.getByRole('button', { name: 'Find me' }).click();
+  await page.getByRole('button', { name: 'Yes, this is me' }).click();
+  await expect(page).toHaveURL(/\/planning$/);
+  await page.getByRole('button', { name: 'Skip animation' }).click();
+  await expect(heading(page)).toHaveText('Your route is ready');
+  await page.getByRole('button', { name: 'See my route' }).click();
+  await expect(page).toHaveURL(/\/route$/);
+  await expect(heading(page)).toHaveText('Your shopping route');
+  await startButton(page).click();
+  await expect(page).toHaveURL(/\/navigate$/);
+  await expect(heading(page)).toHaveText('Navigation');
+  await expect(page.getByTestId('instruction')).toBeVisible({ timeout: 15_000 });
+  // Walk to the end: store checklists open on their own address, and Finish journey opens /done.
+  let sawStore = false;
+  for (let guard = 0; guard < 600; guard += 1) {
+    if (/\/store\//.test(page.url())) {
+      sawStore = true;
+      await expect(heading(page)).not.toHaveText('Navigation');
     }
-    if (path === '/planning') {
-      // Screen 5 is built: it plans for real; skip the animation to reach "See my route".
-      await expect(page).toHaveURL(/\/planning$/);
-      await page.getByRole('button', { name: 'Skip animation' }).click();
-      await expect(heading(page)).toHaveText('Your route is ready');
-      continue;
-    }
-    if (path === '/route') {
-      await page.getByRole('button', { name: 'See my route' }).click();
-      await expect(page).toHaveURL(/\/route$/);
-      await expect(heading(page)).toHaveText(name);
-      continue;
-    }
-    if (path === '/navigate') {
-      // Screens 8 and 9 are built: Start navigation opens the real navigation screen.
-      await startButton(page).click();
-      await expect(page).toHaveURL(/\/navigate$/);
-      await expect(heading(page)).toHaveText(name);
-      await expect(page.getByTestId('instruction')).toBeVisible({ timeout: 15_000 });
-      continue;
-    }
-    if (path.startsWith('/store/')) {
-      // Screen 11 is a placeholder until S8: open it by address, the saved session keeps the journey.
-      await page.goto(path);
-      await expect(page).toHaveURL(new RegExp(`${path}$`));
-      await expect(heading(page)).toHaveText(name);
-      continue;
-    }
-    await page.getByRole('button', { name: button, exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`${path}$`));
-    await expect(heading(page)).toHaveText(name);
+    if (!(await advance(page))) break;
   }
+  expect(sawStore).toBe(true);
+  await expect(page).toHaveURL(/\/done$/);
   // Moving forward from the store screen never asks to pause.
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(await readSession(page)).toMatchObject({
-    schemaVersion: 5,
-    completedSteps: STEPS.slice(0, 8),
+    schemaVersion: 6,
+    completedSteps: STEPS,
     paused: false,
     assistantDraft: '',
   });
@@ -260,10 +243,32 @@ test.describe('leaving navigation', () => {
   });
 
   test('moving forward from /store/:id to /done never asks to pause', async ({ page }) => {
-    await openWithProgress(page, 8, '/store/placeholder-store');
-    await page.getByRole('button', { name: 'Continue' }).click();
+    const reached = {
+      anchorNodeId: 'LGF-N075',
+      order: [],
+      confirmedCheckpoints: 0,
+      instructionsDone: 0,
+      reachedStopIds: ['ST-FF-001'],
+      skippedStopIds: [],
+      facilityStopIds: [],
+      arrivedStopId: 'ST-FF-001',
+      purchasedItemIds: [],
+      doneStoreIds: [],
+      walkedM: 0,
+      walkedMs: 0,
+      exiting: false,
+    };
+    await openWithProgress(page, 8, '/store/ST-FF-001', { navigation: reached });
+    await page.getByRole('button', { name: 'Finish journey' }).click();
     await expect(page).toHaveURL(/\/done$/);
     await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
+
+  test('an unreached store address returns to navigation, and /done without progress goes to the route', async ({ page }) => {
+    await openWithProgress(page, 8, '/store/ST-FF-001');
+    await expect(page).toHaveURL(/\/navigate$/);
+    await openWithProgress(page, 9, '/done');
+    await expect(page).toHaveURL(/\/route$/);
   });
 });
 

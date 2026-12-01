@@ -22,6 +22,15 @@ export interface NavProgress {
   facilityStopIds: string[];
   /** The stop just reached, until the shopper continues. */
   arrivedStopId: string | null;
+  /** Shopping list item ids the shopper ticked as bought (S8). Independent of the store being done. */
+  purchasedItemIds: string[];
+  /** Store ids the shopper marked "Store visit complete" (S8). Independent of purchases. */
+  doneStoreIds: string[];
+  /** Walking so far, from route data: metres and milliseconds added at each arrival and each re-plan (S8). */
+  walkedM: number;
+  walkedMs: number;
+  /** True while the shopper is being guided to an entrance after the shopping (S8). */
+  exiting: boolean;
 }
 
 export interface NavStep {
@@ -57,6 +66,8 @@ export interface NavView {
   remaining: { distanceM: number; minutes: number };
   /** True when the shopper said they completed the current instruction. */
   instructionAcknowledged: boolean;
+  /** Distance and time of the part of the first leg already confirmed since the anchor. */
+  walkedSinceAnchor: { distanceM: number; timeMs: number };
   finished: boolean;
 }
 
