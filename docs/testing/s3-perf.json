@@ -1,0 +1,102 @@
+{
+  "browser": "chromium",
+  "version": "159.0.8154.6",
+  "results": [
+    {
+      "throttle": "1x",
+      "floorMode": "stacked",
+      "renderer": "webgl",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "firstFrameMs": 419.6999999997206,
+      "probeMs": 35.3499999998603,
+      "calls": 67,
+      "triangles": 15644,
+      "fps": 28.30879904083128,
+      "frames": 85,
+      "seconds": 3.0026
+    },
+    {
+      "throttle": "1x",
+      "floorMode": "active-only",
+      "renderer": "webgl",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "firstFrameMs": 419.10000000009313,
+      "probeMs": 24.399999999906868,
+      "calls": 50,
+      "triangles": 9524,
+      "fps": 42.99283452758141,
+      "frames": 129,
+      "seconds": 3.0004999999998136
+    },
+    {
+      "throttle": "4x",
+      "floorMode": "stacked",
+      "renderer": "webgl",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "firstFrameMs": 444,
+      "probeMs": 41.800000000046566,
+      "calls": 67,
+      "triangles": 15644,
+      "fps": 23.0977364218335,
+      "frames": 70,
+      "seconds": 3.0305999999996276
+    },
+    {
+      "throttle": "4x",
+      "floorMode": "active-only",
+      "renderer": "webgl",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "firstFrameMs": 411.79999999981374,
+      "probeMs": 29.149999999906868,
+      "calls": 50,
+      "triangles": 9524,
+      "fps": 33.93890996206723,
+      "frames": 102,
+      "seconds": 3.005400000000093
+    },
+    {
+      "throttle": "6x",
+      "floorMode": "stacked",
+      "renderer": "webgl",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "firstFrameMs": 494,
+      "probeMs": 44.60000000009313,
+      "calls": 67,
+      "triangles": 15644,
+      "fps": 20.801690550090427,
+      "frames": 63,
+      "seconds": 3.028599999999814
+    },
+    {
+      "throttle": "6x",
+      "floorMode": "active-only",
+      "renderer": "webgl",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "firstFrameMs": 422.10000000009313,
+      "probeMs": 33.9000000001397,
+      "calls": 50,
+      "triangles": 9524,
+      "fps": 29.529845051266133,
+      "frames": 89,
+      "seconds": 3.0138999999996274
+    }
+  ]
+}

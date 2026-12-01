@@ -17,6 +17,7 @@ interface PerfResult {
 
 interface MapPerfApi {
   firstFrameMs: number | null;
+  probeMs: number | null;
   calls: number;
   triangles: number;
   renderFrame: number;
@@ -79,6 +80,7 @@ function runPanTest(api: MapPerfApi, durationMs: number): Promise<PerfResult> {
 function createPerf(): PerfSink {
   const api: MapPerfApi = {
     firstFrameMs: null,
+    probeMs: null,
     calls: 0,
     triangles: 0,
     renderFrame: 0,
@@ -90,6 +92,9 @@ function createPerf(): PerfSink {
   return {
     firstFrame: (ms) => {
       api.firstFrameMs = ms;
+    },
+    probe: (ms) => {
+      api.probeMs = ms;
     },
     renderInfo: (s: RenderInfoSample) => {
       api.calls = s.calls;

@@ -99,13 +99,17 @@ export function FloorMesh({ geometry: g, y, detail, opacity, stores, selectedSto
     [g, y],
   );
 
-  const faded = opacity < 1;
   return (
     <group>
-      <mesh geometry={slab} position={[0, y - SLAB_THICKNESS, 0]}>
-        <meshLambertMaterial attach="material-0" color={MAP_COLOURS.shopFloor} transparent={faded} opacity={opacity} depthWrite={!faded} />
-        <meshLambertMaterial attach="material-1" color={MAP_COLOURS.wallLine} transparent={faded} opacity={opacity} depthWrite={!faded} />
-      </mesh>
+      {/* Faded floors skip the full slab: it is the largest transparent surface and costs the most fill rate. */}
+      {full ? (
+        <mesh geometry={slab} position={[0, y - SLAB_THICKNESS, 0]}>
+          <meshLambertMaterial attach="material-0" color={MAP_COLOURS.shopFloor} />
+          <meshLambertMaterial attach="material-1" color={MAP_COLOURS.wallLine} />
+        </mesh>
+      ) : (
+        <Instanced specs={corridors} colour={MAP_COLOURS.corridor} opacity={opacity} />
+      )}
       <Instanced specs={shops} colour={MAP_COLOURS.shopFloor} opacity={opacity} />
       {full ? (
         <>

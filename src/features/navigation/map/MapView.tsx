@@ -57,6 +57,14 @@ export function MapView(props: MapViewProps) {
   const choice = failed ? 'fallback' : decideRenderer(capability, probeMs);
   const effective: RendererStatus = choice === 'fallback' ? 'unavailable' : status;
 
+  const perfSink = props.perf;
+  const onProbe = useCallback(
+    (ms: number) => {
+      perfSink?.probe?.(ms);
+      setProbeMs(ms);
+    },
+    [perfSink],
+  );
   const report = useCallback(
     (next: RendererStatus) => {
       setStatus(next);
@@ -87,7 +95,7 @@ export function MapView(props: MapViewProps) {
       <div className={styles.tabs}>
         <FloorSideTabs floors={data.floors} activeFloor={activeFloor} onActiveFloorChange={onActiveFloorChange} />
       </div>
-      <div className={styles.stage}>
+      <div className={webgl ? styles.stage : `${styles.stage} ${styles.stageFallback}`}>
         <div
           className={styles.canvasWrap}
           role={webgl ? 'img' : undefined}
@@ -107,7 +115,7 @@ export function MapView(props: MapViewProps) {
                   cameraResetToken={resetToken + (props.cameraResetToken ?? 0)}
                   onStatusChange={report}
                   command={command}
-                  onFrameProbe={frameProbe ? setProbeMs : undefined}
+                  onFrameProbe={frameProbe ? onProbe : undefined}
                 />
               </Suspense>
             </RendererBoundary>

@@ -8,4 +8,6 @@ export interface RenderInfoSample {
 export interface PerfSink {
   firstFrame: (ms: number) => void;
   renderInfo: (sample: RenderInfoSample) => void;
+  /** Median frame time of the warm-up probe, in ms. */
+  probe?: (medianMs: number) => void;
 }

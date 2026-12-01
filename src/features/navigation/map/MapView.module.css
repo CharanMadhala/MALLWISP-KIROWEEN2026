@@ -19,6 +19,17 @@
   overflow: hidden;
 }
 
+.stageFallback {
+  height: auto;
+  min-height: 300px;
+}
+
+/* Leaves room for the floor slabs on the left and the frame label at the bottom. */
+.stageFallback .canvasWrap {
+  position: static;
+  padding: var(--s-sm) var(--s-sm) 3rem 6rem;
+}
+
 .canvasWrap {
   position: absolute;
   inset: 0;
@@ -32,7 +43,7 @@
 }
 
 .fallback {
-  padding: var(--s-lg);
+  padding: var(--s-xs) 0;
 }
 
 .side {
