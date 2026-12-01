@@ -15,9 +15,9 @@ Bix is MallWisp's original baby-bat shopping and navigation companion: **curious
 ## 2. Visual references
 
 Authoritative: the 3D fuzzy renders in `raw_references/image_references/bix/`.
-- `Bix_1.jpeg`: friendly wave (standing), speech bubble "Hi, I'm Bix!"
-- `Bix_2.jpeg`: six-pose sheet (thinking with tablet, flying, confused/sitting with dropped tablet, arms-up celebration with tablet, pointing, sleeping on a branch)
-- `Bix_3.jpeg`: flying wave with speech bubble
+- `Bix_1.jpeg` (1600 x 1600): flying wave, speech bubble "Hi, I'm Bix!", soft floating shadow
+- `Bix_2.jpeg` (1600 x 1600): friendly wave (standing), speech bubble "Hi, I'm Bix!", soft ground shadow
+- `Bix_3.jpeg` (1024 x 1024): six-pose sheet (thinking with tablet, flying, confused/sitting with dropped tablet, arms-up celebration with tablet, pointing, sleeping on a branch)
 - `Bix_4.jpeg`: flat outlined sticker with thick navy outlines and a tablet. Fallback reference only.
 
 The older master-plan description (blue body, turquoise wings, pale belly, "nine-expression reference sheet") is superseded; the nine-expression sheet does not exist as a file.
@@ -38,14 +38,14 @@ Never redesign, recolour, distort or re-proportion Bix. Never create alternative
 
 | Pose | Source | Meaning | Use |
 |---|---|---|---|
-| Friendly wave | `Bix_1` | Welcome, greeting | Welcome, session start, resume |
-| Flying wave | `Bix_3` | Energetic hello | Welcome hero, planning intro |
-| Thinking with tablet | `Bix_2` top-left | Processing, deciding | AI extraction, matching, location resolving |
-| Flying | `Bix_2` top-right | Moving, travelling | Planning animation, floor transition |
-| Celebrating | `Bix_2` middle | Success | Journey completion, purchase done, route ready |
-| Confused | `Bix_2` middle-left | Not sure | No match, ambiguous location, error |
-| Pointing | `Bix_2` bottom-left | Direction | Navigation instructions, "this is you" |
-| Resting on a branch | `Bix_2` bottom-right | Idle, waiting | Paused journey, empty states |
+| Friendly wave | `Bix_2` | Welcome, greeting | Welcome, session start, resume |
+| Flying wave | `Bix_1` | Energetic hello | Welcome hero, planning intro |
+| Thinking with tablet | `Bix_3` top-left | Processing, deciding | AI extraction, matching, location resolving |
+| Flying | `Bix_3` top-right | Moving, travelling | Planning animation, floor transition |
+| Celebrating | `Bix_3` middle | Success | Journey completion, purchase done, route ready |
+| Confused | `Bix_3` middle-left | Not sure | No match, ambiguous location, error |
+| Pointing | `Bix_3` bottom-left | Direction | Navigation instructions, "this is you" |
+| Resting on a branch | `Bix_3` bottom-right | Idle, waiting | Paused journey, empty states |
 
 **Composed expressions (no new art):**
 - *Route planning* = thinking pose plus a route-line overlay or map card.
@@ -91,22 +91,19 @@ Short, warm, specific. Examples: "Let's find your running shoes!", "I'm checking
 
 ## 9. Asset pipeline (one-time dev script, owner-reviewed)
 
-Decision: Kiro writes a script (`scripts/bix-cutout/`, run with `npm run bix:cutout`) using an npm background-removal library (candidate `@imgly/background-removal-node`; check its licence in the I-14 spec and keep it a dev-only tool) plus `sharp`. **The owner reviews every output before it is used.**
+Built in sprint S0d (I-14): `scripts/bix-cutout/` (run with `npm run bix:cutout`, dev only, never imported from `src/`). Background removal uses `sharp` and plain pixel maths only (owner decision, decision 0018: `@imgly/background-removal-node` is AGPL-3.0, so it is not used). **The owner reviews every output before it is used.** Re-run the whole set or one pose (`npm run bix:cutout -- --pose thinking`); `-- --measure` prints component boxes for pinning crops.
 
-Known source issues and rules:
-- **Crops:** a crop config (pose name, source file, crop box in pixels) lists every pose. `Bix_2.jpeg` is a 1024 x 1024 sheet of six poses, so each crop is only about 330-480 px. `Bix_1.jpeg` and `Bix_3.jpeg` are 1600 x 1600.
-- **Speech bubbles:** `Bix_1` and `Bix_3` have baked "Hi, I'm Bix!" bubbles; crop boxes must exclude them.
-- **Ground shadow:** `Bix_3` has a soft shadow below the feet; crop above it or mask it out.
-- **Apple logo:** the tablets in `Bix_2` show an Apple logo, which is a third-party trademark. The script fills the logo area with the surrounding tablet grey (patch coordinates in the crop config). The owner confirms it is gone.
-- **Background removal:** the library removes the white background; check fur edges, glasses and wing tips for halos or holes.
-- **No upscaling:** export only at or below the native crop size. Sizes: `Bix_1` and `Bix_3` poses at 512 px and 1024 px wide; `Bix_2` poses at 256 px and their native width (at most about 480 px). Large hero use is limited to the wave poses from `Bix_1` and `Bix_3`.
-- **Format and budget:** WebP with alpha, each under 100 KB.
-- **Naming:** `bix-{pose}-{size}.webp` in `src/assets/bix/` (for example `bix-wave-512.webp`, `bix-thinking-256.webp`).
-- **Alt text** describing the pose and meaning for every file.
-- **Placeholders:** until the owner approves the cutouts, screens use a simple labelled placeholder of the same size, so other sprints are not blocked.
+How it works and the rules:
+- **Config:** `scripts/bix-cutout/config.ts` is the only place that names crops: pose, source file, crop box, erase shapes, logo patches, `neutral` (grey shadow removal), `holes` (white seen through glasses), `edgeClean`, sizes, alt text. Sources: `Bix_1` flying wave, `Bix_2` friendly wave, `Bix_3` the six-pose sheet (1024 px, so crops are about 240 to 550 px wide).
+- **Speech bubbles** (`Bix_1`, `Bix_2`) are erased by shape and the component filter. **Ground shadows** are removed (`Bix_2` as colourless pixels, `Bix_1` by crop). **Apple logos** on two tablets in `Bix_3` are patched with the surrounding tablet grey; the owner confirmed they are gone.
+- **No upscaling:** a size above the native crop width is skipped and reported. Exports: flying-wave 512 and 1024; friendly-wave 512 only (native 978 px); the sheet poses at 256 (thinking has only its native 243) and at native width.
+- **Format and budget:** WebP with alpha, each under 100 KB (quality search 90 down to 60; the script fails if nothing fits).
+- **Naming:** `bix-{pose}-{width}.webp` in `src/assets/bix/`, pose names are the action in kebab-case: `friendly-wave`, `flying-wave`, `thinking`, `flying`, `confused`, `celebrating`, `pointing`, `resting`.
+- **Manifest:** `src/assets/bix/manifest.ts` is generated (alt text, meaning, files, `approved`, `nightCandidate`, `nightApproved`). Only the approval flags are edited by hand, after owner approval. Review sheet: `design/previews/bix-cutouts.html`.
+- **Backgrounds (owner decision, 1 December 2026):** all eight poses are approved on **white and soft lilac only**. Only the four poses used on the midnight screens (friendly-wave and flying-wave on Welcome, flying and thinking in the Planning scene) are also approved on **night**. Do not place any other pose on a night surface.
+- **Use sprites through `BixSprite`** (`src/ui/BixSprite`): it shows the approved sprite, or a labelled placeholder when the pose is not approved for the given `surface` (`light` by default, `night`).
 - **Never modify the originals** in `raw_references/`.
-- If a cutout fails review, fix the crop or mask and re-run; fall back to the `Bix_4` style only with owner approval.
-
+- If a cutout fails review, fix the config and re-run that pose; fall back to the `Bix_4` style only with owner approval.
 ## 10. Animation (Initial Mode)
 
 CSS transforms only: float, bob, tilt, squash on arrival, glide along a path, hop between map nodes. The art is not rigged, so wings do not flap. Honour reduced motion by replacing motion with static poses. Never delay functional actions. Animation technology beyond CSS (Rive, other runtimes) is not selected and needs approval.

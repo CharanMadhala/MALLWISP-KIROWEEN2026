@@ -1,0 +1,40 @@
+.sprite {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+/* White outline from four hard offsets, then the hard ink offset. No blur, no glow. */
+.sticker {
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+    drop-shadow(3px 3px 0 var(--ink));
+}
+
+.placeholder {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+  padding: 0.25rem 0.5rem;
+  background: var(--primary-soft);
+  color: var(--ink);
+  border: 2px dashed var(--bix-violet);
+  border-radius: var(--r-md);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.pose {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
