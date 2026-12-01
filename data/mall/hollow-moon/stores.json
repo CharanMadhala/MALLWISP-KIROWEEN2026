@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "mallId": "MALL-HOLLOW-MOON",
-  "status": "awaiting-owner-approval",
-  "statusNote": "PROPOSED by Kiro in sprint S1. Awaiting owner approval; see docs/data/s1-roster-proposal.md.",
+  "status": "approved",
+  "statusNote": "Proposed by Kiro in sprint S1 and approved by the owner on 1 December 2026; see docs/data/s1-roster-proposal.md.",
   "stores": [
     {
       "id": "ST-LGF-001",

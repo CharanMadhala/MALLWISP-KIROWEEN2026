@@ -58,24 +58,24 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 - [ ] **I-14 Bix cutout pipeline.**
   - Outcome: `scripts/bix-cutout/` with crop config, background removal, Apple-logo patch, shadow removal, WebP export without upscaling, alt text; owner-reviewed sprites in `src/assets/bix/`; placeholders used until review passes.
   - Depends on: I-02. Status: Approved. Sprint: own sprint, to be named when selected (spec folder not yet chosen). Notes: rules in `bix.md` section 9; check the background-removal library licence in the spec.
-- [ ] **I-03 Mall dataset foundation.**
+- [x] **I-03 Mall dataset foundation.**
   - Outcome: approved blueprint (`mall-data.md`); taxonomy (`categories.json`); authored floor layouts; graph generator; store roster; catalogue; landmarks and aliases; facilities including public stairs; validator; valid and invalid fixtures; scenarios.
-  - Depends on: blueprint approval, I-02. Status: In review: structure built and verified (schemas, layouts, generator, validator, fixtures, scenarios); the store roster, catalogue and taxonomy are PROPOSED and **awaiting owner approval**. Sprint: S1. Spec: `s1-mall-dataset`. Verification: on Node 24 only; report in `docs/testing/s1-verification.md`. Notes: approval-gated workflow in `dataset-engineering.md`; run `validate:data` explicitly. Left unticked on purpose: the owner ticks it after approving `docs/data/s1-roster-proposal.md` and the `status` fields in `stores.json` and `products.json` change to `approved`. Decision 0015.
+  - Depends on: blueprint approval, I-02. Status: Verified. Structure built and verified (schemas, layouts, generator, validator, fixtures, scenarios); the store roster, catalogue, taxonomy, layout and honesty labels were **approved by the owner on 1 December 2026**. Sprint: S1. Spec: `s1-mall-dataset`. Verification: on Node 24 only; report in `docs/testing/s1-verification.md`. Notes: approval-gated workflow in `dataset-engineering.md`; run `validate:data` explicitly. Approval recorded: `status` is `approved` in `stores.json` and `products.json`; `validate:data` passes with 0 warnings. `scripts/author-data/` is kept as history only (rerunning it overwrites the approved files). Decision 0015.
 
 ### Hard engineering challenges (S2, S3)
 
-- [ ] **I-04 Multi-floor routing engine.**
+- [x] **I-04 Multi-floor routing engine.**
   - Outcome: shortest paths with connector costs and preference multipliers; exact stop ordering (up to 8 stops); cheapest facility insertion; checkpoint extraction and templated instructions; rerouting; disconnected-graph handling; unit tests; route calculation under 100 ms.
-  - Depends on: I-03. Status: In review: verified on fixtures and on the proposed real graph (S1, `src/domain/routing/real-data.test.ts`); stays unticked until the I-03 roster is approved. Sprint: S2. Spec: `s2-routing-engine`. Verification: on Node 24 only; report in `docs/testing/s2-verification.md`. Notes: multi-agent workflow allowed; Opus review of the algorithm design. Left unticked on purpose: the real-graph tests, the 100 ms benchmark and the generator shape check now pass on the proposed data, but I-03 is not approved yet.
-- [ ] **I-05 3D mall map proof of concept.**
+  - Depends on: I-03. Status: Verified on fixtures and on the approved real graph (S1, `src/domain/routing/real-data.test.ts`); I-03 approved 1 December 2026. Sprint: S2. Spec: `s2-routing-engine`. Verification: on Node 24 only; report in `docs/testing/s2-verification.md`. Notes: multi-agent workflow allowed; Opus review of the algorithm design. Ticked after the I-03 approval; cost values remain proposed defaults, not measured.
+- [x] **I-05 3D mall map proof of concept.**
   - Outcome: floors rendered from the layout files; three-quarter camera; active-floor detail; faded or hidden other floors; route line; Bix marker (placeholder allowed); facility markers; side multi-floor view; performance budget check on a mid-range phone; lazy loading; automatic SVG fallback decision and renderer interface.
-  - Depends on: I-03, I-04. Status: In review: verified on proposed data (I-03 roster awaiting approval); real-phone frame-rate check pending (owner). Sprint: S3. Spec: `s3-map-poc`. Verification: on Node 24 only; report in `docs/testing/s3-verification.md`; decision `docs/decisions/0016-s3-map-choices.md`; architecture `docs/architecture/map.md`. Notes: multi-agent workflow allowed. Left unticked on purpose: the 30 fps budget was measured only on a throttled headless proxy (28.3 fps stacked, 43 fps active-only at 1x), the phone check is an owner step, and I-03 is not approved yet. View it at `/map.html` (gallery mode).
+  - Depends on: I-03, I-04. Status: Verified on the approved data. The owner checked the map on a real phone on 1 December 2026 and reported it works fine (no fps figure recorded, so the SVG fallback is not built). Sprint: S3. Spec: `s3-map-poc`. Verification: on Node 24 only; report in `docs/testing/s3-verification.md`; decision `docs/decisions/0016-s3-map-choices.md`; architecture `docs/architecture/map.md`. Notes: multi-agent workflow allowed. Desktop proxy figures (throttled, software GL): 28.3 fps stacked, 43 fps active-only at 1x. View it at `/map.html` (gallery mode).
 
 ### Shopping experience (S4, S5)
 
-- [ ] **I-06 AI provider adapter and scripted fallback.**
+- [x] **I-06 AI provider adapter and scripted fallback.**
   - Outcome: adapter interface; Gemini, Netlify AI Gateway, local and scripted adapters; failover order; environment variables as in `ai-and-data-integrity.md`; schemas generated from the taxonomy; 8 s timeouts; bounded retries; rate limiting; AI-call budget logging; local model chosen.
-  - Depends on: I-02, I-03 (taxonomy). Status: In review: verified on fixtures and on the proposed real taxonomy (S1, `src/server/ai/real-taxonomy.test.ts`); stays unticked until the I-03 roster is approved. Sprint: S4a. Spec: `s4a-ai-adapter`. Verification: on Node 24 only; report in `docs/testing/s4a-verification.md`. Notes: multi-agent workflow allowed. Left unticked on purpose: the schema test against the real `categories.json` and the scripted answers now pass on the proposed data, but I-03 is not approved yet. The extraction handler is not yet wired to load the taxonomy (S4). No live provider was ever called.
+  - Depends on: I-02, I-03 (taxonomy). Status: Verified on fixtures and on the approved real taxonomy (S1, `src/server/ai/real-taxonomy.test.ts`); I-03 approved 1 December 2026. Sprint: S4a. Spec: `s4a-ai-adapter`. Verification: on Node 24 only; report in `docs/testing/s4a-verification.md`. Notes: multi-agent workflow allowed. Ticked after the I-03 approval. The extraction handler is not yet wired to load the taxonomy (S4). No live provider was ever called.
 - [ ] **I-07 Shopping assistant and editable list (Screens 2, 3).**
   - Outcome: extraction of the fixed demo prompt; clarification (max two rounds); unmatched requests; manual entry; demo list; edit and confirm.
   - Depends on: I-06, I-03. Status: Approved. Sprint: S4.
@@ -134,7 +134,7 @@ Start only after Initial Mode is complete and the whole app is verified. Separat
 
 ## Open decisions
 
-- Hollow Moon Mall store roster and blueprint approval (I-03).
+- ~~Hollow Moon Mall store roster and blueprint approval (I-03).~~ Approved 1 December 2026.
 - Local AI model for development (I-06 spec).
 - Background-removal library licence (I-14 spec).
 - Netlify function timeout, credit quota, rate-limit availability and India latency (I-16).

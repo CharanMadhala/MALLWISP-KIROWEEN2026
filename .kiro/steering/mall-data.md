@@ -6,7 +6,7 @@ description: Hollow Moon Mall blueprint: five floors, floor character, ID scheme
 
 # Hollow Moon Mall Data Blueprint
 
-**Status: PROPOSED. Do not generate a JSON dataset until the owner approves this blueprint** (workflow in `dataset-engineering.md`). Locked source: `raw_references/locked_decisions/07-mall-data-blueprint.md`. All data is prototype data.
+**Status: APPROVED by the owner on 1 December 2026** (with the departure that products store `storeId` and `floor` only, not an entrance node; decision 0015). Original rule: do not generate a JSON dataset until the owner approves this blueprint (workflow in `dataset-engineering.md`). Locked source: `raw_references/locked_decisions/07-mall-data-blueprint.md`. All data is prototype data.
 
 ## 1. Identity, provenance and labels
 

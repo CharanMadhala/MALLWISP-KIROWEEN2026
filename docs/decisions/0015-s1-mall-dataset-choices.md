@@ -1,7 +1,7 @@
 # 0015 - S1 mall dataset choices
 
-- **Date:** 3 December 2026
-- **Status:** Proposed. The structure choices follow the owner's instruction for sprint S1. The store roster, catalogue and taxonomy are **awaiting owner approval**.
+- **Date:** 1 December 2026
+- **Status:** Accepted. The owner approved the store roster, catalogue, taxonomy, layout topology, honesty-label wording and the entrance-node departure (item 1) on 1 December 2026, with no changes. `scripts/author-data/` is kept as history only.
 
 ## Context and problem
 
