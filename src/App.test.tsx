@@ -20,13 +20,13 @@ async function renderAt(path: string): Promise<{ status: number; location: strin
 }
 
 describe('App routes', () => {
-  it('renders the welcome placeholder with one h1 and a Start shopping action', async () => {
+  it('renders the welcome screen with one h1 and both start actions', async () => {
     sessionStore.getState().reset();
     const { html } = await renderAt('/');
     expect(html.match(/<h1[^>]*>/g)).toHaveLength(1);
-    expect(html).toMatch(/<h1[^>]*>Welcome<\/h1>/);
+    expect(html).toContain('Your personal mall guide');
     expect(html).toContain('Start shopping');
-    expect(html).toContain('Placeholder screen. The real screen is built in a later sprint.');
+    expect(html).toContain('Try demo shopping list');
     expect(html).toContain('MallWisp home');
   });
 
@@ -41,9 +41,19 @@ describe('App routes', () => {
     sessionStore.getState().reset();
     sessionStore.getState().completeStep('welcome');
     const { html } = await renderAt('/assistant');
-    expect(html).toMatch(/<h1[^>]*>Shopping assistant<\/h1>/);
+    expect(html).toMatch(/<h1[^>]*>What do you need today\?<\/h1>/);
     expect(html).toContain('data-variant="night"');
     expect(html).toContain('Step 1 of 7');
+    sessionStore.getState().reset();
+  });
+
+  it('renders the list screen with an empty-list prompt when the assistant is done', async () => {
+    sessionStore.getState().reset();
+    sessionStore.getState().completeStep('welcome');
+    sessionStore.getState().completeStep('assistant');
+    const { html } = await renderAt('/list');
+    expect(html).toMatch(/<h1[^>]*>Check your list<\/h1>/);
+    expect(html).toContain('Your list is empty');
     sessionStore.getState().reset();
   });
 

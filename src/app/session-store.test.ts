@@ -20,7 +20,15 @@ describe('Session_Store', () => {
     const storage = createMemoryStorage();
     storage.setItem(
       SESSION_KEY,
-      JSON.stringify({ schemaVersion: 1, completedSteps: ['welcome', 'assistant'], selectedStoreId: 'a', paused: true }),
+      JSON.stringify({
+        schemaVersion: 3,
+        completedSteps: ['welcome', 'assistant'],
+        selectedStoreId: 'a',
+        paused: true,
+        shoppingList: [],
+        assistantDraft: '',
+        chosenProducts: {},
+      }),
     );
     const state = createSessionStore(storage).getState();
     expect(state.completedSteps).toEqual(['welcome', 'assistant']);
@@ -54,10 +62,13 @@ describe('Session_Store', () => {
     store.getState().setSelectedStoreId('shop-1');
     store.getState().setPaused(true);
     expect(stored(storage)).toEqual({
-      schemaVersion: 1,
+      schemaVersion: 3,
       completedSteps: ['welcome'],
       selectedStoreId: 'shop-1',
       paused: true,
+      shoppingList: [],
+      assistantDraft: '',
+      chosenProducts: {},
     });
   });
 

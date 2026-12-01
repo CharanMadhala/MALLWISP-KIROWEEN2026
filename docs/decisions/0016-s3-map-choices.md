@@ -1,6 +1,6 @@
 # 0016: S3 map choices
 
-Date: 2026-12-03. Status: accepted (approved with the 2026-12-03 batch; this record states what was built). Roadmap I-05, sprint S3.
+Date: 2026-12-01. Status: accepted (confirmed by the owner on 1 December 2026; this record states what was built). Real-phone check by the owner on 1 December 2026: the map works fine; the isometric SVG fallback is not built. Roadmap I-05, sprint S3.
 
 ## Context
 

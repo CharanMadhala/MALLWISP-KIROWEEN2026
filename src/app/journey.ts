@@ -35,6 +35,12 @@ export function completeStep(completed: CompletedSteps, step: JourneyStepId): Co
   return JOURNEY_STEPS.filter((candidate) => candidate === step || completed.includes(candidate));
 }
 
+/** Removes `step` and every later step. The result is always a valid set. */
+export function truncateFrom(completed: CompletedSteps, step: JourneyStepId): CompletedSteps {
+  const cut = indexOfStep(step);
+  return JOURNEY_STEPS.filter((candidate, index) => index < cut && completed.includes(candidate));
+}
+
 /** True when the set has known ids only, no duplicates, and every member's predecessors are members. */
 export function isValidCompletedSet(completed: readonly string[]): boolean {
   const known = new Set<string>(JOURNEY_STEPS);

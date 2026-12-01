@@ -8,6 +8,7 @@ import {
   isValidCompletedSet,
   JOURNEY_STEPS,
   resetJourney,
+  truncateFrom,
 } from './journey';
 import type { CompletedSteps, JourneyStepId } from './journey';
 
@@ -103,6 +104,26 @@ describe('Journey_Machine properties', () => {
         const small = applyAll(a);
         const large = applyAll([...a, ...b]);
         if (isStepAllowed(small, step)) expect(isStepAllowed(large, step)).toBe(true);
+      }),
+    );
+  });
+});
+
+describe('truncateFrom', () => {
+  it('removes the step and every later step', () => {
+    const all = applyAll([...JOURNEY_STEPS]);
+    expect(truncateFrom(all, 'list')).toEqual(['welcome', 'assistant']);
+    expect(truncateFrom(all, 'welcome')).toEqual([]);
+  });
+
+  it('leaves a shorter set unchanged', () => {
+    expect(truncateFrom(['welcome', 'assistant'], 'list')).toEqual(['welcome', 'assistant']);
+  });
+
+  it('always returns a valid set', () => {
+    fc.assert(
+      fc.property(fc.array(stepArb), stepArb, (steps, cut) => {
+        expect(isValidCompletedSet(truncateFrom(applyAll(steps), cut))).toBe(true);
       }),
     );
   });

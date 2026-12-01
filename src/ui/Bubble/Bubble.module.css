@@ -1,0 +1,12 @@
+.bubble {
+  position: relative;
+  background: var(--canvas);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 0.6em 0.9em;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  box-shadow: 3px 3px 0 var(--ink);
+  max-width: 28ch;
+}

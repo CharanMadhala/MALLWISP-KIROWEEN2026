@@ -127,7 +127,7 @@ Validate and sanitise inputs (length limits, strip control characters); render A
 ## 13. Asset scripts
 
 - **Graph generator** (`scripts/generate-graph/`): see `mall-data.md` section 6B.
-- **Bix cutout** (`scripts/bix-cutout/`): one-time dev script using an npm background-removal library (candidate `@imgly/background-removal-node`; check its licence in the I-14 spec and keep it a dev-only tool, never bundled into the app) plus `sharp` for cropping, resizing and WebP export. Rules in `bix.md` section 9. Every output is reviewed by the owner before use.
+- **Bix cutout** (`scripts/bix-cutout/`): one-time dev script using `sharp` only, with plain pixel maths for the background removal (the `@imgly/background-removal-node` candidate is AGPL-3.0 and was rejected, decision 0018); it is a dev-only tool, never bundled into the app. Rules in `bix.md` section 9. Every output is reviewed by the owner before use.
 
 ## 14. Documentation and comments
 

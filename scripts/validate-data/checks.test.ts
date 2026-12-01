@@ -27,9 +27,9 @@ describe('the real dataset', () => {
     expect(summary.products).toBeLessThanOrEqual(250);
   });
 
-  it('reports the roster and catalogue as awaiting owner approval', () => {
+  it('raises no approval notes once the roster and catalogue are approved', () => {
     const notes = run(loadReal()).filter((i) => i.code === 'awaiting_approval');
-    expect(notes.map((n) => n.where).sort()).toEqual(['products.json', 'stores.json']);
+    expect(notes).toEqual([]);
   });
 });
 

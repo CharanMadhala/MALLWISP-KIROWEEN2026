@@ -18,6 +18,18 @@ describe('loadAiEnv', () => {
     expect(loadAiEnv({ AI_PROVIDER: 'openai' }).provider).toBe('scripted');
   });
 
+  it('keeps the Gateway model separate from the primary model', () => {
+    const base = { NETLIFY_AI_GATEWAY_KEY: 'k', NETLIFY_AI_GATEWAY_URL: 'https://gw.example/v1' };
+    const fallback = loadAiEnv({ AI_PROVIDER: 'gemini', AI_MODEL: 'gemini-x', MALLWISP_GEMINI_API_KEY: 'k', ...base });
+    expect(fallback.gatewayModel).toBeUndefined();
+    expect(loadAiEnv({ AI_PROVIDER: 'gemini', AI_MODEL: 'gemini-x', MALLWISP_GEMINI_API_KEY: 'k', AI_GATEWAY_MODEL: 'gw', ...base }).gatewayModel).toBe('gw');
+    expect(loadAiEnv({ AI_PROVIDER: 'gateway', AI_MODEL: 'gw-primary', ...base })).toMatchObject({ provider: 'gateway', gatewayModel: 'gw-primary' });
+  });
+  it('reads the total timeout with a default and bounds', () => {
+    expect(loadAiEnv({}).totalTimeoutMs).toBe(20000);
+    expect(loadAiEnv({ AI_TOTAL_TIMEOUT_MS: '30000' }).totalTimeoutMs).toBe(30000);
+    expect(loadAiEnv({ AI_TOTAL_TIMEOUT_MS: '999999' }).totalTimeoutMs).toBe(20000);
+  });
   it('fails closed when a live provider lacks its key or model', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     expect(loadAiEnv({ AI_PROVIDER: 'gemini', AI_MODEL: 'm' }).provider).toBe('scripted');

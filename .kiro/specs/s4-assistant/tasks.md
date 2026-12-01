@@ -1,0 +1,45 @@
+# S4 Tasks: Welcome, Shopping Assistant and Editable List
+
+Roadmap: I-07, I-13. Mode: Initial. No git commits and no push (owner commits). Run everything on Node 24 (`node --version` first). Never call a live AI model.
+
+- [x] 1. Preparation
+  - [x] 1.1 Check `node --version` is 24.x; read `design/previews/01-03` and `src/ui/` exports; confirm whether a bottom `Sheet` exists. If missing, add `src/ui/Sheet` with tests and a gallery entry.
+    - _Requirements: 5.4, design 1_
+- [x] 2. Domain and session
+  - [x] 2.1 Add `src/domain/shopping/` (types, `parseBudget`, `isDemoPrompt`) with unit tests.
+    - _Requirements: 3.4, 2.8, 6.1_
+  - [x] 2.2 Add `truncateFrom` to `src/app/journey.ts` with tests.
+    - _Requirements: 2.11, 3.8_
+  - [x] 2.3 Session schema version 2, store state and actions (design 4); schema and store tests, including schema 1 discarded, 21st item refused and truncate on edit.
+    - _Requirements: 6.2, 3.8, 3.9_
+  - [x] 2.4 Update existing unit and Playwright tests that write `schemaVersion: 1` sessions; run `typecheck`, `lint`, `test`.
+- [x] 3. Assistant service and demo list
+  - [x] 3.1 `demo-list.ts` plus the test tying it to `categories.json` and `extraction-demo.json`.
+    - _Requirements: 6.4, 9.1_
+  - [x] 3.2 `map-extraction.ts`, `assistant-service.ts` types, `http-service.ts` (8 s timeout, Zod validation, failure mapping) with tests using a mocked `fetch`.
+    - _Requirements: 2.4, 2.5, 5.3_
+  - [x] 3.3 `use-assistant.ts` state machine with a fake service: success, questions, two-round limit, skip, failure, demo fallback, stale response, double click.
+    - _Requirements: 2.3, 2.6 to 2.9_
+- [x] 4. Screens
+  - [x] 4.1 Welcome screen from the preview, with asset-failure Notice and reduced-motion backdrop; component tests.
+    - _Requirements: 1.1 to 1.6, 9.4_
+  - [x] 4.2 Assistant screen (all six preview states, clarification card, manual entry, examples, Bix by state); component tests.
+    - _Requirements: 2.1 to 2.11, 9.2, 9.3_
+  - [x] 4.3 List screen (list plus editor, phone sheet, validation, flagged and empty states, action bar, confirm); component tests.
+    - _Requirements: 3.1 to 3.9, 9.5_
+  - [x] 4.4 Wire routes, remove the dead placeholder actions for `/`, `/assistant`, `/list`, carry the fallback notice to Screen 3; run `typecheck`, `lint`, `test`.
+    - _Requirements: design 5_
+- [x] 5. End-to-end and visual checks
+  - [x] 5.1 Playwright tests listed in design 11 on the mobile and desktop projects, console errors fail the test.
+    - _Requirements: 9.1 to 9.6_
+  - [x] 5.2 Compare each screen and state with its preview at 390px and 1280px (screenshots in the report); fix differences.
+    - _Requirements: 5.4_
+  - [x] 5.3 Accessibility pass: keyboard path, focus management, labels, contrast of Notices, reduced motion.
+    - _Requirements: 5.2_
+- [x] 6. Update affected documentation
+  - [x] 6.1 Write `docs/decisions/0019-s4-assistant-choices.md`; add a client-usage note to `docs/api/ai-endpoints.md`; search `docs/` for statements that say Screens 1 to 3 are placeholders and correct them. Record files touched.
+- [x] 7. Validate sprint and update roadmap
+  - [x] 7.1 Run on Node 24: `npm ci` (only if dependencies changed, otherwise skip and say so), `npm run ci:build`, `npm run test:e2e`. All must exit 0. On the owner's Windows machine follow the CRLF notes in the existing reports if schema-stale or `.env.example` tests fail.
+  - [x] 7.2 Run the `mallwisp-validation` skill checks for this sprint (critical journey, regressions in shell, router, map and dataset, responsive 390 and 1280, accessibility basics).
+  - [x] 7.3 Write `docs/testing/s4-verification.md`: commands with exit codes, result per requirement, preview comparison, and a section **Not yet done (next sprint)**: wiring the real taxonomy into the Netlify extract function, live-provider extraction and clarification check, end-to-end call to the real endpoint. State plainly that the AI path was verified with fakes and the scripted fallback only, and no live model was called.
+  - [x] 7.4 Update `docs/roadmap.md`: tick I-07 and I-13 (status Verified, spec `s4-assistant`, report path) only if every check above passed; add the next-sprint hand-off note to I-07 and Stage status; touch no other task. Remind the owner that nothing is committed.

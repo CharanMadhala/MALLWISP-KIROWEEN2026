@@ -3,6 +3,7 @@
 // scenarios) and the roster proposal document. The graph and landmarks are NOT written here: run
 // `npm run generate:graph` for those. After the owner approves the roster, the JSON files become the
 // source of truth and this tool is retired (decision 0015). Run: node scripts/author-data/index.mjs
+// APPROVED 1 Dec 2026 and kept as history only. Do NOT rerun: it overwrites the approved JSON files and resets their status.
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 

@@ -3,10 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { emptySession, parseSession } from './session-schema';
 
 const valid = {
-  schemaVersion: 1,
+  schemaVersion: 3,
   completedSteps: ['welcome', 'assistant'],
   selectedStoreId: 'store_1',
   paused: false,
+  shoppingList: [],
+  assistantDraft: '',
+  chosenProducts: {},
 };
 
 describe('Session_Schema', () => {
@@ -20,8 +23,9 @@ describe('Session_Schema', () => {
   });
 
   it.each([
-    ['another version', { ...valid, schemaVersion: 2 }],
-    ['a missing version', { completedSteps: [], selectedStoreId: null, paused: false }],
+    ['version 1', { ...valid, schemaVersion: 1 }],
+    ['version 2 (before chosen products)', { ...valid, schemaVersion: 2 }],
+    ['a missing version', { completedSteps: [], selectedStoreId: null, paused: false, shoppingList: [], assistantDraft: '', chosenProducts: {} }],
     ['an extra key', { ...valid, extra: 1 }],
     ['a wrong type for paused', { ...valid, paused: 'no' }],
     ['a wrong type for completedSteps', { ...valid, completedSteps: 'welcome' }],
@@ -36,5 +40,56 @@ describe('Session_Schema', () => {
     ['an array', []],
   ])('rejects %s', (_name, value) => {
     expect(parseSession(value)).toBeUndefined();
+  });
+});
+
+describe('Session_Schema shopping list', () => {
+  const item = {
+    id: 'item-1',
+    name: 'Running shoes',
+    category: 'footwear.running-shoes',
+    brands: ['Nike'],
+    budgetRupees: 4000,
+    attributes: {},
+    flagged: false,
+    source: 'ai',
+  };
+  const withList = (shoppingList: unknown[]) => ({ ...valid, shoppingList });
+
+  it('accepts a valid item', () => {
+    expect(parseSession(withList([item]))).toBeDefined();
+  });
+
+  it.each([
+    ['a duplicate id', [item, item]],
+    ['an empty name', [{ ...item, name: ' ' }]],
+    ['a long name', [{ ...item, name: 'x'.repeat(101) }]],
+    ['a decimal budget', [{ ...item, budgetRupees: 10.5 }]],
+    ['a zero budget', [{ ...item, budgetRupees: 0 }]],
+    ['a huge budget', [{ ...item, budgetRupees: 10_000_001 }]],
+    ['a bad id', [{ ...item, id: 'x' }]],
+    ['a bad category', [{ ...item, category: 'Not A Category' }]],
+    ['an unknown key', [{ ...item, extra: 1 }]],
+    ['a bad source', [{ ...item, source: 'robot' }]],
+    ['21 items', Array.from({ length: 21 }, (_, i) => ({ ...item, id: `item-${String(i + 1)}` }))],
+  ])('rejects %s', (_name, list) => {
+    expect(parseSession(withList(list))).toBeUndefined();
+  });
+
+  it.each([
+    ['a bad item id', { x: 'PR-SHOE-0001' }],
+    ['a bad product id', { 'item-1': 'shoe' }],
+    ['a lower-case product id', { 'item-1': 'pr-shoe-0001' }],
+    ['more than 20 entries', Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`item-${String(i + 1)}`, 'PR-SHOE-0001']))],
+  ])('rejects chosen products with %s', (_name, chosenProducts) => {
+    expect(parseSession({ ...valid, chosenProducts })).toBeUndefined();
+  });
+  it('accepts valid chosen products and rejects a missing field', () => {
+    expect(parseSession({ ...valid, chosenProducts: { 'item-1': 'PR-SHOE-0001' } })).toBeDefined();
+    const withoutChosen = Object.fromEntries(Object.entries(valid).filter(([key]) => key !== 'chosenProducts'));
+    expect(parseSession(withoutChosen)).toBeUndefined();
+  });
+  it('rejects a draft over 1000 characters', () => {
+    expect(parseSession({ ...valid, assistantDraft: 'x'.repeat(1001) })).toBeUndefined();
   });
 });

@@ -66,12 +66,13 @@ export function createLocationHandler(deps: AiDeps): (request: Request) => Promi
 
     const slot = deps.budget.consume(payload.sessionId, { type: 'location', attemptKey: payload.attemptKey });
     if (!slot.ok) {
+      if (slot.reason === 'global') return fail('rate_limited', 'The assistant is busy right now. Please try again in a few minutes or edit manually.');
       return fail('rate_limited', 'Location help has already been used for this attempt. Please choose from the list.');
     }
 
     const result = await runAi(deps, request, buildLocationSchema(ids), buildLocationPrompt(text.text, candidates));
     if (!result.ok) {
-      slot.refund();
+      if (result.refundable) slot.refund();
       return result.response;
     }
     return ok({ result: result.data, meta: result.meta, promptVersion: LOCATION_PROMPT_VERSION });

@@ -1,6 +1,6 @@
 # AI endpoints (S4a, roadmap I-06)
 
-Status: built and verified offline on fixtures. No live provider has ever been called. The extraction endpoint answers `config` until the taxonomy (`data/mall/hollow-moon/categories.json`, proposed in S1) is wired into the handler in S4. Code: `src/server/handlers/`. Wrappers: `netlify/functions/*.mts`. Choices: `docs/decisions/0014-s4a-ai-adapter-choices.md`.
+Status: built and verified offline on fixtures. No live provider has ever been called. The extraction endpoint answers `config` until the taxonomy (`data/mall/hollow-moon/categories.json`, proposed in S1) is wired into the handler (next sprint, see decision 0019). Code: `src/server/handlers/`. Wrappers: `netlify/functions/*.mts`. Choices: `docs/decisions/0014-s4a-ai-adapter-choices.md`.
 
 Netlify serves each wrapper at its default path: `/.netlify/functions/extract`, `/.netlify/functions/location` and `/.netlify/functions/health`. No `netlify.toml` change was made, so there is no `/api/...` alias yet.
 
@@ -39,7 +39,7 @@ Two request kinds (strict objects, extra fields are rejected):
 - Success `data`: `{ result: { items, unsupported }, meta, promptVersion }`.
   - Item: `name`, `category` (taxonomy ID or `unsupported`), optional `subcategory`, `brands`, optional `budgetRupees`, `attributes` (only keys and values the category allows), optional `useCase` and `notes`, `clarifications`.
   - `meta`: `provider`, `model`, `attempts`, `durationMs`, `fallbackUsed` (true when a later provider answered or the environment failed closed to scripted).
-- Budget per session: 1 extraction, 2 clarifications per `itemKey`. A call that fails is given back, so a retry is possible.
+- Budget per session: 1 extraction, 2 clarifications per `itemKey`. A call that fails because the AI timed out, was unavailable or was rate limited is given back, so a retry is possible. A reply that fails validation keeps the slot spent. A global per-instance cap (300 calls per 10 minutes) also applies, so new session IDs cannot bypass the budget; it answers a \ate_limited\ busy message.
 
 ## POST location
 
@@ -64,4 +64,8 @@ Two request kinds (strict objects, extra fields are rejected):
 
 - Body: 8 KB, read as a stream and cancelled when it passes the limit.
 - Rate limit per client (the `x-nf-client-connection-ip` header, else `x-forwarded-for`): `AI_RATE_LIMIT_MAX_REQUESTS` requests (default 20) per `AI_RATE_LIMIT_WINDOW_SECONDS` (default 60). **In memory and per function instance: a soft limit only.** It is lost on a cold start and not shared between instances. Netlify rate-limiting rules are the real protection (availability unverified, I-16).
-- Provider timeout: 8 s per request (`AI_TIMEOUT_MS`, 500 to 25000). Up to 2 retries for timeout, rate limit and unavailable; 1 retry for invalid output; none for config or blocked.
+- Provider timeout: 8 s per request (`AI_TIMEOUT_MS`, 500 to 25000). Up to 2 retries for timeout, rate limit and unavailable; 1 retry for invalid output; none for config or blocked. One total deadline covers all retries and failover (\AI_TOTAL_TIMEOUT_MS\, 1000 to 60000, default 20 s); after it passes, only the scripted provider is tried. Every response carries \x-content-type-options: nosniff\.
+
+## Client use (S4, roadmap I-07)
+
+The assistant screen (src/features/assistant/http-service.ts) posts to `/.netlify/functions/extract` with `kind: extract` or `kind: clarify`, a per-tab session id kept in `sessionStorage` and an 8 second client timeout. It validates every answer again with Zod. Any failure becomes a typed reason (`unavailable`, `timeout`, `rate_limited`, `invalid`, `blocked`, `bad_request`). Only the exact demo prompt falls back to the built-in demo items. The real round trip to a live provider is not verified yet (next sprint).
