@@ -10,8 +10,8 @@ Roadmap: I-09, I-10, I-17a. Mode: Initial. No push by this work, no deploy, no l
 - [ ] 4. Route plan domain and session
   - [x] 4.1 `src/domain/route-plan/` with tests (demo scenario, preferences, manual order, remove, too many, unreachable, under 100 ms).
   - [x] 4.2 Session schema v4, store actions, truncation; update all unit and e2e tests that seed v3.
-- [ ] 5. Screen 7
-  - [ ] 5.1 Loader, state reducer, HTTP and fake services, views (input, candidates, confirm map, landmark list, map tap); register `/start`; tests.
+- [x] 5. Screen 7
+  - [x] 5.1 Loader, state reducer, HTTP and fake services, views (input, candidates, confirm map, landmark list, map tap); register `/start`; tests.
 - [ ] 6. Screens 5 and 8
   - [ ] 6.1 `usePlanner` and the planning view; register `/planning`; tests.
   - [ ] 6.2 Route summary controller and views, mini map; register `/route`; tests.

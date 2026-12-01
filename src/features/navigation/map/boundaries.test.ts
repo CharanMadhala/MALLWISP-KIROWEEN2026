@@ -43,8 +43,8 @@ describe('map module boundaries', () => {
     expect(offenders.map((f) => relative(SRC, f))).toEqual([]);
   });
 
-  it('only the map dev entry reads the real mall data files', () => {
+  it('only the dev entry and the lazy loader (S6 screens) read the real mall data files', () => {
     const readers = all.filter((f) => readFileSync(f, 'utf8').includes('import.meta.glob') && f.startsWith(MAP) && !f.endsWith('.test.ts'));
-    expect(readers.map((f) => relative(MAP, f).split(sep).join('/')).sort()).toEqual(['dev/demo-route.ts', 'load-real-map-data.ts']);
+    expect(readers.map((f) => relative(MAP, f).split(sep).join('/')).sort()).toEqual(['dev/demo-route.ts', 'load-lazy-map-data.ts', 'load-real-map-data.ts']);
   });
 });

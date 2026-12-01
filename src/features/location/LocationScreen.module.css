@@ -1,0 +1,29 @@
+.head { display: flex; flex-direction: column; gap: var(--s-xs); }
+.loc { display: grid; gap: var(--s-lg); grid-template-columns: 1fr; }
+@media (min-width: 821px) { .loc { grid-template-columns: 1fr 1fr; align-items: start; } }
+.col { display: flex; flex-direction: column; gap: var(--s-md); min-width: 0; }
+.row { display: flex; align-items: center; gap: var(--s-sm); flex-wrap: wrap; }
+.between { justify-content: space-between; }
+.shell { position: relative; display: block; }
+.working { display: flex; align-items: center; gap: var(--s-sm); }
+.candidates { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--s-sm); min-width: 0; }
+.candidates legend { font: 600 1.125rem/1.3 var(--font-display); margin-bottom: var(--s-xs); padding: 0; }
+.radioCard { display: block; position: relative; cursor: pointer; }
+.radioCard input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
+.radioCard input:focus-visible + div { outline: var(--focus-w) solid var(--focus-ring); outline-offset: 3px; border-radius: var(--r-md); }
+.cardBody { display: flex; align-items: center; gap: var(--s-md); }
+.cardText { display: flex; flex-direction: column; gap: var(--s-2xs); min-width: 0; }
+.sub { font-size: 0.875rem; color: var(--text-secondary); }
+.found { align-self: flex-start; }
+.desc { margin: 0; font-size: 0.875rem; }
+.listHead { display: flex; flex-direction: column; gap: var(--s-sm); }
+.options { max-height: 320px; overflow: auto; }
+.mapPanel { display: flex; flex-direction: column; gap: var(--s-sm); min-height: 340px; padding: var(--s-md); }
+.mapBox { min-height: 300px; display: flex; flex-direction: column; }
+.mapBox > * { flex: 1 1 auto; }
+.bixRow { display: flex; align-items: center; gap: var(--s-sm); }
+.bixRow p { margin: 0; font-size: 0.875rem; }
+.tapHelp { margin: 0; font-size: 0.875rem; }
+.actionbar { position: sticky; bottom: 0; z-index: 9; background: rgba(255, 255, 255, 0.96); border-top: 2px solid var(--ink); padding-block: var(--s-sm); padding-inline: var(--gutter); display: flex; gap: var(--s-sm); align-items: center; justify-content: space-between; flex-wrap: wrap; margin-inline: calc(var(--gutter) * -1); }
+.actionbar p { margin: 0; font-size: 0.875rem; }
+.srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

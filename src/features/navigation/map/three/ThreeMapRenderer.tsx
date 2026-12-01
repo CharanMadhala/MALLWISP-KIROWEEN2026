@@ -104,6 +104,7 @@ export default function ThreeMapRenderer({
   cameraResetToken,
   reducedMotion,
   onStatusChange,
+  onFloorPoint,
   command,
   onFrameProbe,
   perf,
@@ -168,6 +169,20 @@ export default function ThreeMapRenderer({
         );
       })}
       <RouteLine geometry={routeGeometry} floorY={floorY} visibility={visibility} floorOrder={floorOrder} fontsReady={fontsReady} />
+      {onFloorPoint !== undefined ? (
+        // A transparent plane over the active floor. R3F only reports a click when the pointer barely moved, so drags still orbit.
+        <mesh
+          position={[data.extent.widthM / 2, floorY(activeFloor) + 0.3, data.extent.depthM / 2]}
+          rotation={[-Math.PI / 2, 0, 0]}
+          onClick={(event) => {
+            event.stopPropagation();
+            onFloorPoint(activeFloor, { x: event.point.x, y: event.point.z });
+          }}
+        >
+          <planeGeometry args={[data.extent.widthM, data.extent.depthM]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+      ) : null}
       {activeGeometry !== undefined ? (
         <MarkerLayer
           geometry={activeGeometry}

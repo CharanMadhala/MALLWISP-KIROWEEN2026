@@ -27,3 +27,7 @@ export { default as Trash2 } from 'lucide-react/icons/trash-2';
 export { default as TriangleAlert } from 'lucide-react/icons/triangle-alert';
 export { default as X } from 'lucide-react/icons/x';
 export { default as ZoomIn } from 'lucide-react/icons/zoom-in';
+export { default as ArrowUpDown } from 'lucide-react/icons/arrow-up-down';
+export { default as Layers } from 'lucide-react/icons/layers';
+export { default as List } from 'lucide-react/icons/list';
+export { default as MousePointerClick } from 'lucide-react/icons/mouse-pointer-click';

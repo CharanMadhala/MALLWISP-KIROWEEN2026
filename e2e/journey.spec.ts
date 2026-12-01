@@ -92,6 +92,15 @@ test('the placeholder journey runs from / to /done and Start a new list resets i
       await page.getByRole('button', { name: /^Choose /i }).first().click();
       await page.getByRole('button', { name: /^Continue/ }).click();
       await expect(page).toHaveURL(/\/start$/);
+      await expect(heading(page)).toHaveText('Where are you in the mall right now?');
+      // Screen 7 is built: a start has to be found and confirmed before planning.
+      await page.getByLabel('Describe where you are').fill("I'm in the basement near pillar B12");
+      await page.getByRole('button', { name: 'Find me' }).click();
+      await page.getByRole('button', { name: 'Yes, this is me' }).click();
+      continue;
+    }
+    if (path === '/planning') {
+      await expect(page).toHaveURL(/\/planning$/);
       await expect(heading(page)).toHaveText(name);
       continue;
     }
