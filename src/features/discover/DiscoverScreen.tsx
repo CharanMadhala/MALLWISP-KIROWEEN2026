@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { navigateWithoutPause } from '../../app/navigation-state';
 import { sessionStore, useSession } from '../../app/session-store';
 import { matchesForItem, stopsFromChoices } from '../../domain/discovery';
@@ -21,16 +21,24 @@ import {
 import type { DiscoveryState } from './discovery-state';
 import { DiscoverView } from './DiscoverView';
 
+/** The item Screen 8 asked to switch the store for, if it is still on the list. */
+function preselectedItem(state: unknown, items: readonly { id: string }[]): string | undefined {
+  if (typeof state !== 'object' || state === null || !('itemId' in state)) return undefined;
+  const id = state.itemId;
+  return typeof id === 'string' && items.some((item) => item.id === id) ? id : undefined;
+}
+
 /** Screen 4: connects the session list and choices to the view. Only chosen products reach routing. */
 export function DiscoverScreen() {
   const navigate = useNavigate();
+  const location = useLocation();
   const items = useSession((state) => state.shoppingList);
   const chosen = useSession((state) => state.chosenProducts);
   const phone = useIsPhone();
   const [catalogue, setCatalogue] = useState<Catalogue | undefined>(undefined);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [state, setState] = useState<DiscoveryState>(() => initialState(items[0]?.id));
+  const [state, setState] = useState<DiscoveryState>(() => initialState(preselectedItem(location.state, items) ?? items[0]?.id));
   const [announcement, setAnnouncement] = useState('');
   const [staleChoiceRemoved, setStaleChoiceRemoved] = useState(false);
 

@@ -1,6 +1,7 @@
 /// <reference lib="dom" />
 import { expect, test as base } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { openRoute, reachPlanning, startButton } from './trip-support';
 
 const SESSION_KEY = 'mallwisp.session';
 const STEPS = ['welcome', 'assistant', 'list', 'discover', 'start', 'planning', 'route', 'navigate', 'done'];
@@ -81,7 +82,7 @@ test('the placeholder journey runs from / to /done and Start a new list resets i
     ['Confirm and continue', '/discover', 'Matches for your list'],
     ['Continue', '/start', 'Starting location'],
     ['Continue', '/planning', 'Planning your route'],
-    ['Continue', '/route', 'Route summary'],
+    ['Continue', '/route', 'Your shopping route'],
     ['Continue', '/navigate', 'Navigation'],
     ['Continue', '/store/placeholder-store', 'Store arrival'],
     ['Continue', '/done', 'All done'],
@@ -100,7 +101,22 @@ test('the placeholder journey runs from / to /done and Start a new list resets i
       continue;
     }
     if (path === '/planning') {
+      // Screen 5 is built: it plans for real; skip the animation to reach "See my route".
       await expect(page).toHaveURL(/\/planning$/);
+      await page.getByRole('button', { name: 'Skip animation' }).click();
+      await expect(heading(page)).toHaveText('Your route is ready');
+      continue;
+    }
+    if (path === '/route') {
+      await page.getByRole('button', { name: 'See my route' }).click();
+      await expect(page).toHaveURL(/\/route$/);
+      await expect(heading(page)).toHaveText(name);
+      continue;
+    }
+    if (path === '/navigate') {
+      // Screen 8 is built: Start navigation opens the navigation placeholder.
+      await startButton(page).click();
+      await expect(page).toHaveURL(/\/navigate$/);
       await expect(heading(page)).toHaveText(name);
       continue;
     }
@@ -203,10 +219,9 @@ test.describe('Start over', () => {
 
 test.describe('leaving navigation', () => {
   test('Back from /navigate asks to pause: Stay keeps the page, Pause continues', async ({ page }) => {
-    await openWithProgress(page, 6, '/planning');
-    await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page).toHaveURL(/\/route$/);
-    await page.getByRole('button', { name: 'Continue' }).click();
+    await reachPlanning(page);
+    await openRoute(page);
+    await startButton(page).click();
     await expect(page).toHaveURL(/\/navigate$/);
 
     const dialog = page.getByRole('dialog', { name: 'Pause your journey?' });
@@ -223,7 +238,7 @@ test.describe('leaving navigation', () => {
     await expect(dialog).toBeVisible();
     await dialog.getByRole('button', { name: 'Pause' }).click();
     await expect(page).toHaveURL(/\/route$/);
-    await expect(heading(page)).toHaveText('Route summary');
+    await expect(heading(page)).toHaveText('Your shopping route');
     expect(await readSession(page)).toMatchObject({ paused: true });
   });
 
