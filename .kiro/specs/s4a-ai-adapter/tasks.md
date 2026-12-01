@@ -37,12 +37,12 @@ Rules for every task:
     - _Requirements: 7.1_
   - [x] 3.4 Run `typecheck`, `lint`, `test`. Commit.
 
-- [ ] 4. Property and boundary tests
-  - [ ] 4.1 Add the `fast-check` property test (any generated taxonomy: accepted values are allowed values, `numRuns` at least 100), the test that `src/domain` does not import `src/server`, and the test that no test uses the real network.
+- [x] 4. Property and boundary tests
+  - [x] 4.1 Add the `fast-check` property test (any generated taxonomy: accepted values are allowed values, `numRuns` at least 100), the test that `src/domain` does not import `src/server`, and the test that no test uses the real network.
     - _Requirements: 9.3_
-  - [ ] 4.2 Check that key test groups fail if code is reverted (briefly break the enum check, the retry bound, the key redaction and the failover order; observe failure; restore). Record observations for the report.
+  - [x] 4.2 Check that key test groups fail if code is reverted (briefly break the enum check, the retry bound, the key redaction and the failover order; observe failure; restore). Record observations for the report.
     - _Requirements: 9_
-  - [ ] 4.3 Run `typecheck`, `lint`, `test`. Commit.
+  - [x] 4.3 Run `typecheck`, `lint`, `test`. Commit.
 
 - [ ] 5. Documentation
   - [ ] 5.1 Create `docs/api/ai-endpoints.md` (contracts, error codes, limits), `docs/architecture/ai.md`, `docs/decisions/0014-s4a-ai-adapter-choices.md` (design section 8 unverified items, rate-limit names and defaults, local model recommendation, no SDK).
