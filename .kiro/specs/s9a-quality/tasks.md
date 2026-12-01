@@ -1,11 +1,11 @@
 # S9a Tasks: End-to-end testing and responsive pass
 Roadmap: I-15. Mode: Initial. No push, no deploy, no live AI call. Node 24 only. I-16 is not part of this sprint.
 
-- [ ] 1. Preparation
-  - [ ] 1.1 Check Node 24; read roadmap, decisions up to 0023, existing e2e specs and support files.
-- [ ] 2. Review notes
-  - [ ] 2.1 Unit tests for the remove-stop guard and the tap-label cap (extract pure helpers).
-  - [ ] 2.2 Exit marks remaining stores skipped; fix stop N of M; tests.
+- [x] 1. Preparation
+  - [x] 1.1 Check Node 24; read roadmap, decisions up to 0023, existing e2e specs and support files.
+- [x] 2. Review notes
+  - [x] 2.1 Unit tests for the remove-stop guard and the tap-label cap (extract pure helpers).
+  - [x] 2.2 Exit marks remaining stores skipped; fix stop N of M; tests.
 - [ ] 3. End-to-end
   - [ ] 3.1 Add `@axe-core/playwright` (dev).
   - [ ] 3.2 Full unseeded demo journey at 390 and 1280; error paths.

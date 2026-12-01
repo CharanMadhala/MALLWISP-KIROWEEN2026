@@ -316,6 +316,19 @@ export function guideToExit(graph: Graph, progress: NavProgress, preference: Pre
     if (planned.ok && (best === undefined || planned.route.totalCostMs < best.cost)) best = { id: entrance.id, cost: planned.route.totalCostMs };
   }
   if (best === undefined) return { ok: false, message: 'No entrance can be reached from here in the demo data.' };
-  const next = replan(graph, progress, preference, { order: [best.id], exiting: true }, at.nodeId);
+  // Stores left on the route are dropped from the plan, so they are marked skipped: the summary then lists them under "Still on your list".
+  const dropped = progress.order.filter((id) => id !== best?.id && !progress.facilityStopIds.includes(id) && !progress.skippedStopIds.includes(id));
+  const skippedStopIds = [...progress.skippedStopIds, ...dropped];
+  const next = replan(graph, progress, preference, { order: [best.id], exiting: true, skippedStopIds }, at.nodeId);
   return next.ok ? { ok: true, progress: next.progress, exitId: best.id } : next;
+}
+
+/**
+ * "Stop N of M" for a store: counts only stores on the trip (reached plus still ahead). Skipped stops, facility stops and
+ * the exit are not stops of the shopping route, so they never move N or M. N is 0 when the store is not on the route.
+ */
+export function storePosition(graph: Graph, progress: NavProgress, storeId: string): { index: number; total: number } {
+  const isStore = (id: string) => graph.places.get(id)?.kind === 'store' && !progress.facilityStopIds.includes(id) && !progress.skippedStopIds.includes(id);
+  const routed = [...progress.reachedStopIds, ...progress.order].filter(isStore);
+  return { index: routed.indexOf(storeId) + 1, total: routed.length };
 }

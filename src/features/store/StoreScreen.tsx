@@ -3,7 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router';
 
 import { navigateWithoutPause } from '../../app/navigation-state';
 import { sessionStore, useSession } from '../../app/session-store';
-import { addFacilityStop, changeNext, continueAfterArrival, facilityOptions, setPurchased, setStoreDone } from '../../domain/navigation';
+import { addFacilityStop, changeNext, continueAfterArrival, facilityOptions, setPurchased, setStoreDone, storePosition } from '../../domain/navigation';
 import type { NavProgress } from '../../domain/navigation';
 import { categoryColour } from '../navigation/map/map-colours';
 import { FacilitySheet, NextSheet } from '../navigation/ActionSheets';
@@ -67,13 +67,11 @@ export function StoreScreen() {
         bought: navigation.purchasedItemIds.includes(itemId),
       });
     });
-    const storeReached = navigation.reachedStopIds.filter((id) => !navigation.facilityStopIds.includes(id));
-    const storesLeft = navigation.order.filter((id) => !navigation.facilityStopIds.includes(id));
-    const total = storeReached.length + storesLeft.length + navigation.skippedStopIds.length;
+    const position = storePosition(data.graph, navigation, storeId);
     const floor = data.graph.floors.get(place?.floor ?? '')?.name ?? '';
     return {
       name: place?.name ?? stop?.storeName ?? 'This store',
-      where: `${floor} · stop ${String(storeReached.indexOf(storeId) + 1)} of ${String(total)}`,
+      where: `${floor} · stop ${String(position.index)} of ${String(position.total)}`,
       colour: categoryColour(data.mall.map.stores[storeId]?.group),
       rows,
     };
