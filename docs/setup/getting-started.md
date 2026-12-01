@@ -78,6 +78,9 @@ src/ui/         shared UI library from S0b: tokens.css, fonts.css, icons.ts, cx.
                 one folder per component (Button, Field, Checkbox, RadioGroup, Switch, Chip, Tabs, Card, Tile,
                 Badge, Notice, Tooltip, Loader, Icon, BrandMark, Header, Footer, AppShell, ConfirmDialog) and layout/ (PageFrame,
                 Main, Gutter, Stack, Row, Grid, Divider, Eyebrow, Highlight, NightScope)
+src/domain/routing/  S2: pure routing engine (graph build, Dijkstra, Held-Karp, planner, checkpoints, instructions) with colocated tests;
+                see docs/architecture/routing.md
+data/fixtures/  S2: small test graphs (valid/ and invalid/), used by the routing tests only
 src/gallery/    the component Gallery page (not imported by the app)
 e2e/            Playwright end-to-end tests (smoke, shell, csp, gallery, journey)
 gallery.html    second HTML entry for the component Gallery (noindex, built only in gallery mode)
@@ -90,7 +93,7 @@ Config files at the repository root: `vite.config.ts`, `vitest.config.ts`, `play
 
 Source files use relative imports only; there is no path alias. Nothing in `src/`, `index.html` or the tool configs imports, links or loads files from `design/`. The Vitest config lists `design/**` and `raw_references/**` only as exclusions, and ESLint ignores both folders.
 
-Folders such as `src/features`, `src/domain`, `src/server`, `data/` and `netlify/functions` do not exist yet. They are created by the sprint that first needs them.
+Folders such as `src/features`, `src/server` and `netlify/functions` do not exist yet. `src/domain/routing` and `data/fixtures` exist from S2; the real mall data under `data/mall/` does not (I-03). They are created by the sprint that first needs them.
 
 ### Router, journey and session (S0c)
 - **Add a route.** Add one entry to `ROUTE_TABLE` in `src/app/route-table.ts` (path, journey step, header step 0 to 7, header variant, title). If it is a new journey step, add it to `JOURNEY_STEPS` in `src/app/journey.ts` in order. Routes, guards, header step and variant and the page title all come from that table. Add the placeholder action in `src/app/placeholders/placeholder-actions.ts`.
@@ -98,6 +101,12 @@ Folders such as `src/features`, `src/domain`, `src/server`, `data/` and `netlify
 - **Session.** One key, `mallwisp.session`, `schemaVersion: 1`, holding completed steps, the selected store id and the paused flag. Stored text is parsed with the Zod schema in `src/app/session-schema.ts` before use. Changing the shape needs a new `SCHEMA_VERSION` and a migration or an accepted discard.
 - **Guards.** Each route has a loader that replaces the URL with the earliest incomplete step when the step is not allowed. `/store/:storeId` also checks the id.
 - **Dialogs.** `ConfirmDialog` (`src/ui/ConfirmDialog/`) is used for Start over and the pause prompt.
+
+### Routing engine (S2)
+
+- **Run the routing tests.** `npx vitest run src/domain` runs the unit and property tests (`npm test` runs them too, as part of `ci:build`).
+- **Run the benchmark.** `npx vitest run src/domain/routing/routing.benchmark.test.ts` plans an 8-stop route on a generated five-floor graph of 2,000 nodes, 30 runs after 5 warm-ups, and fails if the median is 100 ms or more. It prints median, maximum, Node version and CPU model. It does not use the real mall graph, which does not exist yet (I-03).
+- **Code and docs.** The engine has no React, DOM, file system or network imports. Algorithms, costs and limits: `docs/architecture/routing.md`. Report: `docs/testing/s2-verification.md`.
 
 ### Design system (S0b)
 

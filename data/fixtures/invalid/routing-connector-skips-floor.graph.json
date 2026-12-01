@@ -1,0 +1,159 @@
+{
+  "floors": [
+    {
+      "id": "LGF",
+      "name": "Lower Ground Floor",
+      "order": 0
+    },
+    {
+      "id": "UGF",
+      "name": "Upper Ground Floor",
+      "order": 1
+    },
+    {
+      "id": "FF",
+      "name": "First Floor",
+      "order": 2
+    }
+  ],
+  "nodes": [
+    {
+      "id": "LGF-N001",
+      "floor": "LGF",
+      "x": 0,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "LGF-N002",
+      "floor": "LGF",
+      "x": 10,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "LGF-N003",
+      "floor": "LGF",
+      "x": 20,
+      "y": 0,
+      "kind": "ENTRANCE"
+    },
+    {
+      "id": "UGF-N001",
+      "floor": "UGF",
+      "x": 0,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "UGF-N002",
+      "floor": "UGF",
+      "x": 10,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "UGF-N003",
+      "floor": "UGF",
+      "x": 20,
+      "y": 0,
+      "kind": "ENTRANCE"
+    },
+    {
+      "id": "FF-N001",
+      "floor": "FF",
+      "x": 0,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "FF-N002",
+      "floor": "FF",
+      "x": 10,
+      "y": 0,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "FF-N003",
+      "floor": "FF",
+      "x": 20,
+      "y": 0,
+      "kind": "ENTRANCE"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E-LGF-N001-LGF-N002",
+      "from": "LGF-N001",
+      "to": "LGF-N002",
+      "lengthM": 10
+    },
+    {
+      "id": "E-LGF-N002-LGF-N003",
+      "from": "LGF-N002",
+      "to": "LGF-N003",
+      "lengthM": 10
+    },
+    {
+      "id": "E-UGF-N001-UGF-N002",
+      "from": "UGF-N001",
+      "to": "UGF-N002",
+      "lengthM": 10
+    },
+    {
+      "id": "E-UGF-N002-UGF-N003",
+      "from": "UGF-N002",
+      "to": "UGF-N003",
+      "lengthM": 10
+    },
+    {
+      "id": "E-FF-N001-FF-N002",
+      "from": "FF-N001",
+      "to": "FF-N002",
+      "lengthM": 10
+    },
+    {
+      "id": "E-FF-N002-FF-N003",
+      "from": "FF-N002",
+      "to": "FF-N003",
+      "lengthM": 10
+    }
+  ],
+  "connectors": [
+    {
+      "id": "CN-LIFT-01",
+      "type": "LIFT",
+      "from": "LGF-N001",
+      "to": "FF-N001"
+    }
+  ],
+  "places": [
+    {
+      "id": "ST-LGF-001",
+      "name": "Store LGF",
+      "kind": "store",
+      "floor": "LGF",
+      "x": 20,
+      "y": 5,
+      "nodeId": "LGF-N003"
+    },
+    {
+      "id": "ST-UGF-001",
+      "name": "Store UGF",
+      "kind": "store",
+      "floor": "UGF",
+      "x": 20,
+      "y": 5,
+      "nodeId": "UGF-N003"
+    },
+    {
+      "id": "ST-FF-001",
+      "name": "Store FF",
+      "kind": "store",
+      "floor": "FF",
+      "x": 20,
+      "y": 5,
+      "nodeId": "FF-N003"
+    }
+  ]
+}
