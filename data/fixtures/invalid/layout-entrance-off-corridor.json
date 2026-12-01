@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "floor": "LGF",
+  "corridors": [
+    {
+      "id": "CR-LGF-01",
+      "name": "Main passage",
+      "widthM": 5,
+      "points": [
+        [
+          10,
+          20
+        ],
+        [
+          60,
+          20
+        ]
+      ]
+    }
+  ],
+  "voids": [],
+  "gardens": [],
+  "fireCores": [
+    {
+      "id": "FC-LGF-01",
+      "rect": {
+        "x": 1,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      }
+    },
+    {
+      "id": "FC-LGF-02",
+      "rect": {
+        "x": 135,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      }
+    },
+    {
+      "id": "FC-LGF-03",
+      "rect": {
+        "x": 1,
+        "y": 85,
+        "w": 4,
+        "h": 4
+      }
+    },
+    {
+      "id": "FC-LGF-04",
+      "rect": {
+        "x": 135,
+        "y": 85,
+        "w": 4,
+        "h": 4
+      }
+    }
+  ],
+  "units": [
+    {
+      "id": "ST-LGF-001",
+      "rect": {
+        "x": 12,
+        "y": 2,
+        "w": 20,
+        "h": 15.5
+      },
+      "entrance": {
+        "x": 22,
+        "y": 17.5
+      }
+    },
+    {
+      "id": "ST-LGF-002",
+      "rect": {
+        "x": 34,
+        "y": 22.5,
+        "w": 20,
+        "h": 15
+      },
+      "entrance": {
+        "x": 44,
+        "y": 30
+      }
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "LM-LGF-FSTAIR-01",
+      "type": "FSTAIR",
+      "name": "North-west fire stair",
+      "at": {
+        "x": 3,
+        "y": 3
+      },
+      "aliases": [
+        "north-west fire stair"
+      ],
+      "description": "North-west fire stair in the mini test layout.",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "LM-LGF-FSTAIR-02",
+      "type": "FSTAIR",
+      "name": "North-east fire stair",
+      "at": {
+        "x": 137,
+        "y": 3
+      },
+      "aliases": [
+        "north-east fire stair"
+      ],
+      "description": "North-east fire stair in the mini test layout.",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "LM-LGF-FSTAIR-03",
+      "type": "FSTAIR",
+      "name": "South-west fire stair",
+      "at": {
+        "x": 3,
+        "y": 87
+      },
+      "aliases": [
+        "south-west fire stair"
+      ],
+      "description": "South-west fire stair in the mini test layout.",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "LM-LGF-FSTAIR-04",
+      "type": "FSTAIR",
+      "name": "South-east fire stair",
+      "at": {
+        "x": 137,
+        "y": 87
+      },
+      "aliases": [
+        "south-east fire stair"
+      ],
+      "description": "South-east fire stair in the mini test layout.",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "LM-LGF-EXIT-01",
+      "type": "EXIT",
+      "name": "North fire exit",
+      "at": {
+        "x": 30,
+        "y": 1
+      },
+      "aliases": [
+        "north fire exit"
+      ],
+      "description": "North fire exit in the mini test layout.",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "LM-LGF-STAIR-01",
+      "type": "STAIR",
+      "name": "Test staircase",
+      "at": {
+        "x": 62,
+        "y": 30
+      },
+      "aliases": [
+        "test staircase"
+      ],
+      "description": "Test staircase in the mini test layout.",
+      "provenance": "created-demo",
+      "rect": {
+        "x": 60,
+        "y": 28,
+        "w": 3,
+        "h": 6
+      }
+    },
+    {
+      "id": "LM-LGF-WC-01",
+      "type": "WC",
+      "name": "Test washroom",
+      "at": {
+        "x": 70,
+        "y": 10
+      },
+      "aliases": [
+        "test washroom"
+      ],
+      "description": "Test washroom in the mini test layout.",
+      "provenance": "created-demo"
+    }
+  ],
+  "pillars": []
+}

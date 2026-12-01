@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "floor": "SF",
+  "corridors": [
+    {"id":"CR-SF-01","name":"North passage","widthM":5,"points":[[12,22],[50,22],[70,22],[90,22],[128,22]]},
+    {"id":"CR-SF-02","name":"South passage","widthM":5,"points":[[12,68],[50,68],[70,68],[90,68],[128,68]]},
+    {"id":"CR-SF-03","name":"West passage","widthM":5,"points":[[12,22],[12,45],[12,68]]},
+    {"id":"CR-SF-04","name":"East passage","widthM":5,"points":[[128,22],[128,45],[128,68]]},
+    {"id":"CR-SF-05","name":"Atrium ring west","widthM":5,"points":[[50,22],[50,45],[50,68]]},
+    {"id":"CR-SF-06","name":"Atrium ring east","widthM":5,"points":[[90,22],[90,45],[90,68]]},
+    {"id":"CR-SF-07","name":"West cross passage","widthM":5,"points":[[12,45],[50,45]]},
+    {"id":"CR-SF-08","name":"East cross passage","widthM":5,"points":[[90,45],[128,45]]},
+    {"id":"CR-SF-09","name":"Atrium bridge","widthM":5,"points":[[50,45],[90,45]]},
+    {"id":"CR-SF-10","name":"North spur","widthM":5,"points":[[70,22],[70,8]]},
+    {"id":"CR-SF-11","name":"South spur","widthM":5,"points":[[70,68],[70,82]]}
+  ],
+  "voids": [
+    {"id":"VD-SF-01","rect":{"x":60,"y":26,"w":20,"h":14}},
+    {"id":"VD-SF-02","rect":{"x":60,"y":50,"w":20,"h":14}}
+  ],
+  "gardens": [],
+  "fireCores": [
+    {"id":"FC-SF-01","rect":{"x":1,"y":1,"w":4,"h":4}},
+    {"id":"FC-SF-02","rect":{"x":135,"y":1,"w":4,"h":4}},
+    {"id":"FC-SF-03","rect":{"x":1,"y":85,"w":4,"h":4}},
+    {"id":"FC-SF-04","rect":{"x":135,"y":85,"w":4,"h":4}}
+  ],
+  "units": [
+    {"id":"ST-SF-001","rect":{"x":6,"y":2,"w":41,"h":17.5},"entrance":{"x":26.5,"y":19.5}},
+    {"id":"ST-SF-002","rect":{"x":72.5,"y":70.5,"w":61.5,"h":17.5},"entrance":{"x":103.25,"y":70.5}},
+    {"id":"ST-SF-003","rect":{"x":72.5,"y":2,"w":20.5,"h":17.5},"entrance":{"x":82.75,"y":19.5}},
+    {"id":"ST-SF-004","rect":{"x":93,"y":2,"w":20,"h":17.5},"entrance":{"x":103,"y":19.5}},
+    {"id":"ST-SF-005","rect":{"x":14.5,"y":24.5,"w":16.5,"h":18},"entrance":{"x":22.75,"y":24.5}},
+    {"id":"ST-SF-006","rect":{"x":31,"y":24.5,"w":16.5,"h":18},"entrance":{"x":39.25,"y":24.5}},
+    {"id":"ST-SF-007","rect":{"x":6,"y":70.5,"w":41,"h":17.5},"entrance":{"x":26.5,"y":70.5}},
+    {"id":"ST-SF-008","rect":{"x":14.5,"y":47.5,"w":16.5,"h":18},"entrance":{"x":22.75,"y":65.5}},
+    {"id":"ST-SF-009","rect":{"x":92.5,"y":47.5,"w":33,"h":18},"entrance":{"x":109,"y":65.5}},
+    {"id":"ST-SF-010","rect":{"x":31,"y":47.5,"w":16.5,"h":18},"entrance":{"x":39.25,"y":65.5}},
+    {"id":"KS-SF-01","rect":{"x":52.5,"y":26,"w":4,"h":3.5},"entrance":{"x":52.5,"y":27.75}},
+    {"id":"KS-SF-02","rect":{"x":83.5,"y":26,"w":4,"h":3.5},"entrance":{"x":87.5,"y":27.75}},
+    {"id":"KS-SF-03","rect":{"x":52.5,"y":61.5,"w":4,"h":3.5},"entrance":{"x":52.5,"y":63.25}}
+  ],
+  "landmarks": [
+    {
+      "id": "LM-SF-LIFT-01",
+      "type": "LIFT",
+      "name": "West lift (north)",
+      "at": {
+        "x": 6.5,
+        "y": 34
+      },
+      "aliases": ["lift","west lift","west lift north","lift 1","elevator"],
+      "description": "Lift in the west cluster, north shaft, on the west passage.",
+      "provenance": "layout-reference",
+      "rect": {
+        "x": 4,
+        "y": 31,
+        "w": 5,
+        "h": 6
+      }
+    },
+    {
+      "id": "LM-SF-LIFT-02",
+      "type": "LIFT",
+      "name": "East lift (north)",
+      "at": {
+        "x": 133.5,
+        "y": 34
+      },
+      "aliases": ["lift","east lift","east lift north","lift 2","elevator"],
+      "description": "Lift in the east cluster, north shaft, on the east passage.",
+      "provenance": "layout-reference",
+      "rect": {
+        "x": 131,
+        "y": 31,
+        "w": 5,
+        "h": 6
+      }
+    },
+    {
+      "id": "LM-SF-LIFT-03",
+      "type": "LIFT",
+      "name": "West lift (south)",
+      "at": {
+        "x": 6.5,
+        "y": 56
+      },
+      "aliases": ["lift","west lift","west lift south","lift 3","elevator"],
+      "description": "Lift in the west cluster, south shaft, on the west passage.",
+      "provenance": "layout-reference",
+      "rect": {
+        "x": 4,
+        "y": 53,
+        "w": 5,
+        "h": 6
+      }
+    },
+    {
+      "id": "LM-SF-LIFT-04",
+      "type": "LIFT",
+      "name": "East lift (south)",
+      "at": {
+        "x": 133.5,
+        "y": 56
+      },
+      "aliases": ["lift","east lift","east lift south","lift 4","elevator"],
+      "description": "Lift in the east cluster, south shaft, on the east passage.",
+      "provenance": "layout-reference",
+      "rect": {
+        "x": 131,
+        "y": 53,
+        "w": 5,
+        "h": 6
+      }
+    },
+    {
+      "id": "LM-SF-ESC-01",
+      "type": "ESC",
+      "name": "West escalators",
+      "at": {
+        "x": 56.5,
+        "y": 35
+      },
+      "aliases": ["escalator","escalators","west escalator","atrium escalator"],
+      "description": "Escalator bank on the west side of the atrium, up and down.",
+      "provenance": "layout-reference",
+      "rect": {
+        "x": 55,
+        "y": 32,
+        "w": 3,
+        "h": 6
+      }
+    },
+    {
+      "id": "LM-SF-ESC-02",
+      "type": "ESC",
+      "name": "East escalators",
+      "at": {
+        "x": 83.5,
+        "y": 55
+      },
+      "aliases": ["escalator","escalators","east escalator","atrium escalator"],
+      "description": "Escalator bank on the east side of the atrium, up and down.",
+      "provenance": "layout-reference",
+      "rect": {
+        "x": 82,
+        "y": 52,
+        "w": 3,
+        "h": 6
+      }
+    },
+    {
+      "id": "LM-SF-STAIR-01",
+      "type": "STAIR",
+      "name": "West atrium staircase",
+      "at": {
+        "x": 56.5,
+        "y": 57
+      },
+      "aliases": ["stairs","staircase","west stairs","atrium stairs"],
+      "description": "Public open staircase on the west side of the atrium.",
+      "provenance": "created-demo",
+      "rect": {
+        "x": 55,
+        "y": 54,
+        "w": 3,
+        "h": 6
+      }
+    },
+    {
+      "id": "LM-SF-STAIR-02",
+      "type": "STAIR",
+      "name": "East atrium staircase",
+      "at": {
+        "x": 83.5,
+        "y": 35
+      },
+      "aliases": ["stairs","staircase","east stairs","atrium stairs"],
+      "description": "Public open staircase on the east side of the atrium.",
+      "provenance": "created-demo",
+      "rect": {
+        "x": 82,
+        "y": 32,
+        "w": 3,
+        "h": 6
+      }
+    },
+    {
+      "id": "LM-SF-FSTAIR-01",
+      "type": "FSTAIR",
+      "name": "North-west fire stair",
+      "at": {
+        "x": 3,
+        "y": 3
+      },
+      "aliases": ["north-west fire stair","fire stairs","emergency stairs"],
+      "description": "Fire stair core in the north-west corner. Safety information only, not a route.",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "LM-SF-FSTAIR-02",
+      "type": "FSTAIR",
+      "name": "North-east fire stair",
+      "at": {
+        "x": 137,
+        "y": 3
+      },
+      "aliases": ["north-east fire stair","fire stairs","emergency stairs"],
+      "description": "Fire stair core in the north-east corner. Safety information only, not a route.",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "LM-SF-FSTAIR-03",
+      "type": "FSTAIR",
+      "name": "South-west fire stair",
+      "at": {
+        "x": 3,
+        "y": 87
+      },
+      "aliases": ["south-west fire stair","fire stairs","emergency stairs"],
+      "description": "Fire stair core in the south-west corner. Safety information only, not a route.",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "LM-SF-FSTAIR-04",
+      "type": "FSTAIR",
+      "name": "South-east fire stair",
+      "at": {
+        "x": 137,
+        "y": 87
+      },
+      "aliases": ["south-east fire stair","fire stairs","emergency stairs"],
+      "description": "Fire stair core in the south-east corner. Safety information only, not a route.",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "LM-SF-EXIT-01",
+      "type": "EXIT",
+      "name": "North fire exit",
+      "at": {
+        "x": 70,
+        "y": 1
+      },
+      "aliases": ["fire exit","emergency exit","north fire exit"],
+      "description": "Fire exit at the north end of the north spur. Safety information only, not a route.",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "LM-SF-EXIT-02",
+      "type": "EXIT",
+      "name": "West fire exit",
+      "at": {
+        "x": 2,
+        "y": 45
+      },
+      "aliases": ["fire exit","emergency exit","west fire exit"],
+      "description": "Fire exit at the west end of the west cross passage. Safety information only, not a route.",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "LM-SF-WC-01",
+      "type": "WC",
+      "name": "Men's washroom",
+      "at": {
+        "x": 6,
+        "y": 26
+      },
+      "aliases": ["toilet","washroom","restroom","mens toilet","men's washroom"],
+      "description": "Men's washroom near the west passage.",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "LM-SF-WC-02",
+      "type": "WC",
+      "name": "Women's washroom",
+      "at": {
+        "x": 6,
+        "y": 28.5
+      },
+      "aliases": ["toilet","washroom","restroom","womens toilet","women's washroom"],
+      "description": "Women's washroom near the west passage.",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "LM-SF-SEAT-01",
+      "type": "SEAT",
+      "name": "West atrium benches",
+      "at": {
+        "x": 55.5,
+        "y": 49.5
+      },
+      "aliases": ["seating","benches","sit down","atrium benches"],
+      "description": "Benches on the west side of the atrium.",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "LM-SF-SEAT-02",
+      "type": "SEAT",
+      "name": "East atrium benches",
+      "at": {
+        "x": 84.5,
+        "y": 49.5
+      },
+      "aliases": ["seating","benches","sit down","atrium benches"],
+      "description": "Benches on the east side of the atrium.",
+      "provenance": "created-demo"
+    },
+    {
+      "id": "LM-SF-ATRIUM-01",
+      "type": "ATRIUM",
+      "name": "Central atrium",
+      "at": {
+        "x": 70,
+        "y": 45
+      },
+      "aliases": ["atrium","central atrium","garden","activity area"],
+      "description": "Open atrium void seen from the floor, between the two escalator banks.",
+      "provenance": "layout-reference"
+    },
+    {
+      "id": "LM-SF-BRIDGE-01",
+      "type": "BRIDGE",
+      "name": "Atrium bridge",
+      "at": {
+        "x": 70,
+        "y": 45
+      },
+      "aliases": ["bridge","connecting bridge","atrium bridge"],
+      "description": "Bridge that crosses the atrium between the two voids.",
+      "provenance": "layout-reference"
+    }
+  ],
+  "pillars": [
+    {"col":"A","row":4,"at":{"x":5,"y":22.5}},
+    {"col":"A","row":5,"at":{"x":5,"y":29}},
+    {"col":"A","row":7,"at":{"x":5,"y":42}},
+    {"col":"A","row":8,"at":{"x":5,"y":48.5}},
+    {"col":"A","row":10,"at":{"x":5,"y":61.5}},
+    {"col":"A","row":11,"at":{"x":5,"y":68}},
+    {"col":"B","row":4,"at":{"x":22,"y":22.5}},
+    {"col":"B","row":11,"at":{"x":22,"y":68}},
+    {"col":"C","row":4,"at":{"x":39,"y":22.5}},
+    {"col":"C","row":11,"at":{"x":39,"y":68}},
+    {"col":"D","row":3,"at":{"x":56,"y":16}},
+    {"col":"D","row":4,"at":{"x":56,"y":22.5}},
+    {"col":"D","row":7,"at":{"x":56,"y":42}},
+    {"col":"D","row":8,"at":{"x":56,"y":48.5}},
+    {"col":"D","row":11,"at":{"x":56,"y":68}},
+    {"col":"D","row":12,"at":{"x":56,"y":74.5}},
+    {"col":"E","row":4,"at":{"x":73,"y":22.5}},
+    {"col":"E","row":7,"at":{"x":73,"y":42}},
+    {"col":"E","row":8,"at":{"x":73,"y":48.5}},
+    {"col":"E","row":11,"at":{"x":73,"y":68}},
+    {"col":"F","row":4,"at":{"x":90,"y":22.5}},
+    {"col":"F","row":5,"at":{"x":90,"y":29}},
+    {"col":"F","row":6,"at":{"x":90,"y":35.5}},
+    {"col":"F","row":7,"at":{"x":90,"y":42}},
+    {"col":"F","row":8,"at":{"x":90,"y":48.5}},
+    {"col":"F","row":9,"at":{"x":90,"y":55}},
+    {"col":"F","row":10,"at":{"x":90,"y":61.5}},
+    {"col":"F","row":11,"at":{"x":90,"y":68}},
+    {"col":"G","row":4,"at":{"x":107,"y":22.5}},
+    {"col":"G","row":5,"at":{"x":107,"y":29}},
+    {"col":"G","row":7,"at":{"x":107,"y":42}},
+    {"col":"G","row":11,"at":{"x":107,"y":68}},
+    {"col":"H","row":3,"at":{"x":124,"y":16}},
+    {"col":"H","row":4,"at":{"x":124,"y":22.5}},
+    {"col":"H","row":5,"at":{"x":124,"y":29}},
+    {"col":"H","row":6,"at":{"x":124,"y":35.5}},
+    {"col":"H","row":7,"at":{"x":124,"y":42}},
+    {"col":"H","row":11,"at":{"x":124,"y":68}}
+  ]
+}

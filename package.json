@@ -17,6 +17,7 @@
     "test:e2e": "playwright test",
     "validate:data": "node scripts/validate-data/index.mjs",
     "generate:graph": "node scripts/generate-graph/index.mjs",
+    "generate:schemas": "node scripts/validate-data/emit-schemas.mjs",
     "bix:cutout": "node scripts/bix-cutout/index.mjs",
     "ci:build": "npm run typecheck && npm run lint && npm run test && npm run validate:data && npm run build"
   },

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "mallId": {
+      "type": "string",
+      "pattern": "^MALL-[A-Z0-9-]+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["awaiting-owner-approval","approved"]
+    },
+    "statusNote": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^PR-[A-Z]{3,6}-\\d{4}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "brand": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "category": {
+            "type": "string"
+          },
+          "subcategory": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "attributes": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "priceInr": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "priceMaxInr": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "storeId": {
+            "type": "string"
+          },
+          "floor": {
+            "type": "string",
+            "enum": ["LGF","UGF","FF","SF","TF"]
+          },
+          "illustration": {
+            "type": "string",
+            "pattern": "^[a-z0-9./-]+$"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "provenance": {
+            "type": "string",
+            "enum": ["layout-reference","created-demo","assumed"]
+          }
+        },
+        "required": ["id","name","brand","category","attributes","priceInr","storeId","floor","illustration","keywords","provenance"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schemaVersion","mallId","status","statusNote","products"],
+  "additionalProperties": false
+}

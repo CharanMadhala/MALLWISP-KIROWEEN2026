@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "MALL-HOLLOW-MOON",
+  "name": "Hollow Moon Mall",
+  "slug": "hollow-moon",
+  "currency": "INR",
+  "locale": "en-IN",
+  "labels": {
+    "prototypeData": "Prototype data, not affiliated with any real mall or brand",
+    "demoPrice": "Demo price",
+    "schematicMap": "Schematic map, not an official floor plan"
+  },
+  "provenance": "created-demo",
+  "note": "Fictional mall. The floor layout is inspired by a reference mall plan and is not a copy."
+}

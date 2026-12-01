@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "generated": {
+      "type": "boolean",
+      "const": true
+    },
+    "landmarks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["LIFT","ESC","STAIR","FSTAIR","WC","SEAT","FOOD","EXIT","ENT","ATRIUM","BRIDGE","P"]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "floor": {
+            "type": "string",
+            "enum": ["LGF","UGF","FF","SF","TF"]
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "nodeId": {
+            "type": "string",
+            "pattern": "^(LGF|UGF|FF|SF|TF)-N\\d{3}$"
+          },
+          "routable": {
+            "type": "boolean"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "provenance": {
+            "type": "string",
+            "enum": ["layout-reference","created-demo","assumed"]
+          }
+        },
+        "required": ["id","type","name","floor","x","y","nodeId","routable","aliases","description","provenance"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schemaVersion","generated","landmarks"],
+  "additionalProperties": false
+}

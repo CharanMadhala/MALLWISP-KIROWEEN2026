@@ -1,0 +1,4033 @@
+{
+  "schemaVersion": 1,
+  "mallId": "MALL-HOLLOW-MOON",
+  "status": "awaiting-owner-approval",
+  "statusNote": "PROPOSED by Kiro in sprint S1. Awaiting owner approval; see docs/data/s1-roster-proposal.md.",
+  "products": [
+    {
+      "id": "PR-SHOE-0001",
+      "name": "Nike Revolution 7",
+      "brand": "Nike",
+      "model": "Revolution 7",
+      "category": "footwear.running-shoes",
+      "subcategory": "road",
+      "attributes": {
+        "gender": "men",
+        "colour": "black",
+        "material": "mesh"
+      },
+      "priceInr": 3495,
+      "storeId": "ST-FF-001",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["nike","revolution 7","road","men","black","mesh"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0002",
+      "name": "Nike Downshifter 13",
+      "brand": "Nike",
+      "model": "Downshifter 13",
+      "category": "footwear.running-shoes",
+      "subcategory": "road",
+      "attributes": {
+        "gender": "women",
+        "colour": "white",
+        "material": "mesh"
+      },
+      "priceInr": 3995,
+      "storeId": "ST-FF-001",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["nike","downshifter 13","road","women","white","mesh"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0003",
+      "name": "Nike Journey Run",
+      "brand": "Nike",
+      "model": "Journey Run",
+      "category": "footwear.running-shoes",
+      "subcategory": "road",
+      "attributes": {
+        "gender": "men",
+        "colour": "blue",
+        "material": "knit"
+      },
+      "priceInr": 4695,
+      "storeId": "ST-FF-001",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["nike","journey run","road","men","blue","knit"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0004",
+      "name": "Nike Pegasus Trail",
+      "brand": "Nike",
+      "model": "Pegasus Trail",
+      "category": "footwear.running-shoes",
+      "subcategory": "trail",
+      "attributes": {
+        "gender": "unisex",
+        "colour": "green",
+        "material": "synthetic"
+      },
+      "priceInr": 5495,
+      "storeId": "ST-FF-001",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["nike","pegasus trail","trail","unisex","green","synthetic"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0005",
+      "name": "Adidas Duramo SL",
+      "brand": "Adidas",
+      "model": "Duramo SL",
+      "category": "footwear.running-shoes",
+      "subcategory": "road",
+      "attributes": {
+        "gender": "men",
+        "colour": "blue",
+        "material": "mesh"
+      },
+      "priceInr": 3299,
+      "storeId": "ST-FF-002",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["adidas","duramo sl","road","men","blue","mesh"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0006",
+      "name": "Adidas Runfalcon 3",
+      "brand": "Adidas",
+      "model": "Runfalcon 3",
+      "category": "footwear.running-shoes",
+      "subcategory": "road",
+      "attributes": {
+        "gender": "women",
+        "colour": "white",
+        "material": "mesh"
+      },
+      "priceInr": 2999,
+      "storeId": "ST-FF-002",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["adidas","runfalcon 3","road","women","white","mesh"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0007",
+      "name": "Adidas Galaxy 6",
+      "brand": "Adidas",
+      "model": "Galaxy 6",
+      "category": "footwear.running-shoes",
+      "subcategory": "road",
+      "attributes": {
+        "gender": "men",
+        "colour": "black",
+        "material": "mesh"
+      },
+      "priceInr": 3799,
+      "storeId": "ST-FF-002",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["adidas","galaxy 6","road","men","black","mesh"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0008",
+      "name": "Adidas Ultrarun Trail",
+      "brand": "Adidas",
+      "model": "Ultrarun Trail",
+      "category": "footwear.running-shoes",
+      "subcategory": "trail",
+      "attributes": {
+        "gender": "unisex",
+        "colour": "grey",
+        "material": "synthetic"
+      },
+      "priceInr": 5199,
+      "storeId": "ST-FF-002",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["adidas","ultrarun trail","trail","unisex","grey","synthetic"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0009",
+      "name": "Puma Softride Enzo",
+      "brand": "Puma",
+      "model": "Softride Enzo",
+      "category": "footwear.running-shoes",
+      "subcategory": "road",
+      "attributes": {
+        "gender": "men",
+        "colour": "red",
+        "material": "mesh"
+      },
+      "priceInr": 3299,
+      "storeId": "ST-FF-003",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["puma","softride enzo","road","men","red","mesh"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0010",
+      "name": "Puma Skyrocket Lite",
+      "brand": "Puma",
+      "model": "Skyrocket Lite",
+      "category": "footwear.running-shoes",
+      "subcategory": "road",
+      "attributes": {
+        "gender": "women",
+        "colour": "black",
+        "material": "knit"
+      },
+      "priceInr": 3199,
+      "storeId": "ST-FF-003",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["puma","skyrocket lite","road","women","black","knit"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0011",
+      "name": "Puma Flyer Runner",
+      "brand": "Puma",
+      "model": "Flyer Runner",
+      "category": "footwear.running-shoes",
+      "subcategory": "road",
+      "attributes": {
+        "gender": "unisex",
+        "colour": "white",
+        "material": "mesh"
+      },
+      "priceInr": 2799,
+      "storeId": "ST-FF-003",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["puma","flyer runner","road","unisex","white","mesh"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0012",
+      "name": "Skechers GO RUN Lite",
+      "brand": "Skechers",
+      "model": "GO RUN Lite",
+      "category": "footwear.running-shoes",
+      "subcategory": "road",
+      "attributes": {
+        "gender": "men",
+        "colour": "grey",
+        "material": "mesh"
+      },
+      "priceInr": 3899,
+      "storeId": "ST-FF-004",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["skechers","go run lite","road","men","grey","mesh"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0013",
+      "name": "Skechers Arch Fit Runner",
+      "brand": "Skechers",
+      "model": "Arch Fit Runner",
+      "category": "footwear.running-shoes",
+      "subcategory": "road",
+      "attributes": {
+        "gender": "women",
+        "colour": "blue",
+        "material": "knit"
+      },
+      "priceInr": 4299,
+      "storeId": "ST-FF-004",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["skechers","arch fit runner","road","women","blue","knit"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0014",
+      "name": "Skechers GO RUN Trail",
+      "brand": "Skechers",
+      "model": "GO RUN Trail",
+      "category": "footwear.running-shoes",
+      "subcategory": "trail",
+      "attributes": {
+        "gender": "men",
+        "colour": "green",
+        "material": "synthetic"
+      },
+      "priceInr": 4999,
+      "storeId": "ST-FF-004",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["skechers","go run trail","trail","men","green","synthetic"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0015",
+      "name": "Bata Power Runner",
+      "brand": "Bata",
+      "model": "Power Runner",
+      "category": "footwear.running-shoes",
+      "subcategory": "road",
+      "attributes": {
+        "gender": "men",
+        "colour": "black",
+        "material": "mesh"
+      },
+      "priceInr": 1999,
+      "storeId": "ST-FF-005",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["bata","power runner","road","men","black","mesh"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHOE-0016",
+      "name": "Bata Power Flex",
+      "brand": "Bata",
+      "model": "Power Flex",
+      "category": "footwear.running-shoes",
+      "subcategory": "road",
+      "attributes": {
+        "gender": "women",
+        "colour": "white",
+        "material": "mesh"
+      },
+      "priceInr": 2299,
+      "storeId": "ST-FF-005",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-running-shoes",
+      "keywords": ["bata","power flex","road","women","white","mesh"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-FSHOE-0001",
+      "name": "Metro Oxford Classic",
+      "brand": "Metro",
+      "model": "Oxford Classic",
+      "category": "footwear.formal-shoes",
+      "subcategory": "oxford",
+      "attributes": {
+        "gender": "men",
+        "colour": "black",
+        "material": "leather"
+      },
+      "priceInr": 3499,
+      "storeId": "ST-FF-006",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-formal-shoes",
+      "keywords": ["metro","oxford classic","oxford","men","black","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-FSHOE-0002",
+      "name": "Metro Derby Smart",
+      "brand": "Metro",
+      "model": "Derby Smart",
+      "category": "footwear.formal-shoes",
+      "subcategory": "derby",
+      "attributes": {
+        "gender": "men",
+        "colour": "brown",
+        "material": "leather"
+      },
+      "priceInr": 3999,
+      "storeId": "ST-FF-006",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-formal-shoes",
+      "keywords": ["metro","derby smart","derby","men","brown","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-FSHOE-0003",
+      "name": "Metro Loafer Luxe",
+      "brand": "Metro",
+      "model": "Loafer Luxe",
+      "category": "footwear.formal-shoes",
+      "subcategory": "loafer",
+      "attributes": {
+        "gender": "women",
+        "colour": "tan",
+        "material": "synthetic"
+      },
+      "priceInr": 2799,
+      "storeId": "ST-FF-006",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-formal-shoes",
+      "keywords": ["metro","loafer luxe","loafer","women","tan","synthetic"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-FSHOE-0004",
+      "name": "Bata Formal Oxford",
+      "brand": "Bata",
+      "model": "Formal Oxford",
+      "category": "footwear.formal-shoes",
+      "subcategory": "oxford",
+      "attributes": {
+        "gender": "men",
+        "colour": "black",
+        "material": "leather"
+      },
+      "priceInr": 2499,
+      "storeId": "ST-FF-005",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-formal-shoes",
+      "keywords": ["bata","formal oxford","oxford","men","black","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-FSHOE-0005",
+      "name": "Bata Office Derby",
+      "brand": "Bata",
+      "model": "Office Derby",
+      "category": "footwear.formal-shoes",
+      "subcategory": "derby",
+      "attributes": {
+        "gender": "men",
+        "colour": "brown",
+        "material": "synthetic"
+      },
+      "priceInr": 1899,
+      "storeId": "ST-FF-005",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-formal-shoes",
+      "keywords": ["bata","office derby","derby","men","brown","synthetic"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-FSHOE-0006",
+      "name": "Bata Heritage Loafer",
+      "brand": "Bata",
+      "model": "Heritage Loafer",
+      "category": "footwear.formal-shoes",
+      "subcategory": "loafer",
+      "attributes": {
+        "gender": "men",
+        "colour": "tan",
+        "material": "leather"
+      },
+      "priceInr": 2999,
+      "storeId": "ST-FF-005",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-formal-shoes",
+      "keywords": ["bata","heritage loafer","loafer","men","tan","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-CSHOE-0001",
+      "name": "Puma Court Classic",
+      "brand": "Puma",
+      "model": "Court Classic",
+      "category": "footwear.casual-shoes",
+      "subcategory": "sneakers",
+      "attributes": {
+        "gender": "unisex",
+        "colour": "white",
+        "material": "synthetic"
+      },
+      "priceInr": 3499,
+      "storeId": "ST-FF-003",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-casual-shoes",
+      "keywords": ["puma","court classic","sneakers","unisex","white","synthetic"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-CSHOE-0002",
+      "name": "Puma Street Slip",
+      "brand": "Puma",
+      "model": "Street Slip",
+      "category": "footwear.casual-shoes",
+      "subcategory": "slip-ons",
+      "attributes": {
+        "gender": "men",
+        "colour": "grey",
+        "material": "canvas"
+      },
+      "priceInr": 2499,
+      "storeId": "ST-FF-003",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-casual-shoes",
+      "keywords": ["puma","street slip","slip-ons","men","grey","canvas"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-CSHOE-0003",
+      "name": "Skechers Summits Walk",
+      "brand": "Skechers",
+      "model": "Summits Walk",
+      "category": "footwear.casual-shoes",
+      "subcategory": "sneakers",
+      "attributes": {
+        "gender": "women",
+        "colour": "blue",
+        "material": "mesh"
+      },
+      "priceInr": 3999,
+      "storeId": "ST-FF-004",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-casual-shoes",
+      "keywords": ["skechers","summits walk","sneakers","women","blue","mesh"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-CSHOE-0004",
+      "name": "Skechers Go Walk Slip",
+      "brand": "Skechers",
+      "model": "Go Walk Slip",
+      "category": "footwear.casual-shoes",
+      "subcategory": "slip-ons",
+      "attributes": {
+        "gender": "men",
+        "colour": "black",
+        "material": "mesh"
+      },
+      "priceInr": 3499,
+      "storeId": "ST-FF-004",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-casual-shoes",
+      "keywords": ["skechers","go walk slip","slip-ons","men","black","mesh"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-CSHOE-0005",
+      "name": "Adidas Court Base",
+      "brand": "Adidas",
+      "model": "Court Base",
+      "category": "footwear.casual-shoes",
+      "subcategory": "sneakers",
+      "attributes": {
+        "gender": "men",
+        "colour": "white",
+        "material": "leather"
+      },
+      "priceInr": 4499,
+      "storeId": "ST-FF-002",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-casual-shoes",
+      "keywords": ["adidas","court base","sneakers","men","white","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-CSHOE-0006",
+      "name": "Adidas Daily Canvas",
+      "brand": "Adidas",
+      "model": "Daily Canvas",
+      "category": "footwear.casual-shoes",
+      "subcategory": "sneakers",
+      "attributes": {
+        "gender": "unisex",
+        "colour": "blue",
+        "material": "canvas"
+      },
+      "priceInr": 2799,
+      "storeId": "ST-FF-002",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-casual-shoes",
+      "keywords": ["adidas","daily canvas","sneakers","unisex","blue","canvas"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SAND-0001",
+      "name": "Metro Strap Sandal",
+      "brand": "Metro",
+      "model": "Strap Sandal",
+      "category": "footwear.sandals",
+      "subcategory": "sandals",
+      "attributes": {
+        "gender": "women",
+        "colour": "brown",
+        "material": "leather"
+      },
+      "priceInr": 1999,
+      "storeId": "ST-FF-006",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-sandals",
+      "keywords": ["metro","strap sandal","sandals","women","brown","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SAND-0002",
+      "name": "Metro Comfort Slide",
+      "brand": "Metro",
+      "model": "Comfort Slide",
+      "category": "footwear.sandals",
+      "subcategory": "slides",
+      "attributes": {
+        "gender": "men",
+        "colour": "black",
+        "material": "rubber"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-FF-006",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-sandals",
+      "keywords": ["metro","comfort slide","slides","men","black","rubber"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SAND-0003",
+      "name": "Bata Sunday Sandal",
+      "brand": "Bata",
+      "model": "Sunday Sandal",
+      "category": "footwear.sandals",
+      "subcategory": "sandals",
+      "attributes": {
+        "gender": "men",
+        "colour": "brown",
+        "material": "leather"
+      },
+      "priceInr": 1499,
+      "storeId": "ST-FF-005",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-sandals",
+      "keywords": ["bata","sunday sandal","sandals","men","brown","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SAND-0004",
+      "name": "Bata Foam Clog",
+      "brand": "Bata",
+      "model": "Foam Clog",
+      "category": "footwear.sandals",
+      "subcategory": "clogs",
+      "attributes": {
+        "gender": "unisex",
+        "colour": "blue",
+        "material": "rubber"
+      },
+      "priceInr": 999,
+      "storeId": "ST-FF-005",
+      "floor": "FF",
+      "illustration": "illustrations/footwear-sandals",
+      "keywords": ["bata","foam clog","clogs","unisex","blue","rubber"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0001",
+      "name": "Van Heusen Pinpoint Oxford Shirt",
+      "brand": "Van Heusen",
+      "model": "Pinpoint Oxford Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "slim",
+        "material": "cotton",
+        "occasion": "office",
+        "colour": "white"
+      },
+      "priceInr": 1799,
+      "storeId": "ST-FF-007",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["van heusen","pinpoint oxford shirt","full-sleeve","slim","cotton","office","white"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0002",
+      "name": "Van Heusen Regular Poplin Shirt",
+      "brand": "Van Heusen",
+      "model": "Regular Poplin Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "cotton",
+        "occasion": "office",
+        "colour": "blue"
+      },
+      "priceInr": 1499,
+      "storeId": "ST-FF-007",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["van heusen","regular poplin shirt","full-sleeve","regular","cotton","office","blue"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0003",
+      "name": "Van Heusen Linen Blend Shirt",
+      "brand": "Van Heusen",
+      "model": "Linen Blend Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "slim",
+        "material": "blend",
+        "occasion": "office",
+        "colour": "grey"
+      },
+      "priceInr": 1999,
+      "storeId": "ST-FF-007",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["van heusen","linen blend shirt","full-sleeve","slim","blend","office","grey"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0004",
+      "name": "Van Heusen Short Sleeve Office Shirt",
+      "brand": "Van Heusen",
+      "model": "Short Sleeve Office Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "half-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "cotton",
+        "occasion": "office",
+        "colour": "pink"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-FF-007",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["van heusen","short sleeve office shirt","half-sleeve","regular","cotton","office","pink"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0005",
+      "name": "Van Heusen Pure Linen Shirt",
+      "brand": "Van Heusen",
+      "model": "Pure Linen Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "linen",
+        "occasion": "casual",
+        "colour": "green"
+      },
+      "priceInr": 2499,
+      "storeId": "ST-FF-007",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["van heusen","pure linen shirt","full-sleeve","regular","linen","casual","green"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0006",
+      "name": "Van Heusen Party Satin Shirt",
+      "brand": "Van Heusen",
+      "model": "Party Satin Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "slim",
+        "material": "blend",
+        "occasion": "party",
+        "colour": "black"
+      },
+      "priceInr": 2199,
+      "storeId": "ST-FF-007",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["van heusen","party satin shirt","full-sleeve","slim","blend","party","black"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0007",
+      "name": "Louis Philippe Executive Twill Shirt",
+      "brand": "Louis Philippe",
+      "model": "Executive Twill Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "slim",
+        "material": "cotton",
+        "occasion": "office",
+        "colour": "white"
+      },
+      "priceInr": 2299,
+      "storeId": "ST-FF-008",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["louis philippe","executive twill shirt","full-sleeve","slim","cotton","office","white"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0008",
+      "name": "Louis Philippe Classic Fit Shirt",
+      "brand": "Louis Philippe",
+      "model": "Classic Fit Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "cotton",
+        "occasion": "office",
+        "colour": "blue"
+      },
+      "priceInr": 1999,
+      "storeId": "ST-FF-008",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["louis philippe","classic fit shirt","full-sleeve","regular","cotton","office","blue"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0009",
+      "name": "Louis Philippe Stripe Blend Shirt",
+      "brand": "Louis Philippe",
+      "model": "Stripe Blend Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "slim",
+        "material": "blend",
+        "occasion": "office",
+        "colour": "grey"
+      },
+      "priceInr": 2199,
+      "storeId": "ST-FF-008",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["louis philippe","stripe blend shirt","full-sleeve","slim","blend","office","grey"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0010",
+      "name": "Louis Philippe Linen Day Shirt",
+      "brand": "Louis Philippe",
+      "model": "Linen Day Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "linen",
+        "occasion": "casual",
+        "colour": "white"
+      },
+      "priceInr": 2899,
+      "storeId": "ST-FF-008",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["louis philippe","linen day shirt","full-sleeve","regular","linen","casual","white"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0011",
+      "name": "Louis Philippe Half Sleeve Formal",
+      "brand": "Louis Philippe",
+      "model": "Half Sleeve Formal",
+      "category": "apparel.formal-shirts",
+      "subcategory": "half-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "cotton",
+        "occasion": "office",
+        "colour": "blue"
+      },
+      "priceInr": 1699,
+      "storeId": "ST-FF-008",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["louis philippe","half sleeve formal","half-sleeve","regular","cotton","office","blue"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0012",
+      "name": "Allen Solly Weekday Shirt",
+      "brand": "Allen Solly",
+      "model": "Weekday Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "slim",
+        "material": "cotton",
+        "occasion": "office",
+        "colour": "blue"
+      },
+      "priceInr": 1399,
+      "storeId": "ST-FF-009",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["allen solly","weekday shirt","full-sleeve","slim","cotton","office","blue"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0013",
+      "name": "Allen Solly Smart Check Shirt",
+      "brand": "Allen Solly",
+      "model": "Smart Check Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "blend",
+        "occasion": "office",
+        "colour": "grey"
+      },
+      "priceInr": 1599,
+      "storeId": "ST-FF-009",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["allen solly","smart check shirt","full-sleeve","regular","blend","office","grey"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0014",
+      "name": "Allen Solly Friday Linen Shirt",
+      "brand": "Allen Solly",
+      "model": "Friday Linen Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "slim",
+        "material": "linen",
+        "occasion": "casual",
+        "colour": "pink"
+      },
+      "priceInr": 1899,
+      "storeId": "ST-FF-009",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["allen solly","friday linen shirt","full-sleeve","slim","linen","casual","pink"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0015",
+      "name": "Allen Solly Half Sleeve Office Shirt",
+      "brand": "Allen Solly",
+      "model": "Half Sleeve Office Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "half-sleeve",
+      "attributes": {
+        "fit": "slim",
+        "material": "cotton",
+        "occasion": "office",
+        "colour": "white"
+      },
+      "priceInr": 1199,
+      "storeId": "ST-FF-009",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["allen solly","half sleeve office shirt","half-sleeve","slim","cotton","office","white"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0016",
+      "name": "Allen Solly Evening Party Shirt",
+      "brand": "Allen Solly",
+      "model": "Evening Party Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "slim",
+        "material": "blend",
+        "occasion": "party",
+        "colour": "black"
+      },
+      "priceInr": 1799,
+      "storeId": "ST-FF-009",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["allen solly","evening party shirt","full-sleeve","slim","blend","party","black"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0017",
+      "name": "Peter England Essential Formal Shirt",
+      "brand": "Peter England",
+      "model": "Essential Formal Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "cotton",
+        "occasion": "office",
+        "colour": "white"
+      },
+      "priceInr": 999,
+      "storeId": "ST-SF-001",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["peter england","essential formal shirt","full-sleeve","regular","cotton","office","white"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0018",
+      "name": "Peter England Slim Office Shirt",
+      "brand": "Peter England",
+      "model": "Slim Office Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "slim",
+        "material": "cotton",
+        "occasion": "office",
+        "colour": "blue"
+      },
+      "priceInr": 1099,
+      "storeId": "ST-SF-001",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["peter england","slim office shirt","full-sleeve","slim","cotton","office","blue"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0019",
+      "name": "Peter England Blend Stripe Shirt",
+      "brand": "Peter England",
+      "model": "Blend Stripe Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "blend",
+        "occasion": "office",
+        "colour": "grey"
+      },
+      "priceInr": 1199,
+      "storeId": "ST-SF-001",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["peter england","blend stripe shirt","full-sleeve","regular","blend","office","grey"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0020",
+      "name": "Peter England Half Sleeve Basic",
+      "brand": "Peter England",
+      "model": "Half Sleeve Basic",
+      "category": "apparel.formal-shirts",
+      "subcategory": "half-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "cotton",
+        "occasion": "office",
+        "colour": "pink"
+      },
+      "priceInr": 799,
+      "storeId": "ST-SF-001",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["peter england","half sleeve basic","half-sleeve","regular","cotton","office","pink"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0021",
+      "name": "Arrow Executive Poplin",
+      "brand": "Arrow",
+      "model": "Executive Poplin",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "slim",
+        "material": "cotton",
+        "occasion": "office",
+        "colour": "white"
+      },
+      "priceInr": 2099,
+      "storeId": "ST-UGF-002",
+      "floor": "UGF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["arrow","executive poplin","full-sleeve","slim","cotton","office","white"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0022",
+      "name": "Arrow Blend Business Shirt",
+      "brand": "Arrow",
+      "model": "Blend Business Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "blend",
+        "occasion": "office",
+        "colour": "blue"
+      },
+      "priceInr": 1799,
+      "storeId": "ST-UGF-002",
+      "floor": "UGF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["arrow","blend business shirt","full-sleeve","regular","blend","office","blue"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0023",
+      "name": "Arrow Linen Weekend Shirt",
+      "brand": "Arrow",
+      "model": "Linen Weekend Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "linen",
+        "occasion": "casual",
+        "colour": "green"
+      },
+      "priceInr": 2599,
+      "storeId": "ST-UGF-002",
+      "floor": "UGF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["arrow","linen weekend shirt","full-sleeve","regular","linen","casual","green"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0024",
+      "name": "Zeal Basics Value Office Shirt",
+      "brand": "Zeal Basics",
+      "model": "Value Office Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "cotton",
+        "occasion": "office",
+        "colour": "blue"
+      },
+      "priceInr": 699,
+      "storeId": "ST-FF-011",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["zeal basics","value office shirt","full-sleeve","regular","cotton","office","blue"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0025",
+      "name": "Zeal Basics Value Blend Shirt",
+      "brand": "Zeal Basics",
+      "model": "Value Blend Shirt",
+      "category": "apparel.formal-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "slim",
+        "material": "blend",
+        "occasion": "office",
+        "colour": "grey"
+      },
+      "priceInr": 799,
+      "storeId": "ST-FF-011",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["zeal basics","value blend shirt","full-sleeve","slim","blend","office","grey"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SHIRT-0026",
+      "name": "Zeal Basics Value Half Sleeve",
+      "brand": "Zeal Basics",
+      "model": "Value Half Sleeve",
+      "category": "apparel.formal-shirts",
+      "subcategory": "half-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "cotton",
+        "occasion": "casual",
+        "colour": "white"
+      },
+      "priceInr": 599,
+      "storeId": "ST-FF-011",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-formal-shirts",
+      "keywords": ["zeal basics","value half sleeve","half-sleeve","regular","cotton","casual","white"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-CSHIRT-0001",
+      "name": "Allen Solly Weekend Check",
+      "brand": "Allen Solly",
+      "model": "Weekend Check",
+      "category": "apparel.casual-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "cotton",
+        "occasion": "casual",
+        "colour": "blue"
+      },
+      "priceInr": 1499,
+      "storeId": "ST-FF-009",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-casual-shirts",
+      "keywords": ["allen solly","weekend check","full-sleeve","regular","cotton","casual","blue"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-CSHIRT-0002",
+      "name": "Allen Solly Resort Print Half",
+      "brand": "Allen Solly",
+      "model": "Resort Print Half",
+      "category": "apparel.casual-shirts",
+      "subcategory": "half-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "blend",
+        "occasion": "casual",
+        "colour": "green"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-FF-009",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-casual-shirts",
+      "keywords": ["allen solly","resort print half","half-sleeve","regular","blend","casual","green"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-CSHIRT-0003",
+      "name": "Van Heusen Denim Shirt",
+      "brand": "Van Heusen",
+      "model": "Denim Shirt",
+      "category": "apparel.casual-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "slim",
+        "material": "denim",
+        "occasion": "casual",
+        "colour": "blue"
+      },
+      "priceInr": 1999,
+      "storeId": "ST-FF-007",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-casual-shirts",
+      "keywords": ["van heusen","denim shirt","full-sleeve","slim","denim","casual","blue"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-CSHIRT-0004",
+      "name": "Van Heusen Camp Collar Linen",
+      "brand": "Van Heusen",
+      "model": "Camp Collar Linen",
+      "category": "apparel.casual-shirts",
+      "subcategory": "half-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "linen",
+        "occasion": "casual",
+        "colour": "white"
+      },
+      "priceInr": 2199,
+      "storeId": "ST-FF-007",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-casual-shirts",
+      "keywords": ["van heusen","camp collar linen","half-sleeve","regular","linen","casual","white"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-CSHIRT-0005",
+      "name": "Zeal Basics Everyday Tee Shirt",
+      "brand": "Zeal Basics",
+      "model": "Everyday Tee Shirt",
+      "category": "apparel.casual-shirts",
+      "subcategory": "half-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "cotton",
+        "occasion": "casual",
+        "colour": "black"
+      },
+      "priceInr": 499,
+      "storeId": "ST-FF-011",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-casual-shirts",
+      "keywords": ["zeal basics","everyday tee shirt","half-sleeve","regular","cotton","casual","black"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-CSHIRT-0006",
+      "name": "Zeal Basics Overshirt",
+      "brand": "Zeal Basics",
+      "model": "Overshirt",
+      "category": "apparel.casual-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "denim",
+        "occasion": "casual",
+        "colour": "grey"
+      },
+      "priceInr": 899,
+      "storeId": "ST-FF-011",
+      "floor": "FF",
+      "illustration": "illustrations/apparel-casual-shirts",
+      "keywords": ["zeal basics","overshirt","full-sleeve","regular","denim","casual","grey"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-CSHIRT-0007",
+      "name": "Nordic Basics Oxford Casual",
+      "brand": "Nordic Basics",
+      "model": "Oxford Casual",
+      "category": "apparel.casual-shirts",
+      "subcategory": "full-sleeve",
+      "attributes": {
+        "fit": "regular",
+        "material": "cotton",
+        "occasion": "casual",
+        "colour": "white"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-UGF-003",
+      "floor": "UGF",
+      "illustration": "illustrations/apparel-casual-shirts",
+      "keywords": ["nordic basics","oxford casual","full-sleeve","regular","cotton","casual","white"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-CSHIRT-0008",
+      "name": "Nordic Basics Linen Summer Shirt",
+      "brand": "Nordic Basics",
+      "model": "Linen Summer Shirt",
+      "category": "apparel.casual-shirts",
+      "subcategory": "half-sleeve",
+      "attributes": {
+        "fit": "slim",
+        "material": "linen",
+        "occasion": "casual",
+        "colour": "blue"
+      },
+      "priceInr": 1599,
+      "storeId": "ST-UGF-003",
+      "floor": "UGF",
+      "illustration": "illustrations/apparel-casual-shirts",
+      "keywords": ["nordic basics","linen summer shirt","half-sleeve","slim","linen","casual","blue"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ETHNIC-0001",
+      "name": "Royal Ethnics Festive Silk Kurta",
+      "brand": "Royal Ethnics",
+      "model": "Festive Silk Kurta",
+      "category": "apparel.ethnic-wear",
+      "subcategory": "kurta",
+      "attributes": {
+        "gender": "men",
+        "material": "silk",
+        "occasion": "festive"
+      },
+      "priceInr": 2999,
+      "storeId": "ST-SF-004",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-ethnic-wear",
+      "keywords": ["royal ethnics","festive silk kurta","kurta","men","silk","festive"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ETHNIC-0002",
+      "name": "Royal Ethnics Cotton Daily Kurta",
+      "brand": "Royal Ethnics",
+      "model": "Cotton Daily Kurta",
+      "category": "apparel.ethnic-wear",
+      "subcategory": "kurta",
+      "attributes": {
+        "gender": "men",
+        "material": "cotton",
+        "occasion": "casual"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-SF-004",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-ethnic-wear",
+      "keywords": ["royal ethnics","cotton daily kurta","kurta","men","cotton","casual"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ETHNIC-0003",
+      "name": "Royal Ethnics Wedding Sherwani",
+      "brand": "Royal Ethnics",
+      "model": "Wedding Sherwani",
+      "category": "apparel.ethnic-wear",
+      "subcategory": "sherwani",
+      "attributes": {
+        "gender": "men",
+        "material": "silk",
+        "occasion": "wedding"
+      },
+      "priceInr": 8999,
+      "storeId": "ST-SF-004",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-ethnic-wear",
+      "keywords": ["royal ethnics","wedding sherwani","sherwani","men","silk","wedding"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ETHNIC-0004",
+      "name": "Royal Ethnics Linen Kurta Set",
+      "brand": "Royal Ethnics",
+      "model": "Linen Kurta Set",
+      "category": "apparel.ethnic-wear",
+      "subcategory": "kurta",
+      "attributes": {
+        "gender": "men",
+        "material": "linen",
+        "occasion": "festive"
+      },
+      "priceInr": 2499,
+      "storeId": "ST-SF-004",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-ethnic-wear",
+      "keywords": ["royal ethnics","linen kurta set","kurta","men","linen","festive"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ETHNIC-0005",
+      "name": "Royal Ethnics Blend Nehru Kurta",
+      "brand": "Royal Ethnics",
+      "model": "Blend Nehru Kurta",
+      "category": "apparel.ethnic-wear",
+      "subcategory": "kurta",
+      "attributes": {
+        "gender": "men",
+        "material": "blend",
+        "occasion": "casual"
+      },
+      "priceInr": 1799,
+      "storeId": "ST-SF-004",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-ethnic-wear",
+      "keywords": ["royal ethnics","blend nehru kurta","kurta","men","blend","casual"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ETHNIC-0006",
+      "name": "Ethnic Threads Silk Saree",
+      "brand": "Ethnic Threads",
+      "model": "Silk Saree",
+      "category": "apparel.ethnic-wear",
+      "subcategory": "saree",
+      "attributes": {
+        "gender": "women",
+        "material": "silk",
+        "occasion": "wedding"
+      },
+      "priceInr": 5999,
+      "storeId": "ST-SF-003",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-ethnic-wear",
+      "keywords": ["ethnic threads","silk saree","saree","women","silk","wedding"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ETHNIC-0007",
+      "name": "Ethnic Threads Cotton Kurti",
+      "brand": "Ethnic Threads",
+      "model": "Cotton Kurti",
+      "category": "apparel.ethnic-wear",
+      "subcategory": "kurti",
+      "attributes": {
+        "gender": "women",
+        "material": "cotton",
+        "occasion": "casual"
+      },
+      "priceInr": 899,
+      "storeId": "ST-SF-003",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-ethnic-wear",
+      "keywords": ["ethnic threads","cotton kurti","kurti","women","cotton","casual"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ETHNIC-0008",
+      "name": "Ethnic Threads Festive Anarkali Kurti",
+      "brand": "Ethnic Threads",
+      "model": "Festive Anarkali Kurti",
+      "category": "apparel.ethnic-wear",
+      "subcategory": "kurti",
+      "attributes": {
+        "gender": "women",
+        "material": "blend",
+        "occasion": "festive"
+      },
+      "priceInr": 2199,
+      "storeId": "ST-SF-003",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-ethnic-wear",
+      "keywords": ["ethnic threads","festive anarkali kurti","kurti","women","blend","festive"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ETHNIC-0009",
+      "name": "Ethnic Threads Handloom Cotton Saree",
+      "brand": "Ethnic Threads",
+      "model": "Handloom Cotton Saree",
+      "category": "apparel.ethnic-wear",
+      "subcategory": "saree",
+      "attributes": {
+        "gender": "women",
+        "material": "cotton",
+        "occasion": "festive"
+      },
+      "priceInr": 2499,
+      "storeId": "ST-SF-003",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-ethnic-wear",
+      "keywords": ["ethnic threads","handloom cotton saree","saree","women","cotton","festive"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ETHNIC-0010",
+      "name": "Ethnic Threads Linen Kurti",
+      "brand": "Ethnic Threads",
+      "model": "Linen Kurti",
+      "category": "apparel.ethnic-wear",
+      "subcategory": "kurti",
+      "attributes": {
+        "gender": "women",
+        "material": "linen",
+        "occasion": "casual"
+      },
+      "priceInr": 1199,
+      "storeId": "ST-SF-003",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-ethnic-wear",
+      "keywords": ["ethnic threads","linen kurti","kurti","women","linen","casual"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-KIDS-0001",
+      "name": "Little Wonders Cotton Tee",
+      "brand": "Little Wonders",
+      "model": "Cotton Tee",
+      "category": "apparel.kids-wear",
+      "subcategory": "tops",
+      "attributes": {
+        "ageGroup": "3-6",
+        "gender": "boys",
+        "material": "cotton"
+      },
+      "priceInr": 499,
+      "storeId": "ST-SF-005",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-kids-wear",
+      "keywords": ["little wonders","cotton tee","tops","3-6","boys","cotton"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-KIDS-0002",
+      "name": "Little Wonders Party Dress",
+      "brand": "Little Wonders",
+      "model": "Party Dress",
+      "category": "apparel.kids-wear",
+      "subcategory": "dresses",
+      "attributes": {
+        "ageGroup": "3-6",
+        "gender": "girls",
+        "material": "blend"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-SF-005",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-kids-wear",
+      "keywords": ["little wonders","party dress","dresses","3-6","girls","blend"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-KIDS-0003",
+      "name": "Little Wonders Baby Romper Set",
+      "brand": "Little Wonders",
+      "model": "Baby Romper Set",
+      "category": "apparel.kids-wear",
+      "subcategory": "sets",
+      "attributes": {
+        "ageGroup": "0-2",
+        "gender": "unisex",
+        "material": "cotton"
+      },
+      "priceInr": 799,
+      "storeId": "ST-SF-005",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-kids-wear",
+      "keywords": ["little wonders","baby romper set","sets","0-2","unisex","cotton"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-KIDS-0004",
+      "name": "Little Wonders Printed Top",
+      "brand": "Little Wonders",
+      "model": "Printed Top",
+      "category": "apparel.kids-wear",
+      "subcategory": "tops",
+      "attributes": {
+        "ageGroup": "7-12",
+        "gender": "girls",
+        "material": "cotton"
+      },
+      "priceInr": 599,
+      "storeId": "ST-SF-005",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-kids-wear",
+      "keywords": ["little wonders","printed top","tops","7-12","girls","cotton"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-KIDS-0005",
+      "name": "Little Wonders Jogger Set",
+      "brand": "Little Wonders",
+      "model": "Jogger Set",
+      "category": "apparel.kids-wear",
+      "subcategory": "sets",
+      "attributes": {
+        "ageGroup": "7-12",
+        "gender": "boys",
+        "material": "blend"
+      },
+      "priceInr": 1199,
+      "storeId": "ST-SF-005",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-kids-wear",
+      "keywords": ["little wonders","jogger set","sets","7-12","boys","blend"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-KIDS-0006",
+      "name": "Little Wonders Twirl Dress",
+      "brand": "Little Wonders",
+      "model": "Twirl Dress",
+      "category": "apparel.kids-wear",
+      "subcategory": "dresses",
+      "attributes": {
+        "ageGroup": "7-12",
+        "gender": "girls",
+        "material": "blend"
+      },
+      "priceInr": 1499,
+      "storeId": "ST-SF-005",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-kids-wear",
+      "keywords": ["little wonders","twirl dress","dresses","7-12","girls","blend"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-KIDS-0007",
+      "name": "Little Wonders Onesie Pack",
+      "brand": "Little Wonders",
+      "model": "Onesie Pack",
+      "category": "apparel.kids-wear",
+      "subcategory": "sets",
+      "attributes": {
+        "ageGroup": "0-2",
+        "gender": "unisex",
+        "material": "cotton"
+      },
+      "priceInr": 699,
+      "storeId": "ST-SF-005",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-kids-wear",
+      "keywords": ["little wonders","onesie pack","sets","0-2","unisex","cotton"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-KIDS-0008",
+      "name": "Little Wonders Graphic Tee",
+      "brand": "Little Wonders",
+      "model": "Graphic Tee",
+      "category": "apparel.kids-wear",
+      "subcategory": "tops",
+      "attributes": {
+        "ageGroup": "7-12",
+        "gender": "boys",
+        "material": "cotton"
+      },
+      "priceInr": 549,
+      "storeId": "ST-SF-005",
+      "floor": "SF",
+      "illustration": "illustrations/apparel-kids-wear",
+      "keywords": ["little wonders","graphic tee","tops","7-12","boys","cotton"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0001",
+      "name": "Giftwala Photo Frame Set",
+      "brand": "Giftwala",
+      "model": "Photo Frame Set",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "home-decor",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 799,
+      "storeId": "ST-LGF-005",
+      "floor": "LGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["giftwala","photo frame set","her","home-decor","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0002",
+      "name": "Giftwala Scented Candle Trio",
+      "brand": "Giftwala",
+      "model": "Scented Candle Trio",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "home-decor",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 649,
+      "storeId": "ST-LGF-005",
+      "floor": "LGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["giftwala","scented candle trio","her","home-decor","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0003",
+      "name": "Giftwala Coffee Mug With Message",
+      "brand": "Giftwala",
+      "model": "Coffee Mug With Message",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "home-decor",
+        "priceBand": "under-500"
+      },
+      "priceInr": 399,
+      "storeId": "ST-LGF-005",
+      "floor": "LGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["giftwala","coffee mug with message","him","home-decor","under-500"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0004",
+      "name": "Giftwala Mini Succulent Planter",
+      "brand": "Giftwala",
+      "model": "Mini Succulent Planter",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "home-decor",
+        "priceBand": "under-500"
+      },
+      "priceInr": 449,
+      "storeId": "ST-LGF-005",
+      "floor": "LGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["giftwala","mini succulent planter","her","home-decor","under-500"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0005",
+      "name": "Giftwala Handmade Card Combo",
+      "brand": "Giftwala",
+      "model": "Handmade Card Combo",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "home-decor",
+        "priceBand": "under-500"
+      },
+      "priceInr": 299,
+      "storeId": "ST-LGF-005",
+      "floor": "LGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["giftwala","handmade card combo","her","home-decor","under-500"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0006",
+      "name": "Giftwala Desk Organiser",
+      "brand": "Giftwala",
+      "model": "Desk Organiser",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "accessories",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 899,
+      "storeId": "ST-LGF-005",
+      "floor": "LGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["giftwala","desk organiser","him","accessories","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0007",
+      "name": "Gift Garden Crystal Showpiece",
+      "brand": "Gift Garden",
+      "model": "Crystal Showpiece",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "home-decor",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1499,
+      "storeId": "ST-SF-008",
+      "floor": "SF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["gift garden","crystal showpiece","her","home-decor","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0008",
+      "name": "Gift Garden Wooden Photo Lamp",
+      "brand": "Gift Garden",
+      "model": "Wooden Photo Lamp",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "home-decor",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-SF-008",
+      "floor": "SF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["gift garden","wooden photo lamp","him","home-decor","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0009",
+      "name": "Gift Garden Birthday Hamper Basket",
+      "brand": "Gift Garden",
+      "model": "Birthday Hamper Basket",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "accessories",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1899,
+      "storeId": "ST-SF-008",
+      "floor": "SF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["gift garden","birthday hamper basket","her","accessories","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0010",
+      "name": "Gift Garden Personalised Keychain",
+      "brand": "Gift Garden",
+      "model": "Personalised Keychain",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "accessories",
+        "priceBand": "under-500"
+      },
+      "priceInr": 349,
+      "storeId": "ST-SF-008",
+      "floor": "SF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["gift garden","personalised keychain","him","accessories","under-500"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0011",
+      "name": "Gift Garden Tea Light Set",
+      "brand": "Gift Garden",
+      "model": "Tea Light Set",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "home-decor",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 549,
+      "storeId": "ST-SF-008",
+      "floor": "SF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["gift garden","tea light set","her","home-decor","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0012",
+      "name": "Gift Garden Mini Zen Garden",
+      "brand": "Gift Garden",
+      "model": "Mini Zen Garden",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "home-decor",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 999,
+      "storeId": "ST-SF-008",
+      "floor": "SF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["gift garden","mini zen garden","him","home-decor","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0013",
+      "name": "Gift Garden Brass Table Clock",
+      "brand": "Gift Garden",
+      "model": "Brass Table Clock",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "home-decor",
+        "priceBand": "above-2000"
+      },
+      "priceInr": 2499,
+      "storeId": "ST-SF-008",
+      "floor": "SF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["gift garden","brass table clock","him","home-decor","above-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0014",
+      "name": "Gift Gadgets Bluetooth Selfie Stick",
+      "brand": "Gift Gadgets",
+      "model": "Bluetooth Selfie Stick",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "accessories",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 799,
+      "storeId": "KS-UGF-02",
+      "floor": "UGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["gift gadgets","bluetooth selfie stick","him","accessories","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0015",
+      "name": "Gift Gadgets Mini LED Night Lamp",
+      "brand": "Gift Gadgets",
+      "model": "Mini LED Night Lamp",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "kid",
+        "giftType": "home-decor",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 599,
+      "storeId": "KS-UGF-02",
+      "floor": "UGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["gift gadgets","mini led night lamp","kid","home-decor","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0016",
+      "name": "Gift Gadgets Phone Stand",
+      "brand": "Gift Gadgets",
+      "model": "Phone Stand",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "accessories",
+        "priceBand": "under-500"
+      },
+      "priceInr": 349,
+      "storeId": "KS-UGF-02",
+      "floor": "UGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["gift gadgets","phone stand","him","accessories","under-500"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0017",
+      "name": "Gift Gadgets Wireless Charging Pad",
+      "brand": "Gift Gadgets",
+      "model": "Wireless Charging Pad",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "accessories",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1499,
+      "storeId": "KS-UGF-02",
+      "floor": "UGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["gift gadgets","wireless charging pad","her","accessories","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0018",
+      "name": "Silver Charms Silver Charm Bracelet",
+      "brand": "Silver Charms",
+      "model": "Silver Charm Bracelet",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "accessories",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1799,
+      "storeId": "KS-UGF-03",
+      "floor": "UGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["silver charms","silver charm bracelet","her","accessories","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0019",
+      "name": "Silver Charms Initial Pendant",
+      "brand": "Silver Charms",
+      "model": "Initial Pendant",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "accessories",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1299,
+      "storeId": "KS-UGF-03",
+      "floor": "UGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["silver charms","initial pendant","her","accessories","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0020",
+      "name": "Silver Charms Silver Cufflinks",
+      "brand": "Silver Charms",
+      "model": "Silver Cufflinks",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "accessories",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1699,
+      "storeId": "KS-UGF-03",
+      "floor": "UGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["silver charms","silver cufflinks","him","accessories","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0021",
+      "name": "Silver Charms Anklet Pair",
+      "brand": "Silver Charms",
+      "model": "Anklet Pair",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "accessories",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 999,
+      "storeId": "KS-UGF-03",
+      "floor": "UGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["silver charms","anklet pair","her","accessories","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0022",
+      "name": "Fab Gifts Scented Soap Gift Box",
+      "brand": "Fab Gifts",
+      "model": "Scented Soap Gift Box",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "beauty",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 699,
+      "storeId": "KS-SF-01",
+      "floor": "SF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["fab gifts","scented soap gift box","her","beauty","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0023",
+      "name": "Fab Gifts Lip Balm Trio",
+      "brand": "Fab Gifts",
+      "model": "Lip Balm Trio",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "beauty",
+        "priceBand": "under-500"
+      },
+      "priceInr": 449,
+      "storeId": "KS-SF-01",
+      "floor": "SF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["fab gifts","lip balm trio","her","beauty","under-500"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0024",
+      "name": "Fab Gifts Mini Perfume Set",
+      "brand": "Fab Gifts",
+      "model": "Mini Perfume Set",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "beauty",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1199,
+      "storeId": "KS-SF-01",
+      "floor": "SF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["fab gifts","mini perfume set","him","beauty","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0025",
+      "name": "Fab Gifts Bath Salt Jar",
+      "brand": "Fab Gifts",
+      "model": "Bath Salt Jar",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "beauty",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 799,
+      "storeId": "KS-SF-01",
+      "floor": "SF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["fab gifts","bath salt jar","her","beauty","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0026",
+      "name": "Toy Kingdom Plush Teddy Medium",
+      "brand": "Toy Kingdom",
+      "model": "Plush Teddy Medium",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "kid",
+        "giftType": "toys",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 899,
+      "storeId": "ST-TF-002",
+      "floor": "TF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["toy kingdom","plush teddy medium","kid","toys","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0027",
+      "name": "Toy Kingdom Building Blocks 200 Pieces",
+      "brand": "Toy Kingdom",
+      "model": "Building Blocks 200 Pieces",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "kid",
+        "giftType": "toys",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-TF-002",
+      "floor": "TF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["toy kingdom","building blocks 200 pieces","kid","toys","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0028",
+      "name": "Toy Kingdom Remote Control Car",
+      "brand": "Toy Kingdom",
+      "model": "Remote Control Car",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "kid",
+        "giftType": "toys",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1799,
+      "storeId": "ST-TF-002",
+      "floor": "TF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["toy kingdom","remote control car","kid","toys","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0029",
+      "name": "Toy Kingdom Board Game Family Pack",
+      "brand": "Toy Kingdom",
+      "model": "Board Game Family Pack",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "kid",
+        "giftType": "toys",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1499,
+      "storeId": "ST-TF-002",
+      "floor": "TF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["toy kingdom","board game family pack","kid","toys","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0030",
+      "name": "Toy Kingdom Puzzle 500 Pieces",
+      "brand": "Toy Kingdom",
+      "model": "Puzzle 500 Pieces",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "toys",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 699,
+      "storeId": "ST-TF-002",
+      "floor": "TF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["toy kingdom","puzzle 500 pieces","him","toys","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0031",
+      "name": "Bloom Beauty Lip Colour Duo",
+      "brand": "Bloom Beauty",
+      "model": "Lip Colour Duo",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "beauty",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 899,
+      "storeId": "ST-UGF-006",
+      "floor": "UGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["bloom beauty","lip colour duo","her","beauty","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0032",
+      "name": "Bloom Beauty Face Mask Set",
+      "brand": "Bloom Beauty",
+      "model": "Face Mask Set",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "beauty",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 749,
+      "storeId": "ST-UGF-006",
+      "floor": "UGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["bloom beauty","face mask set","her","beauty","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0033",
+      "name": "Bloom Beauty Nail Polish Collection",
+      "brand": "Bloom Beauty",
+      "model": "Nail Polish Collection",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "beauty",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 999,
+      "storeId": "ST-UGF-006",
+      "floor": "UGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["bloom beauty","nail polish collection","her","beauty","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0034",
+      "name": "Bloom Beauty Beauty Mini Kit",
+      "brand": "Bloom Beauty",
+      "model": "Beauty Mini Kit",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "beauty",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1999,
+      "storeId": "ST-UGF-006",
+      "floor": "UGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["bloom beauty","beauty mini kit","her","beauty","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0035",
+      "name": "Beardwell Beard Oil And Comb",
+      "brand": "Beardwell",
+      "model": "Beard Oil And Comb",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "beauty",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 699,
+      "storeId": "KS-FF-02",
+      "floor": "FF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["beardwell","beard oil and comb","him","beauty","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0036",
+      "name": "Beardwell Grooming Gift Set",
+      "brand": "Beardwell",
+      "model": "Grooming Gift Set",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "beauty",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1599,
+      "storeId": "KS-FF-02",
+      "floor": "FF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["beardwell","grooming gift set","him","beauty","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0037",
+      "name": "Beardwell Shaving Kit Mini",
+      "brand": "Beardwell",
+      "model": "Shaving Kit Mini",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "beauty",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1199,
+      "storeId": "KS-FF-02",
+      "floor": "FF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["beardwell","shaving kit mini","him","beauty","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0038",
+      "name": "Pocket Gadgets True Wireless Earbuds Gift Pack",
+      "brand": "Pocket Gadgets",
+      "model": "True Wireless Earbuds Gift Pack",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "accessories",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1799,
+      "storeId": "ST-LGF-006",
+      "floor": "LGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["pocket gadgets","true wireless earbuds gift pack","him","accessories","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0039",
+      "name": "Pocket Gadgets Power Bank Gift Pack",
+      "brand": "Pocket Gadgets",
+      "model": "Power Bank Gift Pack",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "him",
+        "giftType": "accessories",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1499,
+      "storeId": "ST-LGF-006",
+      "floor": "LGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["pocket gadgets","power bank gift pack","him","accessories","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0040",
+      "name": "Pocket Gadgets Smart Band Gift Box",
+      "brand": "Pocket Gadgets",
+      "model": "Smart Band Gift Box",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "her",
+        "giftType": "accessories",
+        "priceBand": "1000-2000"
+      },
+      "priceInr": 1999,
+      "storeId": "ST-LGF-006",
+      "floor": "LGF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["pocket gadgets","smart band gift box","her","accessories","1000-2000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0041",
+      "name": "Comic Corner Comic Book Box Set",
+      "brand": "Comic Corner",
+      "model": "Comic Book Box Set",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "kid",
+        "giftType": "toys",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 999,
+      "storeId": "KS-TF-02",
+      "floor": "TF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["comic corner","comic book box set","kid","toys","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0042",
+      "name": "Comic Corner Superhero Figure",
+      "brand": "Comic Corner",
+      "model": "Superhero Figure",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "kid",
+        "giftType": "toys",
+        "priceBand": "500-1000"
+      },
+      "priceInr": 549,
+      "storeId": "KS-TF-02",
+      "floor": "TF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["comic corner","superhero figure","kid","toys","500-1000"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-GIFT-0043",
+      "name": "Comic Corner Sticker Album",
+      "brand": "Comic Corner",
+      "model": "Sticker Album",
+      "category": "gifts.birthday",
+      "attributes": {
+        "recipient": "kid",
+        "giftType": "toys",
+        "priceBand": "under-500"
+      },
+      "priceInr": 299,
+      "storeId": "KS-TF-02",
+      "floor": "TF",
+      "illustration": "illustrations/gifts-birthday",
+      "keywords": ["comic corner","sticker album","kid","toys","under-500"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-IDOL-0001",
+      "name": "Decor & Divine Brass Ganesha",
+      "brand": "Decor & Divine",
+      "model": "Brass Ganesha",
+      "category": "decor.idols",
+      "subcategory": "ganesha",
+      "attributes": {
+        "material": "metal",
+        "size": "medium",
+        "style": "traditional"
+      },
+      "priceInr": 2999,
+      "storeId": "ST-SF-007",
+      "floor": "SF",
+      "illustration": "illustrations/decor-idols",
+      "keywords": ["decor & divine","brass ganesha","ganesha","metal","medium","traditional"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-IDOL-0002",
+      "name": "Decor & Divine Wooden Ganesha",
+      "brand": "Decor & Divine",
+      "model": "Wooden Ganesha",
+      "category": "decor.idols",
+      "subcategory": "ganesha",
+      "attributes": {
+        "material": "wood",
+        "size": "medium",
+        "style": "handmade"
+      },
+      "priceInr": 1799,
+      "storeId": "ST-SF-007",
+      "floor": "SF",
+      "illustration": "illustrations/decor-idols",
+      "keywords": ["decor & divine","wooden ganesha","ganesha","wood","medium","handmade"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-IDOL-0003",
+      "name": "Decor & Divine Marble Ganesha",
+      "brand": "Decor & Divine",
+      "model": "Marble Ganesha",
+      "category": "decor.idols",
+      "subcategory": "ganesha",
+      "attributes": {
+        "material": "marble",
+        "size": "large",
+        "style": "traditional"
+      },
+      "priceInr": 5499,
+      "storeId": "ST-SF-007",
+      "floor": "SF",
+      "illustration": "illustrations/decor-idols",
+      "keywords": ["decor & divine","marble ganesha","ganesha","marble","large","traditional"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-IDOL-0004",
+      "name": "Decor & Divine Clay Ganesha Handmade",
+      "brand": "Decor & Divine",
+      "model": "Clay Ganesha Handmade",
+      "category": "decor.idols",
+      "subcategory": "ganesha",
+      "attributes": {
+        "material": "clay",
+        "size": "small",
+        "style": "handmade"
+      },
+      "priceInr": 599,
+      "storeId": "ST-SF-007",
+      "floor": "SF",
+      "illustration": "illustrations/decor-idols",
+      "keywords": ["decor & divine","clay ganesha handmade","ganesha","clay","small","handmade"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-IDOL-0005",
+      "name": "Decor & Divine Resin Ganesha Modern",
+      "brand": "Decor & Divine",
+      "model": "Resin Ganesha Modern",
+      "category": "decor.idols",
+      "subcategory": "ganesha",
+      "attributes": {
+        "material": "resin",
+        "size": "small",
+        "style": "modern"
+      },
+      "priceInr": 899,
+      "storeId": "ST-SF-007",
+      "floor": "SF",
+      "illustration": "illustrations/decor-idols",
+      "keywords": ["decor & divine","resin ganesha modern","ganesha","resin","small","modern"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-IDOL-0006",
+      "name": "Decor & Divine Brass Lakshmi",
+      "brand": "Decor & Divine",
+      "model": "Brass Lakshmi",
+      "category": "decor.idols",
+      "subcategory": "lakshmi",
+      "attributes": {
+        "material": "metal",
+        "size": "small",
+        "style": "traditional"
+      },
+      "priceInr": 2499,
+      "storeId": "ST-SF-007",
+      "floor": "SF",
+      "illustration": "illustrations/decor-idols",
+      "keywords": ["decor & divine","brass lakshmi","lakshmi","metal","small","traditional"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-IDOL-0007",
+      "name": "Decor & Divine Marble Lakshmi",
+      "brand": "Decor & Divine",
+      "model": "Marble Lakshmi",
+      "category": "decor.idols",
+      "subcategory": "lakshmi",
+      "attributes": {
+        "material": "marble",
+        "size": "medium",
+        "style": "traditional"
+      },
+      "priceInr": 3999,
+      "storeId": "ST-SF-007",
+      "floor": "SF",
+      "illustration": "illustrations/decor-idols",
+      "keywords": ["decor & divine","marble lakshmi","lakshmi","marble","medium","traditional"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-IDOL-0008",
+      "name": "Decor & Divine Resin Buddha Modern",
+      "brand": "Decor & Divine",
+      "model": "Resin Buddha Modern",
+      "category": "decor.idols",
+      "subcategory": "buddha",
+      "attributes": {
+        "material": "resin",
+        "size": "medium",
+        "style": "modern"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-SF-007",
+      "floor": "SF",
+      "illustration": "illustrations/decor-idols",
+      "keywords": ["decor & divine","resin buddha modern","buddha","resin","medium","modern"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-IDOL-0009",
+      "name": "Decor & Divine Wooden Buddha",
+      "brand": "Decor & Divine",
+      "model": "Wooden Buddha",
+      "category": "decor.idols",
+      "subcategory": "buddha",
+      "attributes": {
+        "material": "wood",
+        "size": "large",
+        "style": "handmade"
+      },
+      "priceInr": 3499,
+      "storeId": "ST-SF-007",
+      "floor": "SF",
+      "illustration": "illustrations/decor-idols",
+      "keywords": ["decor & divine","wooden buddha","buddha","wood","large","handmade"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-IDOL-0010",
+      "name": "Decor & Divine Metal Nataraja",
+      "brand": "Decor & Divine",
+      "model": "Metal Nataraja",
+      "category": "decor.idols",
+      "subcategory": "other",
+      "attributes": {
+        "material": "metal",
+        "size": "medium",
+        "style": "traditional"
+      },
+      "priceInr": 3299,
+      "storeId": "ST-SF-007",
+      "floor": "SF",
+      "illustration": "illustrations/decor-idols",
+      "keywords": ["decor & divine","metal nataraja","other","metal","medium","traditional"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-DECOR-0001",
+      "name": "Decor & Divine Ceramic Vase",
+      "brand": "Decor & Divine",
+      "model": "Ceramic Vase",
+      "category": "decor.home-decor",
+      "subcategory": "showpieces",
+      "attributes": {
+        "material": "ceramic",
+        "style": "modern"
+      },
+      "priceInr": 1199,
+      "storeId": "ST-SF-007",
+      "floor": "SF",
+      "illustration": "illustrations/decor-home-decor",
+      "keywords": ["decor & divine","ceramic vase","showpieces","ceramic","modern"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-DECOR-0002",
+      "name": "Decor & Divine Brass Wall Art",
+      "brand": "Decor & Divine",
+      "model": "Brass Wall Art",
+      "category": "decor.home-decor",
+      "subcategory": "wall-art",
+      "attributes": {
+        "material": "metal",
+        "style": "traditional"
+      },
+      "priceInr": 2499,
+      "storeId": "ST-SF-007",
+      "floor": "SF",
+      "illustration": "illustrations/decor-home-decor",
+      "keywords": ["decor & divine","brass wall art","wall-art","metal","traditional"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-DECOR-0003",
+      "name": "Decor & Divine Glass Candle Holder Set",
+      "brand": "Decor & Divine",
+      "model": "Glass Candle Holder Set",
+      "category": "decor.home-decor",
+      "subcategory": "candles",
+      "attributes": {
+        "material": "glass",
+        "style": "minimal"
+      },
+      "priceInr": 799,
+      "storeId": "ST-SF-007",
+      "floor": "SF",
+      "illustration": "illustrations/decor-home-decor",
+      "keywords": ["decor & divine","glass candle holder set","candles","glass","minimal"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-DECOR-0004",
+      "name": "Decor & Divine Wooden Planter",
+      "brand": "Decor & Divine",
+      "model": "Wooden Planter",
+      "category": "decor.home-decor",
+      "subcategory": "planters",
+      "attributes": {
+        "material": "wood",
+        "style": "minimal"
+      },
+      "priceInr": 999,
+      "storeId": "ST-SF-007",
+      "floor": "SF",
+      "illustration": "illustrations/decor-home-decor",
+      "keywords": ["decor & divine","wooden planter","planters","wood","minimal"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-DECOR-0005",
+      "name": "Hearth & Home Resin Showpiece",
+      "brand": "Hearth & Home",
+      "model": "Resin Showpiece",
+      "category": "decor.home-decor",
+      "subcategory": "showpieces",
+      "attributes": {
+        "material": "resin",
+        "style": "modern"
+      },
+      "priceInr": 899,
+      "storeId": "ST-SF-002",
+      "floor": "SF",
+      "illustration": "illustrations/decor-home-decor",
+      "keywords": ["hearth & home","resin showpiece","showpieces","resin","modern"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-DECOR-0006",
+      "name": "Hearth & Home Canvas Wall Art",
+      "brand": "Hearth & Home",
+      "model": "Canvas Wall Art",
+      "category": "decor.home-decor",
+      "subcategory": "wall-art",
+      "attributes": {
+        "material": "wood",
+        "style": "modern"
+      },
+      "priceInr": 1799,
+      "storeId": "ST-SF-002",
+      "floor": "SF",
+      "illustration": "illustrations/decor-home-decor",
+      "keywords": ["hearth & home","canvas wall art","wall-art","wood","modern"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-DECOR-0007",
+      "name": "Hearth & Home Scented Candle Jar",
+      "brand": "Hearth & Home",
+      "model": "Scented Candle Jar",
+      "category": "decor.home-decor",
+      "subcategory": "candles",
+      "attributes": {
+        "material": "glass",
+        "style": "minimal"
+      },
+      "priceInr": 549,
+      "storeId": "ST-SF-002",
+      "floor": "SF",
+      "illustration": "illustrations/decor-home-decor",
+      "keywords": ["hearth & home","scented candle jar","candles","glass","minimal"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-DECOR-0008",
+      "name": "Hearth & Home Ceramic Planter Set",
+      "brand": "Hearth & Home",
+      "model": "Ceramic Planter Set",
+      "category": "decor.home-decor",
+      "subcategory": "planters",
+      "attributes": {
+        "material": "ceramic",
+        "style": "minimal"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-SF-002",
+      "floor": "SF",
+      "illustration": "illustrations/decor-home-decor",
+      "keywords": ["hearth & home","ceramic planter set","planters","ceramic","minimal"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-DECOR-0009",
+      "name": "Hearth & Home Metal Wall Clock",
+      "brand": "Hearth & Home",
+      "model": "Metal Wall Clock",
+      "category": "decor.home-decor",
+      "subcategory": "wall-art",
+      "attributes": {
+        "material": "metal",
+        "style": "modern"
+      },
+      "priceInr": 1999,
+      "storeId": "ST-SF-002",
+      "floor": "SF",
+      "illustration": "illustrations/decor-home-decor",
+      "keywords": ["hearth & home","metal wall clock","wall-art","metal","modern"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-DECOR-0010",
+      "name": "Hearth & Home Glass Vase",
+      "brand": "Hearth & Home",
+      "model": "Glass Vase",
+      "category": "decor.home-decor",
+      "subcategory": "showpieces",
+      "attributes": {
+        "material": "glass",
+        "style": "traditional"
+      },
+      "priceInr": 1099,
+      "storeId": "ST-SF-002",
+      "floor": "SF",
+      "illustration": "illustrations/decor-home-decor",
+      "keywords": ["hearth & home","glass vase","showpieces","glass","traditional"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-WATCH-0001",
+      "name": "Chrono & Co. Classic Analog",
+      "brand": "Chrono & Co.",
+      "model": "Classic Analog",
+      "category": "accessories.watches",
+      "subcategory": "analog",
+      "attributes": {
+        "gender": "men",
+        "material": "leather"
+      },
+      "priceInr": 2499,
+      "storeId": "ST-UGF-010",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-watches",
+      "keywords": ["chrono & co.","classic analog","analog","men","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-WATCH-0002",
+      "name": "Chrono & Co. Steel Chronograph",
+      "brand": "Chrono & Co.",
+      "model": "Steel Chronograph",
+      "category": "accessories.watches",
+      "subcategory": "analog",
+      "attributes": {
+        "gender": "men",
+        "material": "steel"
+      },
+      "priceInr": 3999,
+      "storeId": "ST-UGF-010",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-watches",
+      "keywords": ["chrono & co.","steel chronograph","analog","men","steel"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-WATCH-0003",
+      "name": "Chrono & Co. Slim Dress Watch",
+      "brand": "Chrono & Co.",
+      "model": "Slim Dress Watch",
+      "category": "accessories.watches",
+      "subcategory": "analog",
+      "attributes": {
+        "gender": "women",
+        "material": "steel"
+      },
+      "priceInr": 3299,
+      "storeId": "ST-UGF-010",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-watches",
+      "keywords": ["chrono & co.","slim dress watch","analog","women","steel"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-WATCH-0004",
+      "name": "Chrono & Co. Sport Digital",
+      "brand": "Chrono & Co.",
+      "model": "Sport Digital",
+      "category": "accessories.watches",
+      "subcategory": "digital",
+      "attributes": {
+        "gender": "unisex",
+        "material": "silicone"
+      },
+      "priceInr": 1499,
+      "storeId": "ST-UGF-010",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-watches",
+      "keywords": ["chrono & co.","sport digital","digital","unisex","silicone"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-WATCH-0005",
+      "name": "Chrono & Co. Smart Fit Watch",
+      "brand": "Chrono & Co.",
+      "model": "Smart Fit Watch",
+      "category": "accessories.watches",
+      "subcategory": "smart",
+      "attributes": {
+        "gender": "unisex",
+        "material": "silicone"
+      },
+      "priceInr": 4499,
+      "storeId": "ST-UGF-010",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-watches",
+      "keywords": ["chrono & co.","smart fit watch","smart","unisex","silicone"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-WATCH-0006",
+      "name": "Chrono & Co. Leather Strap Watch",
+      "brand": "Chrono & Co.",
+      "model": "Leather Strap Watch",
+      "category": "accessories.watches",
+      "subcategory": "analog",
+      "attributes": {
+        "gender": "women",
+        "material": "leather"
+      },
+      "priceInr": 2799,
+      "storeId": "ST-UGF-010",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-watches",
+      "keywords": ["chrono & co.","leather strap watch","analog","women","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BAG-0001",
+      "name": "Leather Lane Laptop Backpack",
+      "brand": "Leather Lane",
+      "model": "Laptop Backpack",
+      "category": "accessories.bags",
+      "subcategory": "backpacks",
+      "attributes": {
+        "gender": "unisex",
+        "material": "nylon"
+      },
+      "priceInr": 1899,
+      "storeId": "ST-UGF-011",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-bags",
+      "keywords": ["leather lane","laptop backpack","backpacks","unisex","nylon"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BAG-0002",
+      "name": "Leather Lane Canvas Daypack",
+      "brand": "Leather Lane",
+      "model": "Canvas Daypack",
+      "category": "accessories.bags",
+      "subcategory": "backpacks",
+      "attributes": {
+        "gender": "unisex",
+        "material": "canvas"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-UGF-011",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-bags",
+      "keywords": ["leather lane","canvas daypack","backpacks","unisex","canvas"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BAG-0003",
+      "name": "Leather Lane Leather Tote",
+      "brand": "Leather Lane",
+      "model": "Leather Tote",
+      "category": "accessories.bags",
+      "subcategory": "handbags",
+      "attributes": {
+        "gender": "women",
+        "material": "leather"
+      },
+      "priceInr": 3499,
+      "storeId": "ST-UGF-011",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-bags",
+      "keywords": ["leather lane","leather tote","handbags","women","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BAG-0004",
+      "name": "Leather Lane Sling Handbag",
+      "brand": "Leather Lane",
+      "model": "Sling Handbag",
+      "category": "accessories.bags",
+      "subcategory": "handbags",
+      "attributes": {
+        "gender": "women",
+        "material": "canvas"
+      },
+      "priceInr": 1599,
+      "storeId": "ST-UGF-011",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-bags",
+      "keywords": ["leather lane","sling handbag","handbags","women","canvas"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BAG-0005",
+      "name": "Leather Lane Bifold Wallet",
+      "brand": "Leather Lane",
+      "model": "Bifold Wallet",
+      "category": "accessories.bags",
+      "subcategory": "wallets",
+      "attributes": {
+        "gender": "men",
+        "material": "leather"
+      },
+      "priceInr": 999,
+      "storeId": "ST-UGF-011",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-bags",
+      "keywords": ["leather lane","bifold wallet","wallets","men","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BAG-0006",
+      "name": "Leather Lane Card Holder",
+      "brand": "Leather Lane",
+      "model": "Card Holder",
+      "category": "accessories.bags",
+      "subcategory": "wallets",
+      "attributes": {
+        "gender": "unisex",
+        "material": "leather"
+      },
+      "priceInr": 599,
+      "storeId": "ST-UGF-011",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-bags",
+      "keywords": ["leather lane","card holder","wallets","unisex","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BAG-0007",
+      "name": "Leather Lane Travel Backpack",
+      "brand": "Leather Lane",
+      "model": "Travel Backpack",
+      "category": "accessories.bags",
+      "subcategory": "backpacks",
+      "attributes": {
+        "gender": "men",
+        "material": "nylon"
+      },
+      "priceInr": 2499,
+      "storeId": "ST-UGF-011",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-bags",
+      "keywords": ["leather lane","travel backpack","backpacks","men","nylon"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BAG-0008",
+      "name": "Leather Lane Clutch",
+      "brand": "Leather Lane",
+      "model": "Clutch",
+      "category": "accessories.bags",
+      "subcategory": "handbags",
+      "attributes": {
+        "gender": "women",
+        "material": "leather"
+      },
+      "priceInr": 1799,
+      "storeId": "ST-UGF-011",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-bags",
+      "keywords": ["leather lane","clutch","handbags","women","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BAG-0009",
+      "name": "Accessory Avenue Everyday Sling",
+      "brand": "Accessory Avenue",
+      "model": "Everyday Sling",
+      "category": "accessories.bags",
+      "subcategory": "handbags",
+      "attributes": {
+        "gender": "women",
+        "material": "canvas"
+      },
+      "priceInr": 899,
+      "storeId": "ST-SF-006",
+      "floor": "SF",
+      "illustration": "illustrations/accessories-bags",
+      "keywords": ["accessory avenue","everyday sling","handbags","women","canvas"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BAG-0010",
+      "name": "Accessory Avenue Mini Backpack",
+      "brand": "Accessory Avenue",
+      "model": "Mini Backpack",
+      "category": "accessories.bags",
+      "subcategory": "backpacks",
+      "attributes": {
+        "gender": "women",
+        "material": "nylon"
+      },
+      "priceInr": 1099,
+      "storeId": "ST-SF-006",
+      "floor": "SF",
+      "illustration": "illustrations/accessories-bags",
+      "keywords": ["accessory avenue","mini backpack","backpacks","women","nylon"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BAG-0011",
+      "name": "Accessory Avenue Coin Purse",
+      "brand": "Accessory Avenue",
+      "model": "Coin Purse",
+      "category": "accessories.bags",
+      "subcategory": "wallets",
+      "attributes": {
+        "gender": "women",
+        "material": "leather"
+      },
+      "priceInr": 399,
+      "storeId": "ST-SF-006",
+      "floor": "SF",
+      "illustration": "illustrations/accessories-bags",
+      "keywords": ["accessory avenue","coin purse","wallets","women","leather"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-JEWEL-0001",
+      "name": "Jewel Junction Silver Hoop Earrings",
+      "brand": "Jewel Junction",
+      "model": "Silver Hoop Earrings",
+      "category": "accessories.jewellery",
+      "subcategory": "earrings",
+      "attributes": {
+        "material": "silver",
+        "gender": "women"
+      },
+      "priceInr": 1499,
+      "storeId": "ST-UGF-004",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-jewellery",
+      "keywords": ["jewel junction","silver hoop earrings","earrings","silver","women"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-JEWEL-0002",
+      "name": "Jewel Junction Gold Plated Studs",
+      "brand": "Jewel Junction",
+      "model": "Gold Plated Studs",
+      "category": "accessories.jewellery",
+      "subcategory": "earrings",
+      "attributes": {
+        "material": "gold-plated",
+        "gender": "women"
+      },
+      "priceInr": 899,
+      "storeId": "ST-UGF-004",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-jewellery",
+      "keywords": ["jewel junction","gold plated studs","earrings","gold-plated","women"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-JEWEL-0003",
+      "name": "Jewel Junction Heart Pendant",
+      "brand": "Jewel Junction",
+      "model": "Heart Pendant",
+      "category": "accessories.jewellery",
+      "subcategory": "pendants",
+      "attributes": {
+        "material": "silver",
+        "gender": "women"
+      },
+      "priceInr": 1799,
+      "storeId": "ST-UGF-004",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-jewellery",
+      "keywords": ["jewel junction","heart pendant","pendants","silver","women"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-JEWEL-0004",
+      "name": "Jewel Junction Diamond Solitaire Ring",
+      "brand": "Jewel Junction",
+      "model": "Diamond Solitaire Ring",
+      "category": "accessories.jewellery",
+      "subcategory": "rings",
+      "attributes": {
+        "material": "diamond",
+        "gender": "women"
+      },
+      "priceInr": 24999,
+      "storeId": "ST-UGF-004",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-jewellery",
+      "keywords": ["jewel junction","diamond solitaire ring","rings","diamond","women"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-JEWEL-0005",
+      "name": "Jewel Junction Mens Silver Bracelet",
+      "brand": "Jewel Junction",
+      "model": "Mens Silver Bracelet",
+      "category": "accessories.jewellery",
+      "subcategory": "bracelets",
+      "attributes": {
+        "material": "silver",
+        "gender": "men"
+      },
+      "priceInr": 2499,
+      "storeId": "ST-UGF-004",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-jewellery",
+      "keywords": ["jewel junction","mens silver bracelet","bracelets","silver","men"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-JEWEL-0006",
+      "name": "Gem & Gold Gold Chain Pendant",
+      "brand": "Gem & Gold",
+      "model": "Gold Chain Pendant",
+      "category": "accessories.jewellery",
+      "subcategory": "pendants",
+      "attributes": {
+        "material": "gold",
+        "gender": "unisex"
+      },
+      "priceInr": 15999,
+      "storeId": "ST-UGF-005",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-jewellery",
+      "keywords": ["gem & gold","gold chain pendant","pendants","gold","unisex"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-JEWEL-0007",
+      "name": "Gem & Gold Gold Plated Bangle",
+      "brand": "Gem & Gold",
+      "model": "Gold Plated Bangle",
+      "category": "accessories.jewellery",
+      "subcategory": "bracelets",
+      "attributes": {
+        "material": "gold-plated",
+        "gender": "women"
+      },
+      "priceInr": 1999,
+      "storeId": "ST-UGF-005",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-jewellery",
+      "keywords": ["gem & gold","gold plated bangle","bracelets","gold-plated","women"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-JEWEL-0008",
+      "name": "Gem & Gold Silver Ring Band",
+      "brand": "Gem & Gold",
+      "model": "Silver Ring Band",
+      "category": "accessories.jewellery",
+      "subcategory": "rings",
+      "attributes": {
+        "material": "silver",
+        "gender": "unisex"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-UGF-005",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-jewellery",
+      "keywords": ["gem & gold","silver ring band","rings","silver","unisex"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-JEWEL-0009",
+      "name": "Gem & Gold Pearl Drop Earrings",
+      "brand": "Gem & Gold",
+      "model": "Pearl Drop Earrings",
+      "category": "accessories.jewellery",
+      "subcategory": "earrings",
+      "attributes": {
+        "material": "gold-plated",
+        "gender": "women"
+      },
+      "priceInr": 1599,
+      "storeId": "ST-UGF-005",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-jewellery",
+      "keywords": ["gem & gold","pearl drop earrings","earrings","gold-plated","women"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-JEWEL-0010",
+      "name": "Gem & Gold Gold Stud Earrings",
+      "brand": "Gem & Gold",
+      "model": "Gold Stud Earrings",
+      "category": "accessories.jewellery",
+      "subcategory": "earrings",
+      "attributes": {
+        "material": "gold",
+        "gender": "women"
+      },
+      "priceInr": 8999,
+      "storeId": "ST-UGF-005",
+      "floor": "UGF",
+      "illustration": "illustrations/accessories-jewellery",
+      "keywords": ["gem & gold","gold stud earrings","earrings","gold","women"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SKIN-0001",
+      "name": "Glow Lab Daily Moisturiser",
+      "brand": "Glow Lab",
+      "model": "Daily Moisturiser",
+      "category": "beauty.skincare",
+      "subcategory": "moisturiser",
+      "attributes": {
+        "skinType": "dry"
+      },
+      "priceInr": 649,
+      "storeId": "ST-LGF-003",
+      "floor": "LGF",
+      "illustration": "illustrations/beauty-skincare",
+      "keywords": ["glow lab","daily moisturiser","moisturiser","dry"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SKIN-0002",
+      "name": "Glow Lab SPF 50 Sunscreen",
+      "brand": "Glow Lab",
+      "model": "SPF 50 Sunscreen",
+      "category": "beauty.skincare",
+      "subcategory": "sunscreen",
+      "attributes": {
+        "skinType": "all"
+      },
+      "priceInr": 599,
+      "storeId": "ST-LGF-003",
+      "floor": "LGF",
+      "illustration": "illustrations/beauty-skincare",
+      "keywords": ["glow lab","spf 50 sunscreen","sunscreen","all"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SKIN-0003",
+      "name": "Glow Lab Foaming Face Wash",
+      "brand": "Glow Lab",
+      "model": "Foaming Face Wash",
+      "category": "beauty.skincare",
+      "subcategory": "face-wash",
+      "attributes": {
+        "skinType": "oily"
+      },
+      "priceInr": 349,
+      "storeId": "ST-LGF-003",
+      "floor": "LGF",
+      "illustration": "illustrations/beauty-skincare",
+      "keywords": ["glow lab","foaming face wash","face-wash","oily"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SKIN-0004",
+      "name": "Glow Lab Vitamin C Serum",
+      "brand": "Glow Lab",
+      "model": "Vitamin C Serum",
+      "category": "beauty.skincare",
+      "subcategory": "serum",
+      "attributes": {
+        "skinType": "normal"
+      },
+      "priceInr": 899,
+      "storeId": "ST-LGF-003",
+      "floor": "LGF",
+      "illustration": "illustrations/beauty-skincare",
+      "keywords": ["glow lab","vitamin c serum","serum","normal"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SKIN-0005",
+      "name": "Skin Ritual Night Cream",
+      "brand": "Skin Ritual",
+      "model": "Night Cream",
+      "category": "beauty.skincare",
+      "subcategory": "moisturiser",
+      "attributes": {
+        "skinType": "dry"
+      },
+      "priceInr": 1199,
+      "storeId": "ST-UGF-007",
+      "floor": "UGF",
+      "illustration": "illustrations/beauty-skincare",
+      "keywords": ["skin ritual","night cream","moisturiser","dry"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SKIN-0006",
+      "name": "Skin Ritual Gel Moisturiser",
+      "brand": "Skin Ritual",
+      "model": "Gel Moisturiser",
+      "category": "beauty.skincare",
+      "subcategory": "moisturiser",
+      "attributes": {
+        "skinType": "oily"
+      },
+      "priceInr": 799,
+      "storeId": "ST-UGF-007",
+      "floor": "UGF",
+      "illustration": "illustrations/beauty-skincare",
+      "keywords": ["skin ritual","gel moisturiser","moisturiser","oily"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SKIN-0007",
+      "name": "Skin Ritual Mineral Sunscreen",
+      "brand": "Skin Ritual",
+      "model": "Mineral Sunscreen",
+      "category": "beauty.skincare",
+      "subcategory": "sunscreen",
+      "attributes": {
+        "skinType": "all"
+      },
+      "priceInr": 749,
+      "storeId": "ST-UGF-007",
+      "floor": "UGF",
+      "illustration": "illustrations/beauty-skincare",
+      "keywords": ["skin ritual","mineral sunscreen","sunscreen","all"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SKIN-0008",
+      "name": "Skin Ritual Hydrating Serum",
+      "brand": "Skin Ritual",
+      "model": "Hydrating Serum",
+      "category": "beauty.skincare",
+      "subcategory": "serum",
+      "attributes": {
+        "skinType": "all"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-UGF-007",
+      "floor": "UGF",
+      "illustration": "illustrations/beauty-skincare",
+      "keywords": ["skin ritual","hydrating serum","serum","all"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SCENT-0001",
+      "name": "Bloom Beauty Floral Eau de Parfum",
+      "brand": "Bloom Beauty",
+      "model": "Floral Eau de Parfum",
+      "category": "beauty.fragrance",
+      "subcategory": "perfume",
+      "attributes": {
+        "gender": "women"
+      },
+      "priceInr": 2499,
+      "storeId": "ST-UGF-006",
+      "floor": "UGF",
+      "illustration": "illustrations/beauty-fragrance",
+      "keywords": ["bloom beauty","floral eau de parfum","perfume","women"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SCENT-0002",
+      "name": "Bloom Beauty Woody Eau de Toilette",
+      "brand": "Bloom Beauty",
+      "model": "Woody Eau de Toilette",
+      "category": "beauty.fragrance",
+      "subcategory": "perfume",
+      "attributes": {
+        "gender": "men"
+      },
+      "priceInr": 1999,
+      "storeId": "ST-UGF-006",
+      "floor": "UGF",
+      "illustration": "illustrations/beauty-fragrance",
+      "keywords": ["bloom beauty","woody eau de toilette","perfume","men"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SCENT-0003",
+      "name": "Bloom Beauty Fresh Citrus Deodorant",
+      "brand": "Bloom Beauty",
+      "model": "Fresh Citrus Deodorant",
+      "category": "beauty.fragrance",
+      "subcategory": "deodorant",
+      "attributes": {
+        "gender": "unisex"
+      },
+      "priceInr": 349,
+      "storeId": "ST-UGF-006",
+      "floor": "UGF",
+      "illustration": "illustrations/beauty-fragrance",
+      "keywords": ["bloom beauty","fresh citrus deodorant","deodorant","unisex"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SCENT-0004",
+      "name": "Bloom Beauty Perfume Gift Set",
+      "brand": "Bloom Beauty",
+      "model": "Perfume Gift Set",
+      "category": "beauty.fragrance",
+      "subcategory": "gift-set",
+      "attributes": {
+        "gender": "women"
+      },
+      "priceInr": 2999,
+      "storeId": "ST-UGF-006",
+      "floor": "UGF",
+      "illustration": "illustrations/beauty-fragrance",
+      "keywords": ["bloom beauty","perfume gift set","gift-set","women"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SCENT-0005",
+      "name": "Skin Ritual Musk Body Mist",
+      "brand": "Skin Ritual",
+      "model": "Musk Body Mist",
+      "category": "beauty.fragrance",
+      "subcategory": "deodorant",
+      "attributes": {
+        "gender": "unisex"
+      },
+      "priceInr": 599,
+      "storeId": "ST-UGF-007",
+      "floor": "UGF",
+      "illustration": "illustrations/beauty-fragrance",
+      "keywords": ["skin ritual","musk body mist","deodorant","unisex"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SCENT-0006",
+      "name": "Skin Ritual Mini Perfume Trio",
+      "brand": "Skin Ritual",
+      "model": "Mini Perfume Trio",
+      "category": "beauty.fragrance",
+      "subcategory": "gift-set",
+      "attributes": {
+        "gender": "unisex"
+      },
+      "priceInr": 1499,
+      "storeId": "ST-UGF-007",
+      "floor": "UGF",
+      "illustration": "illustrations/beauty-fragrance",
+      "keywords": ["skin ritual","mini perfume trio","gift-set","unisex"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ELEC-0001",
+      "name": "Pocket Gadgets Wired Earphones",
+      "brand": "Pocket Gadgets",
+      "model": "Wired Earphones",
+      "category": "electronics.accessories",
+      "subcategory": "earphones",
+      "attributes": {
+        "connectivity": "wired"
+      },
+      "priceInr": 499,
+      "storeId": "ST-LGF-006",
+      "floor": "LGF",
+      "illustration": "illustrations/electronics-accessories",
+      "keywords": ["pocket gadgets","wired earphones","earphones","wired"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ELEC-0002",
+      "name": "Pocket Gadgets True Wireless Earbuds",
+      "brand": "Pocket Gadgets",
+      "model": "True Wireless Earbuds",
+      "category": "electronics.accessories",
+      "subcategory": "earphones",
+      "attributes": {
+        "connectivity": "wireless"
+      },
+      "priceInr": 1799,
+      "storeId": "ST-LGF-006",
+      "floor": "LGF",
+      "illustration": "illustrations/electronics-accessories",
+      "keywords": ["pocket gadgets","true wireless earbuds","earphones","wireless"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ELEC-0003",
+      "name": "Pocket Gadgets Fast Charger 30 W",
+      "brand": "Pocket Gadgets",
+      "model": "Fast Charger 30 W",
+      "category": "electronics.accessories",
+      "subcategory": "chargers",
+      "attributes": {
+        "connectivity": "wired"
+      },
+      "priceInr": 899,
+      "storeId": "ST-LGF-006",
+      "floor": "LGF",
+      "illustration": "illustrations/electronics-accessories",
+      "keywords": ["pocket gadgets","fast charger 30 w","chargers","wired"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ELEC-0004",
+      "name": "Pocket Gadgets Phone Case",
+      "brand": "Pocket Gadgets",
+      "model": "Phone Case",
+      "category": "electronics.accessories",
+      "subcategory": "cases",
+      "attributes": {
+        "connectivity": "none"
+      },
+      "priceInr": 399,
+      "storeId": "ST-LGF-006",
+      "floor": "LGF",
+      "illustration": "illustrations/electronics-accessories",
+      "keywords": ["pocket gadgets","phone case","cases","none"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ELEC-0005",
+      "name": "Pocket Gadgets Power Bank 10000 mAh",
+      "brand": "Pocket Gadgets",
+      "model": "Power Bank 10000 mAh",
+      "category": "electronics.accessories",
+      "subcategory": "power-banks",
+      "attributes": {
+        "connectivity": "none"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-LGF-006",
+      "floor": "LGF",
+      "illustration": "illustrations/electronics-accessories",
+      "keywords": ["pocket gadgets","power bank 10000 mah","power-banks","none"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ELEC-0006",
+      "name": "Pocket Gadgets Wireless Charger",
+      "brand": "Pocket Gadgets",
+      "model": "Wireless Charger",
+      "category": "electronics.accessories",
+      "subcategory": "chargers",
+      "attributes": {
+        "connectivity": "wireless"
+      },
+      "priceInr": 1499,
+      "storeId": "ST-LGF-006",
+      "floor": "LGF",
+      "illustration": "illustrations/electronics-accessories",
+      "keywords": ["pocket gadgets","wireless charger","chargers","wireless"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ELEC-0007",
+      "name": "Voltline Laptop Charger Universal",
+      "brand": "Voltline",
+      "model": "Laptop Charger Universal",
+      "category": "electronics.accessories",
+      "subcategory": "chargers",
+      "attributes": {
+        "connectivity": "wired"
+      },
+      "priceInr": 1599,
+      "storeId": "ST-LGF-001",
+      "floor": "LGF",
+      "illustration": "illustrations/electronics-accessories",
+      "keywords": ["voltline","laptop charger universal","chargers","wired"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ELEC-0008",
+      "name": "Voltline Gaming Headset",
+      "brand": "Voltline",
+      "model": "Gaming Headset",
+      "category": "electronics.accessories",
+      "subcategory": "earphones",
+      "attributes": {
+        "connectivity": "wired"
+      },
+      "priceInr": 2999,
+      "storeId": "ST-LGF-001",
+      "floor": "LGF",
+      "illustration": "illustrations/electronics-accessories",
+      "keywords": ["voltline","gaming headset","earphones","wired"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ELEC-0009",
+      "name": "Voltline Noise Cancelling Earbuds",
+      "brand": "Voltline",
+      "model": "Noise Cancelling Earbuds",
+      "category": "electronics.accessories",
+      "subcategory": "earphones",
+      "attributes": {
+        "connectivity": "wireless"
+      },
+      "priceInr": 4999,
+      "storeId": "ST-LGF-001",
+      "floor": "LGF",
+      "illustration": "illustrations/electronics-accessories",
+      "keywords": ["voltline","noise cancelling earbuds","earphones","wireless"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ELEC-0010",
+      "name": "Sound Studio Studio Earphones",
+      "brand": "Sound Studio",
+      "model": "Studio Earphones",
+      "category": "electronics.accessories",
+      "subcategory": "earphones",
+      "attributes": {
+        "connectivity": "wired"
+      },
+      "priceInr": 1299,
+      "storeId": "ST-UGF-009",
+      "floor": "UGF",
+      "illustration": "illustrations/electronics-accessories",
+      "keywords": ["sound studio","studio earphones","earphones","wired"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ELEC-0011",
+      "name": "Sound Studio Neckband Wireless",
+      "brand": "Sound Studio",
+      "model": "Neckband Wireless",
+      "category": "electronics.accessories",
+      "subcategory": "earphones",
+      "attributes": {
+        "connectivity": "wireless"
+      },
+      "priceInr": 1499,
+      "storeId": "ST-UGF-009",
+      "floor": "UGF",
+      "illustration": "illustrations/electronics-accessories",
+      "keywords": ["sound studio","neckband wireless","earphones","wireless"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-ELEC-0012",
+      "name": "Sound Studio Premium Earbuds",
+      "brand": "Sound Studio",
+      "model": "Premium Earbuds",
+      "category": "electronics.accessories",
+      "subcategory": "earphones",
+      "attributes": {
+        "connectivity": "wireless"
+      },
+      "priceInr": 6999,
+      "storeId": "ST-UGF-009",
+      "floor": "UGF",
+      "illustration": "illustrations/electronics-accessories",
+      "keywords": ["sound studio","premium earbuds","earphones","wireless"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SPKR-0001",
+      "name": "Sound Studio Portable Bluetooth Speaker",
+      "brand": "Sound Studio",
+      "model": "Portable Bluetooth Speaker",
+      "category": "electronics.speakers",
+      "subcategory": "portable",
+      "attributes": {
+        "connectivity": "bluetooth"
+      },
+      "priceInr": 2499,
+      "storeId": "ST-UGF-009",
+      "floor": "UGF",
+      "illustration": "illustrations/electronics-speakers",
+      "keywords": ["sound studio","portable bluetooth speaker","portable","bluetooth"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SPKR-0002",
+      "name": "Sound Studio Mini Party Speaker",
+      "brand": "Sound Studio",
+      "model": "Mini Party Speaker",
+      "category": "electronics.speakers",
+      "subcategory": "portable",
+      "attributes": {
+        "connectivity": "bluetooth"
+      },
+      "priceInr": 1799,
+      "storeId": "ST-UGF-009",
+      "floor": "UGF",
+      "illustration": "illustrations/electronics-speakers",
+      "keywords": ["sound studio","mini party speaker","portable","bluetooth"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SPKR-0003",
+      "name": "Sound Studio Soundbar 2.1",
+      "brand": "Sound Studio",
+      "model": "Soundbar 2.1",
+      "category": "electronics.speakers",
+      "subcategory": "soundbar",
+      "attributes": {
+        "connectivity": "wired"
+      },
+      "priceInr": 7999,
+      "storeId": "ST-UGF-009",
+      "floor": "UGF",
+      "illustration": "illustrations/electronics-speakers",
+      "keywords": ["sound studio","soundbar 2.1","soundbar","wired"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SPKR-0004",
+      "name": "Voltline Home Soundbar 5.1",
+      "brand": "Voltline",
+      "model": "Home Soundbar 5.1",
+      "category": "electronics.speakers",
+      "subcategory": "soundbar",
+      "attributes": {
+        "connectivity": "wired"
+      },
+      "priceInr": 14999,
+      "storeId": "ST-LGF-001",
+      "floor": "LGF",
+      "illustration": "illustrations/electronics-speakers",
+      "keywords": ["voltline","home soundbar 5.1","soundbar","wired"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-SPKR-0005",
+      "name": "Voltline Waterproof Speaker",
+      "brand": "Voltline",
+      "model": "Waterproof Speaker",
+      "category": "electronics.speakers",
+      "subcategory": "portable",
+      "attributes": {
+        "connectivity": "bluetooth"
+      },
+      "priceInr": 3499,
+      "storeId": "ST-LGF-001",
+      "floor": "LGF",
+      "illustration": "illustrations/electronics-speakers",
+      "keywords": ["voltline","waterproof speaker","portable","bluetooth"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-TOY-0001",
+      "name": "Toy Kingdom Plush Elephant",
+      "brand": "Toy Kingdom",
+      "model": "Plush Elephant",
+      "category": "toys.games",
+      "subcategory": "soft-toys",
+      "attributes": {
+        "ageGroup": "3-6"
+      },
+      "priceInr": 799,
+      "storeId": "ST-TF-002",
+      "floor": "TF",
+      "illustration": "illustrations/toys-games",
+      "keywords": ["toy kingdom","plush elephant","soft-toys","3-6"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-TOY-0002",
+      "name": "Toy Kingdom Chess Set",
+      "brand": "Toy Kingdom",
+      "model": "Chess Set",
+      "category": "toys.games",
+      "subcategory": "board-games",
+      "attributes": {
+        "ageGroup": "7-12"
+      },
+      "priceInr": 999,
+      "storeId": "ST-TF-002",
+      "floor": "TF",
+      "illustration": "illustrations/toys-games",
+      "keywords": ["toy kingdom","chess set","board-games","7-12"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-TOY-0003",
+      "name": "Toy Kingdom Building Set Castle",
+      "brand": "Toy Kingdom",
+      "model": "Building Set Castle",
+      "category": "toys.games",
+      "subcategory": "building-sets",
+      "attributes": {
+        "ageGroup": "7-12"
+      },
+      "priceInr": 2499,
+      "storeId": "ST-TF-002",
+      "floor": "TF",
+      "illustration": "illustrations/toys-games",
+      "keywords": ["toy kingdom","building set castle","building-sets","7-12"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-TOY-0004",
+      "name": "Toy Kingdom Jigsaw 1000 Pieces",
+      "brand": "Toy Kingdom",
+      "model": "Jigsaw 1000 Pieces",
+      "category": "toys.games",
+      "subcategory": "puzzles",
+      "attributes": {
+        "ageGroup": "13+"
+      },
+      "priceInr": 899,
+      "storeId": "ST-TF-002",
+      "floor": "TF",
+      "illustration": "illustrations/toys-games",
+      "keywords": ["toy kingdom","jigsaw 1000 pieces","puzzles","13+"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-TOY-0005",
+      "name": "Toy Kingdom Toddler Blocks",
+      "brand": "Toy Kingdom",
+      "model": "Toddler Blocks",
+      "category": "toys.games",
+      "subcategory": "building-sets",
+      "attributes": {
+        "ageGroup": "3-6"
+      },
+      "priceInr": 1199,
+      "storeId": "ST-TF-002",
+      "floor": "TF",
+      "illustration": "illustrations/toys-games",
+      "keywords": ["toy kingdom","toddler blocks","building-sets","3-6"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-TOY-0006",
+      "name": "Toy Kingdom Family Trivia Game",
+      "brand": "Toy Kingdom",
+      "model": "Family Trivia Game",
+      "category": "toys.games",
+      "subcategory": "board-games",
+      "attributes": {
+        "ageGroup": "13+"
+      },
+      "priceInr": 1399,
+      "storeId": "ST-TF-002",
+      "floor": "TF",
+      "illustration": "illustrations/toys-games",
+      "keywords": ["toy kingdom","family trivia game","board-games","13+"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-TOY-0007",
+      "name": "Toy Kingdom Puppy Soft Toy",
+      "brand": "Toy Kingdom",
+      "model": "Puppy Soft Toy",
+      "category": "toys.games",
+      "subcategory": "soft-toys",
+      "attributes": {
+        "ageGroup": "3-6"
+      },
+      "priceInr": 649,
+      "storeId": "ST-TF-002",
+      "floor": "TF",
+      "illustration": "illustrations/toys-games",
+      "keywords": ["toy kingdom","puppy soft toy","soft-toys","3-6"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-TOY-0008",
+      "name": "Toy Kingdom Space Puzzle",
+      "brand": "Toy Kingdom",
+      "model": "Space Puzzle",
+      "category": "toys.games",
+      "subcategory": "puzzles",
+      "attributes": {
+        "ageGroup": "7-12"
+      },
+      "priceInr": 549,
+      "storeId": "ST-TF-002",
+      "floor": "TF",
+      "illustration": "illustrations/toys-games",
+      "keywords": ["toy kingdom","space puzzle","puzzles","7-12"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BOOK-0001",
+      "name": "Page Turner Hardbound Notebook",
+      "brand": "Page Turner",
+      "model": "Hardbound Notebook",
+      "category": "books.stationery",
+      "subcategory": "notebooks",
+      "attributes": {
+        "kind": "school"
+      },
+      "priceInr": 299,
+      "storeId": "ST-SF-010",
+      "floor": "SF",
+      "illustration": "illustrations/books-stationery",
+      "keywords": ["page turner","hardbound notebook","notebooks","school"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BOOK-0002",
+      "name": "Page Turner Gel Pen Pack",
+      "brand": "Page Turner",
+      "model": "Gel Pen Pack",
+      "category": "books.stationery",
+      "subcategory": "pens",
+      "attributes": {
+        "kind": "office"
+      },
+      "priceInr": 199,
+      "storeId": "ST-SF-010",
+      "floor": "SF",
+      "illustration": "illustrations/books-stationery",
+      "keywords": ["page turner","gel pen pack","pens","office"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BOOK-0003",
+      "name": "Page Turner Bestselling Novel",
+      "brand": "Page Turner",
+      "model": "Bestselling Novel",
+      "category": "books.stationery",
+      "subcategory": "novels",
+      "attributes": {
+        "kind": "fiction"
+      },
+      "priceInr": 399,
+      "storeId": "ST-SF-010",
+      "floor": "SF",
+      "illustration": "illustrations/books-stationery",
+      "keywords": ["page turner","bestselling novel","novels","fiction"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BOOK-0004",
+      "name": "Page Turner History Of Cities",
+      "brand": "Page Turner",
+      "model": "History Of Cities",
+      "category": "books.stationery",
+      "subcategory": "novels",
+      "attributes": {
+        "kind": "non-fiction"
+      },
+      "priceInr": 599,
+      "storeId": "ST-SF-010",
+      "floor": "SF",
+      "illustration": "illustrations/books-stationery",
+      "keywords": ["page turner","history of cities","novels","non-fiction"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BOOK-0005",
+      "name": "Page Turner Spiral Planner",
+      "brand": "Page Turner",
+      "model": "Spiral Planner",
+      "category": "books.stationery",
+      "subcategory": "notebooks",
+      "attributes": {
+        "kind": "office"
+      },
+      "priceInr": 449,
+      "storeId": "ST-SF-010",
+      "floor": "SF",
+      "illustration": "illustrations/books-stationery",
+      "keywords": ["page turner","spiral planner","notebooks","office"],
+      "provenance": "created-demo"
+    },
+    {
+      "id": "PR-BOOK-0006",
+      "name": "Page Turner Fountain Pen",
+      "brand": "Page Turner",
+      "model": "Fountain Pen",
+      "category": "books.stationery",
+      "subcategory": "pens",
+      "attributes": {
+        "kind": "office"
+      },
+      "priceInr": 899,
+      "storeId": "ST-SF-010",
+      "floor": "SF",
+      "illustration": "illustrations/books-stationery",
+      "keywords": ["page turner","fountain pen","pens","office"],
+      "provenance": "created-demo"
+    }
+  ]
+}
