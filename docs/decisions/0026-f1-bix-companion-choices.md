@@ -11,7 +11,7 @@ Bix appeared only in fixed spots on some screens. The owner wants him to feel al
 | Option | What | Outcome |
 |---|---|---|
 | A | 2D sprite companion that follows app state (DOM, CSS and JavaScript-scheduled motion) | Built in the app |
-| B | 2.5D cards in three.js: depth, tilt, parallax, hard flat shadow | Preview page only (gallery build); never loaded by the production app |
+| B | 2.5D cards in three.js: the approved sprites as cards with depth, tilt towards the pointer (max 8 degrees, damped), soft parallax, hard flat shadow (no blur, no glow); static under reduced motion, paused on a hidden tab, text note without WebGL | Built as a lazy preview on `bix-companion.html` (gallery build only); never loaded by the production app, which stays on A |
 | C | Real `.glb` 3D model | On hold: needs an owner-supplied asset that passes `bix.md` section 11 |
 | D | Rive or Lottie rig | On hold: needs an owner-supplied rig and a runtime approval |
 

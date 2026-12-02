@@ -128,7 +128,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 
 Start only after Initial Mode is complete and the whole app is verified. Separate refinement sprints.
 
-- [ ] **F-01 Visual polish and animation.** Rich transitions, floor-transition animation, planning animation, micro-interactions. Also the place for any further design changes after the lock (decision 0009): collect them, show options in the previews, get approval, record a decision. Status: Proposed.
+- [ ] **F-01 Visual polish and animation.** Rich transitions, floor-transition animation, planning animation, micro-interactions. Also the place for any further design changes after the lock (decision 0009): collect them, show options in the previews, get approval, record a decision. Status: In progress. Bix companion A built, B preview, C and D on hold (spec `.kiro/specs/f1-bix-companion/`, decision 0026, `docs/testing/f1-bix-verification.md`).
 - [ ] **F-02 Original costume characters for Welcome.** Original illustrations (not stock). Status: Proposed.
 - [ ] **F-03 Storefront stickers and loading backdrop.** Store sticker set in the approved style; Archist-style backdrop. Status: Proposed.
 - [ ] **F-04 Product imagery.** Replace category illustrations with licensed or original art. Status: Proposed.
