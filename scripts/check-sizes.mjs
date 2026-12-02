@@ -30,9 +30,21 @@ const prodGz = prodFiles.reduce((sum, f) => sum + gz(f), 0);
 const prodText = prodFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
 const hasThree = /WebGLRenderer|@react-three|react-three-fiber/.test(prodText);
 
+// Option B preview (F-01): the lazy Bix25D chunk of the bix-companion dev page. Informational, same 600 KB budget.
+const bixKey = Object.keys(manifest).find((k) => k.includes('Bix25D'));
+const bixEntry = Object.keys(manifest).find((k) => manifest[k].isEntry && manifest[k].src === 'bix-companion.html');
+let bixLine = 'Bix 2.5D lazy chunk: not found in dist-gallery manifest (run npm run build:gallery)';
+if (bixKey !== undefined && bixEntry !== undefined) {
+  const bixInitial = closure(bixEntry);
+  const bixOnly = [...closure(bixKey)].filter((k) => !bixInitial.has(k));
+  const bixGz = bixOnly.reduce((sum, k) => sum + gz(join('dist-gallery', manifest[k].file)), 0);
+  bixLine = `Bix 2.5D lazy chunk (preview, ${bixOnly.length} file(s)): ${(bixGz / KB).toFixed(1)} KB gzip (budget 600, informational)`;
+}
+
 const map = (mapGz / KB).toFixed(1);
 const init = (prodGz / KB).toFixed(1);
 console.log(`Map chunk (lazy, ${lazyOnly.length} file(s)): ${map} KB gzip (budget 600)`);
+console.log(bixLine);
 console.log(`Production initial JS: ${init} KB gzip (budget 200); Three.js in production build: ${hasThree ? 'YES' : 'no'}`);
 const ok = mapGz <= 600 * KB && prodGz <= 200 * KB && !hasThree;
 console.log(ok ? 'check-sizes: OK' : 'check-sizes: FAILED');
