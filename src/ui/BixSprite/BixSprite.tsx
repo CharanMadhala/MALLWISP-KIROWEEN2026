@@ -1,5 +1,6 @@
 import { BIX_MANIFEST, type BixPose, type BixPoseEntry } from '../../assets/bix/manifest';
 import { cx } from '../cx';
+import { useBixHidden } from './bix-preference';
 import { SPRITE_URLS, pickFile } from './bix-sprite-asset';
 import styles from './BixSprite.module.css';
 
@@ -19,6 +20,8 @@ export interface BixSpriteProps {
   className?: string;
   /** Called when the image file fails to load, so a screen can say pictures are missing. */
   onError?: () => void;
+  /** Marks a sprite that belongs to a screen's own layout, so the site-wide companion yields to it. */
+  inScreen?: boolean;
 }
 
 interface BixSpriteViewProps extends BixSpriteProps {
@@ -35,6 +38,7 @@ export function BixSpriteView({
   surface = 'light',
   className,
   onError,
+  inScreen = false,
   manifest,
   urls,
 }: BixSpriteViewProps) {
@@ -46,6 +50,7 @@ export function BixSpriteView({
     return (
       <span
         className={cx(styles.placeholder, className)}
+        {...(inScreen ? { 'data-bix-sprite': '' } : {})}
         style={{ height: size, minWidth: size }}
         {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': `Bix placeholder, ${pose.replace('-', ' ')} pose` })}
       >
@@ -57,6 +62,7 @@ export function BixSpriteView({
   return (
     <img
       className={cx(styles.sprite, sticker && styles.sticker, className)}
+      {...(inScreen ? { 'data-bix-sprite': '' } : {})}
       src={url}
       alt={decorative ? '' : entry.alt}
       {...(decorative ? { 'aria-hidden': true } : {})}
@@ -69,7 +75,12 @@ export function BixSpriteView({
   );
 }
 
-/** Bix in one of the eight approved poses. Shows a labelled placeholder until the owner approves the pose. */
+/**
+ * Bix in one of the eight approved poses. Shows a labelled placeholder until the owner approves the pose.
+ * Renders nothing when the shopper chose "Hide Bix".
+ */
 export function BixSprite(props: BixSpriteProps) {
-  return <BixSpriteView {...props} manifest={BIX_MANIFEST} urls={SPRITE_URLS} />;
+  const hidden = useBixHidden();
+  if (hidden) return null;
+  return <BixSpriteView {...props} inScreen manifest={BIX_MANIFEST} urls={SPRITE_URLS} />;
 }

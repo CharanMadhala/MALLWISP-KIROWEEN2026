@@ -82,3 +82,15 @@ describe('resolveBixSpriteAsset', () => {
     expect(resolveBixSpriteAsset('friendly-wave', 'night', 48)?.alt).toMatch(/waving/);
   });
 });
+
+describe('BixSprite hidden by the shopper', () => {
+  it('marks in-screen sprites for the companion yield rule, and renders nothing when Bix is hidden', async () => {
+    const { bixPreferenceStore } = await import('./bix-preference');
+    bixPreferenceStore.getState().setHidden(false);
+    expect(render(<BixSprite pose="friendly-wave" size={96} />)).toContain('data-bix-sprite');
+    expect(render(<BixSpriteView pose="thinking" size={96} manifest={[entry(true)]} urls={urls} />)).not.toContain('data-bix-sprite');
+    bixPreferenceStore.getState().setHidden(true);
+    expect(render(<BixSprite pose="friendly-wave" size={96} />)).toBe('');
+    bixPreferenceStore.getState().setHidden(false);
+  });
+});
