@@ -17,14 +17,14 @@ Roadmap: I-15, I-16a. Mode: Initial. Approval: blanket owner approval in the aut
   - [x] 4.1 Add explicit-run `e2e/s10-perf.spec.ts`; record the "before" median of three runs in `docs/testing/s10-perf.json` (proxy).
   - [x] 4.2 Apply the candidate techniques one at a time; keep only measurable wins with unchanged screenshots.
   - [x] 4.3 Record "after"; run `npm run check:sizes`; state plainly whether 30 fps was reached (proxy only).
-- [ ] 5. Walking totals
-  - [ ] 5.1 Write failing unit tests for relocate and abandoned legs (see design section 5).
-  - [ ] 5.2 Implement the model (shortest walk between confirmed positions on relocate; confirmed part only otherwise); update decision text.
-  - [ ] 5.3 Completion e2e assertion; confirm no stored-shape change (or bump `schemaVersion` with seeds if one is needed).
-- [ ] 6. Disconnected-route seam
-  - [ ] 6.1 Add `test-seam.ts` guarded by `import.meta.env.MODE === 'gallery'` with the `no-connectors` patch; unit test.
-  - [ ] 6.2 Rewrite the disconnected-route spec to use the seam; add the control check that the journey connects without it; confirm the spec fails with the seam disabled.
-  - [ ] 6.3 `npm run build` then `grep -R mallwisp-test-seam dist`: expect no match; record.
+- [x] 5. Walking totals
+  - [x] 5.1 Write failing unit tests for relocate and abandoned legs (see design section 5).
+  - [x] 5.2 Implement the model (shortest walk between confirmed positions on relocate; confirmed part only otherwise); update decision text.
+  - [x] 5.3 Completion e2e assertion; confirm no stored-shape change (or bump `schemaVersion` with seeds if one is needed).
+- [x] 6. Disconnected-route seam
+  - [x] 6.1 Add `test-seam.ts` guarded by `import.meta.env.MODE === 'gallery'` with the `no-connectors` patch; unit test.
+  - [x] 6.2 Rewrite the disconnected-route spec to use the seam; add the control check that the journey connects without it; confirm the spec fails with the seam disabled.
+  - [x] 6.3 `npm run build` then `grep -R mallwisp-test-seam dist`: expect no match; record.
 - [ ] 7. README
   - [ ] 7.1 Write `README.md` with setup, scripts, layout, honest testing and browser notes, credits and licences (Plinth by Uiverse Design with the original creator as in the design pack, fonts, Lucide ISC, axe MPL-2.0, main libraries), Bix art rights note, licence pending.
   - [ ] 7.2 Check: `git ls-files LICENSE` empty; the reference mall is not named.

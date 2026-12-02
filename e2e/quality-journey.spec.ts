@@ -93,18 +93,14 @@ test.describe('Error paths', () => {
     await expect(page.getByRole('button', { name: 'Yes, this is me' })).toHaveCount(0);
   });
 
+  test('connected data: the same journey plans a route when the seam is off (control)', async ({ page }) => {
+    await reachPlanning(page);
+    await expect(page.getByRole('button', { name: 'See my route' })).toBeVisible({ timeout: 20_000 });
+  });
+
   test('disconnected route: a clear message and navigation cannot start', async ({ page }) => {
-    // The floors lose every lift, escalator and staircase, so a trip that needs another floor cannot be planned.
-    await page.route('**/assets/graph-*.js', async (route) => {
-      const response = await route.fetch();
-      const body = await response.text();
-      const open = body.indexOf('n={floors:');
-      const close = body.lastIndexOf('};export{');
-      expect(open).toBeGreaterThan(0);
-      expect(close).toBeGreaterThan(open);
-      const patched = `${body.slice(0, open)}n=(g=>(g.connectors=[],g))({floors:${body.slice(open + 'n={floors:'.length, close)}});export{${body.slice(close + '};export{'.length)}`;
-      await route.fulfill({ response, body: patched });
-    });
+    // Test seam (gallery build only): the named patch removes every lift, escalator and staircase from the loaded graph.
+    await page.addInitScript("window.__mallwispTestSeam = 'no-connectors';");
     await reachPlanning(page);
     await expect(heading(page)).toHaveText("Something doesn't connect", { timeout: 20_000 });
     await expect(page.getByRole('button', { name: 'See my route' })).toHaveCount(0);
