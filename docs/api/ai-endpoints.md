@@ -1,6 +1,6 @@
 # AI endpoints (S4a, roadmap I-06)
 
-Status: built and verified offline on fixtures. No live provider has ever been called. The extraction endpoint answers `config` until the taxonomy (`data/mall/hollow-moon/categories.json`, proposed in S1) is wired into the handler (next sprint, see decision 0019). Code: `src/server/handlers/`. Wrappers: `netlify/functions/*.mts`. Choices: `docs/decisions/0014-s4a-ai-adapter-choices.md`.
+Status: built and verified offline on fixtures. No live provider has ever been called. Since S6 (roadmap I-17a) `extract.mts` and `health.mts` load the real taxonomy from `data/mall/hollow-moon/categories.json` through `src/server/ai/taxonomy-source.ts` (`loadTaxonomy`); if it fails validation the endpoints answer `config`. `location.mts` passes the landmark and store ids (`loadKnownIds`). Tests use the scripted provider only. The live-provider check (I-17b) is pending the owner's key. Code: `src/server/handlers/`. Wrappers: `netlify/functions/*.mts`. Choices: `docs/decisions/0014-s4a-ai-adapter-choices.md`.
 
 Netlify serves each wrapper at its default path: `/.netlify/functions/extract`, `/.netlify/functions/location` and `/.netlify/functions/health`. No `netlify.toml` change was made, so there is no `/api/...` alias yet.
 
@@ -39,7 +39,7 @@ Two request kinds (strict objects, extra fields are rejected):
 - Success `data`: `{ result: { items, unsupported }, meta, promptVersion }`.
   - Item: `name`, `category` (taxonomy ID or `unsupported`), optional `subcategory`, `brands`, optional `budgetRupees`, `attributes` (only keys and values the category allows), optional `useCase` and `notes`, `clarifications`.
   - `meta`: `provider`, `model`, `attempts`, `durationMs`, `fallbackUsed` (true when a later provider answered or the environment failed closed to scripted).
-- Budget per session: 1 extraction, 2 clarifications per `itemKey`. A call that fails because the AI timed out, was unavailable or was rate limited is given back, so a retry is possible. A reply that fails validation keeps the slot spent. A global per-instance cap (300 calls per 10 minutes) also applies, so new session IDs cannot bypass the budget; it answers a \ate_limited\ busy message.
+- Budget per session: 1 extraction, 2 clarifications per `itemKey`. A call that fails because the AI timed out, was unavailable or was rate limited is given back, so a retry is possible. A reply that fails validation keeps the slot spent. A global per-instance cap (300 calls per 10 minutes) also applies, so new session IDs cannot bypass the budget; it answers a `rate_limited` busy message.
 
 ## POST location
 
@@ -52,7 +52,7 @@ Two request kinds (strict objects, extra fields are rejected):
 }
 ```
 
-- `candidates`: 1 to 15 unique entries chosen by the caller (the deterministic pipeline of I-09). The answer may only contain these IDs. The app validates again against its own data.
+- `candidates`: 1 to 15 unique entries chosen by the caller (the deterministic pipeline of I-09). The answer may only contain these IDs. The handler also answers `bad_request` for any candidate ID that is not a landmark or store in the dataset (when the wrapper supplies the known IDs), and the app validates again against its own data.
 - Success `data`: `{ result: { candidates: [{ id, confidence }], question? }, meta, promptVersion }`. `confidence` is `exact`, `probable`, `ambiguous` or `none`.
 - Budget: 1 call per `attemptKey`.
 

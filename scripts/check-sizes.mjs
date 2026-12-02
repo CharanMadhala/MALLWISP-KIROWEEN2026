@@ -1,7 +1,7 @@
 // Reports gzip sizes for the map budget (roadmap I-05): needs `npm run build` and `npm run build:gallery` first.
 // Map chunk: the lazily loaded ThreeMapRenderer chunk and the chunks only it needs. Budget 600 KB gzip.
-// Initial JS: every JS file of the production build (dist). Budget 200 KB gzip, and no Three.js inside.
-import { readFileSync, readdirSync } from 'node:fs';
+// Initial JS: the scripts index.html loads up front (dist). Budget 200 KB gzip, and no Three.js inside.
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
@@ -22,7 +22,10 @@ const initial = closure(mapEntry);
 const lazyOnly = [...closure(lazyKey)].filter((k) => !initial.has(k));
 const mapGz = lazyOnly.reduce((sum, k) => sum + gz(join('dist-gallery', manifest[k].file)), 0);
 
-const prodFiles = readdirSync('dist/assets').filter((f) => f.endsWith('.js')).map((f) => join('dist/assets', f));
+// Initial JS = the scripts and modulepreloads that dist/index.html loads up front. Lazy chunks (map, data) are not initial.
+const html = readFileSync('dist/index.html', 'utf8');
+const initialSrc = [...html.matchAll(/<(?:script[^>]*src|link[^>]*rel="modulepreload"[^>]*href)="\/?([^"]+\.js)"/g)].map((m) => m[1]);
+const prodFiles = initialSrc.map((f) => join('dist', f));
 const prodGz = prodFiles.reduce((sum, f) => sum + gz(f), 0);
 const prodText = prodFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
 const hasThree = /WebGLRenderer|@react-three|react-three-fiber/.test(prodText);

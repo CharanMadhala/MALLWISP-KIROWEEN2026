@@ -21,13 +21,14 @@ describe('Session_Store', () => {
     storage.setItem(
       SESSION_KEY,
       JSON.stringify({
-        schemaVersion: 3,
+        schemaVersion: 4,
         completedSteps: ['welcome', 'assistant'],
         selectedStoreId: 'a',
         paused: true,
         shoppingList: [],
         assistantDraft: '',
         chosenProducts: {},
+        start: null, preference: 'escalator', manualOrder: null, removedStoreIds: [],
       }),
     );
     const state = createSessionStore(storage).getState();
@@ -62,13 +63,14 @@ describe('Session_Store', () => {
     store.getState().setSelectedStoreId('shop-1');
     store.getState().setPaused(true);
     expect(stored(storage)).toEqual({
-      schemaVersion: 3,
+      schemaVersion: 4,
       completedSteps: ['welcome'],
       selectedStoreId: 'shop-1',
       paused: true,
       shoppingList: [],
       assistantDraft: '',
       chosenProducts: {},
+      start: null, preference: 'escalator', manualOrder: null, removedStoreIds: [],
     });
   });
 

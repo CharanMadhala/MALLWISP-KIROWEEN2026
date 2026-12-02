@@ -38,7 +38,7 @@ export interface ProductMatch {
   matchedAttributes: string[]; // attribute keys the product satisfies
   reason: string;              // template text, no AI
 }
-export type SortKey = 'best' | 'price' | 'floor';
+export type SortKey = 'best' | 'price' | 'brand';
 ```
 `Catalogue` is built by `catalogue.ts`: products whose `storeId` is missing from `stores` are dropped (R 4.15). The loader validates the JSON with the existing `data/schemas` Zod schemas, so a corrupt file produces the error state, not bad tiles.
 
@@ -58,7 +58,7 @@ export type SortKey = 'best' | 'price' | 'floor';
 `orderMatches(matches, sort)`:
 - Group rank: exact 0, different-brand and approximate 1, over-budget 2. The group always orders first.
 - Within a group for `best`: preferred brand first, then more `matchedAttributes`, then lower price, then product id.
-- For `price`: price ascending, then id. For `floor`: floor order LGF, UGF, FF, SF, TF (from `floors.json` order), then price, then id.
+- For `price`: price ascending, then id. For `brand`: brand name A to Z, then price, then id.
 - The comparator is total and stateless, so renders never reorder.
 
 `explain(item, match)` builds a sentence from fixed templates: category line, brand line (only when a brand was requested), attribute line (only for requested attributes), budget line (only when a budget was set). Prices use `Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 })`.
@@ -107,7 +107,7 @@ Catalogue error state (R 4.7); no candidates give `NoMatchCard`; all-over-budget
 Unit (Vitest), with the real `products.json`, `stores.json` and `categories.json`:
 - Candidates by category, `unsupported` empty, `unknown` by name.
 - Grading flags and badge for brand, budget, subcategory, attribute.
-- Ordering: the demo list's running-shoe order (Nike and Adidas exact first, other brands next, over-budget last), stability across calls and shuffled input, tie-break by id, `price` and `floor` sorts keep group order.
+- Ordering: the demo list's running-shoe order (Nike and Adidas exact first, other brands next, over-budget last), stability across calls and shuffled input, tie-break by id, `price` and `brand` sorts keep group order.
 - Explanation templates (no budget, no brand cases).
 - `stopsFromChoices`: same-store merge, ignored stale ids, unrouted list, order of first appearance.
 - Store: schema v3 round trip; v2 discarded; `chooseProduct` replaces; `clearChoice`; `pruneChoices`; list edit clears choices and `discover`; `reset`.

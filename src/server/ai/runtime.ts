@@ -13,8 +13,10 @@ export interface AiDeps {
   fetchImpl: FetchLike;
   limiter: RateLimiter;
   budget: CallBudget;
-  /** Undefined until the real taxonomy exists (roadmap I-03). Handlers answer `config` then. */
+  /** Undefined when the taxonomy failed validation. Handlers answer `config` then. */
   taxonomy?: Taxonomy;
+  /** Landmark and store ids from the dataset. When set, the location handler rejects other ids. */
+  knownIds?: ReadonlySet<string>;
   sleep?: (ms: number) => Promise<void>;
   random?: () => number;
   now?: () => number;
@@ -29,6 +31,7 @@ export function createAiDeps(source: EnvSource, extras: Partial<AiDeps> = {}): A
       extras.limiter ?? createRateLimiter({ max: env.rateLimitMax, windowSeconds: env.rateLimitWindowSeconds }),
     budget: extras.budget ?? createCallBudget(),
     taxonomy: extras.taxonomy,
+    knownIds: extras.knownIds,
     sleep: extras.sleep,
     random: extras.random,
     now: extras.now,

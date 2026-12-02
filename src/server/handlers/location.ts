@@ -47,6 +47,10 @@ export function createLocationHandler(deps: AiDeps): (request: Request) => Promi
     const ids = payload.candidates.map((c) => c.id);
     if (new Set(ids).size !== ids.length) return fail('bad_request', 'Candidate IDs must be unique');
 
+    if (deps.knownIds !== undefined && ids.some((id) => !deps.knownIds?.has(id))) {
+      return fail('bad_request', 'A candidate is not a known landmark or store');
+    }
+
     const text = sanitiseText(payload.text, MAX_TEXT_LENGTH);
     if (!text.ok) return fail('bad_request', text.reason === 'too_long' ? 'The text is too long' : 'The text is empty');
 

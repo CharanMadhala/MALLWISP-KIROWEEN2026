@@ -1,0 +1,172 @@
+import type { ReactNode } from 'react';
+import type { StopView } from '../../domain/route-plan';
+import { BixSprite } from '../../ui/BixSprite/BixSprite';
+import { Button } from '../../ui/Button/Button';
+import { Icon } from '../../ui/Icon/Icon';
+import { ArrowLeft, ArrowRight, TriangleAlert } from '../../ui/icons';
+import { Eyebrow } from '../../ui/layout/Eyebrow';
+import { NightScope } from '../../ui/layout/NightScope';
+import { Loader } from '../../ui/Loader/Loader';
+import { Notice } from '../../ui/Notice/Notice';
+import { StoreSticker } from '../../ui/StoreSticker/StoreSticker';
+import { STAGES, STAGE_TITLES } from './planner';
+import type { PlannerRun, PlannerStatus } from './planner';
+import styles from './PlanningScreen.module.css';
+
+export interface PlanningViewProps {
+  /** `loading` while the mall data loads, `error` if it did not, `ready` once there is a run to show. */
+  status: 'loading' | 'error' | 'ready';
+  run: PlannerRun | undefined;
+  stage: number;
+  planner: PlannerStatus;
+  floorNames: Readonly<Record<string, string>>;
+  colours: Readonly<Record<string, string | undefined>>;
+  onSkip: () => void;
+  onSeeRoute: () => void;
+  onChangeStart: () => void;
+  onChangeStores: () => void;
+  onRetry: () => void;
+}
+
+function stageClass(index: number, stage: number, planner: PlannerStatus): string {
+  if (index < stage) return styles.done ?? '';
+  if (index === stage) return planner === 'failed' ? (styles.failed ?? '') : (styles.active ?? '');
+  return '';
+}
+
+function stageWord(index: number, stage: number, planner: PlannerStatus): string {
+  if (index < stage) return 'done';
+  if (index === stage) return planner === 'failed' ? 'problem' : 'in progress';
+  return 'waiting';
+}
+
+function flatStops(run: PlannerRun | undefined): StopView[] {
+  if (run === undefined || !run.ok) return [];
+  return run.plan.view.sections.flatMap((section) => section.entries.flatMap((entry) => (entry.kind === 'stop' ? [entry.stop] : [])));
+}
+
+/** Screen 5: the real planning stages and the stops sliding into order. No state of its own. */
+export function PlanningView(props: PlanningViewProps): ReactNode {
+  const { run, stage, planner } = props;
+  const stops = flatStops(run);
+  const title = planner === 'done' ? 'Your route is ready' : planner === 'failed' ? "Something doesn't connect" : (STAGE_TITLES[stage] ?? STAGE_TITLES[0]);
+  const detail =
+    run === undefined
+      ? 'Bix is opening the mall map'
+      : planner === 'done' && run.ok
+        ? `${String(run.plan.view.totals.stops)} ${run.plan.view.totals.stops === 1 ? 'stop' : 'stops'} · ${String(run.plan.view.totals.distanceM)} m · about ${String(run.plan.view.totals.minutes)} ${run.plan.view.totals.minutes === 1 ? 'minute' : 'minutes'}`
+        : (run?.outcomes[stage - 1]?.detail ?? 'Matching your chosen stores to the mall map');
+  const arranged = stage >= 2 || planner === 'done';
+
+  return (
+    <NightScope className={styles.plan}>
+      <Eyebrow variant="chip">Planning your route</Eyebrow>
+      <h1 className="h1" tabIndex={-1}>
+        {title}
+      </h1>
+
+      {props.status === 'error' ? (
+        <>
+          <Notice variant="error" icon={<Icon icon={TriangleAlert} />} title="The mall map did not load">
+            Your list and choices are safe. Try again, or go back to choose your start.
+          </Notice>
+          <div className={styles.row}>
+            <Button variant="primary" onClick={props.onRetry}>
+              Try again
+            </Button>
+            <Button variant="ghost" leadingIcon={<Icon icon={ArrowLeft} />} onClick={props.onChangeStart}>
+              Change start
+            </Button>
+          </div>
+        </>
+      ) : null}
+
+      {props.status === 'loading' ? (
+        <div className={styles.row}>
+          <Loader label="Loading the mall map" />
+          <span>Bix is opening the mall map…</span>
+        </div>
+      ) : null}
+
+      {props.status === 'ready' ? (
+        <>
+          <p className={styles.status} aria-live="polite">
+            {detail}
+          </p>
+          <div className={styles.scene}>
+            <div className={styles.col}>
+              <ol className={styles.checklist} aria-label="Planning stages">
+                {STAGES.map((label, index) => (
+                  <li key={label} className={stageClass(index, stage, planner)}>
+                    {label}
+                    <span className={styles.srOnly}> ({stageWord(index, stage, planner)})</span>
+                  </li>
+                ))}
+              </ol>
+              <div className={styles.segs} aria-hidden="true">
+                {STAGES.map((label, index) => (
+                  <span key={label} className={`${styles.seg} ${index < stage ? (styles.done ?? '') : index === stage && planner === 'running' ? (styles.active ?? '') : ''}`} />
+                ))}
+              </div>
+            </div>
+            <div className={styles.col}>
+              <span className={styles.laneTitle}>Your stops, in order</span>
+              {stops.length > 0 ? (
+                <ol className={styles.order}>
+                  {stops.map((stop, index) => (
+                    <li key={stop.storeId} className={arranged ? styles.in : undefined}>
+                      <span className={styles.num}>{stop.order}</span>
+                      <StoreSticker name={stop.storeName} colour={props.colours[stop.storeId]} size="sm" />
+                      <div>
+                        <b>{stop.storeName}</b>
+                        <small>
+                          {props.floorNames[stop.floor] ?? stop.floor} · {index === 0 ? `${String(stop.addedDistanceM)} m from start` : `+${String(stop.addedDistanceM)} m`}
+                        </small>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className={styles.waiting}>{planner === 'failed' ? 'No order could be made.' : 'Bix is working out the best order.'}</p>
+              )}
+              <div className={styles.row}>
+                <BixSprite pose="thinking" size={72} surface="night" />
+                <span className={styles.waiting}>Stops slide into place as Bix orders them.</span>
+              </div>
+            </div>
+          </div>
+
+          {planner === 'failed' && run !== undefined && !run.ok ? (
+            <>
+              <Notice variant="error" icon={<Icon icon={TriangleAlert} />} title="A valid route can't be made">
+                {run.error.message}
+              </Notice>
+              <div className={styles.row}>
+                <Button size="sm" onClick={props.onChangeStores}>
+                  Choose another store
+                </Button>
+                <Button size="sm" onClick={props.onChangeStart}>
+                  Change start
+                </Button>
+              </div>
+            </>
+          ) : null}
+          {planner === 'done' ? (
+            <div className={styles.row}>
+              <Button variant="primary" size="lg" trailingIcon={<Icon icon={ArrowRight} />} onClick={props.onSeeRoute}>
+                See my route
+              </Button>
+            </div>
+          ) : null}
+          {planner === 'running' ? (
+            <div className={styles.row}>
+              <Button variant="ghost" size="sm" onClick={props.onSkip}>
+                Skip animation
+              </Button>
+            </div>
+          ) : null}
+        </>
+      ) : null}
+    </NightScope>
+  );
+}
