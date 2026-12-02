@@ -97,7 +97,7 @@ e2e/            Playwright end-to-end tests (smoke, shell, csp, gallery, journey
 src/features/navigation/map/  S3: 3D map proof of concept (pure modules, lazy three/ renderer, dev page); see docs/architecture/map.md
 map.html        third HTML entry: the map dev page (noindex, gallery mode only; open /map.html after `npm run build:gallery` or `npm run dev`)
 gallery.html    second HTML entry for the component Gallery (noindex, built only in gallery mode)
-scripts/        S1: validate-data/, generate-graph/, lib/, author-data/ (one-off authoring tool), test-support/; bix-cutout/ is still a stub
+scripts/        S1: validate-data/, generate-graph/, lib/, test-support/ (the one-off author-data tool was deleted on 3 Dec 2026); bix-cutout/ is still a stub
 docs/           roadmap, decision records, this setup guide
 design/         approved wireframes and static previews; NOT part of the app build
 ```
