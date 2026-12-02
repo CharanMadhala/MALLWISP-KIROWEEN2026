@@ -7,16 +7,16 @@ Roadmap: F-01 (part). Mode: Final.
 - [x] 2. Pure logic with tests
   - [x] 2.1 `companion-state.ts` and tests (every state, all 8 poses and 3 expressions reachable, night rule from the manifest, lines of ten words or fewer).
   - [x] 2.2 `free-space.ts`, `surface.ts`, `idle-scheduler.ts`, `bix-preference.ts` and tests.
-- [ ] 3. Companion in the app
-  - [ ] 3.1 `BixCompanion`, expressions, `useBixCue`, cues in route summary, location and discover.
-  - [ ] 3.2 Yield rule (`data-bix-sprite`), Hide Bix switch in Footer and navigation More actions, `BixSprite` hidden handling, `RootLayout` wiring.
-  - [ ] 3.3 Component tests (Footer, BixSprite hidden, companion render, yield).
+- [x] 3. Companion in the app
+  - [x] 3.1 `BixCompanion`, expressions, `useBixCue`, cues in route summary, location and discover.
+  - [x] 3.2 Yield rule (`data-bix-sprite`), Hide Bix switch in Footer and navigation More actions, `BixSprite` hidden handling, `RootLayout` wiring.
+  - [x] 3.3 Component tests (Footer, BixSprite hidden, companion render, yield).
 - [ ] 4. Option B preview
   - [ ] 4.1 `bix-companion.html`, demo page with A and B side by side, pose and state switcher, surface switch, C and D "on hold" cards; `vite.config.ts` gallery input.
   - [ ] 4.2 Lazy `Bix25D`; `check-sizes.mjs` prints its chunk size; confirm production has no Three.js.
-- [ ] 5. e2e
-  - [ ] 5.1 `e2e/bix-companion.spec.ts`: no overlap with controls on every screen, pointer-events none, no duplicate Bix, Hide Bix works and persists (reload and Start over), reduced motion static.
-  - [ ] 5.2 Explicit-run `e2e/bix-companion-screenshots.spec.ts` (`F1_SHOTS=1`) writing `docs/testing/f1-screenshots/`: option A on several screens and states, hidden, mobile; the demo page with A and B.
+- [x] 5. e2e
+  - [x] 5.1 `e2e/bix-companion.spec.ts`: no overlap with controls on every screen, pointer-events none, no duplicate Bix, Hide Bix works and persists (reload and Start over), reduced motion static.
+  - [x] 5.2 Explicit-run `e2e/bix-companion-screenshots.spec.ts` (`F1_SHOTS=1`) writing `docs/testing/f1-screenshots/`: option A on several screens and states, hidden, mobile. (The demo page shots with A and B wait for task 4.)
 - [ ] 6. Update affected documentation
   - [ ] 6.1 `docs/testing/f1-bix-verification.md`, `docs/setup` or README mentions if affected, `docs/kiro-setup-overview.txt`, roadmap F-01 status note (unticked).
 - [ ] 7. Validate sprint and update roadmap

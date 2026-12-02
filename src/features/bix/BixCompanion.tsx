@@ -145,12 +145,16 @@ function Placed() {
     };
     const observer = new MutationObserver(later);
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'open', 'aria-expanded'] });
+    // The sprite file loads after the first placement; re-place when the companion's own size changes.
+    const sizeObserver = new ResizeObserver(schedule);
+    if (rootRef.current !== null) sizeObserver.observe(rootRef.current);
     window.addEventListener('resize', schedule);
     window.addEventListener('scroll', schedule, { passive: true, capture: true });
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(timer);
       observer.disconnect();
+      sizeObserver.disconnect();
       window.removeEventListener('resize', schedule);
       window.removeEventListener('scroll', schedule, true);
     };
