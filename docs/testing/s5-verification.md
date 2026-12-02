@@ -96,7 +96,7 @@ The matching figure was measured with a temporary Vitest file (deleted afterward
 
 - **Screen reader testing and a human keyboard pass** (only automated checks above).
 - **Other browsers**: only Chromium was run (Firefox, WebKit, Samsung Internet not tested). No real phone.
-- **S6 work**: Screen 7 (location), Screen 8 and 5 (route, planning). `/start` is still a placeholder; `stopsFromChoices` is built and unit tested but has no consumer.
+- **S6 work**: Screen 7 (location), Screen 8 and 5 (route, planning). (Written at the end of S5. Since S6 `/start`, `/planning` and `/route` are real screens and `stopsFromChoices` is used by Screen 8.)
 - **I-17**: wiring the extraction handler to the taxonomy and the live-provider check.
 - **F-04**: real product pictures (tiles use dashed placeholders).
 - **No AI is used in S5.** Matching, ordering and explanations are deterministic, so there is nothing AI-related to validate.

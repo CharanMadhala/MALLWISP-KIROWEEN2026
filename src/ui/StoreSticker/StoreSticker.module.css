@@ -1,0 +1,9 @@
+.sticker { --cat: var(--cat-footwear); width: 132px; flex: 0 0 auto; display: flex; flex-direction: column; filter: drop-shadow(4px 4px 0 var(--ink)); }
+.sign { background: var(--cat); border: 2px solid var(--ink); border-radius: 10px 10px 4px 4px; padding: 6px 8px; font: 700 0.8125rem/1.15 var(--font-display); text-align: center; color: var(--ink); min-height: 34px; display: grid; place-items: center; overflow-wrap: anywhere; }
+.front { background: var(--paper); border: 2px solid var(--ink); border-top: 0; height: 58px; display: grid; grid-template-columns: 1fr 26px 1fr; gap: 6px; padding: 7px; }
+.front span { border: 2px solid var(--ink); border-radius: 3px; background: #fff6de; }
+.front span:nth-child(2) { background: var(--cat); border-bottom: 0; border-radius: 3px 3px 0 0; margin-top: 8px; }
+.base { height: 6px; background: var(--ink); border-radius: 0 0 3px 3px; }
+.sm { width: 92px; }
+.sm .front { height: 36px; }
+.sm .sign { font-size: 0.6875rem; min-height: 26px; }

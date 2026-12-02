@@ -43,4 +43,4 @@ Category is never the only signal: every store has its name on the board and fac
 
 ## Limits
 
-The map is decorative plus supplementary: the steps list (I-11) carries all information. It shows the last confirmed position only (the Bix marker is a labelled placeholder disc, never a drawn Bix). Tap-to-pick on the map is built in I-09 on this interface.
+The map is decorative plus supplementary: the steps list (I-11) carries all information. It shows the last confirmed position only (the Bix marker is a labelled placeholder disc, never a drawn Bix). Tap-to-pick on the map is built (S6, I-09) on this interface through the optional `onFloorPoint` prop of the 3D renderer.

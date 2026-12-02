@@ -13,7 +13,7 @@ import { isValidStoreId } from './route-table';
 // Zod 4 compiles parsers with `new Function`, which a strict CSP (no unsafe-eval) reports as a violation.
 z.config({ jitless: true });
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 /** One shopping item as stored. Stored data is untrusted, so every field is bounded. */
 export const ShoppingItemSchema = z.strictObject({
@@ -35,6 +35,16 @@ export const ChosenProductsSchema = z
   .record(z.string().regex(/^item-\d{1,4}$/), z.string().regex(/^PR-[A-Z0-9]+-\d{4}$/))
   .refine((chosen) => Object.keys(chosen).length <= MAX_ITEMS);
 
+/** The confirmed start: a graph node and the label shown to the shopper. Re-validated against the data on use. */
+export const StartSchema = z.strictObject({
+  nodeId: z.string().regex(/^[A-Z]{2,3}-N\d{3,4}$/),
+  label: z.string().trim().min(1).max(120),
+  floor: z.string().regex(/^[A-Z]{2,3}$/),
+});
+
+export const PREFERENCES = ['lift', 'escalator', 'stairs'] as const;
+const StoreIdSchema = z.string().refine(isValidStoreId);
+
 /** Strict schema for the persisted session. Stored data is untrusted and must pass this before use. */
 export const SessionSchema = z.strictObject({
   schemaVersion: z.literal(SCHEMA_VERSION),
@@ -47,7 +57,14 @@ export const SessionSchema = z.strictObject({
     .refine((items) => new Set(items.map((item) => item.id)).size === items.length),
   assistantDraft: z.string().max(MAX_DRAFT_LENGTH),
   chosenProducts: ChosenProductsSchema,
+  start: StartSchema.nullable(),
+  preference: z.enum(PREFERENCES),
+  manualOrder: z.array(StoreIdSchema).max(8).nullable(),
+  removedStoreIds: z.array(StoreIdSchema).max(20),
 });
+
+export type Start = z.infer<typeof StartSchema>;
+export type Preference = (typeof PREFERENCES)[number];
 
 export interface Session {
   schemaVersion: typeof SCHEMA_VERSION;
@@ -57,6 +74,10 @@ export interface Session {
   shoppingList: ShoppingItem[];
   assistantDraft: string;
   chosenProducts: Record<string, string>;
+  start: Start | null;
+  preference: Preference;
+  manualOrder: string[] | null;
+  removedStoreIds: string[];
 }
 
 export function emptySession(): Session {
@@ -68,6 +89,10 @@ export function emptySession(): Session {
     shoppingList: [],
     assistantDraft: '',
     chosenProducts: {},
+    start: null,
+    preference: 'escalator',
+    manualOrder: null,
+    removedStoreIds: [],
   };
 }
 

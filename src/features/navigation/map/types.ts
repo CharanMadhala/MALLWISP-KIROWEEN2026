@@ -89,4 +89,6 @@ export interface MapRendererProps {
   cameraResetToken: number;
   reducedMotion: boolean;
   onStatusChange: (status: RendererStatus) => void;
+  /** When set, a tap or click on the active floor reports the plan point in metres (x east, y south). */
+  onFloorPoint?: ((floor: FloorId, point: Point) => void) | undefined;
 }
