@@ -24,7 +24,7 @@ Firefox and WebKit were not run (opt-in, unavailable on the dev host, see S10).
 - `e2e/sticker-screenshots.spec.ts` (explicit run, `F3_SHOTS=1`).
 
 ## Screenshots (`docs/testing/f3-screenshots/`)
-`{mobile,desktop}-comparison.png` (the `stickers.html` page), `{mobile,desktop}-planning.png`, `-route.png`, `-store.png`, `-done.png`. On phones the route and completion rows hide the sticker by design. The planning shot catches the stop while it slides in, so its label looks faded.
+`{mobile,desktop}-comparison-<n>of<m>.webp` (the `stickers.html` page, downscaled and split into parts: desktop 2, mobile 4), `{mobile,desktop}-planning.webp`, `-route.webp`, `-store.webp`, `-done.webp`. On phones the route and completion rows hide the sticker by design. The planning shot catches the stop while it slides in, so its label looks faded. Files are WebP (quality 70 to 80) to keep the folder under 3 MB; `e2e/sticker-screenshots.spec.ts` writes full-size PNGs when re-run, so compress them again before committing.
 
 ## Owner checks left
 1. Which style to keep (one change in `sticker-style.ts`).
