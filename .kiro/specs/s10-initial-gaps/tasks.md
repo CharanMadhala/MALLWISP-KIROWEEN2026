@@ -4,10 +4,10 @@ Roadmap: I-15, I-16a. Mode: Initial. Approval: blanket owner approval in the aut
 - [ ] 1. Preparation
   - [ ] 1.1 Check Node 24.22.1; read handover 4 sections 5 to 10, decisions 0022 to 0024, the s9a spec, `bix.md`, `engineering-practices.md` sections 6 to 8, `deployment.md`.
   - [ ] 1.2 Package-lock cleanup is already committed (FEAT-002); confirm `npm ci` works and the lock is stable.
-- [ ] 2. Tablet and cross-browser e2e
-  - [ ] 2.1 Review every `project.name` and `isMobile` use in `e2e/`; switch to viewport-based checks where tablet needs it.
-  - [ ] 2.2 Add `tablet` project (768 x 1024, touch); write `e2e/tablet-journey.spec.ts` (overflow, grids, header progress, route summary, navigation panel, done, axe).
-  - [ ] 2.3 Add opt-in `firefox` and `webkit` projects (`MALLWISP_BROWSERS=cross`, script `test:e2e:cross`); try to launch each; try a cheap local-prefix library fix; if impossible record "could not launch" with the error.
+- [x] 2. Tablet and cross-browser e2e
+  - [x] 2.1 Review every `project.name` and `isMobile` use in `e2e/`; switch to viewport-based checks where tablet needs it.
+  - [x] 2.2 Add `tablet` project (768 x 1024, touch); write `e2e/tablet-journey.spec.ts` (overflow, grids, header progress, route summary, navigation panel, done, axe).
+  - [x] 2.3 Add opt-in `firefox` and `webkit` projects (`MALLWISP_BROWSERS=cross`, script `test:e2e:cross`); try to launch each; try a cheap local-prefix library fix; if impossible record "could not launch" with the error.
   - [ ] 2.4 Run the suites per project; fix real defects with regression tests; assert the SVG fallback where WebGL is missing; record passed, failed, skipped and could-not-launch counts in `.agents/s10-logs/`.
 - [ ] 3. Bix sprite on the map
   - [ ] 3.1 Add the shared pose URL and alt helper in `src/ui/BixSprite/`; unit tests (approval rule on night, alt text).
