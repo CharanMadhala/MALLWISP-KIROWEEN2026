@@ -35,6 +35,7 @@ Roadmap I-06 needs one adapter for Gemini, the Netlify AI Gateway, a local model
 - The Gemini model name to use for `AI_MODEL`, and that the `responseJsonSchema` field accepts the schemas produced by `z.toJSONSchema`. Local validation is authoritative either way.
 - The Gateway request shape (OpenAI-compatible path `/chat/completions` and `response_format: json_schema`) is assumed from the docs and needs a live check by the owner.
 - Whether Ollama's OpenAI-compatible endpoint honours `json_schema` for the chosen model, and whether a 3B to 4B model produces output that passes the schema often enough.
+  - Addendum (2 December 2026): checked live with Ollama 0.40.19 and `qwen2.5:3b` on CPU. `json_schema` is honoured and every reply passed Zod, but CPU latency is beyond the 8 s defaults and the content is often wrong. See `docs/testing/ollama-local-check.md`.
 - Latency from India to any provider.
 - Which header Netlify sets for the client IP in production (`x-nf-client-connection-ip` is assumed).
 

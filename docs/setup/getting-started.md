@@ -126,7 +126,7 @@ Folders such as `src/features` do not exist yet. `src/domain/routing` and `data/
 - **Run the AI tests.** `npx vitest run src/server` runs every AI test (`npm test` runs them too). All of them use the scripted provider or an injected fake `fetch`; a test stubs the global `fetch` to throw, and a boundary test fails if any server test uses the real network. No API key and no network are needed.
 - **No live call is made by any test or by CI.** To try a provider by hand, set the variables in `.env` yourself and call a handler from your own script. That check is the owner's (see `docs/decisions/0014-s4a-ai-adapter-choices.md`, unverified facts).
 - **Taxonomy.** The extraction schema is built from a taxonomy object. Until `categories.json` exists (I-03), tests use `data/fixtures/valid/taxonomy-mini.json` and `taxonomy-alt.json`, and the deployed extract endpoint answers `config`.
-- **Local model (documented only, nothing downloaded here).** The owner's machine has 16 GB RAM and no GPU. Recommended: install [Ollama](https://ollama.com), pull a 3B to 4B instruct model (an 8B model is too slow on CPU), then set `AI_PROVIDER=local`, `LOCAL_AI_BASE_URL=http://localhost:11434` and `AI_MODEL=<the tag you pulled>` in `.env`. The exact tag is yours to choose. Local runs do not spend free-tier credits.
+- **Local model (Ollama).** Checked live in a sandbox; see `docs/testing/ollama-local-check.md` and the "Local AI for development" section below.
 - **Scripted demo.** `AI_PROVIDER=scripted` (or no variables at all) answers the fixed demo prompt and a few recorded examples with no AI.
 - **Code and docs.** Architecture: `docs/architecture/ai.md`. Endpoint contracts: `docs/api/ai-endpoints.md`. Report: `docs/testing/s4a-verification.md`.
 
@@ -160,6 +160,24 @@ Notes:
 - The rate-limit names were confirmed in S4a (decision 0014).
 - No secret may use the `VITE_` prefix: such variables are bundled into client code and become public.
 - `NETLIFY_AI_GATEWAY_KEY` and `NETLIFY_AI_GATEWAY_URL` are injected by Netlify. Do not set them.
+
+### Local AI for development (Ollama, CPU)
+
+Use this to check the AI plumbing without spending credits. Do not use it to judge extraction quality. Full results: `docs/testing/ollama-local-check.md`.
+
+1. Install [Ollama](https://ollama.com) and pull the tested model: `ollama pull qwen2.5:3b` (1.9 GB on disk, about 3 GB of RAM when loaded; fits a 16 GB laptop with no GPU).
+2. Put these in `.env` (git-ignored). The two timeouts are development-only values at the maximum `env.ts` allows; never set them in Netlify:
+
+   ```
+   AI_PROVIDER=local
+   AI_MODEL=qwen2.5:3b
+   LOCAL_AI_BASE_URL=http://localhost:11434
+   AI_TIMEOUT_MS=25000
+   AI_TOTAL_TIMEOUT_MS=60000
+   ```
+3. Warm the model before a session (`ollama run qwen2.5:3b "hi"`), or start Ollama with `OLLAMA_KEEP_ALIVE=30m`. The first call after a load is much slower.
+
+Known limits: on CPU the demo prompt takes about 20 s or more, and the browser client stops waiting after a fixed 8 s (`REQUEST_TIMEOUT_MS`, `LOCATION_TIMEOUT_MS`). So the Assistant screen will usually show the timeout alert or the demo fallback. Calling the handlers from a script works. A 3B model often drops budgets and invents brands or attributes, even though its output always passes the schema.
 
 ## 7. Netlify
 
