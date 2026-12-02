@@ -1,0 +1,30 @@
+.page { max-width: var(--layout-max, 1180px); margin: 0 auto; padding: var(--s-lg) var(--gutter, 1.5rem) var(--s-2xl); display: flex; flex-direction: column; gap: var(--s-md); color: var(--text-primary); }
+.title { margin: 0; font: 700 1.75rem/1.2 var(--font-display); }
+.lede { margin: 0; max-width: 70ch; }
+.nav { display: flex; gap: 8px; position: sticky; top: 0; background: var(--canvas); padding: 8px 0; z-index: 2; }
+.nav a { border: 2px solid var(--ink); border-radius: 999px; padding: 2px 12px; font: 700 0.875rem var(--font-display); color: var(--ink); text-decoration: none; background: var(--paper); }
+.section { border-top: 2px solid var(--ink); padding-top: var(--s-md); display: flex; flex-direction: column; gap: var(--s-md); }
+.section h2 { margin: 0; font: 600 1.25rem/1.25 var(--font-display); }
+.section h3 { margin: 0 0 4px; font: 600 1rem var(--font-display); }
+.procon { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-md); font-size: 0.875rem; }
+.procon ul { margin: 0; padding-left: 1.1rem; }
+.note { margin: 0; font-size: 0.875rem; max-width: 80ch; }
+.sizesHead { display: none; }
+.grid { display: flex; flex-direction: column; gap: 14px; }
+.row { display: grid; grid-template-columns: 150px 1fr; gap: 8px 16px; align-items: end; padding-bottom: 14px; border-bottom: 1px solid var(--border-quiet, #EBE6DD); }
+.rowLabel { display: flex; flex-direction: column; gap: 2px; font-size: 0.8125rem; grid-row: span 3; align-self: start; }
+.rowLabel code { color: var(--text-secondary); font-size: 0.6875rem; }
+.cell { padding: 4px 6px 8px; min-width: 0; }
+@media (min-width: 1000px) {
+  .row { grid-template-columns: 150px 270px 170px 170px; }
+  .rowLabel { grid-row: auto; }
+  .sizesHead { display: grid; grid-template-columns: 150px 270px 170px 170px; gap: 16px; font-size: 0.75rem; color: var(--text-secondary); }
+}
+.wall { display: flex; flex-wrap: wrap; gap: 14px 16px; }
+.wallItem { padding-bottom: 6px; }
+.sprites { display: flex; gap: 12px; flex-wrap: wrap; }
+.sprites figure { margin: 0; text-align: center; font-size: 0.6875rem; }
+.licence { white-space: pre-wrap; background: var(--paper); border: 1px solid var(--border-quiet, #EBE6DD); padding: 8px; font-size: 0.75rem; }
+.slots { display: flex; gap: 16px; flex-wrap: wrap; }
+.slot { border: 2px dashed var(--ink); border-radius: 12px; min-height: 140px; padding: 12px; display: flex; flex-direction: column; gap: 4px; justify-content: center; align-items: center; text-align: center; background: var(--paper); max-width: 240px; flex: 1 1 160px; }
+@media (max-width: 560px) { .procon { grid-template-columns: 1fr; } }

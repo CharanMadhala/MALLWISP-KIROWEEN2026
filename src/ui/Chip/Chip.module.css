@@ -12,6 +12,7 @@
   color: var(--ink);
   cursor: pointer;
   min-height: 36px;
+  transition: background-color var(--dur-base) var(--ease);
 }
 
 /* 44px hit area around the 36px face; the visible size does not change. The inset is measured from the padding box, inside the 2px border. */

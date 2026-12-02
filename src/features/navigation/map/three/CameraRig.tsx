@@ -2,6 +2,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { PerspectiveCamera } from 'three';
 
+import { CAMERA_EASE_MS, easedPose, tweenProgress } from '../camera-ease';
 import { ELEVATION_DEG, cameraPosition, clampPose, defaultDistance, fitDistance, nearlyEqual } from './camera-state';
 import type { CameraPose, ViewState } from './camera-state';
 
@@ -31,6 +32,8 @@ interface Limits {
 interface Controller {
   goal: CameraPose;
   current: CameraPose | null;
+  /** Set for programmatic moves (floor change, reset, zoom buttons): a timed ease from `from` to the goal. Pointer input clears it. */
+  tween: { from: CameraPose; start: number } | null;
   limits: Limits;
   invalidate: () => void;
 }
@@ -40,8 +43,9 @@ function syncController(c: Controller, limits: Limits, invalidate: () => void): 
   c.invalidate = invalidate;
 }
 
-function setGoal(c: Controller, next: CameraPose): void {
+function setGoal(c: Controller, next: CameraPose, eased = false): void {
   c.goal = clampPose(next, c.limits.extent, c.limits.maxDistance);
+  c.tween = eased && c.current !== null && !c.limits.reducedMotion ? { from: c.current, start: performance.now() } : null;
   c.invalidate();
 }
 
@@ -124,6 +128,19 @@ function attachPointerControls(dom: HTMLCanvasElement, c: Controller): () => voi
 function stepCamera(c: Controller, camera: PerspectiveCamera, view: ViewState, delta: number): boolean {
   const target = c.goal;
   let pose = c.current;
+  if (c.tween !== null && pose !== null && !c.limits.reducedMotion) {
+    const now = performance.now();
+    pose = easedPose(c.tween.from, target, now, c.tween.start, CAMERA_EASE_MS);
+    const finished = tweenProgress(now, c.tween.start, CAMERA_EASE_MS) >= 1;
+    if (finished) c.tween = null;
+    c.current = pose;
+    const [tx, ty, tz] = cameraPosition(pose);
+    camera.position.set(tx, ty, tz);
+    camera.lookAt(pose.x, pose.floorY, pose.z);
+    view.distance = pose.distance;
+    view.fitDistance = c.limits.fit;
+    return !finished;
+  }
   if (pose === null || c.limits.reducedMotion || nearlyEqual(pose, target)) {
     pose = { ...target };
   } else {
@@ -163,7 +180,7 @@ export function CameraRig({ extent, floorY, resetToken, reducedMotion, command, 
   const limits: Limits = { extent, maxDistance: fit * 1.3, reducedMotion, fit };
   const home: CameraPose = { x: extent.widthM / 2, z: extent.depthM / 2, floorY, yaw: 0, distance: defaultDistance(fit, aspect) };
 
-  const [c] = useState<Controller>(() => ({ goal: clampPose(home, limits.extent, limits.maxDistance), current: null, limits, invalidate: moved }));
+  const [c] = useState<Controller>(() => ({ goal: clampPose(home, limits.extent, limits.maxDistance), current: null, tween: null, limits, invalidate: moved }));
 
   useLayoutEffect(() => {
     syncController(c, { extent, maxDistance: fit * 1.3, reducedMotion, fit }, moved);
@@ -171,13 +188,13 @@ export function CameraRig({ extent, floorY, resetToken, reducedMotion, command, 
 
   // Floor change: move the target height, keep the rest.
   useEffect(() => {
-    setGoal(c, { ...c.goal, floorY });
+    setGoal(c, { ...c.goal, floorY }, true);
   }, [c, floorY]);
 
   // Reset control, and re-fit when the viewport changes shape.
   const aspectBucket = Math.round(aspect * 10);
   useEffect(() => {
-    setGoal(c, { x: extent.widthM / 2, z: extent.depthM / 2, floorY, yaw: 0, distance: defaultDistance(fit, aspectBucket / 10) });
+    setGoal(c, { x: extent.widthM / 2, z: extent.depthM / 2, floorY, yaw: 0, distance: defaultDistance(fit, aspectBucket / 10) }, true);
     // `floorY` and `fit` are read on purpose without being triggers: a floor change keeps the camera, a resize re-fits through aspectBucket.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [c, resetToken, aspectBucket, extent.widthM, extent.depthM]);
@@ -187,10 +204,10 @@ export function CameraRig({ extent, floorY, resetToken, reducedMotion, command, 
     if (command === undefined || command.id === lastCommand.current) return;
     lastCommand.current = command.id;
     const g = c.goal;
-    if (command.type === 'zoom-in') setGoal(c, { ...g, distance: g.distance / ZOOM_STEP });
-    else if (command.type === 'zoom-out') setGoal(c, { ...g, distance: g.distance * ZOOM_STEP });
-    else if (command.type === 'rotate-left') setGoal(c, { ...g, yaw: g.yaw - ROTATE_STEP });
-    else setGoal(c, { ...g, yaw: g.yaw + ROTATE_STEP });
+    if (command.type === 'zoom-in') setGoal(c, { ...g, distance: g.distance / ZOOM_STEP }, true);
+    else if (command.type === 'zoom-out') setGoal(c, { ...g, distance: g.distance * ZOOM_STEP }, true);
+    else if (command.type === 'rotate-left') setGoal(c, { ...g, yaw: g.yaw - ROTATE_STEP }, true);
+    else setGoal(c, { ...g, yaw: g.yaw + ROTATE_STEP }, true);
   }, [c, command]);
 
   useEffect(() => attachPointerControls(dom, c), [dom, c]);

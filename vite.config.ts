@@ -10,6 +10,6 @@ export default defineConfig(({ mode }) => ({
     outDir: mode === 'gallery' ? 'dist-gallery' : 'dist',
     // The gallery build writes a manifest so scripts/check-sizes.mjs can find the lazy map chunk.
     manifest: mode === 'gallery',
-    rollupOptions: mode === 'gallery' ? { input: { main: 'index.html', gallery: 'gallery.html', map: 'map.html', 'bix-companion': 'bix-companion.html' } } : {},
+    rollupOptions: mode === 'gallery' ? { input: { main: 'index.html', gallery: 'gallery.html', map: 'map.html', 'bix-companion': 'bix-companion.html', stickers: 'stickers.html' } } : {},
   },
 }));

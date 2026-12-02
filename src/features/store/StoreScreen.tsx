@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 
+import { useTimedFlag } from '../../ui/motion/useTimedFlag';
+import { useBixCue } from '../bix/bix-cue-store';
+import { PURCHASED_CUE_MS, storeCue } from '../bix/screen-cues';
 import { navigateWithoutPause } from '../../app/navigation-state';
 import { sessionStore, useSession } from '../../app/session-store';
 import { addFacilityStop, changeNext, continueAfterArrival, facilityOptions, setPurchased, setStoreDone, storePosition } from '../../domain/navigation';
 import type { NavProgress } from '../../domain/navigation';
-import { categoryColour } from '../navigation/map/map-colours';
 import { FacilitySheet, NextSheet } from '../navigation/ActionSheets';
 import type { StopChoice } from '../navigation/model';
 import { formatRupees } from '../list-review/format';
@@ -30,6 +32,8 @@ export function StoreScreen() {
   const [sheet, setSheet] = useState<Sheet>('none');
   const [facilityMessage, setFacilityMessage] = useState<string | undefined>(undefined);
   const [message, setMessage] = useState<string | undefined>(undefined);
+  const [justBought, markBought] = useTimedFlag(PURCHASED_CUE_MS);
+  useBixCue(storeCue(justBought));
 
   useEffect(() => {
     let current = true;
@@ -72,7 +76,7 @@ export function StoreScreen() {
     return {
       name: place?.name ?? stop?.storeName ?? 'This store',
       where: `${floor} · stop ${String(position.index)} of ${String(position.total)}`,
-      colour: categoryColour(data.mall.map.stores[storeId]?.group),
+      group: data.mall.map.stores[storeId]?.group,
       rows,
     };
   }, [data, navigation, reached, items, chosen, storeId]);
@@ -106,14 +110,17 @@ export function StoreScreen() {
         status={failed && data === undefined ? 'error' : model === undefined ? 'loading' : 'ready'}
         storeName={model?.name ?? ''}
         where={model?.where ?? ''}
-        colour={model?.colour}
+        storeId={storeId}
+        group={model?.group}
         items={model?.rows ?? []}
         done={navigation.doneStoreIds.includes(storeId)}
         last={last}
         canChooseOther={navigation.order.length > 1}
         message={message}
+        celebrating={justBought}
         onToggleItem={(itemId, bought) => {
           save(setPurchased(navigation, itemId, bought));
+          if (bought) markBought();
         }}
         onDone={() => {
           save(setStoreDone(navigation, storeId, true));

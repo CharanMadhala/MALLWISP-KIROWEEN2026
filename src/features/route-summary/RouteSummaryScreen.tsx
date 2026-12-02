@@ -4,6 +4,7 @@ import { navigateWithoutPause } from '../../app/navigation-state';
 import type { Preference } from '../../app/session-schema';
 import { sessionStore, useSession } from '../../app/session-store';
 import { useBixCue } from '../bix/bix-cue-store';
+import { emptyCue } from '../bix/screen-cues';
 import { planFromChoices } from '../../domain/route-plan';
 import { useIsPhone } from '../../ui/useIsPhone';
 import { canRemoveStop, routedStopCount } from './remove-guard';
@@ -63,13 +64,13 @@ export function RouteSummaryScreen() {
 
   const trip = useMemo(() => {
     if (data === undefined) return undefined;
-    const { stops, colours } = stopsForTrip(data, items, chosen);
+    const { stops, groups } = stopsForTrip(data, items, chosen);
     const remaining = stops.filter((stop) => !removedStoreIds.includes(stop.storeId));
     const result =
       start === null
         ? undefined
         : planFromChoices(data.graph, { stops, startNodeId: start.nodeId, preference, manualOrder, removedStoreIds });
-    return { stops, remaining, colours, result };
+    return { stops, remaining, groups, result };
   }, [data, items, chosen, start, preference, manualOrder, removedStoreIds]);
   // Only stops that are on the route count towards the "last store cannot be removed" rule; an unrouted stop cannot carry a trip.
   const routedCount = routedStopCount(trip?.result?.ok === true ? trip.result.orderedStoreIds : undefined, trip?.remaining.length ?? 0);
@@ -83,7 +84,10 @@ export function RouteSummaryScreen() {
   }, [trip, navigate]);
 
   useBixCue(
-    recalculating ? 'route-planning' : trip?.result === undefined ? undefined : trip.result.ok ? 'route-ready' : 'no-route',
+    emptyCue(
+      trip !== undefined && trip.stops.length === 0,
+      recalculating ? 'route-planning' : trip?.result === undefined ? undefined : trip.result.ok ? 'route-ready' : 'no-route',
+    ),
   );
 
   const itemName = (id: string) => items.find((item) => item.id === id)?.name;
@@ -144,7 +148,7 @@ export function RouteSummaryScreen() {
       manual={manualOrder !== null}
       recalculating={recalculating}
       itemNames={itemNames}
-      colours={trip?.colours ?? {}}
+      groups={trip?.groups ?? {}}
       tripStops={tripStops}
       remainingCount={routedCount}
       unroutedNames={trip?.result?.ok === true ? trip.result.unrouted.map((stop) => stop.storeName) : []}

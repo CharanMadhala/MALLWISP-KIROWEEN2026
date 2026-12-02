@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import type { ReactNode } from 'react';
 import type { StopView } from '../../domain/route-plan';
 import { BixSprite } from '../../ui/BixSprite/BixSprite';
@@ -6,12 +7,16 @@ import { Icon } from '../../ui/Icon/Icon';
 import { ArrowLeft, ArrowRight, TriangleAlert } from '../../ui/icons';
 import { Eyebrow } from '../../ui/layout/Eyebrow';
 import { NightScope } from '../../ui/layout/NightScope';
+import { LazyScene } from '../../ui/motion/LazyScene';
 import { Loader } from '../../ui/Loader/Loader';
 import { Notice } from '../../ui/Notice/Notice';
 import { StoreSticker } from '../../ui/StoreSticker/StoreSticker';
 import { STAGES, STAGE_TITLES } from './planner';
 import type { PlannerRun, PlannerStatus } from './planner';
 import styles from './PlanningScreen.module.css';
+import { segmentStates } from './scene/stage-progress';
+
+const PlanningScene = lazy(() => import('./scene/PlanningScene'));
 
 export interface PlanningViewProps {
   /** `loading` while the mall data loads, `error` if it did not, `ready` once there is a run to show. */
@@ -20,7 +25,7 @@ export interface PlanningViewProps {
   stage: number;
   planner: PlannerStatus;
   floorNames: Readonly<Record<string, string>>;
-  colours: Readonly<Record<string, string | undefined>>;
+  groups: Readonly<Record<string, string | undefined>>;
   onSkip: () => void;
   onSeeRoute: () => void;
   onChangeStart: () => void;
@@ -104,8 +109,8 @@ export function PlanningView(props: PlanningViewProps): ReactNode {
                 ))}
               </ol>
               <div className={styles.segs} aria-hidden="true">
-                {STAGES.map((label, index) => (
-                  <span key={label} className={`${styles.seg} ${index < stage ? (styles.done ?? '') : index === stage && planner === 'running' ? (styles.active ?? '') : ''}`} />
+                {segmentStates(stage, planner, STAGES.length).map((state, index) => (
+                  <span key={STAGES[index]} className={`${styles.seg} ${state === 'waiting' ? '' : (styles[state] ?? '')}`} data-state={state} />
                 ))}
               </div>
             </div>
@@ -116,7 +121,7 @@ export function PlanningView(props: PlanningViewProps): ReactNode {
                   {stops.map((stop, index) => (
                     <li key={stop.storeId} className={arranged ? styles.in : undefined}>
                       <span className={styles.num}>{stop.order}</span>
-                      <StoreSticker name={stop.storeName} colour={props.colours[stop.storeId]} size="sm" />
+                      <StoreSticker storeId={stop.storeId} name={stop.storeName} group={props.groups[stop.storeId]} size="sm" />
                       <div>
                         <b>{stop.storeName}</b>
                         <small>
@@ -129,10 +134,17 @@ export function PlanningView(props: PlanningViewProps): ReactNode {
               ) : (
                 <p className={styles.waiting}>{planner === 'failed' ? 'No order could be made.' : 'Bix is working out the best order.'}</p>
               )}
-              <div className={styles.row}>
-                <BixSprite pose="thinking" size={72} surface="night" />
+              <LazyScene
+                fallback={
+                  <div className={styles.row}>
+                    <BixSprite pose="thinking" size={72} surface="night" />
+                    <span className={styles.waiting}>Stops slide into place as Bix orders them.</span>
+                  </div>
+                }
+              >
+                <PlanningScene stage={stage} planner={planner} stores={stops.map((stop) => ({ storeId: stop.storeId, name: stop.storeName, group: props.groups[stop.storeId] }))} />
                 <span className={styles.waiting}>Stops slide into place as Bix orders them.</span>
-              </div>
+              </LazyScene>
             </div>
           </div>
 

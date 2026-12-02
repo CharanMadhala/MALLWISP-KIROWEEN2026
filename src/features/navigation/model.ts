@@ -11,7 +11,9 @@ export interface StepRow {
 export interface ArrivedModel {
   stopName: string;
   floorName: string;
-  colour: string | undefined;
+  storeId: string;
+  /** `categoryGroup` of the store, for the sticker. */
+  group: string | undefined;
   facility: boolean;
   /** True when the stop is the entrance chosen by "Guide me to an exit". */
   exit: boolean;

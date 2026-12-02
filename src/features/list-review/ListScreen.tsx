@@ -5,6 +5,8 @@ import { sessionStore, useSession } from '../../app/session-store';
 import { MAX_ITEMS, UNKNOWN_CATEGORY, isUnmatched, nextItemId } from '../../domain/shopping/types';
 import type { ShoppingItem } from '../../domain/shopping/types';
 import { useIsPhone } from '../../ui/useIsPhone';
+import { useBixCue } from '../bix/bix-cue-store';
+import { emptyCue } from '../bix/screen-cues';
 import type { ListNavigationState } from '../assistant/AssistantScreen';
 import type { ItemPatch } from './ItemEditor';
 import { ListView } from './ListView';
@@ -18,6 +20,7 @@ export function ListScreen() {
   const navigate = useNavigate();
   const location = useLocation();
   const items = useSession((state) => state.shoppingList);
+  useBixCue(emptyCue(items.length === 0));
   const phone = useIsPhone();
   const [selectedId, setSelectedId] = useState<string | undefined>(undefined);
   const [sheetOpen, setSheetOpen] = useState(false);

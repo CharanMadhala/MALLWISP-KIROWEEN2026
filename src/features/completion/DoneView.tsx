@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import type { ReactNode } from 'react';
 
 import { BixSprite } from '../../ui/BixSprite/BixSprite';
@@ -8,9 +9,13 @@ import { Clock, DoorOpen, Footprints, Plus, RefreshCw, ShoppingBag, Store, Trian
 import { Eyebrow } from '../../ui/layout/Eyebrow';
 import { Highlight } from '../../ui/layout/Highlight';
 import { NightScope } from '../../ui/layout/NightScope';
+import { LazyScene } from '../../ui/motion/LazyScene';
 import { Loader } from '../../ui/Loader/Loader';
 import { Notice } from '../../ui/Notice/Notice';
+import { StoreSticker } from '../../ui/StoreSticker/StoreSticker';
 import styles from './DoneScreen.module.css';
+
+const Celebration = lazy(() => import('./Celebration'));
 
 export interface ListRow {
   itemId: string;
@@ -18,6 +23,8 @@ export interface ListRow {
   label: string;
   /** Floor code such as FF, or empty. */
   floor: string;
+  /** The chosen store, when there is one: its sticker sits beside the text, which already names it. */
+  sticker?: { storeId: string; name: string; group: string | undefined } | undefined;
 }
 
 export interface DoneStats {
@@ -46,7 +53,12 @@ function Items({ rows, label, bought }: { rows: readonly ListRow[]; label: strin
     <ul className={`${styles.steps} ${bought === true ? styles.bought : ''}`} aria-label={label}>
       {rows.map((row) => (
         <li key={row.itemId}>
-          <span>{row.label}</span>
+          {row.sticker !== undefined ? (
+            <span className={styles.rowSticker}>
+              <StoreSticker {...row.sticker} size="sm" />
+            </span>
+          ) : null}
+          <span className={styles.rowLabel}>{row.label}</span>
           {row.floor !== '' ? <span className={styles.meta}>{row.floor}</span> : null}
         </li>
       ))}
@@ -97,6 +109,9 @@ export function DoneView(props: DoneViewProps): ReactNode {
         {/* The celebrating pose is approved on light surfaces only, so it sits on a soft lilac tile inside the night panel. */}
         <div className={styles.bix}>
           <BixSprite pose="celebrating" size={170} decorative />
+          <LazyScene fallback={null}>
+            <Celebration />
+          </LazyScene>
         </div>
       </NightScope>
 

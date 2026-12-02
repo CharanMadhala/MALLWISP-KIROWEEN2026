@@ -42,7 +42,7 @@ export interface RouteSummaryViewProps {
   recalculating: boolean;
   /** Names of the items bought at each store, by store id. */
   itemNames: Readonly<Record<string, readonly string[]>>;
-  colours: Readonly<Record<string, string | undefined>>;
+  groups: Readonly<Record<string, string | undefined>>;
   tripStops: readonly TripStop[];
   /** Stores left on the trip (not removed). The last one cannot be removed. */
   remainingCount: number;
@@ -73,7 +73,7 @@ function Connector({ connector }: { connector: ConnectorView }) {
 function StopCard(props: {
   stop: StopView;
   total: number;
-  colour: string | undefined;
+  group: string | undefined;
   items: readonly string[];
   canRemove: boolean;
   onMove: (direction: -1 | 1) => void;
@@ -92,7 +92,7 @@ function StopCard(props: {
           <div className={styles.stopRow}>
             <span className={styles.num}>{stop.order}</span>
             <span className={styles.stickerBox}>
-              <StoreSticker name={stop.storeName} colour={props.colour} size="sm" />
+              <StoreSticker storeId={stop.storeId} name={stop.storeName} group={props.group} size="sm" />
             </span>
             <div className={styles.stopBody}>
               <b>{stop.storeName}</b>
@@ -152,7 +152,7 @@ function FloorCard(props: { section: FloorSectionView; props: RouteSummaryViewPr
               key={entry.stop.storeId}
               stop={entry.stop}
               total={props.total}
-              colour={outer.colours[entry.stop.storeId]}
+              group={outer.groups[entry.stop.storeId]}
               items={outer.itemNames[entry.stop.storeId] ?? []}
               canRemove={outer.remainingCount > 1}
               onMove={(direction) => { outer.onMove(entry.stop.storeId, direction); }}

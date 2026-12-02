@@ -11,6 +11,7 @@ import { Icon } from '../ui/Icon/Icon';
 import { TriangleAlert } from '../ui/icons';
 import { Stack } from '../ui/layout/Stack';
 import { Notice } from '../ui/Notice/Notice';
+import { ScreenTransition } from './ScreenTransition';
 import { navigateWithoutPause } from './navigation-state';
 import { findRouteEntry, NOT_FOUND_TITLE, stepHref } from './route-table';
 import { sessionStore, useSession } from './session-store';
@@ -102,7 +103,9 @@ export function RootLayout() {
           </div>
         </Stack>
       ) : null}
-      <Outlet />
+      <ScreenTransition pathname={pathname}>
+        <Outlet />
+      </ScreenTransition>
       <BixCompanion />
       <ConfirmDialog
         open={startOverOpen}
