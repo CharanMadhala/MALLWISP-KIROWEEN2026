@@ -26,7 +26,7 @@ function view(extra: Partial<PlanningViewProps>) {
       stage={0}
       planner="running"
       floorNames={{ FF: 'First Floor', SF: 'Second Floor' }}
-      colours={{}}
+      groups={{}}
       onSkip={noop}
       onSeeRoute={noop}
       onChangeStart={noop}

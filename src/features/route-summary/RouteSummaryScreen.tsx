@@ -3,8 +3,11 @@ import { useNavigate } from 'react-router';
 import { navigateWithoutPause } from '../../app/navigation-state';
 import type { Preference } from '../../app/session-schema';
 import { sessionStore, useSession } from '../../app/session-store';
+import { useBixCue } from '../bix/bix-cue-store';
+import { emptyCue } from '../bix/screen-cues';
 import { planFromChoices } from '../../domain/route-plan';
 import { useIsPhone } from '../../ui/useIsPhone';
+import { canRemoveStop, routedStopCount } from './remove-guard';
 import { RouteSummaryView } from './RouteSummaryView';
 import type { RouteOutcome, TripStop } from './RouteSummaryView';
 import { loadTripData, stopsForTrip } from './trip-data';
@@ -61,16 +64,16 @@ export function RouteSummaryScreen() {
 
   const trip = useMemo(() => {
     if (data === undefined) return undefined;
-    const { stops, colours } = stopsForTrip(data, items, chosen);
+    const { stops, groups } = stopsForTrip(data, items, chosen);
     const remaining = stops.filter((stop) => !removedStoreIds.includes(stop.storeId));
     const result =
       start === null
         ? undefined
         : planFromChoices(data.graph, { stops, startNodeId: start.nodeId, preference, manualOrder, removedStoreIds });
-    return { stops, remaining, colours, result };
+    return { stops, remaining, groups, result };
   }, [data, items, chosen, start, preference, manualOrder, removedStoreIds]);
   // Only stops that are on the route count towards the "last store cannot be removed" rule; an unrouted stop cannot carry a trip.
-  const routedCount = trip?.result?.ok === true ? trip.result.orderedStoreIds.length : (trip?.remaining.length ?? 0);
+  const routedCount = routedStopCount(trip?.result?.ok === true ? trip.result.orderedStoreIds : undefined, trip?.remaining.length ?? 0);
 
   // A stored start that is not on the map (data changed): send the shopper back to choose again.
   useEffect(() => {
@@ -79,6 +82,13 @@ export function RouteSummaryScreen() {
       void navigate('/start');
     }
   }, [trip, navigate]);
+
+  useBixCue(
+    emptyCue(
+      trip !== undefined && trip.stops.length === 0,
+      recalculating ? 'route-planning' : trip?.result === undefined ? undefined : trip.result.ok ? 'route-ready' : 'no-route',
+    ),
+  );
 
   const itemName = (id: string) => items.find((item) => item.id === id)?.name;
   const itemNames = useMemo(
@@ -138,7 +148,7 @@ export function RouteSummaryScreen() {
       manual={manualOrder !== null}
       recalculating={recalculating}
       itemNames={itemNames}
-      colours={trip?.colours ?? {}}
+      groups={trip?.groups ?? {}}
       tripStops={tripStops}
       remainingCount={routedCount}
       unroutedNames={trip?.result?.ok === true ? trip.result.unrouted.map((stop) => stop.storeName) : []}
@@ -155,7 +165,7 @@ export function RouteSummaryScreen() {
         });
       }}
       onRemove={(storeId) => {
-        if (routedCount <= 1) return;
+        if (!canRemoveStop(routedCount)) return;
         recalc(() => {
           sessionStore.getState().removeStop(storeId);
         });

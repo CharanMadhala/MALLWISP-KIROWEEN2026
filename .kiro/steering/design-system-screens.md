@@ -125,7 +125,7 @@ All motion honours `prefers-reduced-motion` with static equivalents. Animation n
 
 ## 7. Bix in layouts
 
-Placement and poses are defined in `bix.md`. In layouts: Bix never covers primary controls; on mobile he shrinks or moves into the corner of a card; he has a speech-bubble style callout (outlined, hard offset) for short messages; he appears on welcome, waiting, empty and error states, planning, navigation callouts, pause, completion.
+Placement and poses are defined in `bix.md`. In layouts: Bix never covers primary controls; on mobile he shrinks or moves into the corner of a card; he has a speech-bubble style callout (outlined, hard offset) for short messages; he appears on welcome, waiting, empty and error states, planning, navigation callouts, pause, completion. A site-wide companion that follows app state and yields to any in-screen Bix is allowed (`bix.md` section 6A, decision 0026).
 
 ## 8. Responsive behaviour
 

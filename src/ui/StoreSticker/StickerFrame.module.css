@@ -1,0 +1,12 @@
+.frame { width: var(--w); flex: 0 0 auto; display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+/* Hard offset ink shadow, like the press base: no blur. */
+.art { filter: drop-shadow(3px 3px 0 var(--ink)); line-height: 0; }
+.art svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chip { display: flex; align-items: center; gap: 4px; background: var(--canvas, #fff); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 7px 1px 5px; font: 700 0.6875rem/1.25 var(--font-display); color: var(--ink); min-width: 0; box-shadow: 2px 2px 0 var(--ink); }
+.chip svg { flex: 0 0 auto; }
+.chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+/* 48px tall: art 32px plus the chip. */
+.sm { height: 48px; gap: 2px; }
+.sm .art { height: 29px; display: grid; place-items: center; }
+.sm .art svg { height: 29px; width: auto; max-width: 100%; margin: 0 auto; }
+.sm .chip { font-size: 0.625rem; padding: 0 6px 0 4px; min-height: 15px; box-shadow: 1px 1px 0 var(--ink); }

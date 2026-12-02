@@ -115,6 +115,8 @@ export interface RouteRequest {
   forbid?: readonly ConnectorType[];
   order: 'optimise' | 'manual';
   allowPartial?: boolean;
+  /** Extra stops allowed beyond `maxStops`, for facility stops added during navigation (they are not store stops). */
+  extraStops?: number;
 }
 
 export interface PathStep {

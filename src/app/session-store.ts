@@ -7,7 +7,7 @@ import type { CompletedSteps, JourneyStepId } from './journey';
 import { clearSession, getDefaultStorage, loadSession, saveSession } from './session-persistence';
 import type { StorageLike } from './session-persistence';
 import { emptySession } from './session-schema';
-import type { Preference, Start } from './session-schema';
+import type { NavigationProgress, Preference, Start } from './session-schema';
 
 export interface SessionState {
   completedSteps: CompletedSteps;
@@ -23,6 +23,8 @@ export interface SessionState {
   /** The shopper's own stop order as store ids, or null for the optimised order. */
   manualOrder: readonly string[] | null;
   removedStoreIds: readonly string[];
+  /** Navigation progress, or null before navigation starts. */
+  navigation: NavigationProgress | null;
   /** In memory only. True when stored data was discarded at start. */
   restoreNotice: boolean;
   completeStep: (step: JourneyStepId) => void;
@@ -58,6 +60,8 @@ export interface SessionState {
   restoreStop: (storeId: string) => void;
   completePlanning: () => void;
   confirmRoute: () => void;
+  /** Stores navigation progress (S7). Pass null to clear it. */
+  setNavigation: (navigation: NavigationProgress | null) => void;
   dismissRestoreNotice: () => void;
   reset: () => void;
 }
@@ -87,6 +91,7 @@ export function createSessionStore(storage: StorageLike): SessionStore {
     preference: initial.preference,
     manualOrder: initial.manualOrder,
     removedStoreIds: initial.removedStoreIds,
+    navigation: initial.navigation,
     restoreNotice: loaded.status === 'discarded',
     completeStep: (step) => {
       set((state) => ({ completedSteps: completeJourneyStep(state.completedSteps, step) }));
@@ -207,7 +212,11 @@ export function createSessionStore(storage: StorageLike): SessionStore {
       set((state) => ({ completedSteps: completeJourneyStep(state.completedSteps, 'planning') }));
     },
     confirmRoute: () => {
-      set((state) => ({ completedSteps: completeJourneyStep(state.completedSteps, 'route') }));
+      // A newly confirmed route starts a fresh navigation.
+      set((state) => ({ completedSteps: completeJourneyStep(state.completedSteps, 'route'), navigation: null, paused: false }));
+    },
+    setNavigation: (navigation) => {
+      set({ navigation });
     },
     dismissRestoreNotice: () => {
       set({ restoreNotice: false });
@@ -225,6 +234,7 @@ export function createSessionStore(storage: StorageLike): SessionStore {
         preference: fresh.preference,
         manualOrder: fresh.manualOrder,
         removedStoreIds: fresh.removedStoreIds,
+        navigation: fresh.navigation,
         restoreNotice: false,
       });
       clearSession(storage);
@@ -243,7 +253,8 @@ export function createSessionStore(storage: StorageLike): SessionStore {
       state.start !== previous.start ||
       state.preference !== previous.preference ||
       state.manualOrder !== previous.manualOrder ||
-      state.removedStoreIds !== previous.removedStoreIds;
+      state.removedStoreIds !== previous.removedStoreIds ||
+      state.navigation !== previous.navigation;
     previous = state;
     if (changed) {
       saveSession(storage, {
@@ -257,6 +268,7 @@ export function createSessionStore(storage: StorageLike): SessionStore {
         preference: state.preference,
         manualOrder: state.manualOrder === null ? null : [...state.manualOrder],
         removedStoreIds: [...state.removedStoreIds],
+        navigation: state.navigation,
       });
     }
   });

@@ -4,7 +4,6 @@ import type { ShoppingItem } from '../../domain/shopping/types';
 import { buildGraph } from '../../domain/routing';
 import type { Graph } from '../../domain/routing';
 import { loadCatalogue } from '../discover/catalogue';
-import { categoryColour } from '../navigation/map/map-colours';
 import { loadLazyMall } from '../navigation/map/load-lazy-map-data';
 import type { LazyMall } from '../navigation/map/load-lazy-map-data';
 
@@ -22,15 +21,15 @@ export async function loadTripData(): Promise<TripData> {
   return { mall, graph: built.graph, catalogue };
 }
 
-/** The stops for the shopper's choices, one per store, and the colour of each store's sign. */
+/** The stops for the shopper's choices, one per store, and the category group of each store (it picks the sticker art). */
 export function stopsForTrip(
   data: TripData,
   items: readonly ShoppingItem[],
   chosen: Readonly<Record<string, string>>,
-): { stops: ChosenStop[]; colours: Record<string, string | undefined> } {
+): { stops: ChosenStop[]; groups: Record<string, string | undefined> } {
   const { stops } = stopsFromChoices(items, chosen, data.catalogue);
-  const colours = Object.fromEntries(stops.map((stop) => [stop.storeId, categoryColour(data.mall.map.stores[stop.storeId]?.group)]));
-  return { stops, colours };
+  const groups = Object.fromEntries(stops.map((stop) => [stop.storeId, data.mall.map.stores[stop.storeId]?.group]));
+  return { stops, groups };
 }
 
 export function floorName(data: TripData, floorId: string): string {

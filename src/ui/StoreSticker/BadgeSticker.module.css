@@ -1,0 +1,18 @@
+.badge { --d: 112px; display: flex; flex-direction: column; align-items: center; width: calc(var(--d) + 24px); flex: 0 0 auto; transform: rotate(var(--tilt, 0deg)); }
+/* Die-cut look: white cut border outside the ink outline, then a hard offset shadow. */
+.disc { width: var(--d); height: var(--d); border-radius: 999px; background: var(--cat); border: 2px solid var(--ink); box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--ink), 5px 5px 0 6px var(--ink); display: grid; place-items: center; position: relative; }
+/* A small seeded dot ring so neighbouring badges are not identical. */
+.disc::after { content: ''; position: absolute; inset: 6px; border-radius: 999px; border: 2px dashed var(--trim); opacity: 0.9; pointer-events: none; }
+.name { margin-top: -14px; z-index: 1; max-width: 100%; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 2px 10px; font: 700 0.8125rem/1.25 var(--font-display); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.name span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg { --d: 132px; width: 200px; }
+.lg .name { font-size: 1rem; padding: 3px 14px; margin-top: -16px; }
+.md { --d: 84px; width: 132px; }
+.md .name { font-size: 0.75rem; }
+/* 48px tall: the disc and the name sit side by side. */
+.sm { --d: 34px; flex-direction: row; width: 132px; height: 48px; gap: 8px; align-items: center; justify-content: flex-start; padding-left: 5px; }
+.sm .disc { flex: 0 0 auto; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink), 3px 3px 0 4px var(--ink); }
+.sm .disc::after { display: none; }
+/* The name sits on its own white label so it stays readable on light and midnight surfaces alike. */
+.sm .name { margin: 0; border-radius: 8px; box-shadow: 1px 1px 0 var(--ink); padding: 1px 6px; font-size: 0.6875rem; min-width: 0; flex: 1; }
+.sm .name span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }

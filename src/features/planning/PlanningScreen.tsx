@@ -12,14 +12,14 @@ import { usePlanner } from './usePlanner';
 interface RunProps {
   run: PlannerRun;
   data: TripData;
-  colours: Readonly<Record<string, string | undefined>>;
+  groups: Readonly<Record<string, string | undefined>>;
   onChangeStart: () => void;
   onChangeStores: () => void;
   onSeeRoute: () => void;
   onRetry: () => void;
 }
 
-function PlanningRun({ run, data, colours, onChangeStart, onChangeStores, onSeeRoute, onRetry }: RunProps) {
+function PlanningRun({ run, data, groups, onChangeStart, onChangeStores, onSeeRoute, onRetry }: RunProps) {
   const { stage, status, skip } = usePlanner(run);
   const floorNames = useMemo(() => Object.fromEntries([...data.graph.floors.values()].map((floor) => [floor.id, floor.name])), [data]);
   return (
@@ -29,7 +29,7 @@ function PlanningRun({ run, data, colours, onChangeStart, onChangeStores, onSeeR
       stage={stage}
       planner={status}
       floorNames={floorNames}
-      colours={colours}
+      groups={groups}
       onSkip={skip}
       onSeeRoute={onSeeRoute}
       onChangeStart={onChangeStart}
@@ -71,10 +71,10 @@ export function PlanningScreen() {
 
   const planned = useMemo(() => {
     if (data === undefined) return undefined;
-    const { stops, colours } = stopsForTrip(data, items, chosen);
+    const { stops, groups } = stopsForTrip(data, items, chosen);
     if (start === null) return undefined;
     const run = runPlanner(data.graph, { stops, startNodeId: start.nodeId, preference, manualOrder, removedStoreIds });
-    return { run, colours };
+    return { run, groups };
   }, [data, items, chosen, start, preference, manualOrder, removedStoreIds]);
 
   const goStart = () => {
@@ -93,7 +93,7 @@ export function PlanningScreen() {
         stage={0}
         planner="running"
         floorNames={{}}
-        colours={{}}
+        groups={{}}
         onSkip={() => undefined}
         onSeeRoute={() => undefined}
         onChangeStart={goStart}
@@ -108,7 +108,7 @@ export function PlanningScreen() {
       key={`${String(attempt)}:${start?.nodeId ?? ''}:${preference}:${Object.values(chosen).join(',')}`}
       run={planned.run}
       data={data}
-      colours={planned.colours}
+      groups={planned.groups}
       onChangeStart={goStart}
       onChangeStores={() => {
         navigateWithoutPause(() => void navigate('/discover'));

@@ -11,7 +11,7 @@ export function NotFound() {
       </h1>
       <p className="lede">We could not find that page.</p>
       <p>
-        <Link to="/">Back to the start</Link>
+        <Link className="tap-link" to="/">Back to the start</Link>
       </p>
     </Stack>
   );

@@ -50,7 +50,12 @@ export function loadLazyMall(): Promise<LazyMall> {
       read(`${DIR}/landmarks.json`),
       ...FLOOR_ORDER.map((f) => read(`${DIR}/layout/${f}.json`)),
     ]);
-    const graphData = graph as GraphData;
+    let graphData = graph as GraphData;
+    // Build-time constant: this branch and the seam module are removed from the production build.
+    if (import.meta.env.MODE === 'gallery') {
+      const seam = await import('./test-seam');
+      graphData = seam.applyTestPatch(graphData, seam.requestedTestPatch());
+    }
     const map = buildMapData({
       floors: floors as FloorsInput,
       layouts: layouts.map((l, i) => asLayout(l, `layout/${FLOOR_ORDER[i] ?? '?'}.json`)),

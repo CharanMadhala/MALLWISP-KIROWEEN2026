@@ -1,0 +1,18 @@
+{
+ "id": "FEAT-002",
+ "type": "feat",
+ "description": "Option B preview page and docs/validation: tasks 4, 6, 7.",
+ "status": "completed",
+ "steps": [
+  "tasks.md 4, 6, 7"
+ ],
+ "acceptance_criteria": [
+  "requirements.md FR10, AC5, AC6"
+ ],
+ "verification": [
+  "npm run check:sizes",
+  "npm run test:e2e"
+ ],
+ "blocked_reason": null,
+ "findings": "Built bix-companion.html demo (A/B, C/D on hold), lazy Bix25D, check-sizes prints chunk (236.2 KB gzip). Fixed boundaries.test.ts to allow three in src/features/bix/dev only. ci:build 113 files/1102 tests pass; validate:data OK; check:sizes OK (initial 185.3 KB, no Three.js); e2e 531 passed, 81 skipped, 0 failed (3 projects incl. axe). Known: option B card colour slightly darker than tokens; independent review (task 7.1) not done, so 7.1 unticked; F-01 unticked."
+}

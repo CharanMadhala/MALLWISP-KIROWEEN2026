@@ -158,6 +158,15 @@ describe('planRoute errors', () => {
     expect(planRoute(graph, request({ startNodeId: 'UGF-N005', stopIds: withDuplicate })).ok).toBe(true);
   });
 
+  it('allows extra stops beyond 8 only when the request says so (facility stops during navigation)', () => {
+    const graph = miniGraph();
+    const ids = graph.placeList.slice(0, 9).map((p) => p.id);
+    const manual = request({ startNodeId: 'UGF-N005', stopIds: ids, order: 'manual' });
+    expect(planRoute(graph, { ...manual, extraStops: 1 }).ok).toBe(true);
+    expect(planRoute(graph, { ...manual, extraStops: 0 })).toEqual({ ok: false, error: { code: 'too_many_stops', count: 9, max: 8 } });
+    expect(planRoute(graph, { ...manual, extraStops: 1, stopIds: [...ids, 'ST-NOPE-001'] }).ok).toBe(false);
+  });
+
   it('reports unreachable stops with their nodes in a disconnected graph', () => {
     const graph = loadFixtureGraph('invalid', 'routing-disconnected');
     const result = planRoute(graph, request({ startNodeId: 'LGF-N001', stopIds: ['ST-UGF-001', 'ST-LGF-001', 'ST-LGF-002'] }));

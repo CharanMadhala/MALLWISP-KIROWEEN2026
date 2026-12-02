@@ -14,7 +14,7 @@ export function RouteError() {
       </h1>
       <p className="lede">Please go back to the start and try again.</p>
       <p>
-        <Link to="/">Back to the start</Link>
+        <Link className="tap-link" to="/">Back to the start</Link>
       </p>
     </Stack>
   );

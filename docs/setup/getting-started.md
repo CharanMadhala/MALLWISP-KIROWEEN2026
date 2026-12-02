@@ -1,6 +1,8 @@
 # Getting started
 
-Audience: a developer who has just cloned the repository. Scope: sprints S0a (I-02a, scaffold and tooling), S0b (I-02b, tokens, fonts, shared UI and app shell) and S0c (I-02c, router, journey state, persistence, Start over), plus the engine and data sprints S1 (dataset, I-03), S2 (routing) and S4a (AI layer). The app is a router inside the app shell (S0c). Screens 1 to 5, 7 and 8 are real (Welcome, Assistant, Editable list, Discovery, Planning, Start location, Route summary, built in S4 to S6). Screens 9 to 12 (`/navigate`, `/store/:storeId`, `/done`) are still placeholders until S7 and S8.
+The project overview, scripts table, credits and licence status are in the [README](../../README.md). Environment variables, the local Netlify checks and the owner's deployment steps are in [docs/deployment/local-readiness.md](../deployment/local-readiness.md). This guide holds the developer details.
+
+Audience: a developer who has just cloned the repository. Scope: sprints S0a (I-02a, scaffold and tooling), S0b (I-02b, tokens, fonts, shared UI and app shell) and S0c (I-02c, router, journey state, persistence, Start over), plus the engine and data sprints S1 (dataset, I-03), S2 (routing) and S4a (AI layer). The app is a router inside the app shell (S0c). Every screen is real (Welcome, Assistant, Editable list, Discovery, Planning, Start location, Route summary, Navigation with its in-journey controls, Store arrival and Completion, built in S4 to S8). `src/app/placeholders/` is now only a fallback for a route with no screen.
 
 ## 1. Prerequisites
 
@@ -21,11 +23,13 @@ The output must start with `v24.`. `.npmrc` sets `engine-strict=true`, so `npm c
 npm ci
 ```
 
-One-time browser install for the end-to-end tests (Chromium only; the Playwright config uses no other browser):
+One-time browser install for the end-to-end tests:
 
 ```bash
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 ```
+
+Chromium runs the default suite (projects `mobile`, `desktop` and `tablet`). Firefox and WebKit are used only by the opt-in `npm run test:e2e:cross`. They need system libraries; add `--with-deps` where root access and a supported distribution exist. The S10 sandbox could not launch them (missing GTK, NSS and a newer glibc), so no cross-browser pass is claimed from there.
 
 `npm ci` does not download browsers. Run the browser install again only on a new machine or after a Playwright upgrade.
 
@@ -48,7 +52,7 @@ Run `npm run ci:build` before declaring work done, and `npm run test:e2e` locall
 
 ### End-to-end test
 
-`npm run test:e2e` builds the app with the Gallery (`npm run build:gallery`), starts `vite preview` on `127.0.0.1:4173` by itself, runs the specs and stops the server. The specs are `smoke.spec.ts` (S0a), `shell.spec.ts` (page frame, header, footer, breakpoints), `csp.spec.ts` (applies the CSP from `netlify.toml`, fails on any violation or request to another origin) and `gallery.spec.ts` (keyboard use, focus rings, press offsets, reduced motion) and `map.spec.ts` (S3: map dev page, five floor tabs, route, WebGL-blocked fallback, CSP). Two more S3 specs run only on request: `S3_SHOTS=1 npx playwright test map-screenshots` writes review screenshots to `docs/testing/s3-screenshots/`; `S3_PERF=1 npx playwright test map-perf --project=desktop` writes `docs/testing/s3-perf.json`. The smoke test opens `/`, checks the page title and the visible `h1` containing "MallWisp", and fails on any console error or page error. It runs in two Chromium projects:
+`npm run test:e2e` builds the app with the Gallery (`npm run build:gallery`), starts `vite preview` on `127.0.0.1:4173` by itself, runs the specs and stops the server. The specs are `smoke.spec.ts` (S0a), `shell.spec.ts` (page frame, header, footer, breakpoints), `csp.spec.ts` (applies the CSP from `netlify.toml`, fails on any violation or request to another origin) and `gallery.spec.ts` (keyboard use, focus rings, press offsets, reduced motion) and `map.spec.ts` (S3: map dev page, five floor tabs, route, WebGL-blocked fallback, CSP). Two more S3 specs run only on request: `S3_SHOTS=1 npx playwright test map-screenshots` writes review screenshots to `docs/testing/s3-screenshots/`; `S3_PERF=1 npx playwright test map-perf --project=desktop` writes `docs/testing/s3-perf.json`. Three S9a specs complete the picture: `quality-journey.spec.ts` (the unseeded demo journey from `/` to `/done` and the error paths), `quality-a11y.spec.ts` (axe on every screen, WCAG 2.x A and AA tags, serious and critical findings fail) and `quality-access.spec.ts` (reduced motion, 44 px tap targets on a phone, 3 px focus rings, keyboard-only journey). `S9_PERF=1 npx playwright test quality-perf --project=mobile` is an explicit run that writes `docs/testing/s9a-perf.json`; its LCP and frame rate come from throttled headless Chromium and are a proxy, not a phone measurement. `@axe-core/playwright` is a dev dependency (MPL-2.0, test only). The smoke test opens `/`, checks the page title and the visible `h1` containing "MallWisp", and fails on any console error or page error. It runs in two Chromium projects:
 
 - `mobile`: 390 x 844 viewport, touch enabled.
 - `desktop`: 1280 x 800 viewport.
@@ -80,6 +84,8 @@ src/ui/         shared UI library from S0b: tokens.css, fonts.css, icons.ts, cx.
                 one folder per component (Button, Field, Checkbox, RadioGroup, Switch, Chip, Tabs, Card, Tile,
                 Badge, Notice, Tooltip, Loader, Icon, BrandMark, Header, Footer, AppShell, ConfirmDialog) and layout/ (PageFrame,
                 Main, Gutter, Stack, Row, Grid, Divider, Eyebrow, Highlight, NightScope)
+src/features/store/       S8: Screen 11 (StoreScreen controller, StoreView) at /store/:storeId
+src/features/completion/  S8: Screen 12 (DoneScreen controller, DoneView) at /done
 src/domain/routing/  S2: pure routing engine (graph build, Dijkstra, Held-Karp, planner, checkpoints, instructions) with colocated tests;
                 see docs/architecture/routing.md
 src/server/     S4a: AI layer (providers, schemas, retry, handlers, prompts) with colocated offline tests; see docs/architecture/ai.md
@@ -87,7 +93,7 @@ netlify/functions/  S4a: thin .mts wrappers around the AI handlers (extract, loc
 data/fixtures/  small test data: S2 routing graphs, S4a taxonomy fixtures, S1 layout and graph fixtures (valid/ and invalid/)
 data/mall/hollow-moon/  S1: the proposed mall dataset (authored files plus generated graph.json and landmarks.json); data/schemas/ holds the Zod and JSON schemas
 src/gallery/    the component Gallery page (not imported by the app)
-e2e/            Playwright end-to-end tests (smoke, shell, csp, gallery, journey)
+e2e/            Playwright end-to-end tests (smoke, shell, csp, gallery, journey, navigation, checklist)
 src/features/navigation/map/  S3: 3D map proof of concept (pure modules, lazy three/ renderer, dev page); see docs/architecture/map.md
 map.html        third HTML entry: the map dev page (noindex, gallery mode only; open /map.html after `npm run build:gallery` or `npm run dev`)
 gallery.html    second HTML entry for the component Gallery (noindex, built only in gallery mode)
@@ -104,8 +110,8 @@ Folders such as `src/features` do not exist yet. `src/domain/routing` and `data/
 
 ### Router, journey and session (S0c)
 - **Add a route.** Add one entry to `ROUTE_TABLE` in `src/app/route-table.ts` (path, journey step, header step 0 to 7, header variant, title). If it is a new journey step, add it to `JOURNEY_STEPS` in `src/app/journey.ts` in order. Routes, guards, header step and variant and the page title all come from that table. Add the placeholder action in `src/app/placeholders/placeholder-actions.ts`.
-- **Replace a placeholder.** Only `/navigate`, `/store/:storeId` and `/done` still use one. Build the screen in `src/features/<name>/`, point its route in `src/app/routes.tsx` at it, complete its step with `sessionStore.getState().completeStep(step)` and move on with `navigateWithoutPause`. Keep one `h1` with `tabIndex={-1}`: the layout focuses it after each route change.
-- **Session.** One key, `mallwisp.session`, `schemaVersion: 4`, holding completed steps, the selected store id, the paused flag, the shopping list (up to 20 items), the assistant draft text (up to 1,000 characters), the chosen product for each item (`chosenProducts`, item id to catalogue product id), the confirmed start (`start`: node id, label, floor), the lift, escalator or stairs `preference`, an optional `manualOrder` of store ids and the `removedStoreIds` (S6). A saved session from an older version is discarded with the notice. Stored text is parsed with the Zod schema in `src/app/session-schema.ts` before use. Changing the shape needs a new `SCHEMA_VERSION` and a migration or an accepted discard.
+- **Replace a placeholder.** No route uses one now. Build a new screen in `src/features/<name>/`, point its route in `src/app/routes.tsx` at it, complete its step with `sessionStore.getState().completeStep(step)` and move on with `navigateWithoutPause`. Keep one `h1` with `tabIndex={-1}`: the layout focuses it after each route change.
+- **Session.** One key, `mallwisp.session`, `schemaVersion: 6`, holding completed steps, the selected store id, the paused flag, the shopping list (up to 20 items), the assistant draft text (up to 1,000 characters), the chosen product for each item (`chosenProducts`, item id to catalogue product id), the confirmed start (`start`: node id, label, floor), the lift, escalator or stairs `preference`, an optional `manualOrder` of store ids, the `removedStoreIds` (S6) and `navigation` (S7: anchor node, remaining stop order, confirmed checkpoint and instruction counts, reached, skipped and facility stop ids, and the stop just reached; S8 adds the items ticked as bought, the stores marked complete, the walking totals and the exit-guidance flag; the route is never stored, see decisions 0022 and 0023). A saved session from an older version is discarded with the notice. Stored text is parsed with the Zod schema in `src/app/session-schema.ts` before use. Changing the shape needs a new `SCHEMA_VERSION` and a migration or an accepted discard.
 - **Guards.** Each route has a loader that replaces the URL with the earliest incomplete step when the step is not allowed. `/store/:storeId` also checks the id.
 - **Dialogs.** `ConfirmDialog` (`src/ui/ConfirmDialog/`) is used for Start over and the pause prompt.
 
@@ -160,8 +166,8 @@ Notes:
 `netlify.toml` sets the build command (`npm run ci:build`), publish directory (`dist`), `NODE_VERSION`, the single-page-app redirect (`/*` to `/index.html`, status 200) and security headers (a strict Content-Security-Policy with no `unsafe-eval`, `X-Content-Type-Options`, `Referrer-Policy`, and frame protection through `X-Frame-Options` and CSP `frame-ancestors`). It contains no secret or site identifier. Comments in the file list which later sprints may need to widen the CSP.
 
 - **Nothing has been deployed.** No Netlify site was linked or changed, and no Netlify command was run. Deployment needs the owner's explicit approval (`deployment.md`).
-- **Headers are not verified locally.** `vite preview` does not apply the headers in `netlify.toml`. Header delivery is verified during deployment readiness (roadmap task I-16).
-- **Functions directory.** `netlify.toml` points `[functions] directory` at `netlify/functions`, which S4a created with three wrappers (`extract.mts`, `location.mts`, `health.mts`). They have not been built or run by Netlify; the first deploy preview (I-16) confirms that. `netlify.toml` was not changed, so no `/api` alias exists yet and the functions answer at `/.netlify/functions/<name>`.
+- **Headers.** `vite preview` does not apply the headers in `netlify.toml`. In S10 (I-16a) they were verified against `netlify serve --offline`, the CLI's local emulation, and a browser journey showed no CSP violation. Delivery on a real Netlify site is still unverified (I-16b). Details: `docs/deployment/local-readiness.md`.
+- **Functions directory.** `netlify.toml` points `[functions] directory` at `netlify/functions`, which S4a created with three wrappers (`extract.mts`, `location.mts`, `health.mts`). `netlify build --offline` bundled them and `netlify serve --offline` ran them with the scripted provider (S10). Netlify's real platform has not run them; the first deploy preview (I-16b) confirms that. `netlify.toml` was not changed, so no `/api` alias exists yet and the functions answer at `/.netlify/functions/<name>`.
 
 ## 8. Dependencies
 
@@ -228,5 +234,4 @@ Added by S0d (owner approved; `sharp` only, no AI background-removal library):
 
 ## 9. Deferred
 
-- No `LICENSE` file and no `README.md` yet. The licence decision and the README (with Plinth/Uiverse attribution) are deferred; the licence is listed under open decisions in `docs/roadmap.md`.
-- Screens 9 to 12: the remaining placeholders in `src/app/placeholders/` are replaced by S7 and S8.
+- No `LICENSE` file. The licence decision is deferred; the README says it is pending, and it is listed under open decisions in `docs/roadmap.md`. The README (with the Plinth and Uiverse attribution) exists since S10.

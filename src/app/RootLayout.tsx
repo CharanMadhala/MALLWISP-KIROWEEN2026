@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 
+import { BixCompanion } from '../features/bix/BixCompanion';
 import { AppShell } from '../ui/AppShell/AppShell';
 import { Button } from '../ui/Button/Button';
 import { ConfirmDialog } from '../ui/ConfirmDialog/ConfirmDialog';
@@ -10,6 +11,7 @@ import { Icon } from '../ui/Icon/Icon';
 import { TriangleAlert } from '../ui/icons';
 import { Stack } from '../ui/layout/Stack';
 import { Notice } from '../ui/Notice/Notice';
+import { ScreenTransition } from './ScreenTransition';
 import { navigateWithoutPause } from './navigation-state';
 import { findRouteEntry, NOT_FOUND_TITLE, stepHref } from './route-table';
 import { sessionStore, useSession } from './session-store';
@@ -82,7 +84,7 @@ export function RootLayout() {
           }}
         />
       }
-      footer={<Footer />}
+      footer={pathname === '/navigate' ? undefined : <Footer />}
     >
       {restoreNotice ? (
         <Stack size="sm">
@@ -101,7 +103,10 @@ export function RootLayout() {
           </div>
         </Stack>
       ) : null}
-      <Outlet />
+      <ScreenTransition pathname={pathname}>
+        <Outlet />
+      </ScreenTransition>
+      <BixCompanion />
       <ConfirmDialog
         open={startOverOpen}
         title="Start over?"

@@ -3,8 +3,6 @@ import type { JourneyStepId } from '../journey';
 import { routeForStep } from '../route-table';
 import type { SessionState } from '../session-store';
 
-export const PLACEHOLDER_STORE_ID = 'placeholder-store';
-
 export interface PlaceholderAction {
   label: string;
   /** Updates the session and returns the URL to open. */
@@ -19,24 +17,9 @@ function completeAndOpenNext(step: JourneyStepId): PlaceholderAction['perform'] 
   };
 }
 
-/** What each remaining placeholder's one action does, keyed by route path. Entries go as feature sprints land (Screens 1 to 4 are built). */
+/** What each remaining placeholder's one action does, keyed by route path. Entries go as feature sprints land. Every screen is built after S8, so this is now only a fallback. */
 export const PLACEHOLDER_ACTIONS: Readonly<Record<string, PlaceholderAction>> = {
   '/start': { label: 'Continue', perform: completeAndOpenNext('start') },
   '/planning': { label: 'Continue', perform: completeAndOpenNext('planning') },
   '/route': { label: 'Continue', perform: completeAndOpenNext('route') },
-  '/navigate': {
-    label: 'Continue',
-    perform: (session) => {
-      session.setSelectedStoreId(PLACEHOLDER_STORE_ID);
-      return `/store/${PLACEHOLDER_STORE_ID}`;
-    },
-  },
-  '/store/:storeId': { label: 'Continue', perform: completeAndOpenNext('navigate') },
-  '/done': {
-    label: 'Start a new list',
-    perform: (session) => {
-      session.reset();
-      return '/';
-    },
-  },
 };

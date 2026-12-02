@@ -1,0 +1,19 @@
+# 0022: S7 navigation choices (Screens 9 and 10)
+Date: 3 December 2026. Sprint S7 (`s7-navigation`), roadmap I-11. Status: accepted under the owner's blanket approval; items marked "deviation" differ from the spec text.
+
+## Decisions
+1. **Only progress is stored, never the route.** Session schema 5 adds `navigation`. The route is derived on every visit from the anchor node, the stored stop order and the preference, using a manual (fixed) order so the same inputs always give the same route. Stored ids are checked against the graph at use; a mismatch shows "Your saved navigation could not be used" with a button back to the route summary, which clears the progress. Version 4 sessions are discarded with the existing notice.
+2. **Deviation: `anchorNodeId` and `order` replace the spec's `positionNodeId` and `active`.** The position is derived (the last confirmed checkpoint, else the anchor), so it cannot disagree with the counts. `navigation: null` means "not started". Added `arrivedStopId` so a refresh after arriving still shows "Store reached".
+3. **Instruction versus arrival.** `confirmedCheckpoints` counts confirmed instructions and `instructionsDone` is equal or one higher. "I've completed this instruction" only raises `instructionsDone`; "I've reached the checkpoint" moves the position. Both take the expected index, so a double tap changes nothing.
+4. **Reaching a destination checkpoint is the arrival.** The routing engine emits a walk instruction and an arrival instruction that end at the same destination checkpoint. Treating them as two presses made the first press look like nothing happened. The step that ends at the destination checkpoint is therefore flagged as the arrival; on arrival the stop is marked reached and the rest is planned from there.
+5. **Routing change: `RouteRequest.extraStops`.** Facility stops are extra beyond the 8-store limit, so `planRoute` accepts an optional `extraStops` (default 0). Navigation allows up to 4 open facility stops. Stores still cap at 8.
+6. **Re-planning rule.** Skip, change next, add facility and "I'm somewhere else" re-anchor at the confirmed position and keep the stored order. Only "I'm somewhere else" re-optimises, and only when the shopper had no manual order. Facility insertion uses `insertFacilityStop` (cheapest insertion, cheapest instance). Failures keep the previous progress and show a message.
+7. **Facility types come from the data:** refreshments (stores and kiosks that sell food and drink), washroom and seating. The data has no separate "food" type, so food and refreshments are one choice labelled "Refreshments and food". Entrances are not offered as stops.
+8. **Map filters.** The renderer takes an optional `hiddenFacilityKinds`. Chips: lifts, escalators, stairs, washrooms, food, seating, fire exits (labelled safety only). Default shown: lifts, escalators, washrooms. Entrances are always shown. Deviation from the preview: the chips sit in a row under the map, not over it, because the map's own side view and controls occupy that corner; on phones a "Show on map" button opens them.
+9. **Pause and resume.** Pause sets the existing `paused` flag. Leaving `/navigate` still asks via the existing dialog. Resume always asks "Are you still here?"; "I've moved" opens the location sheet and the journey stays paused until a position is confirmed. `confirmRoute` starts a fresh navigation and clears pause.
+10. **Footer** is hidden on `/navigate`.
+11. **Bix.** Pointing in the panel, flying on connector steps, resting when paused, all as decorative sprites; the map marker is the existing placeholder disc at the confirmed node.
+12. **Not built (S8):** the store checklist (arrival shows an in-panel "Store reached" card with Next stop or Finish) and the completion screen. Finish goes to the `/done` placeholder.
+
+## Not decided here
+Rich floor-transition animation (Final Mode); light-map option (decision 0004); live AI for location (I-17b).

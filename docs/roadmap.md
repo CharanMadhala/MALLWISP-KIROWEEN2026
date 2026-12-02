@@ -12,7 +12,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 |---|---|---|
 | 1 | Plan only: lock product, steering, skills, hooks; wireframes and component previews | **Done** (design locked 30 November 2026, decision 0009) |
 | 2 | Master task list | Done (this file) |
-| 3 | Spec-driven sprints | Started (S0a to S6 verified; S4 `s4-assistant` covers I-07 and I-13; S5 `s5-discovery` covers I-08; S6 `s6-location-and-route` covers I-09, I-10 and I-17a; I-17b is open) |
+| 3 | Spec-driven sprints | Started (S0a to S8 verified; S4 `s4-assistant` covers I-07 and I-13; S5 `s5-discovery` covers I-08; S6 `s6-location-and-route` covers I-09, I-10 and I-17a; S7 covers I-11; S8 covers I-12; S9a is in review; S10 `s10-initial-gaps` is verified locally for I-16a and adds to I-15, which stays in review; I-16b and I-17b are open and need the owner). The README exists (S10) |
 | 4 | Deployment | Not started (owner approval required) |
 
 ## Sprint grouping (proposed; the owner approves each sprint)
@@ -33,7 +33,9 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 | S6 | `s6-location-and-route` | I-09, I-10, I-17a (verified); I-17b open | Location resolution, route summary, planning animation, taxonomy wiring; the live AI check (I-17b) waits for the owner's key |
 | S7 | `s7-navigation` | I-11 | Navigation experience and controls |
 | S8 | `s8-checklist-completion` | I-12 | Checklist and completion |
-| S9 | `s9-quality-and-readiness` | I-15, I-16 | End-to-end testing and deployment readiness |
+| S9a | `s9a-quality` | I-15 | End-to-end testing and responsive pass (Chromium only; the owner's checks are listed in `docs/testing/s9a-verification.md`) |
+| S9b | `s9b-deployment-readiness` | I-16b | Preview deploy and the unverified Netlify facts (not started; needs the owner; the local part, I-16a, was done in S10) |
+| S10 | `s10-initial-gaps` | I-15 (gaps), I-16a | Tablet and opt-in cross-browser e2e, Bix map marker, frame-rate work, walking totals, disconnected-route seam, README, local deployment readiness (verified locally; see `docs/testing/s10-verification.md`) |
 | F-sprints | `f<n>-<slug>` | F-01 to F-06 | Final Mode refinement |
 
 ## Initial Mode tasks (priority order)
@@ -105,32 +107,33 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
 
 ### Navigation experience (S7, S8)
 
-- [ ] **I-11 Navigation screen and in-journey controls (Screens 9, 10).**
+- [x] **I-11 Navigation screen and in-journey controls (Screens 9, 10).**
   - Outcome: checkpoint instructions; instruction vs arrival; steps list; I'm somewhere else; skip; change next; facility stop; pause; resume with location confirmation; facility filters; floor transitions; Bix guidance.
-  - Depends on: I-04, I-05, I-10. Status: Approved. Sprint: S7.
-- [ ] **I-12 Store checklist and completion (Screens 11, 12).**
+  - Depends on: I-04, I-05, I-10. Status: Verified (Initial Mode). Sprint: S7. Spec: `.kiro/specs/s7-navigation`. Report: `docs/testing/s7-verification.md`; decision 0022.
+- [x] **I-12 Store checklist and completion (Screens 11, 12).**
   - Outcome: purchase marking; store done; summary; optional "Guide me to an exit".
-  - Depends on: I-11. Status: Approved. Sprint: S8.
+  - Depends on: I-11. Status: Verified (Initial Mode). Sprint: S8. Spec: `.kiro/specs/s8-checklist-completion`. Report: `docs/testing/s8-verification.md`; decision 0023.
 
 ### Quality (S9)
 
 - [ ] **I-15 End-to-end testing and responsive pass.**
   - Outcome: demo scenario end to end; edge cases; mobile viewport; accessibility basics; performance budgets; browser matrix; regression; Initial Mode declared complete by the owner.
-  - Depends on: all I- tasks above. Status: Approved. Sprint: S9.
-- [ ] **I-16 Deployment readiness (deploy only with owner approval).**
-  - Outcome: Netlify config verified locally; env documentation; readiness checklist; verify the function timeout, credit quota and rate-limit availability; India latency measurement; preview deploy if approved.
-  - Depends on: I-15. Status: Approved. Sprint: S9. Skill: `deployment-workflow`.
+  - Depends on: all I- tasks above. Status: In review (Initial Mode). Sprint: S9a. Spec: `.kiro/specs/s9a-quality`. Report: `docs/testing/s9a-verification.md`; decision 0024. Every automated check that can run here passed (ci:build, test:e2e 334 passed, validate:data, check:sizes).
+  - S10 added (decision 0025, `docs/testing/s10-verification.md`): tablet project (passes), opt-in Firefox and WebKit projects (could not launch on the dev host: 0 passed, so no cross-browser result exists), Bix sprite on the map, adaptive resolution (proxy still below 30 fps: 21.2 fps at 4x CPU, ratio 1), walking totals that count relocation, the disconnected-route seam. Latest runs: ci:build 107 files and 1072 tests; e2e mobile 170, desktop 168, tablet 169 passed, 0 failed. Not ticked because the map frame rate has only a throttled-Chromium proxy (23 fps unthrottled, below the 30 fps budget) and the owner checks are open: real phones, Safari, Firefox, Edge, Samsung Internet, a screen reader, and the owner declaring Initial Mode complete.
+- [ ] **I-16 Deployment readiness (deploy only with owner approval).** Parent entry, split into I-16a and I-16b (same sub-entry rule as I-02). Stays open until I-16b is done.
+  - [x] **I-16a Local deployment readiness.** Outcome: Netlify config verified locally; env documentation; readiness checklist. Depends on: I-15. Status: Verified (Initial Mode), locally only. Sprint: S10. Spec: `.kiro/specs/s10-initial-gaps`. Report: `docs/testing/s10-verification.md`; `docs/deployment/local-readiness.md`; decision 0025. Verified by `netlify build --offline`, `netlify serve --offline` and a browser journey (0 CSP violations); this is the CLI's local emulation, not Netlify's edge. Nothing was deployed.
+  - [ ] **I-16b Preview deploy and Netlify facts (owner step).** Outcome: preview deploy if approved; verify the function timeout, credit quota, rate-limit availability, client IP header, Node runtime and India latency; record them in a decision and `deployment.md` section 13. Depends on: I-16a and the owner's Netlify account. Status: Approved (not started). Sprint: S9b. Skill: `deployment-workflow`. Steps: `docs/deployment/local-readiness.md` section 5.
 
 ## Final Mode tasks
 
 Start only after Initial Mode is complete and the whole app is verified. Separate refinement sprints.
 
-- [ ] **F-01 Visual polish and animation.** Rich transitions, floor-transition animation, planning animation, micro-interactions. Also the place for any further design changes after the lock (decision 0009): collect them, show options in the previews, get approval, record a decision. Status: Proposed.
+- [ ] **F-01 Visual polish and animation.** Rich transitions, floor-transition animation, planning animation, micro-interactions. Also the place for any further design changes after the lock (decision 0009): collect them, show options in the previews, get approval, record a decision. Status: In progress. Bix companion A built, B preview, C and D on hold (spec `.kiro/specs/f1-bix-companion/`, decision 0026, `docs/testing/f1-bix-verification.md`). Motion built and verified locally (ci:build, full e2e 558 passed): screen change, planning scene, lift scene, checkpoint hop and pulse, camera ease, sparkles, micro-interactions, companion cues wired (spec `.kiro/specs/f1-motion/`, decision 0028, `docs/testing/f1-motion-verification.md`; limits: no per-segment route highlight, camera ease is Three-only (no SVG fallback map exists), the companion yields on Store and Navigation; an independent review of the F1 motion sprint was run and APPROVED; the review file was not committed and its five notes are listed in the handover). Stays unticked until the owner decides companion C and D and reviews the motion.
 - [ ] **F-02 Original costume characters for Welcome.** Original illustrations (not stock). Status: Proposed.
-- [ ] **F-03 Storefront stickers and loading backdrop.** Store sticker set in the approved style; Archist-style backdrop. Status: Proposed.
+- [ ] **F-03 Storefront stickers and loading backdrop.** Store sticker set in the approved style; Archist-style backdrop. Status: In progress (sticker part). Sticker options compared, style proposed: detailed storefront by default with the badge at 48px, wired into planning, route, arrival, store and completion (sprint F3, decision 0027, report docs/testing/f3-stickers-verification.md). Loading backdrop not started, so F-03 stays open.
 - [ ] **F-04 Product imagery.** Replace category illustrations with licensed or original art. Status: Proposed.
 - [ ] **F-05 Optional 3D Bix spike.** Pass criteria in `bix.md`. Status: Deferred.
-- [ ] **F-06 Hackathon submission assets.** Video, write-up, Kiro evidence (specs, steering, hooks, decisions, tests, `design/`). Status: Proposed.
+- [ ] **F-06 Hackathon submission assets.** Video, write-up, Kiro evidence (specs, steering, hooks, decisions, tests, `design/`). Status: In progress (draft only). A draft write-up (`docs/submission/write-up-draft.md`, with a video script outline) and a Kiro evidence index (`docs/submission/kiro-evidence-index.md`) exist and are marked DRAFT. The video and the final write-up are owner steps. Stays unticked.
 
 ## Deferred
 
@@ -145,7 +148,7 @@ Start only after Initial Mode is complete and the whole app is verified. Separat
 - ~~Hollow Moon Mall store roster and blueprint approval (I-03).~~ Approved 1 December 2026.
 - Local AI model for development (I-06 spec).
 - ~~Background-removal library licence (I-14 spec).~~ Resolved: `sharp` only, no AI library (decision 0018).
-- Netlify function timeout, credit quota, rate-limit availability and India latency (I-16).
+- Netlify function timeout, credit quota, rate-limit availability and India latency (I-16b).
 - **Licence (deferred):** whether to use MIT or another licence, the copyright holder and year, and whether the hackathon rules allow it. The owner will look into it later. No `LICENSE` file is created until then (affects I-02a and any publishing step).
 - Hackathon publishing rules: public repo, `.kiro` inclusion (owner; see `raw_references/TEMP-publishing-explained.md`). The licence part is tracked in the item above.
 - Product imagery source (F-04).

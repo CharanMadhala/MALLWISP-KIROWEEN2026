@@ -72,7 +72,7 @@ async function openWithList(page: Page, shoppingList: object[]) {
     [
       SESSION_KEY,
       JSON.stringify({
-        schemaVersion: 4,
+        schemaVersion: 6,
         completedSteps: ['welcome', 'assistant', 'list'],
         selectedStoreId: null,
         paused: false,
@@ -83,6 +83,7 @@ async function openWithList(page: Page, shoppingList: object[]) {
         preference: 'escalator',
         manualOrder: null,
         removedStoreIds: [],
+        navigation: null,
       }),
     ] as const,
   );

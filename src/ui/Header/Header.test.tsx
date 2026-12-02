@@ -8,7 +8,7 @@ describe('Header', () => {
     const html = render(<Header variant="light" step={0} />);
     expect(html).toMatch(/^<header class="hdr"/);
     expect(html).toContain('href="/"');
-    expect(html).toContain('aria-label="MallWisp home"');
+    expect(html).toContain('MallWisp</span></span><span class="srOnly"> home</span>');
   });
 
   it('allows a different brand destination', () => {

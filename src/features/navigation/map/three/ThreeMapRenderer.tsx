@@ -81,6 +81,24 @@ function FrameMonitor({ onReady, onFrameProbe, perf, mountedAt }: { onReady: () 
   return null;
 }
 
+/**
+ * Drops the render resolution to 75% while the camera moves and restores it 250 ms after it stops (R3F `regress`),
+ * so a settled map is pixel-identical and only motion is cheaper. It only acts on high-density screens (phones), where
+ * 75% is still above 1 device pixel per CSS pixel and is hard to notice; at density 1 it would only blur.
+ */
+function AdaptiveResolution() {
+  const current = useThree((s) => s.performance.current);
+  const initialDpr = useThree((s) => s.viewport.initialDpr);
+  const setDpr = useThree((s) => s.setDpr);
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    if (initialDpr <= 1) return;
+    setDpr(initialDpr * current);
+    invalidate();
+  }, [current, initialDpr, setDpr, invalidate]);
+  return null;
+}
+
 function ContextWatcher({ onLost }: { onLost: () => void }) {
   const dom = useThree((s) => s.gl.domElement);
   useEffect(() => {
@@ -94,12 +112,15 @@ function ContextWatcher({ onLost }: { onLost: () => void }) {
   return null;
 }
 
+const NO_HIDDEN: readonly string[] = [];
+
 export default function ThreeMapRenderer({
   data,
   activeFloor,
   floorMode,
   route,
   markers,
+  hiddenFacilityKinds = NO_HIDDEN,
   selectedStoreIds,
   cameraResetToken,
   reducedMotion,
@@ -132,6 +153,7 @@ export default function ThreeMapRenderer({
     <Canvas
       frameloop={visible ? 'demand' : 'never'}
       dpr={[1, 2]}
+      performance={{ min: 0.75, max: 1, debounce: 250 }}
       camera={{ fov: 40, near: 1, far: 2500 }}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       style={{ width: '100%', height: '100%', display: 'block' }}
@@ -143,6 +165,7 @@ export default function ThreeMapRenderer({
       <ambientLight intensity={1.9} />
       <directionalLight position={[-60, 120, 80]} intensity={1.6} />
       <FrameMonitor onReady={() => onStatusChange('ready')} onFrameProbe={onFrameProbe} perf={perf} mountedAt={mountedAt} />
+      <AdaptiveResolution />
       <ContextWatcher onLost={() => onStatusChange('unavailable')} />
       <CameraRig
         extent={data.extent}
@@ -191,6 +214,7 @@ export default function ThreeMapRenderer({
           selectedStoreIds={selected}
           hasRoute={route !== undefined}
           markers={markers}
+          hiddenFacilityKinds={hiddenFacilityKinds}
           view={view}
           fontsReady={fontsReady}
         />

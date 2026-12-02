@@ -89,6 +89,8 @@ export interface MapRendererProps {
   cameraResetToken: number;
   reducedMotion: boolean;
   onStatusChange: (status: RendererStatus) => void;
+  /** Facility marker kinds to hide on the active floor. Entrances are never hidden. */
+  hiddenFacilityKinds?: readonly string[] | undefined;
   /** When set, a tap or click on the active floor reports the plan point in metres (x east, y south). */
   onFloorPoint?: ((floor: FloorId, point: Point) => void) | undefined;
 }

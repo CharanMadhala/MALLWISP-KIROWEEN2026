@@ -119,7 +119,7 @@ export function ListView(props: ListViewProps): ReactNode {
                 />
               </div>
             ))}
-            <div>
+            <div role="listitem">
               <Button leadingIcon={<Icon icon={Plus} />} blocked={full} onClick={props.onAdd}>
                 Add another item
               </Button>

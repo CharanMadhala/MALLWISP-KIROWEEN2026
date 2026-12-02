@@ -6,8 +6,9 @@ import type { FloorGeometry } from '../geometry';
 import { labelReadable, labelScope, screenHeightPx, truncateLabel } from '../labels';
 import { MAP_COLOURS, categoryColour } from '../map-colours';
 import type { MapData, MapMarker } from '../types';
+import { BixMarker } from './BixMarker';
 import { LabelSprite } from './LabelSprite';
-import { bixPlaceholderTexture, facilityTexture, pinTexture, storeLabelTexture } from './textures';
+import { facilityTexture, pinTexture, storeLabelTexture } from './textures';
 import type { ViewState } from './camera-state';
 
 interface MarkerLayerProps {
@@ -17,6 +18,7 @@ interface MarkerLayerProps {
   selectedStoreIds: ReadonlySet<string>;
   hasRoute: boolean;
   markers: readonly MapMarker[];
+  hiddenFacilityKinds: readonly string[];
   view: ViewState;
   fontsReady: boolean;
 }
@@ -25,7 +27,7 @@ const STORE_LABEL_H = 3.4;
 const FOV_DEG = 40;
 
 /** Store labels, facility markers and the Bix, stop and start markers of the active floor. */
-export function MarkerLayer({ geometry: g, y, stores, selectedStoreIds, hasRoute, markers, view, fontsReady }: MarkerLayerProps) {
+export function MarkerLayer({ geometry: g, y, stores, selectedStoreIds, hasRoute, markers, hiddenFacilityKinds, view, fontsReady }: MarkerLayerProps) {
   const selectedRef = useRef<Group>(null);
   const othersRef = useRef<Group>(null);
   const facilitiesRef = useRef<Group>(null);
@@ -72,13 +74,13 @@ export function MarkerLayer({ geometry: g, y, stores, selectedStoreIds, hasRoute
           ))}
       </group>
       <group ref={facilitiesRef}>
-        {g.facilities.map((f) => (
+        {g.facilities.filter((f) => !hiddenFacilityKinds.includes(f.kind)).map((f) => (
           <LabelSprite key={f.id} texture={facilityTexture(f.kind)} position={[f.at.x, y + 1.2, f.at.y]} height={5.2} anchorBottom />
         ))}
       </group>
       {floorMarkers.map((m) =>
         m.kind === 'bix' ? (
-          <LabelSprite key={m.id} texture={bixPlaceholderTexture()} position={[m.x, y + 1.5, m.y]} height={7} anchorBottom renderOrder={30} />
+          <BixMarker key={m.id} position={[m.x, y + 1.5, m.y]} view={view} />
         ) : (
           <LabelSprite
             key={m.id}

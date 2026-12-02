@@ -1,0 +1,32 @@
+/* Sparkles live inside scenes only: flat shapes, no glow and no shadow. */
+.sparkles { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.star { position: absolute; width: 18px; height: 18px; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.sm .star { width: 12px; height: 12px; }
+.accent { fill: var(--accent); }
+.primary { fill: var(--primary); }
+.cream { fill: var(--cream); }
+.ata { top: -4%; left: 4%; }
+.atb { top: 6%; right: -2%; }
+.atc { top: 38%; left: -6%; }
+.atd { top: 44%; right: -8%; }
+.ate { bottom: 8%; left: 2%; }
+.atf { bottom: -2%; right: 10%; }
+.atg { top: -8%; left: 46%; }
+.ath { bottom: -6%; left: 44%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .star { animation: sparkle var(--motion-sparkle) var(--ease) both; }
+  .atb { animation-delay: 120ms; }
+  .atc { animation-delay: 240ms; }
+  .atd { animation-delay: 360ms; }
+  .ate { animation-delay: 480ms; }
+  .atf { animation-delay: 600ms; }
+  .atg { animation-delay: 720ms; }
+  .ath { animation-delay: 840ms; }
+}
+
+@keyframes sparkle {
+  0% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  35% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+  100% { opacity: 1; transform: scale(1) rotate(90deg); }
+}
