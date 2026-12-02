@@ -98,8 +98,9 @@ export function planRoute(graph: Graph, request: RouteRequest): PlanResult {
   for (const id of ids) {
     if (!graph.places.has(id)) return fail({ code: 'unknown_stop', stopId: id });
   }
-  if (ids.length > ROUTING_CONFIG.maxStops) {
-    return fail({ code: 'too_many_stops', count: ids.length, max: ROUTING_CONFIG.maxStops });
+  const maxStops = ROUTING_CONFIG.maxStops + Math.max(0, request.extraStops ?? 0);
+  if (ids.length > maxStops) {
+    return fail({ code: 'too_many_stops', count: ids.length, max: maxStops });
   }
 
   const options = searchOptions(request);

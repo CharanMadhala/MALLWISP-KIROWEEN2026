@@ -13,7 +13,7 @@ import { isValidStoreId } from './route-table';
 // Zod 4 compiles parsers with `new Function`, which a strict CSP (no unsafe-eval) reports as a violation.
 z.config({ jitless: true });
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 /** One shopping item as stored. Stored data is untrusted, so every field is bounded. */
 export const ShoppingItemSchema = z.strictObject({
@@ -42,6 +42,27 @@ export const StartSchema = z.strictObject({
   floor: z.string().regex(/^[A-Z]{2,3}$/),
 });
 
+const PlaceIdSchema = z.string().regex(/^[A-Z]{2}-[A-Za-z0-9-]{1,40}$/);
+const NodeIdSchema = z.string().regex(/^[A-Z]{2,3}-N\d{3,4}$/);
+
+/**
+ * Navigation progress (S7). Only compact progress is stored; the route is derived from the graph on use,
+ * and the ids are checked against the data again there (decision 0022).
+ */
+export const NavigationSchema = z
+  .strictObject({
+    anchorNodeId: NodeIdSchema,
+    order: z.array(PlaceIdSchema).max(14),
+    confirmedCheckpoints: z.number().int().min(0).max(200),
+    instructionsDone: z.number().int().min(0).max(201),
+    reachedStopIds: z.array(PlaceIdSchema).max(14),
+    skippedStopIds: z.array(PlaceIdSchema).max(20),
+    facilityStopIds: z.array(PlaceIdSchema).max(20),
+    arrivedStopId: PlaceIdSchema.nullable(),
+  })
+  .refine((n) => n.instructionsDone === n.confirmedCheckpoints || n.instructionsDone === n.confirmedCheckpoints + 1)
+  .refine((n) => new Set(n.order).size === n.order.length);
+
 export const PREFERENCES = ['lift', 'escalator', 'stairs'] as const;
 const StoreIdSchema = z.string().refine(isValidStoreId);
 
@@ -61,8 +82,10 @@ export const SessionSchema = z.strictObject({
   preference: z.enum(PREFERENCES),
   manualOrder: z.array(StoreIdSchema).max(8).nullable(),
   removedStoreIds: z.array(StoreIdSchema).max(20),
+  navigation: NavigationSchema.nullable(),
 });
 
+export type NavigationProgress = z.infer<typeof NavigationSchema>;
 export type Start = z.infer<typeof StartSchema>;
 export type Preference = (typeof PREFERENCES)[number];
 
@@ -78,6 +101,7 @@ export interface Session {
   preference: Preference;
   manualOrder: string[] | null;
   removedStoreIds: string[];
+  navigation: NavigationProgress | null;
 }
 
 export function emptySession(): Session {
@@ -93,6 +117,7 @@ export function emptySession(): Session {
     preference: 'escalator',
     manualOrder: null,
     removedStoreIds: [],
+    navigation: null,
   };
 }
 

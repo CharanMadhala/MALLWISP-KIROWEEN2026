@@ -1,0 +1,259 @@
+/// <reference lib="dom" />
+import type { Page } from '@playwright/test';
+import { blockWebGl } from './map-support';
+import { expect, heading, reachNavigation, readSession, test } from './trip-support';
+
+const reachedButton = (page: Page) => page.getByRole('button', { name: "I've reached the checkpoint" });
+const completedButton = (page: Page) => page.getByRole('button', { name: "I've completed this instruction" });
+const moreButton = (page: Page) => page.getByRole('button', { name: 'More actions' });
+const instruction = (page: Page) => page.getByTestId('instruction');
+const nav = async (page: Page) => (await readSession(page))?.navigation ?? null;
+
+/** Presses "I've reached the checkpoint" and answers the floor-change question when it appears. */
+async function reachCheckpoint(page: Page) {
+  const before = await nav(page);
+  await reachedButton(page).click();
+  const floor = page.getByRole('dialog', { name: /Are you on/ });
+  if (await floor.isVisible().catch(() => false)) await floor.getByRole('button', { name: "Yes, I'm here" }).click();
+  await expect.poll(async () => JSON.stringify(await nav(page))).not.toBe(JSON.stringify(before));
+}
+
+/** Moves on until the shopper is part-way along a leg (a checkpoint confirmed, no arrival pending). */
+async function reachMidLeg(page: Page) {
+  for (let n = 0; n < 60; n += 1) {
+    const saved = await nav(page);
+    if (saved !== null && saved.confirmedCheckpoints >= 1 && saved.arrivedStopId === null) return;
+    const next = page.getByRole('button', { name: 'Next stop' });
+    if (await next.isVisible()) await next.click();
+    else await reachCheckpoint(page);
+  }
+  throw new Error('No leg with a confirmed checkpoint was found.');
+}
+
+test.describe('Screen 9 navigation', () => {
+  test('shows the instruction, the map region, the honesty label and a hidden heading (AC2)', async ({ page }) => {
+    await reachNavigation(page);
+    await expect(heading(page)).toHaveText('Navigation');
+    await expect(page.getByRole('region', { name: 'Mall map' })).toBeVisible();
+    await expect(page.getByText('Schematic map, not an official floor plan').first()).toBeVisible();
+    await expect(page.getByText(/stops? left/)).toBeVisible();
+    await expect(page.locator('footer')).toHaveCount(0);
+    const saved = await nav(page);
+    expect(saved?.confirmedCheckpoints).toBe(0);
+    expect(saved?.order.length).toBeGreaterThanOrEqual(3);
+  });
+
+  test('completing an instruction does not move the position, reaching the checkpoint does (FR2)', async ({ page }) => {
+    await reachNavigation(page);
+    const first = await instruction(page).innerText();
+    await completedButton(page).click();
+    await expect(page.getByText('Noted. Tap')).toBeVisible();
+    await expect(instruction(page)).toHaveText(first);
+    expect(await nav(page)).toMatchObject({ confirmedCheckpoints: 0, instructionsDone: 1 });
+    const anchor = (await nav(page))?.anchorNodeId;
+    await reachCheckpoint(page);
+    // Either the position moved along the leg, or the checkpoint was the destination and the stop is now reached.
+    const after = await nav(page);
+    expect(after?.confirmedCheckpoints === 1 || after?.reachedStopIds.length === 1).toBe(true);
+    if (after?.confirmedCheckpoints === 1) expect(after.anchorNodeId).toBe(anchor);
+    else expect(after?.anchorNodeId).not.toBe(anchor);
+  });
+
+  test('a floor change asks to confirm the floor, and a refresh keeps the same checkpoint', async ({ page }) => {
+    test.setTimeout(120_000);
+    await reachNavigation(page);
+    const floor = page.getByRole('dialog', { name: /Are you on/ });
+    let asked = false;
+    for (let n = 0; n < 80 && !asked; n += 1) {
+      const next = page.getByRole('button', { name: 'Next stop' });
+      if (await next.isVisible()) {
+        await next.click();
+        continue;
+      }
+      const before = (await nav(page))?.confirmedCheckpoints;
+      await reachedButton(page).click();
+      if (await floor.isVisible().catch(() => false)) {
+        asked = true;
+        await floor.getByRole('button', { name: 'Not yet' }).click();
+        await floor.waitFor({ state: 'hidden' });
+        expect((await nav(page))?.confirmedCheckpoints).toBe(before);
+        await reachedButton(page).click();
+        await floor.getByRole('button', { name: "Yes, I'm here" }).click();
+        await expect.poll(async () => (await nav(page))?.confirmedCheckpoints).toBe((before ?? 0) + 1);
+      } else {
+        await expect.poll(async () => (await nav(page))?.confirmedCheckpoints !== before || (await nav(page))?.arrivedStopId !== null).toBe(true);
+      }
+    }
+    expect(asked).toBe(true);
+    const saved = await nav(page);
+    const text = await instruction(page).innerText();
+    await page.reload();
+    await expect(instruction(page)).toHaveText(text);
+    expect(await nav(page)).toEqual(saved);
+  });
+
+  test('the steps list shows every instruction with floors and marks confirmed steps (FR4)', async ({ page }) => {
+    await reachNavigation(page);
+    await reachMidLeg(page);
+    await page.getByRole('tab', { name: 'Steps list' }).click();
+    const items = page.getByRole('list', { name: 'Steps' }).getByRole('listitem');
+    expect(await items.count()).toBeGreaterThan(4);
+    await expect(items.first()).toContainText('(done)');
+    await expect(page.getByRole('list', { name: 'Steps' }).locator('[aria-current="step"]')).toHaveCount(1);
+  });
+
+  test('reaching every stop ends with Finish and opens the end screen (FR13, FR14)', async ({ page }) => {
+    test.setTimeout(180_000);
+    await reachNavigation(page);
+    const total = (await nav(page))?.order.length ?? 0;
+    for (let guard = 0; guard < 400; guard += 1) {
+      if (await page.getByRole('button', { name: 'Finish' }).isVisible()) break;
+      const next = page.getByRole('button', { name: 'Next stop' });
+      if (await next.isVisible()) {
+        await expect(page.getByTestId('arrived')).toContainText(/reached/);
+        await next.click();
+        continue;
+      }
+      await reachCheckpoint(page);
+    }
+    await expect(page.getByTestId('arrived')).toBeVisible();
+    expect((await nav(page))?.reachedStopIds).toHaveLength(total);
+    await page.getByRole('button', { name: 'Finish' }).click();
+    await expect(page).toHaveURL(/\/done$/);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
+});
+
+test.describe('Screen 10 in-journey controls', () => {
+  test('skip destination removes the next stop and recalculates from the confirmed position', async ({ page }) => {
+    await reachNavigation(page);
+    const before = await nav(page);
+    await moreButton(page).click();
+    await page.getByRole('button', { name: /Skip destination/ }).click();
+    await page.getByRole('dialog', { name: 'Skip this stop?' }).getByRole('button', { name: 'Skip stop' }).click();
+    await expect(page.getByText(/^Skipped .*recalculated/)).toBeVisible();
+    const after = await nav(page);
+    expect(after?.skippedStopIds).toEqual([before?.order[0]]);
+    expect(after?.order).toEqual(before?.order.slice(1));
+  });
+
+  test('change next destination makes the chosen stop next and keeps the others in order', async ({ page }) => {
+    await reachNavigation(page);
+    const before = await nav(page);
+    const last = before?.order.at(-1) ?? '';
+    await moreButton(page).click();
+    await page.getByRole('button', { name: /Change next destination/ }).click();
+    const sheet = page.getByRole('dialog', { name: 'Change next destination' });
+    await sheet.locator('label').last().click();
+    await sheet.getByRole('button', { name: 'Update route' }).click();
+    await expect(page.getByText(/is now your next stop/)).toBeVisible();
+    const after = await nav(page);
+    expect(after?.order[0]).toBe(last);
+    expect(after?.order.slice(1)).toEqual(before?.order.slice(0, -1));
+  });
+
+  test('add a facility stop inserts the cheapest instance and shows the added time', async ({ page }) => {
+    await reachNavigation(page);
+    const before = await nav(page);
+    await moreButton(page).click();
+    await page.getByRole('button', { name: /Add a facility stop/ }).click();
+    const sheet = page.getByRole('dialog', { name: 'Add a facility stop' });
+    await sheet.getByRole('button', { name: 'Washroom' }).click();
+    await sheet.getByRole('button', { name: 'Add stop' }).click();
+    await expect(page.getByText(/^Added .* about \d+ minutes? of walking/)).toBeVisible();
+    const after = await nav(page);
+    expect(after?.order.length).toBe((before?.order.length ?? 0) + 1);
+    expect(after?.facilityStopIds).toHaveLength(1);
+    expect(after?.order).toContain(after?.facilityStopIds[0]);
+  });
+
+  test("I'm somewhere else resolves a pillar, asks to confirm and recalculates from the new node", async ({ page }) => {
+    await reachNavigation(page);
+    const before = await nav(page);
+    await moreButton(page).click();
+    await page.getByRole('button', { name: /I'm somewhere else/ }).click();
+    const sheet = page.getByRole('dialog', { name: 'Where are you now?' });
+    await sheet.getByLabel('Describe what you can see').fill('I am outside Nike on the first floor');
+    await sheet.getByRole('button', { name: 'Find me' }).click();
+    await sheet.getByRole('button', { name: 'Yes, this is me' }).click();
+    await expect(page.getByText(/Route recalculated from/)).toBeVisible();
+    const after = await nav(page);
+    expect(after?.anchorNodeId).not.toBe(before?.anchorNodeId);
+    expect(after?.confirmedCheckpoints).toBe(0);
+  });
+
+  test('pause keeps progress, survives a refresh, and resume asks to confirm the location', async ({ page }) => {
+    await reachNavigation(page);
+    await reachMidLeg(page);
+    const saved = await nav(page);
+    await page.getByRole('button', { name: 'Pause', exact: true }).click();
+    await expect(page.getByTestId('paused')).toBeVisible();
+    await page.reload();
+    await expect(page.getByTestId('paused')).toBeVisible();
+    expect((await readSession(page))?.paused).toBe(true);
+    await page.getByRole('button', { name: 'Resume journey' }).click();
+    const ask = page.getByRole('dialog', { name: 'Are you still here?' });
+    await expect(ask).toContainText('Bix last saw you');
+    await ask.getByRole('button', { name: "Yes, I'm still here" }).click();
+    await expect(page.getByTestId('paused')).toHaveCount(0);
+    expect(await nav(page)).toEqual(saved);
+    expect((await readSession(page))?.paused).toBe(false);
+  });
+
+  test('resume as moved opens the location check and reroutes', async ({ page }) => {
+    await reachNavigation(page);
+    await page.getByRole('button', { name: 'Pause', exact: true }).click();
+    await page.getByRole('button', { name: 'Resume journey' }).click();
+    await page.getByRole('dialog', { name: 'Are you still here?' }).getByRole('button', { name: "I've moved" }).click();
+    const sheet = page.getByRole('dialog', { name: 'Where are you now?' });
+    await sheet.getByLabel('Describe what you can see').fill('pillar B12 on the lower ground floor');
+    await sheet.getByRole('button', { name: 'Find me' }).click();
+    await sheet.getByRole('button', { name: 'Yes, this is me' }).click();
+    await expect(page.getByTestId('paused')).toHaveCount(0);
+    expect((await readSession(page))?.paused).toBe(false);
+  });
+
+  test('leaving navigation asks whether to pause, and Stay keeps the screen', async ({ page }) => {
+    await reachNavigation(page);
+    await page.goBack();
+    const ask = page.getByRole('dialog', { name: 'Pause your journey?' });
+    await expect(ask).toBeVisible();
+    await ask.getByRole('button', { name: 'Stay' }).click();
+    await expect(page).toHaveURL(/\/navigate$/);
+    await page.goBack();
+    await page.getByRole('dialog', { name: 'Pause your journey?' }).getByRole('button', { name: 'Pause' }).click();
+    await expect(page).not.toHaveURL(/\/navigate$/);
+    expect((await readSession(page))?.paused).toBe(true);
+  });
+
+  test('with WebGL unavailable the steps list and the controls keep working (AC2)', async ({ page }) => {
+    await blockWebGl(page);
+    await reachNavigation(page);
+    await expect(page.getByText('The map is not available on this device')).toBeVisible();
+    await page.getByRole('tab', { name: 'Steps list' }).click();
+    expect(await page.getByRole('list', { name: 'Steps' }).getByRole('listitem').count()).toBeGreaterThan(4);
+    await page.getByRole('tab', { name: 'Next step' }).click();
+    await reachMidLeg(page);
+    expect((await nav(page))?.confirmedCheckpoints).toBeGreaterThanOrEqual(1);
+  });
+
+  test('facility filter chips toggle and a stale saved navigation shows a safe message', async ({ page }) => {
+    await reachNavigation(page);
+    const toggle = page.getByRole('button', { name: 'Show on map' });
+    if (await toggle.isVisible()) await toggle.click();
+    const food = page.getByRole('button', { name: 'Food', exact: true });
+    await expect(food).toHaveAttribute('aria-pressed', 'false');
+    await food.click();
+    await expect(food).toHaveAttribute('aria-pressed', 'true');
+    await page.evaluate((key) => {
+      const session = JSON.parse(localStorage.getItem(key) ?? '{}') as { navigation: { anchorNodeId: string } };
+      session.navigation.anchorNodeId = 'LGF-N999';
+      localStorage.setItem(key, JSON.stringify(session));
+    }, 'mallwisp.session');
+    await page.reload();
+    await expect(page.getByText('Your saved navigation could not be used')).toBeVisible();
+    await page.getByRole('button', { name: 'Back to my route' }).click();
+    await expect(page).toHaveURL(/\/route$/);
+    expect((await readSession(page))?.navigation).toBeNull();
+  });
+});

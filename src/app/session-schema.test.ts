@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { emptySession, parseSession } from './session-schema';
 
 const valid = {
-  schemaVersion: 4,
+  schemaVersion: 5,
   completedSteps: ['welcome', 'assistant'],
   selectedStoreId: 'store_1',
   paused: false,
@@ -14,9 +14,25 @@ const valid = {
   preference: 'lift',
   manualOrder: ['ST-FF-001'],
   removedStoreIds: [],
+  navigation: null,
+};
+
+const goodNav = {
+  anchorNodeId: 'LGF-N075',
+  order: ['ST-FF-001', 'LM-FF-WC-01'],
+  confirmedCheckpoints: 2,
+  instructionsDone: 3,
+  reachedStopIds: [],
+  skippedStopIds: [],
+  facilityStopIds: ['LM-FF-WC-01'],
+  arrivedStopId: null,
 };
 
 describe('Session_Schema', () => {
+  it('accepts valid navigation progress', () => {
+    expect(parseSession({ ...valid, navigation: goodNav })).toEqual({ ...valid, navigation: goodNav });
+  });
+
   it('accepts a valid session and an empty one', () => {
     expect(parseSession(valid)).toEqual(valid);
     expect(parseSession(emptySession())).toEqual(emptySession());
@@ -30,12 +46,19 @@ describe('Session_Schema', () => {
     ['version 1', { ...valid, schemaVersion: 1 }],
     ['version 2 (before chosen products)', { ...valid, schemaVersion: 2 }],
     ['version 3 (before the start and route inputs)', { ...valid, schemaVersion: 3 }],
+    ['version 4 (before navigation progress)', { ...valid, schemaVersion: 4 }],
+    ['navigation with an extra key', { ...valid, navigation: { ...goodNav, extra: 1 } }],
+    ['navigation with a bad anchor', { ...valid, navigation: { ...goodNav, anchorNodeId: 'nope' } }],
+    ['navigation with instructionsDone ahead of confirmed', { ...valid, navigation: { ...goodNav, instructionsDone: 4 } }],
+    ['navigation with a negative count', { ...valid, navigation: { ...goodNav, confirmedCheckpoints: -1, instructionsDone: -1 } }],
+    ['navigation with a duplicate stop', { ...valid, navigation: { ...goodNav, order: ['ST-FF-001', 'ST-FF-001'] } }],
+    ['navigation with too many stops', { ...valid, navigation: { ...goodNav, order: Array.from({ length: 15 }, (_, i) => `ST-FF-0${String(i).padStart(2, '0')}`) } }],
     ['an unknown preference', { ...valid, preference: 'teleport' }],
     ['a start with an extra key', { ...valid, start: { nodeId: 'LGF-N075', label: 'x', floor: 'LGF', x: 1 } }],
     ['a bad start node id', { ...valid, start: { nodeId: 'nope', label: 'x', floor: 'LGF' } }],
     ['more than 8 manual stops', { ...valid, manualOrder: Array.from({ length: 9 }, (_, i) => `ST-FF-00${String(i)}`) }],
     ['a bad removed store id', { ...valid, removedStoreIds: ['a b'] }],
-    ['a missing version', { completedSteps: [], selectedStoreId: null, paused: false, shoppingList: [], assistantDraft: '', chosenProducts: {}, start: null, preference: 'escalator', manualOrder: null, removedStoreIds: [] }],
+    ['a missing version', { completedSteps: [], selectedStoreId: null, paused: false, shoppingList: [], assistantDraft: '', chosenProducts: {}, start: null, preference: 'escalator', manualOrder: null, removedStoreIds: [], navigation: null }],
     ['an extra key', { ...valid, extra: 1 }],
     ['a wrong type for paused', { ...valid, paused: 'no' }],
     ['a wrong type for completedSteps', { ...valid, completedSteps: 'welcome' }],

@@ -17,6 +17,7 @@ interface MarkerLayerProps {
   selectedStoreIds: ReadonlySet<string>;
   hasRoute: boolean;
   markers: readonly MapMarker[];
+  hiddenFacilityKinds: readonly string[];
   view: ViewState;
   fontsReady: boolean;
 }
@@ -25,7 +26,7 @@ const STORE_LABEL_H = 3.4;
 const FOV_DEG = 40;
 
 /** Store labels, facility markers and the Bix, stop and start markers of the active floor. */
-export function MarkerLayer({ geometry: g, y, stores, selectedStoreIds, hasRoute, markers, view, fontsReady }: MarkerLayerProps) {
+export function MarkerLayer({ geometry: g, y, stores, selectedStoreIds, hasRoute, markers, hiddenFacilityKinds, view, fontsReady }: MarkerLayerProps) {
   const selectedRef = useRef<Group>(null);
   const othersRef = useRef<Group>(null);
   const facilitiesRef = useRef<Group>(null);
@@ -72,7 +73,7 @@ export function MarkerLayer({ geometry: g, y, stores, selectedStoreIds, hasRoute
           ))}
       </group>
       <group ref={facilitiesRef}>
-        {g.facilities.map((f) => (
+        {g.facilities.filter((f) => !hiddenFacilityKinds.includes(f.kind)).map((f) => (
           <LabelSprite key={f.id} texture={facilityTexture(f.kind)} position={[f.at.x, y + 1.2, f.at.y]} height={5.2} anchorBottom />
         ))}
       </group>
