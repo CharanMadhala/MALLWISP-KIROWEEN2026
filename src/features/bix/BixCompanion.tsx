@@ -163,6 +163,7 @@ function Placed() {
   // Idle free will: bob, tilt, glide, look around. Never under reduced motion.
   useEffect(() => {
     if (!active || reduced) return;
+    let lookTimer: ReturnType<typeof setTimeout> | undefined;
     const run = (action: IdleAction) => {
       const figure = figureRef.current;
       if (figure === null) return;
@@ -175,16 +176,20 @@ function Placed() {
       } else {
         figure.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-9deg)' }, { transform: 'rotate(0deg)' }], { duration: 1800, easing: 'ease-in-out' });
         setLook(true);
-        setTimeout(() => {
+        lookTimer = setTimeout(() => {
           setLook(false);
         }, 1800);
       }
     };
-    return startIdleScheduler({
+    const stop = startIdleScheduler({
       random: Math.random,
       clock: { set: (callback, ms) => setTimeout(callback, ms), clear: (handle) => { clearTimeout(handle as ReturnType<typeof setTimeout>); } },
       onAction: run,
     });
+    return () => {
+      stop();
+      if (lookTimer !== undefined) clearTimeout(lookTimer);
+    };
   }, [active, reduced, place]);
 
   // The floor transition moves Bix vertically in front of the lift door, once, when the expression starts.

@@ -20,5 +20,5 @@ Roadmap: F-01 (part). Mode: Final.
 - [x] 6. Update affected documentation
   - [x] 6.1 `docs/testing/f1-bix-verification.md`, `docs/setup` or README mentions if affected, `docs/kiro-setup-overview.txt`, roadmap F-01 status note (unticked).
 - [ ] 7. Validate sprint and update roadmap
-  - [ ] 7.1 On Node 24: `npm run ci:build`, `npm run validate:data`, `npm run check:sizes`, `npm run test:e2e` (mobile, desktop, tablet), axe spec; independent review (not done yet); honest counts. Checks ran, see docs/testing/f1-bix-verification.md.
+  - [x] 7.1 On Node 24: `npm run ci:build`, `npm run validate:data`, `npm run check:sizes`, `npm run test:e2e` (mobile, desktop, tablet), axe spec; independent review APPROVED (v1); honest counts. Checks ran, see docs/testing/f1-bix-verification.md.
   - [x] 7.2 Roadmap: F-01 stays `[ ]`; add "Bix companion A built, B preview, C and D on hold" to its status.

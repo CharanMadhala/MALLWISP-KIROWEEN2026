@@ -29,4 +29,6 @@ Firefox and WebKit were not run (opt-in, unavailable on the dev host, see S10).
 - In the option B preview, the card colour is slightly darker than the token colour (colour management of the flat materials in WebGL). Only affects the dev page; not corrected.
 - Options C and D are on hold. F-01 stays unticked: other F-01 motions are not built.
 - No Firefox or WebKit run for the new page.
-- The independent review (tasks.md 7.1) has not been done; task 7.1 stays unticked.
+- Independent review (v1, `docs/testing/f1-semantic-review.md`): APPROVED. The reviewer ran typecheck, lint, 1102 unit tests and the new e2e spec on mobile; it relied on this report for tablet, desktop, axe and `check:sizes`.
+- Cues `purchased`, `floor-transition`, `turn`, `resumed` and `empty` are mapped and unit tested, but no screen emits them yet (Store and Navigation already show their own Bix, so the companion yields there). They show on the demo page only. Wiring them is a follow-up.
+- The idle look-around timer is now cleared on unmount (review item 2); re-checked with typecheck, lint and the unit tests.
