@@ -1,12 +1,12 @@
 # F1 Tasks: Bix companion
 Roadmap: F-01 (part). Mode: Final.
 
-- [ ] 1. Steering and decision
-  - [ ] 1.1 Update `.kiro/steering/bix.md` (site-wide companion, JS-driven motion where it enhances the look, Hide Bix, hard rules kept, options C and D on hold) and the one-line pointer in `design-system-screens.md` section 7.
-  - [ ] 1.2 Write decision `docs/decisions/0026-f1-bix-companion-choices.md` (options A to D, what was built, what was not).
-- [ ] 2. Pure logic with tests
-  - [ ] 2.1 `companion-state.ts` and tests (every state, all 8 poses and 3 expressions reachable, night rule from the manifest, lines of ten words or fewer).
-  - [ ] 2.2 `free-space.ts`, `surface.ts`, `idle-scheduler.ts`, `bix-preference.ts` and tests.
+- [x] 1. Steering and decision
+  - [x] 1.1 Update `.kiro/steering/bix.md` (site-wide companion, JS-driven motion where it enhances the look, Hide Bix, hard rules kept, options C and D on hold) and the one-line pointer in `design-system-screens.md` section 7.
+  - [x] 1.2 Write decision `docs/decisions/0026-f1-bix-companion-choices.md` (options A to D, what was built, what was not).
+- [x] 2. Pure logic with tests
+  - [x] 2.1 `companion-state.ts` and tests (every state, all 8 poses and 3 expressions reachable, night rule from the manifest, lines of ten words or fewer).
+  - [x] 2.2 `free-space.ts`, `surface.ts`, `idle-scheduler.ts`, `bix-preference.ts` and tests.
 - [ ] 3. Companion in the app
   - [ ] 3.1 `BixCompanion`, expressions, `useBixCue`, cues in route summary, location and discover.
   - [ ] 3.2 Yield rule (`data-bix-sprite`), Hide Bix switch in Footer and navigation More actions, `BixSprite` hidden handling, `RootLayout` wiring.
