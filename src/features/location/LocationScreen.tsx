@@ -15,6 +15,7 @@ import type { LocationService } from './location-service';
 import { initialState, reduce } from './location-state';
 import { LocationView } from './LocationView';
 import { nearestName } from './tap-label';
+import { useBixCue } from '../bix/bix-cue-store';
 
 const LocationMap = lazy(() => import('./LocationMap'));
 
@@ -55,6 +56,16 @@ export function LocationScreen({ service }: { service?: LocationService }) {
       current = false;
     };
   }, [attempt]);
+
+  useBixCue(
+    state.phase === 'resolving'
+      ? 'thinking'
+      : state.phase === 'candidates' || state.phase === 'needs-detail'
+        ? 'ambiguous'
+        : state.phase === 'ai-unavailable'
+          ? 'error'
+          : undefined,
+  );
 
   const status = data !== undefined ? 'ready' : failed ? 'error' : 'loading';
   const floors = useMemo(() => data?.index.floors ?? [], [data]);

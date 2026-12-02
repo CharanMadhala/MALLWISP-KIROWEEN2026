@@ -1,4 +1,5 @@
-import { createStore, useStore } from 'zustand';
+import { useSyncExternalStore } from 'react';
+import { createStore } from 'zustand';
 import { z } from 'zod';
 
 import { getDefaultStorage } from '../../app/session-persistence';
@@ -47,6 +48,8 @@ export function createBixPreferenceStore(storage: StorageLike) {
 
 export const bixPreferenceStore = createBixPreferenceStore(getDefaultStorage());
 
+/** Subscribes with the same snapshot on the server and the client, so static renders (tests) see the current value. */
 export function useBixHidden(): boolean {
-  return useStore(bixPreferenceStore, (state) => state.hidden);
+  const read = () => bixPreferenceStore.getState().hidden;
+  return useSyncExternalStore(bixPreferenceStore.subscribe, read, read);
 }

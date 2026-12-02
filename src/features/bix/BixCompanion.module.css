@@ -1,0 +1,87 @@
+/* Fixed, below the sticky bars (z-index 9 and 10) and the dialogs, and never takes pointer events. */
+.root {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 8;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+}
+
+.root[data-bix-placed='false'] {
+  visibility: hidden;
+}
+
+.rootRight {
+  flex-direction: row-reverse;
+}
+
+.stage {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.figure {
+  display: inline-flex;
+  transform-origin: 50% 90%;
+}
+
+.tilted {
+  transform: rotate(6deg);
+}
+
+/* Light tile for poses that are not approved on night when the page under Bix is dark (press-motif depth, no glow). */
+.tile {
+  display: inline-flex;
+  padding: 4px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-md);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.bubble {
+  max-width: 180px;
+}
+
+.mapCard {
+  display: block;
+}
+
+.lift {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper);
+  height: 22px;
+}
+
+.liftPanel {
+  display: block;
+  width: 10px;
+  background: var(--primary-soft);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+}
+
+.curious {
+  position: absolute;
+  top: -6px;
+  right: -12px;
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px 4px;
+  background: var(--canvas);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.875rem;
+}

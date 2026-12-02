@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { navigateWithoutPause } from '../../app/navigation-state';
 import type { Preference } from '../../app/session-schema';
 import { sessionStore, useSession } from '../../app/session-store';
+import { useBixCue } from '../bix/bix-cue-store';
 import { planFromChoices } from '../../domain/route-plan';
 import { useIsPhone } from '../../ui/useIsPhone';
 import { canRemoveStop, routedStopCount } from './remove-guard';
@@ -80,6 +81,10 @@ export function RouteSummaryScreen() {
       void navigate('/start');
     }
   }, [trip, navigate]);
+
+  useBixCue(
+    recalculating ? 'route-planning' : trip?.result === undefined ? undefined : trip.result.ok ? 'route-ready' : 'no-route',
+  );
 
   const itemName = (id: string) => items.find((item) => item.id === id)?.name;
   const itemNames = useMemo(

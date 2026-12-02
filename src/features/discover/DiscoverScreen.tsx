@@ -20,6 +20,7 @@ import {
 } from './discovery-state';
 import type { DiscoveryState } from './discovery-state';
 import { DiscoverView } from './DiscoverView';
+import { useBixCue } from '../bix/bix-cue-store';
 
 /** The item Screen 8 asked to switch the store for, if it is still on the list. */
 function preselectedItem(state: unknown, items: readonly { id: string }[]): string | undefined {
@@ -75,6 +76,8 @@ export function DiscoverScreen() {
     () => (catalogue === undefined || item === undefined ? [] : matchesForItem(item, catalogue, state.sort)),
     [catalogue, item, state.sort],
   );
+
+  useBixCue(status === 'ready' && item !== undefined && matches.length === 0 ? 'no-match' : undefined);
 
   const { stops, unrouted } = useMemo(
     () => (catalogue === undefined ? { stops: [], unrouted: [] } : stopsFromChoices(items, chosen, catalogue)),
