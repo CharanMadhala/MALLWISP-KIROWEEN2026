@@ -174,6 +174,10 @@ test.describe('Screen 10 in-journey controls', () => {
     const after = await nav(page);
     expect(after?.anchorNodeId).not.toBe(before?.anchorNodeId);
     expect(after?.confirmedCheckpoints).toBe(0);
+    // The walk between the two confirmed positions counts toward the totals the completion screen shows (a lower bound).
+    expect(before?.walkedM).toBe(0);
+    expect(after?.walkedM ?? 0).toBeGreaterThan(0);
+    expect(after?.walkedMs ?? 0).toBeGreaterThan(0);
   });
 
   test('pause keeps progress, survives a refresh, and resume asks to confirm the location', async ({ page }) => {

@@ -1,4 +1,4 @@
-import { insertFacilityStop, minutesRoundedUp, planRoute, roundDistanceM } from '../routing';
+import { insertFacilityStop, minutesRoundedUp, planRoute, roundDistanceM, shortestPaths } from '../routing';
 import type { Graph, Preference, PlanError, PlanResult, Route, RouteRequest } from '../routing';
 import { MAX_FACILITY_STOPS } from './types';
 import type { FacilityOption, NavProgress, NavResult, NavStep, NavView } from './types';
@@ -180,10 +180,18 @@ export function continueAfterArrival(progress: NavProgress): NavProgress {
 }
 
 /** Re-plans from the confirmed position with a new order. Returns the prior progress untouched on failure. */
-function replan(graph: Graph, progress: NavProgress, preference: Preference, patch: Partial<NavProgress>, positionNodeId: string): NavResult<{ progress: NavProgress }> {
+function replan(
+  graph: Graph,
+  progress: NavProgress,
+  preference: Preference,
+  patch: Partial<NavProgress>,
+  positionNodeId: string,
+  extraWalk: { distanceM: number; timeMs: number } = { distanceM: 0, timeMs: 0 },
+): NavResult<{ progress: NavProgress }> {
   // Keep the walking already confirmed since the last anchor, so the summary counts it.
   const before = deriveView(graph, progress, preference);
-  const walked = before.ok ? before.view.walkedSinceAnchor : { distanceM: 0, timeMs: 0 };
+  const confirmed = before.ok ? before.view.walkedSinceAnchor : { distanceM: 0, timeMs: 0 };
+  const walked = { distanceM: confirmed.distanceM + extraWalk.distanceM, timeMs: confirmed.timeMs + extraWalk.timeMs };
   const next: NavProgress = {
     ...progress,
     ...patch,
@@ -258,7 +266,22 @@ export function relocate(graph: Graph, progress: NavProgress, preference: Prefer
     if (!planned.ok) return { ok: false, message: describeError(planned.error) };
     order = planned.route.stopIds;
   }
-  return replan(graph, progress, preference, { order }, nodeId);
+  return replan(graph, progress, preference, { order }, nodeId, walkBetween(graph, progress, preference, nodeId));
+}
+
+/**
+ * The shortest walk from the last confirmed position to a newly confirmed one. Both ends are positions the shopper
+ * confirmed, so nothing is guessed; it is a lower bound because the shopper may have walked further. It is zero when
+ * no walkable path exists, so a relocation never fails because of it.
+ */
+function walkBetween(graph: Graph, progress: NavProgress, preference: Preference, toNodeId: string): { distanceM: number; timeMs: number } {
+  const none = { distanceM: 0, timeMs: 0 };
+  const at = position(graph, progress, preference);
+  const from = at.ok ? graph.nodeIndex.get(at.nodeId) : undefined;
+  const to = graph.nodeIndex.get(toNodeId);
+  if (from === undefined || to === undefined || from === to) return none;
+  const steps = shortestPaths(graph, from, [to], { preference }).pathTo(to);
+  return steps === null ? none : sumSteps(steps);
 }
 
 const FACILITY_LABELS: Readonly<Record<string, string>> = {
