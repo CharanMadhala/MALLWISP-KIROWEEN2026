@@ -1,14 +1,14 @@
 # S10 Tasks: Close the Initial Mode gaps
 Roadmap: I-15, I-16a. Mode: Initial. Approval: blanket owner approval in the autonomous run (handover 4 section 8); the owner was not present. No push, no deploy, no live AI call, no `netlify login/link/init/deploy`. Node 24.22.1 only. Boxes are ticked only for verified work.
 
-- [ ] 1. Preparation
-  - [ ] 1.1 Check Node 24.22.1; read handover 4 sections 5 to 10, decisions 0022 to 0024, the s9a spec, `bix.md`, `engineering-practices.md` sections 6 to 8, `deployment.md`.
-  - [ ] 1.2 Package-lock cleanup is already committed (FEAT-002); confirm `npm ci` works and the lock is stable.
-- [x] 2. Tablet and cross-browser e2e
+- [x] 1. Preparation
+  - [x] 1.1 Check Node 24.22.1; read handover 4 sections 5 to 10, decisions 0022 to 0024, the s9a spec, `bix.md`, `engineering-practices.md` sections 6 to 8, `deployment.md`.
+  - [x] 1.2 Package-lock cleanup is already committed (FEAT-002); confirm `npm ci` works and the lock is stable.
+- [ ] 2. Tablet and cross-browser e2e (2.4 open, see note)
   - [x] 2.1 Review every `project.name` and `isMobile` use in `e2e/`; switch to viewport-based checks where tablet needs it.
   - [x] 2.2 Add `tablet` project (768 x 1024, touch); write `e2e/tablet-journey.spec.ts` (overflow, grids, header progress, route summary, navigation panel, done, axe).
   - [x] 2.3 Add opt-in `firefox` and `webkit` projects (`MALLWISP_BROWSERS=cross`, script `test:e2e:cross`); try to launch each; try a cheap local-prefix library fix; if impossible record "could not launch" with the error.
-  - [ ] 2.4 Run the suites per project; fix real defects with regression tests; assert the SVG fallback where WebGL is missing; record passed, failed, skipped and could-not-launch counts in `.agents/s10-logs/`.
+  - [ ] 2.4 Run the suites per project; fix real defects with regression tests; assert the SVG fallback where WebGL is missing; record passed, failed, skipped and could-not-launch counts in `.agents/s10-logs/`. NOT fully done: mobile, desktop and tablet pass and counts are recorded; Firefox and WebKit could not launch (0 passed); no SVG fallback renderer exists to assert.
 - [x] 3. Bix sprite on the map
   - [x] 3.1 Add the shared pose URL and alt helper in `src/ui/BixSprite/`; unit tests (approval rule on night, alt text).
   - [x] 3.2 Replace the placeholder disc in the 3D `MarkerLayer` and the SVG fallback with the friendly-wave sprite at the last confirmed node only; hidden text element `data-testid="bix-marker"`; runtime fallback to the disc if the file fails.
@@ -32,8 +32,8 @@ Roadmap: I-15, I-16a. Mode: Initial. Approval: blanket owner approval in the aut
   - [x] 8.1 Run Netlify CLI offline build and serve; check headers, CSP, SPA redirect and function bundling; save logs in `.agents/s10-logs/netlify-*.log`.
   - [x] 8.2 Real-browser run against the served build; fix real CSP violations in `netlify.toml` with a decision note.
   - [x] 8.3 Write `docs/deployment/local-readiness.md` (env vars from `.env.example` and `src/server`, checklist, I-16b owner steps). Skipped steps are recorded with the reason.
-- [ ] 9. Update affected documentation
-  - [ ] 9.1 Decision 0025; `docs/testing/s10-verification.md` with real counts, "Owner checks left" and "Open items"; `docs/setup/getting-started.md`; `docs/kiro-setup-overview.txt` if affected.
-- [ ] 10. Validate sprint and update roadmap
-  - [ ] 10.1 `npm run ci:build`, `npm run validate:data`, `npm run check:sizes`, `npm run test:e2e` (mobile, desktop, tablet), plus the cross-browser run, on Node 24; report honest counts.
-  - [ ] 10.2 `mallwisp-validation` checks; roadmap: split I-16 into I-16a (tick only if verified) and I-16b (open), keep I-15 In review unless every check doable here passes, fix the Stage 3 line, update the sprint table.
+- [x] 9. Update affected documentation
+  - [x] 9.1 Decision 0025; `docs/testing/s10-verification.md` with real counts, "Owner checks left" and "Open items"; `docs/setup/getting-started.md`; `docs/kiro-setup-overview.txt` if affected.
+- [x] 10. Validate sprint and update roadmap
+  - [x] 10.1 `npm run ci:build`, `npm run validate:data`, `npm run check:sizes`, `npm run test:e2e` (mobile, desktop, tablet), plus the cross-browser run, on Node 24; report honest counts.
+  - [x] 10.2 `mallwisp-validation` checks; roadmap: split I-16 into I-16a (tick only if verified) and I-16b (open), keep I-15 In review unless every check doable here passes, fix the Stage 3 line, update the sprint table.
