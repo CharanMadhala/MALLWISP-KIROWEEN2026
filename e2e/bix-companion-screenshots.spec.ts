@@ -22,3 +22,15 @@ test('companion on several screens and states, then hidden', async ({ page }, in
   await page.waitForTimeout(300);
   await page.screenshot({ path: `${OUT}/${p}-a-hidden.png` });
 });
+
+test('demo page: options A and B side by side, light and night', async ({ page }, info) => {
+  mkdirSync(OUT, { recursive: true });
+  const p = info.project.name;
+  await page.goto('/bix-companion.html');
+  await page.getByLabel('State').selectOption('guiding');
+  for (const surface of ['light', 'night'] as const) {
+    await page.getByRole('button', { name: surface === 'light' ? 'Light surface' : 'Night surface' }).click();
+    await page.waitForTimeout(1200);
+    await page.screenshot({ path: `${OUT}/${p}-demo-${surface}.png`, fullPage: true });
+  }
+});
