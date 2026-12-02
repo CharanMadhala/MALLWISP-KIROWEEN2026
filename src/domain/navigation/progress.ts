@@ -64,6 +64,10 @@ function flatten(route: Route, anchorFloor: string): NavStep[] {
   return steps;
 }
 
+function sumSteps(steps: readonly { lengthM: number; timeMs: number }[]): { distanceM: number; timeMs: number } {
+  return steps.reduce((total, step) => ({ distanceM: total.distanceM + step.lengthM, timeMs: total.timeMs + step.timeMs }), { distanceM: 0, timeMs: 0 });
+}
+
 function remainingTotals(route: Route, positionNodeIndex: number): { distanceM: number; minutes: number } {
   let distance = 0;
   let time = 0;
@@ -108,6 +112,7 @@ export function deriveView(graph: Graph, progress: NavProgress, preference: Pref
       nextStopId: route.stopIds[0],
       remaining: remainingTotals(route, positionIndex),
       instructionAcknowledged: current !== undefined && progress.instructionsDone > confirmed,
+      walkedSinceAnchor: sumSteps(leg0?.steps.slice(0, positionIndex) ?? []),
       finished: route.legs.length === 0,
     },
   };
@@ -124,6 +129,11 @@ export function startNavigation(graph: Graph, startNodeId: string, orderedStopId
     skippedStopIds: [],
     facilityStopIds: [],
     arrivedStopId: null,
+    purchasedItemIds: [],
+    doneStoreIds: [],
+    walkedM: 0,
+    walkedMs: 0,
+    exiting: false,
   };
   const check = deriveView(graph, progress, preference);
   return check.ok ? { ok: true, progress } : check;
@@ -148,10 +158,13 @@ export function confirmCheckpoint(graph: Graph, progress: NavProgress, preferenc
   if (!step.isArrival) {
     return { ok: true, progress: { ...progress, confirmedCheckpoints: expectedIndex + 1, instructionsDone: expectedIndex + 1 } };
   }
+  const leg = sumSteps(derived.view.route.legs[0]?.steps ?? []);
   return {
     ok: true,
     progress: {
       ...progress,
+      walkedM: progress.walkedM + leg.distanceM,
+      walkedMs: progress.walkedMs + leg.timeMs,
       anchorNodeId: step.checkpointNodeId,
       order: progress.order.filter((id) => id !== step.stopId),
       confirmedCheckpoints: 0,
@@ -168,7 +181,19 @@ export function continueAfterArrival(progress: NavProgress): NavProgress {
 
 /** Re-plans from the confirmed position with a new order. Returns the prior progress untouched on failure. */
 function replan(graph: Graph, progress: NavProgress, preference: Preference, patch: Partial<NavProgress>, positionNodeId: string): NavResult<{ progress: NavProgress }> {
-  const next: NavProgress = { ...progress, ...patch, anchorNodeId: positionNodeId, confirmedCheckpoints: 0, instructionsDone: 0, arrivedStopId: null };
+  // Keep the walking already confirmed since the last anchor, so the summary counts it.
+  const before = deriveView(graph, progress, preference);
+  const walked = before.ok ? before.view.walkedSinceAnchor : { distanceM: 0, timeMs: 0 };
+  const next: NavProgress = {
+    ...progress,
+    ...patch,
+    walkedM: progress.walkedM + walked.distanceM,
+    walkedMs: progress.walkedMs + walked.timeMs,
+    anchorNodeId: positionNodeId,
+    confirmedCheckpoints: 0,
+    instructionsDone: 0,
+    arrivedStopId: null,
+  };
   const check = deriveView(graph, next, preference);
   return check.ok ? { ok: true, progress: next } : check;
 }
@@ -262,4 +287,35 @@ export function describeNode(graph: Graph, nodeId: string): string {
   }
   const floorName = graph.floors.get(node.floor)?.name ?? node.floor;
   return best !== undefined && best.d <= 20 ? `near ${best.name}, ${floorName}` : floorName;
+}
+
+/** Ticks or unticks an item as bought. Reaching a store never does this on its own. */
+export function setPurchased(progress: NavProgress, itemId: string, bought: boolean): NavProgress {
+  const has = progress.purchasedItemIds.includes(itemId);
+  if (bought === has) return progress;
+  return { ...progress, purchasedItemIds: bought ? [...progress.purchasedItemIds, itemId] : progress.purchasedItemIds.filter((id) => id !== itemId) };
+}
+
+/** Marks or unmarks "Store visit complete". Independent of the purchases. */
+export function setStoreDone(progress: NavProgress, storeId: string, done: boolean): NavProgress {
+  const has = progress.doneStoreIds.includes(storeId);
+  if (done === has) return progress;
+  return { ...progress, doneStoreIds: done ? [...progress.doneStoreIds, storeId] : progress.doneStoreIds.filter((id) => id !== storeId) };
+}
+
+/**
+ * "Guide me to an exit": picks the nearest entrance (never a fire exit: those are not places in the graph) by walking
+ * time from the confirmed position and plans the rest of the trip as that one stop. Fails when no entrance can be reached.
+ */
+export function guideToExit(graph: Graph, progress: NavProgress, preference: Preference): NavResult<{ progress: NavProgress; exitId: string }> {
+  const at = position(graph, progress, preference);
+  if (!at.ok) return at;
+  let best: { id: string; cost: number } | undefined;
+  for (const entrance of graph.placesByFacilityType.get('entrance') ?? []) {
+    const planned = planRoute(graph, request(at.nodeId, preference, [entrance.id]));
+    if (planned.ok && (best === undefined || planned.route.totalCostMs < best.cost)) best = { id: entrance.id, cost: planned.route.totalCostMs };
+  }
+  if (best === undefined) return { ok: false, message: 'No entrance can be reached from here in the demo data.' };
+  const next = replan(graph, progress, preference, { order: [best.id], exiting: true }, at.nodeId);
+  return next.ok ? { ok: true, progress: next.progress, exitId: best.id } : next;
 }

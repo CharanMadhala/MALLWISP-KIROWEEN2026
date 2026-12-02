@@ -11,8 +11,11 @@ import {
   deriveView,
   describeNode,
   facilityOptions,
+  guideToExit,
   progressMatchesData,
   relocate,
+  setPurchased,
+  setStoreDone,
   skipStop,
   startNavigation,
 } from './index';
@@ -263,5 +266,97 @@ describe('helpers', () => {
   it('describes a position by a nearby place or the floor', () => {
     expect(describeNode(graph, START)).toMatch(/Lower Ground|near/);
     expect(describeNode(graph, 'XX-N000')).toBe('an unknown place');
+  });
+});
+
+describe('checklist state (S8)', () => {
+  it('ticks and unticks purchases and store visits independently, and repeating changes nothing', () => {
+    const progress = begin();
+    const bought = setPurchased(progress, 'item-1', true);
+    expect(bought.purchasedItemIds).toEqual(['item-1']);
+    expect(setPurchased(bought, 'item-1', true)).toBe(bought);
+    expect(setPurchased(bought, 'item-1', false).purchasedItemIds).toEqual([]);
+    const done = setStoreDone(bought, 'ST-FF-001', true);
+    expect(done.doneStoreIds).toEqual(['ST-FF-001']);
+    expect(done.purchasedItemIds).toEqual(['item-1']);
+    expect(setStoreDone(done, 'ST-FF-001', false).doneStoreIds).toEqual([]);
+  });
+
+  it('reaching a store ticks nothing and marks nothing done', () => {
+    const arrived = reachFirstStop(begin());
+    expect(arrived.arrivedStopId).toBe(STOPS[0]);
+    expect(arrived.purchasedItemIds).toEqual([]);
+    expect(arrived.doneStoreIds).toEqual([]);
+  });
+});
+
+describe('walking totals (S8)', () => {
+  it('adds the leg to the totals on arrival and keeps them across a re-plan', () => {
+    const arrived = reachFirstStop(begin());
+    expect(arrived.walkedM).toBeGreaterThan(0);
+    expect(arrived.walkedMs).toBeGreaterThan(0);
+    const skipped = skipStop(graph, arrived, 'escalator');
+    if (!skipped.ok) throw new Error(skipped.message);
+    expect(skipped.progress.walkedM).toBe(arrived.walkedM);
+  });
+
+  it('counts the part of a leg already confirmed when the shopper re-plans mid-leg', () => {
+    let current = begin();
+    for (let guard = 0; guard < 20 && current.confirmedCheckpoints < 1; guard += 1) {
+      const next = confirmCheckpoint(graph, current, 'escalator', current.confirmedCheckpoints);
+      if (!next.ok) throw new Error(next.message);
+      current = next.progress;
+    }
+    expect(current.confirmedCheckpoints).toBeGreaterThanOrEqual(1);
+    const moved = changeNext(graph, current, 'escalator', STOPS[1] ?? '');
+    if (!moved.ok) throw new Error(moved.message);
+    expect(moved.progress.walkedM).toBeGreaterThan(0);
+  });
+});
+
+describe('Guide me to an exit (S8)', () => {
+  it('plans a route to the nearest entrance and flags the trip as exiting', () => {
+    const arrived = reachFirstStop(begin());
+    const result = guideToExit(graph, arrived, 'escalator');
+    if (!result.ok) throw new Error(result.message);
+    expect(result.progress.exiting).toBe(true);
+    expect(result.progress.order).toEqual([result.exitId]);
+    expect(graph.places.get(result.exitId)?.facilityType).toBe('entrance');
+    expect(result.progress.reachedStopIds).toEqual(arrived.reachedStopIds);
+    expect(deriveView(graph, result.progress, 'escalator').ok).toBe(true);
+  });
+
+  it('chooses the entrance with the smallest cost, and never a fire exit', () => {
+    const arrived = reachFirstStop(begin());
+    const result = guideToExit(graph, arrived, 'escalator');
+    if (!result.ok) throw new Error(result.message);
+    const chosen = deriveView(graph, result.progress, 'escalator');
+    if (!chosen.ok) throw new Error(chosen.message);
+    const entrances = graph.placesByFacilityType.get('entrance') ?? [];
+    expect(entrances.length).toBeGreaterThan(1);
+    for (const entrance of entrances) {
+      const only: Graph = { ...graph, placesByFacilityType: new Map([['entrance', [entrance]]]) };
+      const other = guideToExit(only, arrived, 'escalator');
+      if (!other.ok) continue;
+      const view = deriveView(graph, other.progress, 'escalator');
+      if (view.ok) expect(chosen.view.route.totalCostMs).toBeLessThanOrEqual(view.view.route.totalCostMs);
+    }
+    expect([...graph.places.values()].filter((p) => /FSTAIR|-EXIT-/.test(p.id))).toEqual([]);
+  });
+
+  it('reaching the exit marks it reached and leaves nothing to visit', () => {
+    const arrived = reachFirstStop(begin());
+    const result = guideToExit(graph, arrived, 'escalator');
+    if (!result.ok) throw new Error(result.message);
+    const there = reachFirstStop({ ...result.progress, arrivedStopId: null });
+    expect(there.order).toEqual([]);
+    expect(there.reachedStopIds).toContain(result.exitId);
+    expect(there.exiting).toBe(true);
+  });
+
+  it('fails clearly when no entrance exists', () => {
+    const bare: Graph = { ...graph, placesByFacilityType: new Map() };
+    const result = guideToExit(bare, begin(), 'escalator');
+    expect(result.ok).toBe(false);
   });
 });

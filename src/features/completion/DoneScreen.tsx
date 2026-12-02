@@ -1,0 +1,112 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Navigate, useNavigate } from 'react-router';
+
+import { navigateWithoutPause } from '../../app/navigation-state';
+import { sessionStore, useSession } from '../../app/session-store';
+import { guideToExit } from '../../domain/navigation';
+import { minutesRoundedUp, roundDistanceM } from '../../domain/routing';
+import { loadTripData, stopsForTrip } from '../route-summary/trip-data';
+import type { TripData } from '../route-summary/trip-data';
+import { DoneView } from './DoneView';
+import type { ListRow } from './DoneView';
+
+/** Screen 12 at /done: the summary of what was recorded, and the optional walk to an exit. */
+export function DoneScreen() {
+  const navigation = useSession((state) => state.navigation);
+  const preference = useSession((state) => state.preference);
+  const items = useSession((state) => state.shoppingList);
+  const chosen = useSession((state) => state.chosenProducts);
+  const removedStoreIds = useSession((state) => state.removedStoreIds);
+  const navigate = useNavigate();
+  const [data, setData] = useState<TripData | undefined>(undefined);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [message, setMessage] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    sessionStore.getState().completeStep('done');
+  }, []);
+
+  useEffect(() => {
+    let current = true;
+    loadTripData().then(
+      (loaded) => {
+        if (!current) return;
+        setData(loaded);
+        setFailed(false);
+      },
+      () => {
+        if (current) setFailed(true);
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [attempt]);
+
+  const summary = useMemo(() => {
+    if (data === undefined || navigation === null) return undefined;
+    const products = new Map(data.catalogue.products.map((product) => [product.id, product]));
+    const row = (itemId: string, name: string): ListRow => {
+      const product = products.get(chosen[itemId] ?? '');
+      const store = product === undefined ? undefined : data.catalogue.stores.get(product.storeId);
+      return { itemId, label: store === undefined ? name : `${name} · ${store.name}`, floor: store?.floor ?? '' };
+    };
+    const bought = items.filter((item) => navigation.purchasedItemIds.includes(item.id)).map((item) => row(item.id, item.name));
+    const remaining = items.filter((item) => !navigation.purchasedItemIds.includes(item.id)).map((item) => row(item.id, item.name));
+    const { stops } = stopsForTrip(data, items, chosen);
+    return {
+      bought,
+      remaining,
+      stats: {
+        storesVisited: navigation.reachedStopIds.filter((id) => data.graph.places.get(id)?.kind === 'store').length,
+        storesTotal: stops.filter((stop) => !removedStoreIds.includes(stop.storeId)).length,
+        bought: bought.length,
+        distanceM: roundDistanceM(navigation.walkedM),
+        minutes: minutesRoundedUp(navigation.walkedMs),
+      },
+    };
+  }, [data, navigation, items, chosen, removedStoreIds]);
+
+  // Without saved progress there is nothing to summarise; the route summary is the nearest honest place.
+  if (navigation === null) return <Navigate to="/route" replace />;
+
+  const exit = navigation.exiting ? (navigation.order.length === 0 ? 'reached' : 'continue') : 'available';
+
+  return (
+    <DoneView
+      status={failed && data === undefined ? 'error' : summary === undefined ? 'loading' : 'ready'}
+      bought={summary?.bought ?? []}
+      remaining={summary?.remaining ?? []}
+      stats={summary?.stats ?? { storesVisited: 0, storesTotal: 0, bought: 0, distanceM: 0, minutes: 0 }}
+      exit={exit}
+      message={message}
+      onExit={() => {
+        if (exit === 'continue') {
+          navigateWithoutPause(() => void navigate('/navigate'));
+          return;
+        }
+        if (data === undefined) return;
+        const result = guideToExit(data.graph, navigation, preference);
+        if (!result.ok) {
+          setMessage(result.message);
+          return;
+        }
+        setMessage(undefined);
+        sessionStore.getState().setNavigation(result.progress);
+        sessionStore.getState().setPaused(false);
+        navigateWithoutPause(() => void navigate('/navigate'));
+      }}
+      onNewList={() => {
+        navigateWithoutPause(() => {
+          sessionStore.getState().reset();
+          void navigate('/');
+        });
+      }}
+      onRetry={() => {
+        setFailed(false);
+        setAttempt((n) => n + 1);
+      }}
+    />
+  );
+}

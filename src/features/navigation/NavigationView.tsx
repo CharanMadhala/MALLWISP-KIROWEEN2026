@@ -83,14 +83,14 @@ function Arrived({ panel, onContinue, onFinish }: { panel: PanelModel; onContinu
   return (
     <div className={styles.arrived} data-testid="arrived">
       <StoreSticker name={arrived.stopName} colour={arrived.colour} />
-      <h2 className="h2">{arrived.facility ? 'Stop reached' : 'Store reached'}</h2>
+      <h2 className="h2">{arrived.exit ? 'Exit reached' : arrived.facility ? 'Stop reached' : 'Store reached'}</h2>
       <p>
         You've reached <b>{arrived.stopName}</b> · {arrived.floorName}.
-        {arrived.facility ? '' : ' Your shopping checklist for this store comes next.'}
+        {arrived.exit ? ' Your shopping is done.' : arrived.facility ? '' : ' Your shopping checklist for this store comes next.'}
       </p>
       {arrived.last ? (
         <Button variant="primary" block size="lg" leadingIcon={<Icon icon={Flag} />} onClick={onFinish}>
-          Finish
+          {arrived.exit ? 'Back to summary' : 'Finish'}
         </Button>
       ) : (
         <Button variant="primary" block size="lg" leadingIcon={<Icon icon={Navigation} />} onClick={onContinue}>

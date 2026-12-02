@@ -51,3 +51,5 @@ export { default as Pause } from 'lucide-react/icons/pause';
 export { default as Play } from 'lucide-react/icons/play';
 export { default as SkipForward } from 'lucide-react/icons/skip-forward';
 export { default as Utensils } from 'lucide-react/icons/utensils';
+export { default as PartyPopper } from 'lucide-react/icons/party-popper';
+export { default as ShoppingBag } from 'lucide-react/icons/shopping-bag';

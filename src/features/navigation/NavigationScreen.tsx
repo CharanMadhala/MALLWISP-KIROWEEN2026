@@ -94,6 +94,13 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
   const counter = useRef(0);
   const leaving = useRef(false);
 
+  // Reaching a store opens its checklist (Screen 11). Facility stops and the exit stay in the panel.
+  const arrivedId = navigation?.arrivedStopId ?? null;
+  const arrivedIsStore = arrivedId !== null && navigation !== null && !navigation.facilityStopIds.includes(arrivedId) && !navigation.exiting;
+  useEffect(() => {
+    if (arrivedIsStore && arrivedId !== null) void navigate(`/store/${arrivedId}`, { replace: true });
+  }, [arrivedIsStore, arrivedId, navigate]);
+
   useEffect(() => {
     let current = true;
     loadTripData().then(
@@ -235,6 +242,7 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
               floorName: floorName(arrivedPlace.floor),
               colour: categoryColour(data?.mall.map.stores[arrivedPlace.id]?.group),
               facility: navigation.facilityStopIds.includes(arrivedPlace.id),
+              exit: navigation.exiting,
               last: navigation.order.length === 0,
             },
       finished: view.finished && arrivedPlace === undefined,

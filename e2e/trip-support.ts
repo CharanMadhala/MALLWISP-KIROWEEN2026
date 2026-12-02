@@ -42,6 +42,11 @@ export interface StoredSession {
     skippedStopIds: string[];
     facilityStopIds: string[];
     arrivedStopId: string | null;
+    purchasedItemIds: string[];
+    doneStoreIds: string[];
+    walkedM: number;
+    walkedMs: number;
+    exiting: boolean;
   } | null;
 }
 
@@ -101,4 +106,50 @@ export async function reachNavigation(page: Page) {
   await reachPlanning(page);
   await openRoute(page);
   await openNavigation(page);
+}
+
+const nav = async (page: Page) => (await readSession(page))?.navigation ?? null;
+
+/** Presses "I've reached the checkpoint" and answers the floor-change question when it appears. */
+export async function reachCheckpoint(page: Page) {
+  const before = await nav(page);
+  await page.getByRole('button', { name: "I've reached the checkpoint" }).click();
+  const floor = page.getByRole('dialog', { name: /Are you on/ });
+  if (await floor.isVisible().catch(() => false)) await floor.getByRole('button', { name: "Yes, I'm here" }).click();
+  await expect.poll(async () => JSON.stringify(await nav(page))).not.toBe(JSON.stringify(before));
+}
+
+export const onStoreScreen = (page: Page) => /\/store\/[^/]+$/.test(page.url());
+
+/**
+ * One move forward on the way to the end: leaves a store checklist (Next destination, or Finish journey on the last),
+ * dismisses a facility "Stop reached" card, or confirms the next checkpoint. Returns false once /done is open.
+ */
+export async function advance(page: Page, onStore?: () => Promise<void>): Promise<boolean> {
+  if (/\/done$/.test(page.url())) return false;
+  if (onStoreScreen(page)) {
+    await onStore?.();
+    const finish = page.getByRole('button', { name: 'Finish journey' });
+    if (await finish.isVisible()) {
+      await finish.click();
+      await expect(page).toHaveURL(/\/done$/);
+      return false;
+    }
+    await page.getByRole('button', { name: 'Next destination' }).click();
+    await expect(page).toHaveURL(/\/navigate$/);
+    return true;
+  }
+  const next = page.getByRole('button', { name: 'Next stop' });
+  if (await next.isVisible()) {
+    await next.click();
+    return true;
+  }
+  const finish = page.getByRole('button', { name: 'Finish', exact: true });
+  if (await finish.isVisible()) {
+    await finish.click();
+    await expect(page).toHaveURL(/\/done$/);
+    return false;
+  }
+  await reachCheckpoint(page);
+  return true;
 }

@@ -13,6 +13,8 @@ export interface ArrivedModel {
   floorName: string;
   colour: string | undefined;
   facility: boolean;
+  /** True when the stop is the entrance chosen by "Guide me to an exit". */
+  exit: boolean;
   /** True when no stop is left, so the next action is Finish. */
   last: boolean;
 }
