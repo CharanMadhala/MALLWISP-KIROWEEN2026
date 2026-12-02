@@ -64,3 +64,12 @@
 }
 
 .honesty { margin: 0; font-size: 0.8125rem; color: var(--mute); }
+
+/* Checkpoint confirmed: Bix hops once in the panel and the current step lights up. Both are static under reduced motion. */
+.hop { display: inline-flex; }
+@media (prefers-reduced-motion: no-preference) {
+  .hop { animation: bix-hop 450ms var(--ease) 1; }
+  .steps li.current { animation: step-light 600ms var(--ease) 1; }
+}
+@keyframes bix-hop { 0% { transform: translateY(0); } 40% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+@keyframes step-light { from { background: var(--canvas); } to { background: var(--primary-soft); } }

@@ -9,3 +9,5 @@
 .items li { display: flex; flex-direction: column; gap: 2px; }
 .detail { font-size: 0.875rem; color: var(--mute); padding-left: calc(1.35em + 0.6em); }
 .bixRow { display: flex; align-items: flex-end; gap: var(--s-md); flex-wrap: wrap; }
+
+.bixWrap { position: relative; display: inline-flex; }

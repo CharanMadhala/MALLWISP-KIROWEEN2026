@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import type { ReactNode } from 'react';
 
 import { BixSprite } from '../../ui/BixSprite/BixSprite';
@@ -8,10 +9,13 @@ import { Clock, DoorOpen, Footprints, Plus, RefreshCw, ShoppingBag, Store, Trian
 import { Eyebrow } from '../../ui/layout/Eyebrow';
 import { Highlight } from '../../ui/layout/Highlight';
 import { NightScope } from '../../ui/layout/NightScope';
+import { LazyScene } from '../../ui/motion/LazyScene';
 import { Loader } from '../../ui/Loader/Loader';
 import { Notice } from '../../ui/Notice/Notice';
 import { StoreSticker } from '../../ui/StoreSticker/StoreSticker';
 import styles from './DoneScreen.module.css';
+
+const Celebration = lazy(() => import('./Celebration'));
 
 export interface ListRow {
   itemId: string;
@@ -105,6 +109,9 @@ export function DoneView(props: DoneViewProps): ReactNode {
         {/* The celebrating pose is approved on light surfaces only, so it sits on a soft lilac tile inside the night panel. */}
         <div className={styles.bix}>
           <BixSprite pose="celebrating" size={170} decorative />
+          <LazyScene fallback={null}>
+            <Celebration />
+          </LazyScene>
         </div>
       </NightScope>
 

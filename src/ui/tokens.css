@@ -107,6 +107,13 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur-press: 120ms;
   --dur-base: 180ms;
+
+  /* Scene motion (F-01). Press tokens above stay as they are. */
+  --motion-screen: 180ms;
+  --motion-screen-slide: 8px;
+  --motion-scene: 700ms;
+  --motion-lift: 1600ms;
+  --motion-sparkle: 1800ms;
 }
 
 @media (max-width: 560px) {

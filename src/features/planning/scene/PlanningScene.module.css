@@ -1,0 +1,26 @@
+/* Glow-free scene on the midnight panel. Everything here is decorative and never takes pointer events. */
+.scene { position: relative; display: flex; flex-direction: column; gap: var(--s-md); pointer-events: none; }
+.lane { overflow: hidden; border-block: 2px solid var(--night-line); padding-block: 10px; }
+.track { display: flex; gap: 16px; width: max-content; padding-inline-end: 16px; }
+.tile { flex: 0 0 auto; }
+.path { position: relative; height: 72px; }
+.rail { position: absolute; inset-inline: 0; top: 50%; height: 4px; border-radius: 999px; background: var(--night-line); }
+.glide { position: absolute; top: 0; left: 0; transition: left var(--motion-scene) var(--ease); }
+.step0 { left: 0%; }
+.step1 { left: 25%; }
+.step2 { left: 50%; }
+.step3 { left: 75%; }
+.step4 { left: calc(100% - 64px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .track { animation: lane-scroll 18s linear infinite; }
+  .glide { animation: glide-bob 1.6s ease-in-out infinite alternate; }
+}
+
+@keyframes lane-scroll {
+  to { transform: translateX(-50%); }
+}
+@keyframes glide-bob {
+  from { translate: 0 -3px; }
+  to { translate: 0 3px; }
+}

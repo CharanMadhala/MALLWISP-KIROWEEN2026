@@ -12,7 +12,7 @@ The companion is a fixed, pointer-transparent portal that picks a free corner, y
 <details>
 <summary>Issues (3)</summary>
 
-1. **Cues never emitted** (confirmed) — `purchased`, `floor-transition`, `turn`, `resumed`, `empty` are mapped in `companion-state.ts` but no screen calls `useBixCue` with them (only Discover, Location, RouteSummary do). Purchase celebration, floor-transition flying/lift door and resume wave are therefore unreachable in the real app; they show only on the dev page. FR1 is met at mapping level only. Wire them in a follow-up (Store, Navigation) or note it in the verification doc.
+1. **Cues never emitted** (confirmed; resolved in F-01 motion: `src/features/bix/screen-cues.ts` is used by Store, Navigation, list, discover and route summary, see `docs/testing/f1-motion-verification.md`) — `purchased`, `floor-transition`, `turn`, `resumed`, `empty` are mapped in `companion-state.ts` but no screen calls `useBixCue` with them (only Discover, Location, RouteSummary do). Purchase celebration, floor-transition flying/lift door and resume wave are therefore unreachable in the real app; they show only on the dev page. FR1 is met at mapping level only. Wire them in a follow-up (Store, Navigation) or note it in the verification doc.
 2. **Idle `setTimeout` for look-around not cleaned up** (likely) — in `BixCompanion.tsx` the 1800 ms `setLook(false)` timer is not cleared on unmount. Harmless in React 18+, low priority.
 3. **Review scope** (confirmed) — I ran only the mobile Bix e2e, not tablet/desktop, axe or `check:sizes`; those rest on the author's log in `docs/testing/f1-bix-verification.md`. Task 7.1 in that doc is still marked not done.
 
