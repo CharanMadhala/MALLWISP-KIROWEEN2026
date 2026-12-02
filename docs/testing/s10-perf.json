@@ -1,0 +1,170 @@
+{
+  "label": "PROXY, not a phone: headless Chromium, software GL (SwiftShader), CPU throttle 4x, stacked floors, FF, dev map page, three runs each, median reported. Real mid-range phone numbers remain an owner check.",
+  "budget": "30 fps or more while panning (engineering-practices.md section 7)",
+  "reached30fps": false,
+  "summary": "Not reached in this proxy. The scene is fill-rate bound (software GL): hiding all labels and markers (33 fewer draw calls) gave +5%, halving the pixel ratio gave +79%, turning off antialiasing gave +43% but changes the look so it was not used. Kept: adaptive resolution while the camera moves, only on screens with a device pixel ratio above 1 (75% during motion, restored 250 ms after). Settled images are byte-identical to the baseline at pixel ratio 1 (all 7 map screenshot cases).",
+  "experiments": {
+    "noMarkersAndLabels": {
+      "medianFps": 22.2,
+      "drawCalls": 34,
+      "kept": false,
+      "reason": "removes content"
+    },
+    "antialiasOff": {
+      "medianFps": 30.3,
+      "kept": false,
+      "reason": "changes the look"
+    },
+    "pixelRatio0.5": {
+      "medianFps": 37.9,
+      "kept": false,
+      "reason": "changes the look"
+    },
+    "adaptiveResolutionAtRatio1": {
+      "medianFps": 23.5,
+      "kept": false,
+      "reason": "only blurs desktop motion; gated to pixel ratio above 1"
+    }
+  },
+  "notes": [
+    "'before' was measured before the sprite marker commit (placeholder disc); the sprite adds no extra draw call (it replaces the disc).",
+    "Instancing, frameloop demand (never when hidden) and DPR cap 2 were already in place (S3). Merging geometry was not needed: floors are already one InstancedMesh per material, and draw calls are not the bottleneck.",
+    "DPR cap 1.5 on mobile and simplifying non-active floors were not applied: the look cannot be verified on a real phone here."
+  ],
+  "before": {
+    "label": "PROXY: headless Chromium, software GL, CPU throttle 4x, stacked floors. Not a real phone.",
+    "renderer": "webgl",
+    "browser": "chromium",
+    "version": "159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "runs": [
+      {
+        "fps": 20.75508993872307,
+        "firstFrameMs": 481.90000000037253,
+        "calls": 67,
+        "triangles": 15644
+      },
+      {
+        "fps": 21.218048602595204,
+        "firstFrameMs": 508.79999999981374,
+        "calls": 67,
+        "triangles": 15644
+      },
+      {
+        "fps": 21.15003304692403,
+        "firstFrameMs": 452.59999999962747,
+        "calls": 67,
+        "triangles": 15644
+      }
+    ],
+    "medianFps": 21.15003304692403,
+    "medianFirstFrameMs": 481.90000000037253,
+    "drawCalls": 67,
+    "triangles": 15644
+  },
+  "after": {
+    "label": "PROXY: headless Chromium, software GL, CPU throttle 4x, stacked floors. Not a real phone.",
+    "renderer": "webgl",
+    "browser": "chromium",
+    "version": "159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "runs": [
+      {
+        "fps": 21.179429479118404,
+        "firstFrameMs": 456.6000000005588,
+        "calls": 67,
+        "triangles": 15644
+      },
+      {
+        "fps": 20.893443438466416,
+        "firstFrameMs": 494.29999999981374,
+        "calls": 67,
+        "triangles": 15644
+      },
+      {
+        "fps": 21.280133000827302,
+        "firstFrameMs": 455.29999999981374,
+        "calls": 67,
+        "triangles": 15644
+      }
+    ],
+    "medianFps": 21.179429479118404,
+    "medianFirstFrameMs": 456.6000000005588,
+    "drawCalls": 67,
+    "triangles": 15644
+  },
+  "before-dpr2": {
+    "label": "PROXY: headless Chromium, software GL, CPU throttle 4x, stacked floors. Not a real phone.",
+    "renderer": "webgl",
+    "browser": "chromium",
+    "version": "159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "runs": [
+      {
+        "fps": 8.034193527653695,
+        "firstFrameMs": 511.70000000018626,
+        "calls": 67,
+        "triangles": 15644
+      },
+      {
+        "fps": 8.152616990054304,
+        "firstFrameMs": 506.69999999925494,
+        "calls": 67,
+        "triangles": 15644
+      },
+      {
+        "fps": 8.171269815330794,
+        "firstFrameMs": 453.70000000018626,
+        "calls": 67,
+        "triangles": 15644
+      }
+    ],
+    "medianFps": 8.152616990054304,
+    "medianFirstFrameMs": 506.69999999925494,
+    "drawCalls": 67,
+    "triangles": 15644
+  },
+  "after-dpr2": {
+    "label": "PROXY: headless Chromium, software GL, CPU throttle 4x, stacked floors. Not a real phone.",
+    "renderer": "webgl",
+    "browser": "chromium",
+    "version": "159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "runs": [
+      {
+        "fps": 9.31470392548179,
+        "firstFrameMs": 501.09999999962747,
+        "calls": 67,
+        "triangles": 15644
+      },
+      {
+        "fps": 9.635191707089573,
+        "firstFrameMs": 491.90000000037253,
+        "calls": 67,
+        "triangles": 15644
+      },
+      {
+        "fps": 9.288131095337178,
+        "firstFrameMs": 509.70000000018626,
+        "calls": 67,
+        "triangles": 15644
+      }
+    ],
+    "medianFps": 9.31470392548179,
+    "medianFirstFrameMs": 501.09999999962747,
+    "drawCalls": 67,
+    "triangles": 15644
+  }
+}
