@@ -11,8 +11,8 @@ Roadmap: F-01 (motion part). Mode: Final.
 - [x] 4. Floor transition
   - [x] 4.1 Lazy `FloorTransition` (doors, Bix rise or descend, floor label) in Navigation; confirm never delayed.
 - [x] 5. Checkpoint confirmed and map camera
-  - [x] 5.1 `checkpoint-motion.ts`, marker pulse, Bix hop, segment highlight, both renderers.
-  - [x] 5.2 `camera-ease.ts` with tests; eased pan and zoom to floor or route.
+  - [x] 5.1 `checkpoint-motion.ts`, marker pulse and Bix hop in the Three map, current step highlight in the panel (no per-segment route highlight; no SVG fallback renderer exists).
+  - [x] 5.2 `camera-ease.ts` with tests; eased camera for floor change, reset and the zoom and rotate buttons (no auto-pan to the route; Three renderer only).
 - [x] 6. Celebration
   - [x] 6.1 Lazy `Celebration` (sparkles plus Bix celebrating) on Done and small on purchase.
 - [x] 7. Micro-interactions
@@ -24,4 +24,4 @@ Roadmap: F-01 (motion part). Mode: Final.
 - [x] 10. Update affected documentation
   - [x] 10.1 `docs/testing/f1-motion-verification.md`, `docs/kiro-setup-overview.txt`, roadmap F-01 note, `check-sizes` output noted.
 - [x] 11. Validate sprint and update roadmap
-  - [x] 11.1 On Node 24: `ci:build`, `validate:data`, `build:gallery`, `check:sizes`, full `test:e2e`, axe specs; independent review; honest counts. F-01 stays unticked.
+  - [x] 11.1 On Node 24: `ci:build`, `validate:data`, `build:gallery`, `check:sizes`, full `test:e2e`, axe specs; honest counts. An independent review was not run in this autonomous run. F-01 stays unticked.

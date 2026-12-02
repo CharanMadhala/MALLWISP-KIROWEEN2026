@@ -41,3 +41,6 @@ Owner rule used for every open detail: build only what the steering already spec
 4. Sound (a soft lift chime), off by default.
 5. Page-transition direction (slide left on Back, right on Next).
 6. Confetti-style sparkles that fall (needs more shapes than the current eight).
+
+## Verification note
+The final run (ci:build 1162 tests, full e2e 558 passed, check:sizes, validate:data) and revert experiments are in `docs/testing/f1-motion-verification.md`. The experiments exposed two weak unit tests (the cue wiring guard counted commented-out code; the easing test did not pin exact values). Both were fixed.

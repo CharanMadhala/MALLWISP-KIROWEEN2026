@@ -30,5 +30,5 @@ Firefox and WebKit were not run (opt-in, unavailable on the dev host, see S10).
 - Options C and D are on hold. F-01 stays unticked: other F-01 motions are not built.
 - No Firefox or WebKit run for the new page.
 - Independent review (v1, `docs/testing/f1-semantic-review.md`): APPROVED. The reviewer ran typecheck, lint, 1102 unit tests and the new e2e spec on mobile; it relied on this report for tablet, desktop, axe and `check:sizes`.
-- Cues `purchased`, `floor-transition`, `turn`, `resumed` and `empty` are mapped and unit tested, but no screen emits them yet (Store and Navigation already show their own Bix, so the companion yields there). They show on the demo page only. Wiring them is a follow-up.
+- Cues `purchased`, `floor-transition`, `turn`, `resumed` and `empty` are mapped and unit tested, and are now emitted by the real screens (see `docs/testing/f1-motion-verification.md` and decision 0028). Store, Navigation and the empty list, discover and route screens already show their own Bix, so the companion yields there and no extra sprite appears; the cues keep state correct and testable.
 - The idle look-around timer is now cleared on unmount (review item 2); re-checked with typecheck, lint and the unit tests.

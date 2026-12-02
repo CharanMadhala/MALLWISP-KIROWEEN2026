@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 // A source-level guard (the app is rendered only in e2e): every cue that the review found unwired is pushed by a real screen.
-const read = (path: string) => readFileSync(path, 'utf8');
+// Comments are stripped so a commented-out call does not satisfy the guard.
+const read = (path: string) => readFileSync(path, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$|\s\/\/.*$/gm, '');
 
 describe('companion cue wiring (docs/testing/f1-semantic-review.md finding 1)', () => {
   it('Store pushes purchased', () => {

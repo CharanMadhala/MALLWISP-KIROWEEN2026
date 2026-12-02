@@ -15,6 +15,8 @@ describe('camera ease', () => {
     expect(easeInOutCubic(0.5)).toBeCloseTo(0.5);
     expect(easeInOutCubic(0.2)).toBeLessThan(0.2);
     expect(easeInOutCubic(0.8)).toBeGreaterThan(0.8);
+    expect(easeInOutCubic(0.25)).toBeCloseTo(0.0625);
+    expect(easeInOutCubic(0.75)).toBeCloseTo(0.9375);
   });
   it('reports progress between 0 and 1', () => {
     expect(tweenProgress(1000, 1000)).toBe(0);
