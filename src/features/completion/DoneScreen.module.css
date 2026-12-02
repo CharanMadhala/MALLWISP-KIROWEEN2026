@@ -12,6 +12,10 @@
 .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-xs); }
 .steps li { display: flex; justify-content: space-between; align-items: center; gap: var(--s-sm); padding: 0.6em 0.8em; border: 1px solid var(--hairline); border-radius: 10px; background: var(--canvas); }
 /* Bought list (decision 0006): ink names and a slightly darker grey border. */
+.rowLabel { flex: 1; min-width: 0; }
+.rowSticker { display: contents; }
+/* Phones: the row text already names the store, so the sticker gives way, as on the route stop cards. */
+@media (max-width: 560px) { .rowSticker { display: none; } }
 .bought li { color: var(--ink); border-color: #cfc6b8; }
 .meta { font-size: 0.8125rem; font-weight: 600; color: var(--ink); }
 

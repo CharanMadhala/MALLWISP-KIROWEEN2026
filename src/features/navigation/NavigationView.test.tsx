@@ -109,7 +109,7 @@ describe('NavigationView', () => {
   });
 
   it('shows the arrival state with Next stop, or Finish on the last stop', () => {
-    const arrived = { stopName: 'Nike Store', floorName: 'First Floor', colour: undefined, facility: false, exit: false, last: false };
+    const arrived = { stopName: 'Nike Store', floorName: 'First Floor', storeId: 'ST-FF-001', group: undefined, facility: false, exit: false, last: false };
     expect(view({ panel: { ...panel, arrived } })).toContain('Next stop');
     const last = view({ panel: { ...panel, arrived: { ...arrived, last: true } } });
     expect(last).toContain('Finish');

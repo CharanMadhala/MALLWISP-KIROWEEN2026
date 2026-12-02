@@ -27,7 +27,8 @@ export interface StoreViewProps {
   storeName: string;
   /** For example "First Floor · stop 1 of 3". */
   where: string;
-  colour: string | undefined;
+  storeId: string;
+  group: string | undefined;
   items: readonly StoreItemRow[];
   /** "Store visit complete" has been pressed. */
   done: boolean;
@@ -78,7 +79,7 @@ export function StoreView(props: StoreViewProps): ReactNode {
           <div className={styles.col}>
             <Card variant="accent">
               <div className={styles.head}>
-                <StoreSticker name={props.storeName} colour={props.colour} />
+                <StoreSticker storeId={props.storeId} name={props.storeName} group={props.group} size="lg" />
                 <div className={styles.headText}>
                   <span data-testid="arrived-badge">
                     <Badge variant="ok">

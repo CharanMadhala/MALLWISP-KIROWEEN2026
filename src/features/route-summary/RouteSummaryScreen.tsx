@@ -63,13 +63,13 @@ export function RouteSummaryScreen() {
 
   const trip = useMemo(() => {
     if (data === undefined) return undefined;
-    const { stops, colours } = stopsForTrip(data, items, chosen);
+    const { stops, groups } = stopsForTrip(data, items, chosen);
     const remaining = stops.filter((stop) => !removedStoreIds.includes(stop.storeId));
     const result =
       start === null
         ? undefined
         : planFromChoices(data.graph, { stops, startNodeId: start.nodeId, preference, manualOrder, removedStoreIds });
-    return { stops, remaining, colours, result };
+    return { stops, remaining, groups, result };
   }, [data, items, chosen, start, preference, manualOrder, removedStoreIds]);
   // Only stops that are on the route count towards the "last store cannot be removed" rule; an unrouted stop cannot carry a trip.
   const routedCount = routedStopCount(trip?.result?.ok === true ? trip.result.orderedStoreIds : undefined, trip?.remaining.length ?? 0);
@@ -144,7 +144,7 @@ export function RouteSummaryScreen() {
       manual={manualOrder !== null}
       recalculating={recalculating}
       itemNames={itemNames}
-      colours={trip?.colours ?? {}}
+      groups={trip?.groups ?? {}}
       tripStops={tripStops}
       remainingCount={routedCount}
       unroutedNames={trip?.result?.ok === true ? trip.result.unrouted.map((stop) => stop.storeName) : []}

@@ -50,7 +50,8 @@ export function DoneScreen() {
     const row = (itemId: string, name: string): ListRow => {
       const product = products.get(chosen[itemId] ?? '');
       const store = product === undefined ? undefined : data.catalogue.stores.get(product.storeId);
-      return { itemId, label: store === undefined ? name : `${name} · ${store.name}`, floor: store?.floor ?? '' };
+      const sticker = store === undefined ? undefined : { storeId: store.id, name: store.name, group: data.mall.map.stores[store.id]?.group };
+      return { itemId, label: store === undefined ? name : `${name} · ${store.name}`, floor: store?.floor ?? '', sticker };
     };
     const bought = items.filter((item) => navigation.purchasedItemIds.includes(item.id)).map((item) => row(item.id, item.name));
     const remaining = items.filter((item) => !navigation.purchasedItemIds.includes(item.id)).map((item) => row(item.id, item.name));

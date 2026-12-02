@@ -82,7 +82,7 @@ function Arrived({ panel, onContinue, onFinish }: { panel: PanelModel; onContinu
   if (arrived === undefined) return null;
   return (
     <div className={styles.arrived} data-testid="arrived">
-      <StoreSticker name={arrived.stopName} colour={arrived.colour} />
+      <StoreSticker storeId={arrived.storeId} name={arrived.stopName} group={arrived.group} size="md" />
       <h2 className="h2">{arrived.exit ? 'Exit reached' : arrived.facility ? 'Stop reached' : 'Store reached'}</h2>
       <p>
         You've reached <b>{arrived.stopName}</b> · {arrived.floorName}.

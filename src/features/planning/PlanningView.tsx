@@ -20,7 +20,7 @@ export interface PlanningViewProps {
   stage: number;
   planner: PlannerStatus;
   floorNames: Readonly<Record<string, string>>;
-  colours: Readonly<Record<string, string | undefined>>;
+  groups: Readonly<Record<string, string | undefined>>;
   onSkip: () => void;
   onSeeRoute: () => void;
   onChangeStart: () => void;
@@ -116,7 +116,7 @@ export function PlanningView(props: PlanningViewProps): ReactNode {
                   {stops.map((stop, index) => (
                     <li key={stop.storeId} className={arranged ? styles.in : undefined}>
                       <span className={styles.num}>{stop.order}</span>
-                      <StoreSticker name={stop.storeName} colour={props.colours[stop.storeId]} size="sm" />
+                      <StoreSticker storeId={stop.storeId} name={stop.storeName} group={props.groups[stop.storeId]} size="sm" />
                       <div>
                         <b>{stop.storeName}</b>
                         <small>

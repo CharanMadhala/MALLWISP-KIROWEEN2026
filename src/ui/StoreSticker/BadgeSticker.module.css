@@ -13,5 +13,6 @@
 .sm { --d: 34px; flex-direction: row; width: 132px; height: 48px; gap: 8px; align-items: center; justify-content: flex-start; padding-left: 5px; }
 .sm .disc { flex: 0 0 auto; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink), 3px 3px 0 4px var(--ink); }
 .sm .disc::after { display: none; }
-.sm .name { margin: 0; border: 0; box-shadow: none; background: none; padding: 0; font-size: 0.6875rem; min-width: 0; flex: 1; }
+/* The name sits on its own white label so it stays readable on light and midnight surfaces alike. */
+.sm .name { margin: 0; border-radius: 8px; box-shadow: 1px 1px 0 var(--ink); padding: 1px 6px; font-size: 0.6875rem; min-width: 0; flex: 1; }
 .sm .name span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }

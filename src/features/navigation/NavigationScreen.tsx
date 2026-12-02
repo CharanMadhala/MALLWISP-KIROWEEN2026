@@ -29,7 +29,6 @@ import { resolveText } from '../location/location-flow';
 import { createHttpLocationService } from '../location/location-service';
 import type { LocationService } from '../location/location-service';
 import { initialState, reduce } from '../location/location-state';
-import { categoryColour } from './map/map-colours';
 import type { MapMarker, Point, RendererStatus } from './map/types';
 import { loadTripData, stopsForTrip } from '../route-summary/trip-data';
 import type { TripData } from '../route-summary/trip-data';
@@ -240,7 +239,8 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
           : {
               stopName: arrivedPlace.name,
               floorName: floorName(arrivedPlace.floor),
-              colour: categoryColour(data?.mall.map.stores[arrivedPlace.id]?.group),
+              storeId: arrivedPlace.id,
+              group: data?.mall.map.stores[arrivedPlace.id]?.group,
               facility: navigation.facilityStopIds.includes(arrivedPlace.id),
               exit: navigation.exiting,
               last: navigation.order.length === 0,

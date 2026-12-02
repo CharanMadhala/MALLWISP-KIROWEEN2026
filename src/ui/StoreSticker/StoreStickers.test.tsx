@@ -1,7 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import stores from '../../../data/mall/hollow-moon/stores.json';
-import { ACTIVE_STICKER_STYLE, StyledSticker } from './StyledSticker';
+import { ACTIVE_STICKER_STYLE } from './sticker-style';
+import { StyledSticker } from './StyledSticker';
 import { CATEGORY_GROUPS } from './sticker-model';
 import type { StickerSize, StickerStyle } from './sticker-model';
 

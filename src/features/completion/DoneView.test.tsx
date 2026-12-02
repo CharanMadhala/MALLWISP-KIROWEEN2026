@@ -6,7 +6,7 @@ import type { DoneViewProps } from './DoneView';
 
 const noop = () => undefined;
 const bought = [
-  { itemId: 'item-1', label: 'Running shoes · Nike', floor: 'FF' },
+  { itemId: 'item-1', label: 'Running shoes · Nike', floor: 'FF', sticker: { storeId: 'ST-FF-001', name: 'Nike', group: 'footwear-sports' } },
   { itemId: 'item-2', label: 'Formal shirt · Van Heusen', floor: 'FF' },
 ];
 const left = [{ itemId: 'item-3', label: 'Birthday gift · Gift Gallery', floor: 'SF' }];
@@ -29,6 +29,13 @@ function view(extra: Partial<DoneViewProps> = {}) {
 }
 
 describe('DoneView', () => {
+  it('shows the small store sticker beside a row that has a store, and none beside a row without', () => {
+    const html = view();
+    expect(html).toContain('data-sticker="badge"');
+    expect(html.match(/data-sticker=/g)?.length).toBe(1);
+  });
+
+
   it('celebrates when nothing is left, with Bix celebrating in the night hero', () => {
     const html = view();
     expect(html).toContain('done!');
