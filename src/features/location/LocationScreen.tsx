@@ -14,25 +14,12 @@ import { createHttpLocationService } from './location-service';
 import type { LocationService } from './location-service';
 import { initialState, reduce } from './location-state';
 import { LocationView } from './LocationView';
+import { nearestName } from './tap-label';
 
 const LocationMap = lazy(() => import('./LocationMap'));
 
 function prefersReducedMotion(): boolean {
   return typeof globalThis.matchMedia === 'function' && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-const MAX_TAP_LABEL_M = 15;
-
-function nearestName(data: LocationData, floor: string, x: number, y: number): string | undefined {
-  let best: { name: string; d: number } | undefined;
-  for (const entry of data.index.entries) {
-    const c = entry.candidate;
-    if (c.floor !== floor) continue;
-    const d = Math.hypot(c.x - x, c.y - y);
-    if (best === undefined || d < best.d) best = { name: c.name, d };
-  }
-  // A name more than 15 m away would mislead, so the label falls back to the floor.
-  return best !== undefined && best.d <= MAX_TAP_LABEL_M ? best.name : undefined;
 }
 
 function createService(): LocationService {
@@ -94,7 +81,7 @@ export function LocationScreen({ service }: { service?: LocationService }) {
       return;
     }
     setTapMessage(undefined);
-    const near = nearestName(data, floor, node.x, node.y);
+    const near = nearestName(data.index.entries.map((entry) => entry.candidate), floor, node.x, node.y);
     const floorName = floors.find((f) => f.id === floor)?.shortName ?? floor;
     const candidate: Candidate = {
       kind: 'landmark',

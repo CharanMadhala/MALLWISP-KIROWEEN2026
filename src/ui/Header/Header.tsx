@@ -26,8 +26,10 @@ export function Header({ variant, step, brandHref = '/', stepHref, onStartOver }
 
   return (
     <header className={cx(styles.hdr, variant === 'night' && styles.night)} data-variant={variant}>
-      <a className={styles.brandLink} href={brandHref} aria-label="MallWisp home">
+      {/* No aria-label: the accessible name is the visible wordmark plus a hidden " home" (WCAG 2.5.3 label in name). */}
+      <a className={styles.brandLink} href={brandHref}>
         <BrandMark />
+        <span className={styles.srOnly}> home</span>
       </a>
       {step > 0 ? (
         <>

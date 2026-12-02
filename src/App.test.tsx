@@ -27,7 +27,7 @@ describe('App routes', () => {
     expect(html).toContain('Your personal mall guide');
     expect(html).toContain('Start shopping');
     expect(html).toContain('Try demo shopping list');
-    expect(html).toContain('MallWisp home');
+    expect(html).toMatch(/<a [^>]*href="\/"><span[^>]*>.*MallWisp<\/span><\/span><span class="[^"]*srOnly[^"]*"> home<\/span><\/a>/);
   });
 
   it('redirects a deep link to the earliest incomplete step', async () => {

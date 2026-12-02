@@ -1,0 +1,43 @@
+{
+  "label": "PROXY: headless Chromium, CPU throttle 4x, Slow 4G, software GL. Not a real phone.",
+  "browser": "chromium",
+  "version": "159.0.8154.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "lcp": [
+    {
+      "screen": "welcome (cold, no cache)",
+      "lcpMs": 1816
+    },
+    {
+      "screen": "assistant (redirects to welcome without a session)",
+      "lcpMs": 672
+    },
+    {
+      "screen": "route summary (reload)",
+      "lcpMs": 672
+    },
+    {
+      "screen": "navigation (reload, map loads lazily)",
+      "lcpMs": 1240
+    }
+  ],
+  "mapPanFps": [
+    {
+      "throttle": "1x",
+      "renderer": "webgl",
+      "frames": 70,
+      "seconds": 3,
+      "fps": 23.2
+    },
+    {
+      "throttle": "4x",
+      "renderer": "webgl",
+      "frames": 43,
+      "seconds": 3,
+      "fps": 14.2
+    }
+  ]
+}

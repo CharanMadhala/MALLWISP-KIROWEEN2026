@@ -18,6 +18,7 @@ import {
   setStoreDone,
   skipStop,
   startNavigation,
+  storePosition,
 } from './index';
 import type { NavProgress } from './index';
 
@@ -354,9 +355,56 @@ describe('Guide me to an exit (S8)', () => {
     expect(there.exiting).toBe(true);
   });
 
+  it('marks the stores dropped from the plan as skipped, and not the ones already reached or the facility stops', () => {
+    const arrived = reachFirstStop(begin());
+    const result = guideToExit(graph, arrived, 'escalator');
+    if (!result.ok) throw new Error(result.message);
+    expect(arrived.order.length).toBeGreaterThan(0);
+    expect(result.progress.skippedStopIds).toEqual([...arrived.skippedStopIds, ...arrived.order]);
+    for (const id of arrived.reachedStopIds) expect(result.progress.skippedStopIds).not.toContain(id);
+    expect(result.progress.skippedStopIds).not.toContain(result.exitId);
+  });
+
+  it('does not skip a stop twice or a facility stop', () => {
+    const base = begin();
+    const skipped = skipStop(graph, base, 'escalator', STOPS[1] ?? '');
+    if (!skipped.ok) throw new Error(skipped.message);
+    const result = guideToExit(graph, skipped.progress, 'escalator');
+    if (!result.ok) throw new Error(result.message);
+    expect(result.progress.skippedStopIds.filter((id) => id === STOPS[1])).toHaveLength(1);
+    const withFacility = { ...base, facilityStopIds: [STOPS[2] ?? ''] };
+    const again = guideToExit(graph, withFacility, 'escalator');
+    if (!again.ok) throw new Error(again.message);
+    expect(again.progress.skippedStopIds).not.toContain(STOPS[2]);
+  });
+
   it('fails clearly when no entrance exists', () => {
     const bare: Graph = { ...graph, placesByFacilityType: new Map() };
     const result = guideToExit(bare, begin(), 'escalator');
     expect(result.ok).toBe(false);
+  });
+});
+
+describe('storePosition (stop N of M)', () => {
+  it('counts reached and remaining stores only', () => {
+    const progress = begin();
+    expect(storePosition(graph, progress, STOPS[0] ?? '')).toEqual({ index: 1, total: 3 });
+    expect(storePosition(graph, progress, STOPS[2] ?? '')).toEqual({ index: 3, total: 3 });
+  });
+
+  it('leaves skipped stores out of both numbers', () => {
+    const skipped = skipStop(graph, begin(), 'escalator', STOPS[1] ?? '');
+    if (!skipped.ok) throw new Error(skipped.message);
+    expect(storePosition(graph, skipped.progress, STOPS[2] ?? '')).toEqual({ index: 2, total: 2 });
+    expect(storePosition(graph, skipped.progress, STOPS[1] ?? '').index).toBe(0);
+  });
+
+  it('ignores facility stops and the exit', () => {
+    const arrived = reachFirstStop(begin());
+    const exit = guideToExit(graph, arrived, 'escalator');
+    if (!exit.ok) throw new Error(exit.message);
+    const total = storePosition(graph, exit.progress, STOPS[0] ?? '');
+    expect(total).toEqual({ index: 1, total: 1 });
+    expect(storePosition(graph, exit.progress, exit.exitId).index).toBe(0);
   });
 });
