@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { BixPoseEntry } from '../../assets/bix/manifest';
 import { render } from '../render';
 import { BixSprite, BixSpriteView } from './BixSprite';
+import { resolveBixSpriteAsset } from './bix-sprite-asset';
 
 const entry = (approved: boolean, nightApproved = false): BixPoseEntry => ({
   pose: 'thinking',
@@ -65,5 +66,19 @@ describe('BixSprite', () => {
 
   it('uses the real manifest by default and never crashes on any pose', () => {
     expect(render(<BixSprite pose="friendly-wave" size={96} />).length).toBeGreaterThan(0);
+  });
+});
+
+describe('resolveBixSpriteAsset', () => {
+  const night = (nightApproved: boolean): BixPoseEntry => ({ ...entry(true, nightApproved), pose: 'thinking' });
+  it('returns the url and alt on a surface where the pose is approved', () => {
+    expect(resolveBixSpriteAsset('thinking', 'night', 96, [night(true)], urls)).toEqual({ url: '/small.webp', alt: 'Bix thinking while holding a tablet' });
+  });
+  it('returns nothing on night when the pose is not night approved, and for unknown poses', () => {
+    expect(resolveBixSpriteAsset('thinking', 'night', 96, [night(false)], urls)).toBeUndefined();
+    expect(resolveBixSpriteAsset('resting', 'light', 96, [night(true)], urls)).toBeUndefined();
+  });
+  it('uses the friendly wave on night in the real manifest', () => {
+    expect(resolveBixSpriteAsset('friendly-wave', 'night', 48)?.alt).toMatch(/waving/);
   });
 });

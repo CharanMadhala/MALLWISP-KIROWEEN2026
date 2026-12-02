@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { Button } from '../../../ui/Button/Button';
 import { Icon } from '../../../ui/Icon/Icon';
+import { bixMarkerOf, bixMarkerText } from './bix-marker';
 import { checkWebGl2, decideRenderer } from './capability';
 import { FallbackNotice } from './FallbackNotice';
 import { FloorSideTabs, FloorSideView } from './FloorSideView';
@@ -89,6 +90,7 @@ export function MapView(props: MapViewProps) {
 
   const send = (type: CameraCommand['type']) => setCommand((c) => ({ id: (c?.id ?? 0) + 1, type }));
   const webgl = choice === 'webgl';
+  const bixMarker = bixMarkerOf(props.markers);
 
   return (
     <section className={styles.map} aria-label="Mall map">
@@ -128,6 +130,11 @@ export function MapView(props: MapViewProps) {
         <p id={descId} className={styles.srOnly}>
           {description}
         </p>
+        {webgl && bixMarker !== undefined ? (
+          <p className={styles.srOnly} data-testid="bix-marker">
+            {bixMarkerText(bixMarker, data.floors.find((f) => f.id === bixMarker.floor)?.name ?? bixMarker.floor)}
+          </p>
+        ) : null}
         <div className={styles.side}>
           <FloorSideView floors={data.floors} activeFloor={activeFloor} stopFloors={stopFloors} onActiveFloorChange={onActiveFloorChange} />
         </div>

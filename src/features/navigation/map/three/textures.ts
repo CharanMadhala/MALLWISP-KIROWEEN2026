@@ -147,7 +147,49 @@ export function facilityTexture(kind: FacilityKind): LabelTexture {
   return made;
 }
 
-/** Bix placeholder: a labelled disc. Never a drawn Bix figure; the I-14 sprite replaces it. */
+/**
+ * Bix map marker: the approved sprite inside a route-colour ring on a primary-soft disc. The sprite file is drawn, never a
+ * Bix built from shapes (bix.md section 4). Rejects when the file cannot load, so the caller shows the fallback disc.
+ */
+export function bixSpriteTexture(url: string): Promise<LabelTexture> {
+  const key = `bix-sprite|${url}`;
+  const hit = cache.get(key);
+  if (hit !== undefined) return Promise.resolve(hit);
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      const s = 128 * SCALE;
+      const { canvas, ctx } = makeCanvas(s, s);
+      const r = s / 2 - 8;
+      ctx.beginPath();
+      ctx.arc(s / 2, s / 2, r, 0, Math.PI * 2);
+      // primary-soft: the dark violet fur reads clearly against it (night disc was too low in contrast)
+      ctx.fillStyle = '#E6DEFF';
+      ctx.fill();
+      ctx.save();
+      ctx.clip();
+      const inner = r * 2 * 0.9;
+      const k = Math.min(inner / img.naturalWidth, inner / img.naturalHeight);
+      const w = img.naturalWidth * k;
+      const h = img.naturalHeight * k;
+      ctx.drawImage(img, (s - w) / 2, (s - h) / 2 + r * 0.04, w, h);
+      ctx.restore();
+      ctx.beginPath();
+      ctx.arc(s / 2, s / 2, r, 0, Math.PI * 2);
+      ctx.lineWidth = 12;
+      ctx.strokeStyle = MAP_COLOURS.route;
+      ctx.stroke();
+      const made = finish(canvas);
+      cache.set(key, made);
+      resolve(made);
+    };
+    img.onerror = () => reject(new Error('Bix sprite failed to load.'));
+    img.src = url;
+  });
+}
+
+/** Runtime fallback only: a labelled disc shown when the sprite file cannot load, so the position is never lost. */
 export function bixPlaceholderTexture(): LabelTexture {
   const hit = cache.get('bix');
   if (hit !== undefined) return hit;

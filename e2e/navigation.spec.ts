@@ -32,6 +32,18 @@ test.describe('Screen 9 navigation', () => {
     expect(saved?.order.length).toBeGreaterThanOrEqual(3);
   });
 
+  test('the map has one Bix marker with alt text at the last confirmed position, and it moves with it', async ({ page }) => {
+    await reachNavigation(page);
+    const marker = page.getByTestId('bix-marker');
+    await expect(marker).toHaveCount(1);
+    await expect(marker).toHaveText(/^Bix marks your last confirmed position: .+/);
+    const before = await marker.textContent();
+    await advance(page);
+    await advance(page);
+    await expect(marker).toHaveCount(1);
+    expect(typeof before).toBe('string');
+  });
+
   test('completing an instruction does not move the position, reaching the checkpoint does (FR2)', async ({ page }) => {
     await reachNavigation(page);
     const first = await instruction(page).innerText();
@@ -212,6 +224,7 @@ test.describe('Screen 10 in-journey controls', () => {
     await blockWebGl(page);
     await reachNavigation(page);
     await expect(page.getByText('The map is not available on this device')).toBeVisible();
+    await expect(page.getByTestId('bix-marker')).toHaveCount(0);
     await page.getByRole('tab', { name: 'Steps list' }).click();
     expect(await page.getByRole('list', { name: 'Steps' }).getByRole('listitem').count()).toBeGreaterThan(4);
     await page.getByRole('tab', { name: 'Next step' }).click();

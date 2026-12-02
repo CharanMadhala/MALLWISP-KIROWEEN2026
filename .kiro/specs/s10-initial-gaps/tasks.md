@@ -9,10 +9,10 @@ Roadmap: I-15, I-16a. Mode: Initial. Approval: blanket owner approval in the aut
   - [x] 2.2 Add `tablet` project (768 x 1024, touch); write `e2e/tablet-journey.spec.ts` (overflow, grids, header progress, route summary, navigation panel, done, axe).
   - [x] 2.3 Add opt-in `firefox` and `webkit` projects (`MALLWISP_BROWSERS=cross`, script `test:e2e:cross`); try to launch each; try a cheap local-prefix library fix; if impossible record "could not launch" with the error.
   - [ ] 2.4 Run the suites per project; fix real defects with regression tests; assert the SVG fallback where WebGL is missing; record passed, failed, skipped and could-not-launch counts in `.agents/s10-logs/`.
-- [ ] 3. Bix sprite on the map
-  - [ ] 3.1 Add the shared pose URL and alt helper in `src/ui/BixSprite/`; unit tests (approval rule on night, alt text).
-  - [ ] 3.2 Replace the placeholder disc in the 3D `MarkerLayer` and the SVG fallback with the friendly-wave sprite at the last confirmed node only; hidden text element `data-testid="bix-marker"`; runtime fallback to the disc if the file fails.
-  - [ ] 3.3 Component and e2e checks: one marker, correct node, alt text; reduced motion static; screenshots reviewed.
+- [x] 3. Bix sprite on the map
+  - [x] 3.1 Add the shared pose URL and alt helper in `src/ui/BixSprite/`; unit tests (approval rule on night, alt text).
+  - [x] 3.2 Replace the placeholder disc in the 3D `MarkerLayer` and the SVG fallback with the friendly-wave sprite at the last confirmed node only; hidden text element `data-testid="bix-marker"`; runtime fallback to the disc if the file fails.
+  - [x] 3.3 Component and e2e checks: one marker, correct node, alt text; reduced motion static; screenshots reviewed.
 - [ ] 4. Map frame rate
   - [ ] 4.1 Add explicit-run `e2e/s10-perf.spec.ts`; record the "before" median of three runs in `docs/testing/s10-perf.json` (proxy).
   - [ ] 4.2 Apply the candidate techniques one at a time; keep only measurable wins with unchanged screenshots.
