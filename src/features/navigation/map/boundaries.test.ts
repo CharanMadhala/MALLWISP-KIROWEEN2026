@@ -15,14 +15,21 @@ function files(dir: string): string[] {
   });
 }
 
+const BIX_DEV = join(SRC, 'features', 'bix', 'dev') + sep;
+
 const imports = (file: string): string[] =>
   [...readFileSync(file, 'utf8').matchAll(/(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)].map((m) => m[1] ?? '');
 
 const all = files(SRC).filter((f) => !f.endsWith('boundaries.test.ts'));
 
 describe('map module boundaries', () => {
-  it('only src/features/navigation/map imports three or @react-three', () => {
-    const offenders = all.filter((f) => !f.startsWith(MAP) && imports(f).some((i) => i === 'three' || i.startsWith('three/') || i.startsWith('@react-three/')));
+  it('only src/features/navigation/map (and the Bix option B dev preview) imports three or @react-three', () => {
+    const offenders = all.filter((f) => !f.startsWith(MAP) && !f.startsWith(BIX_DEV) && imports(f).some((i) => i === 'three' || i.startsWith('three/') || i.startsWith('@react-three/')));
+    expect(offenders.map((f) => relative(SRC, f))).toEqual([]);
+  });
+
+  it('nothing outside the Bix dev page imports the option B preview', () => {
+    const offenders = all.filter((f) => !f.startsWith(BIX_DEV) && imports(f).some((i) => /bix\/dev(\/|$)/.test(i)));
     expect(offenders.map((f) => relative(SRC, f))).toEqual([]);
   });
 

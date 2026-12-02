@@ -259,7 +259,7 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
       const place = graph.places.get(id);
       if (place !== undefined) list.push({ id: `stop-${id}`, kind: 'destination', floor: place.floor, x: place.x, y: place.y, label: place.name.slice(0, 18) });
     }
-    if (node !== undefined) list.push({ id: 'bix', kind: 'bix', floor: node.floor, x: node.x, y: node.y });
+    if (node !== undefined) list.push({ id: 'bix', kind: 'bix', floor: node.floor, x: node.x, y: node.y, label: describeNode(graph, view.positionNodeId) });
     return list;
   }, [view, navigation, graph, data]);
 

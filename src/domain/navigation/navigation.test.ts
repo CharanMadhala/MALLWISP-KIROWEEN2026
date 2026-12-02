@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildGraph } from '../routing';
+import { buildGraph, shortestPaths } from '../routing';
 import type { Graph, GraphData } from '../routing';
 import {
   addFacilityStop,
@@ -312,6 +312,84 @@ describe('walking totals (S8)', () => {
     const moved = changeNext(graph, current, 'escalator', STOPS[1] ?? '');
     if (!moved.ok) throw new Error(moved.message);
     expect(moved.progress.walkedM).toBeGreaterThan(0);
+  });
+});
+
+describe('walking totals after an abandoned leg (S10)', () => {
+  const nodeOf = (id: string): string => graph.places.get(id)?.nodeId ?? '';
+
+  it('relocating across floors adds the shortest walk between the two confirmed positions', () => {
+    const progress = begin();
+    const target = nodeOf('ST-SF-001');
+    const moved = relocate(graph, progress, 'escalator', target, false);
+    if (!moved.ok) throw new Error(moved.message);
+    expect(moved.progress.walkedM).toBeGreaterThan(0);
+    expect(moved.progress.walkedMs).toBeGreaterThan(0);
+    const from = graph.nodeIndex.get(progress.anchorNodeId) ?? -1;
+    const to = graph.nodeIndex.get(target) ?? -1;
+    const path = shortestPaths(graph, from, [to], { preference: 'escalator' }).pathTo(to) ?? [];
+    expect(moved.progress.walkedM).toBeCloseTo(path.reduce((sum, step) => sum + step.lengthM, 0), 5);
+    expect(path.some((step) => step.type !== 'WALK')).toBe(true);
+  });
+
+  it('relocating on one floor adds the corridor distance', () => {
+    const target = nodeOf('ST-LGF-001');
+    expect(graph.nodes[graph.nodeIndex.get(target) ?? -1]?.floor).toBe('LGF');
+    const moved = relocate(graph, begin(), 'escalator', target, false);
+    if (!moved.ok) throw new Error(moved.message);
+    expect(moved.progress.walkedM).toBeGreaterThan(0);
+  });
+
+  it('relocating to the same node adds nothing', () => {
+    const moved = relocate(graph, begin(), 'escalator', START, false);
+    if (!moved.ok) throw new Error(moved.message);
+    expect(moved.progress.walkedM).toBe(0);
+    expect(moved.progress.walkedMs).toBe(0);
+  });
+
+  it('adds nothing, and does not fail, when the two positions are not connected', () => {
+    const data = structuredClone(Object.values(graphFiles)[0]);
+    if (data === undefined) throw new Error('graph.json missing');
+    data.connectors = [];
+    const built = buildGraph(data);
+    if (!built.ok) throw new Error('graph rejected');
+    const split = built.graph;
+    const started = startNavigation(split, START, ['ST-LGF-001'], 'escalator');
+    if (!started.ok) throw new Error(started.message);
+    // Reach the only stop, so nothing is left to plan and the relocation stays valid on the split graph.
+    let current = started.progress;
+    for (let guard = 0; guard < 60 && current.arrivedStopId === null; guard += 1) {
+      const next = confirmCheckpoint(split, current, 'escalator', current.confirmedCheckpoints);
+      if (!next.ok) throw new Error(next.message);
+      current = next.progress;
+    }
+    const before = current.walkedM;
+    const upstairs = split.places.get('ST-SF-001')?.nodeId ?? '';
+    const moved = relocate(split, current, 'escalator', upstairs, false);
+    expect(moved.ok).toBe(true);
+    if (moved.ok) expect(moved.progress.walkedM).toBe(before);
+  });
+
+  it('skip and change next count only the confirmed part, nothing estimated', () => {
+    const skipped = skipStop(graph, begin(), 'escalator');
+    if (!skipped.ok) throw new Error(skipped.message);
+    expect(skipped.progress.walkedM).toBe(0);
+    const changed = changeNext(graph, begin(), 'escalator', STOPS[1] ?? '');
+    if (!changed.ok) throw new Error(changed.message);
+    expect(changed.progress.walkedM).toBe(0);
+  });
+
+  it('adds the confirmed part and the walk to the new position together', () => {
+    let current = begin();
+    for (let guard = 0; guard < 20 && current.confirmedCheckpoints < 1; guard += 1) {
+      const next = confirmCheckpoint(graph, current, 'escalator', current.confirmedCheckpoints);
+      if (!next.ok) throw new Error(next.message);
+      current = next.progress;
+    }
+    const confirmedOnly = changeNext(graph, current, 'escalator', STOPS[1] ?? '');
+    const moved = relocate(graph, current, 'escalator', nodeOf('ST-SF-001'), false);
+    if (!confirmedOnly.ok || !moved.ok) throw new Error('replan failed');
+    expect(moved.progress.walkedM).toBeGreaterThan(confirmedOnly.progress.walkedM);
   });
 });
 

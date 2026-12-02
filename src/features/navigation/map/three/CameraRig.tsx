@@ -1,5 +1,5 @@
 import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { PerspectiveCamera } from 'three';
 
 import { ELEVATION_DEG, cameraPosition, clampPose, defaultDistance, fitDistance, nearlyEqual } from './camera-state';
@@ -151,16 +151,22 @@ export function CameraRig({ extent, floorY, resetToken, reducedMotion, command, 
   const dom = useThree((s) => s.gl.domElement);
   const size = useThree((s) => s.size);
   const invalidate = useThree((s) => s.invalidate);
+  const regress = useThree((s) => s.performance.regress);
+  // Any camera movement lowers the render resolution until the camera has been still for the debounce time.
+  const moved = useCallback(() => {
+    regress();
+    invalidate();
+  }, [regress, invalidate]);
 
   const aspect = size.width / Math.max(1, size.height);
   const fit = fitDistance(aspect, FOV_DEG, extent);
   const limits: Limits = { extent, maxDistance: fit * 1.3, reducedMotion, fit };
   const home: CameraPose = { x: extent.widthM / 2, z: extent.depthM / 2, floorY, yaw: 0, distance: defaultDistance(fit, aspect) };
 
-  const [c] = useState<Controller>(() => ({ goal: clampPose(home, limits.extent, limits.maxDistance), current: null, limits, invalidate }));
+  const [c] = useState<Controller>(() => ({ goal: clampPose(home, limits.extent, limits.maxDistance), current: null, limits, invalidate: moved }));
 
   useLayoutEffect(() => {
-    syncController(c, { extent, maxDistance: fit * 1.3, reducedMotion, fit }, invalidate);
+    syncController(c, { extent, maxDistance: fit * 1.3, reducedMotion, fit }, moved);
   });
 
   // Floor change: move the target height, keep the rest.

@@ -1,4 +1,5 @@
 import { Badge } from '../Badge/Badge';
+import { HideBixSwitch } from '../BixSprite/HideBixSwitch';
 import { BrandMark } from '../BrandMark/BrandMark';
 import styles from './Footer.module.css';
 
@@ -11,6 +12,7 @@ export function Footer() {
         <Badge>Demo prices</Badge>
         <Badge>Schematic map, not an official floor plan</Badge>
       </div>
+      <HideBixSwitch />
     </footer>
   );
 }

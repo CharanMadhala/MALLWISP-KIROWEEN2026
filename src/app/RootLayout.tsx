@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 
+import { BixCompanion } from '../features/bix/BixCompanion';
 import { AppShell } from '../ui/AppShell/AppShell';
 import { Button } from '../ui/Button/Button';
 import { ConfirmDialog } from '../ui/ConfirmDialog/ConfirmDialog';
@@ -102,6 +103,7 @@ export function RootLayout() {
         </Stack>
       ) : null}
       <Outlet />
+      <BixCompanion />
       <ConfirmDialog
         open={startOverOpen}
         title="Start over?"

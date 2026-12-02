@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import type { Candidate } from '../../domain/location';
 import type { FacilityOption } from '../../domain/navigation';
 import { Badge } from '../../ui/Badge/Badge';
+import { HideBixSwitch } from '../../ui/BixSprite/HideBixSwitch';
 import { Button } from '../../ui/Button/Button';
 import { Chip } from '../../ui/Chip/Chip';
 import { Field } from '../../ui/Field/Field';
@@ -53,6 +54,7 @@ export function MoreSheet(props: MoreSheetProps) {
         <Action icon={<Icon icon={Coffee} />} title="Add a facility stop" hint="Refreshments, washroom or seating" onClick={props.onFacility} />
         <Action icon={<Icon icon={Pause} />} title="Pause journey" hint="Keeps your progress and list" onClick={props.onPause} />
       </div>
+      <HideBixSwitch />
       <Button variant="ghost" onClick={props.onClose}>
         Close
       </Button>

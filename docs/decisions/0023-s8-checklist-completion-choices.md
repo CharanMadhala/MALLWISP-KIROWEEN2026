@@ -15,3 +15,5 @@ Date: 3 December 2026. Sprint S8 (`s8-checklist-completion`), roadmap I-12. Stat
 
 ## Not decided here
 Rich celebration motion (Final Mode); real product photography; a lift animation; the light-map option (decision 0004); live AI for location (I-17b).
+
+**Update (S10, task 5):** item 5 is refined. On "I'm somewhere else" (and pause then resume elsewhere) the shortest walk between the last confirmed position and the newly confirmed one is also added. Skip, change next, add facility stop and pause still add only the confirmed part. The total is a lower bound, never an estimate of the unconfirmed remainder. See `.kiro/specs/s10-initial-gaps/design.md` section 5.

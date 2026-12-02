@@ -6,8 +6,9 @@ import type { FloorGeometry } from '../geometry';
 import { labelReadable, labelScope, screenHeightPx, truncateLabel } from '../labels';
 import { MAP_COLOURS, categoryColour } from '../map-colours';
 import type { MapData, MapMarker } from '../types';
+import { BixMarker } from './BixMarker';
 import { LabelSprite } from './LabelSprite';
-import { bixPlaceholderTexture, facilityTexture, pinTexture, storeLabelTexture } from './textures';
+import { facilityTexture, pinTexture, storeLabelTexture } from './textures';
 import type { ViewState } from './camera-state';
 
 interface MarkerLayerProps {
@@ -79,7 +80,7 @@ export function MarkerLayer({ geometry: g, y, stores, selectedStoreIds, hasRoute
       </group>
       {floorMarkers.map((m) =>
         m.kind === 'bix' ? (
-          <LabelSprite key={m.id} texture={bixPlaceholderTexture()} position={[m.x, y + 1.5, m.y]} height={7} anchorBottom renderOrder={30} />
+          <BixMarker key={m.id} position={[m.x, y + 1.5, m.y]} view={view} />
         ) : (
           <LabelSprite
             key={m.id}

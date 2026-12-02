@@ -17,4 +17,11 @@ describe('Footer', () => {
     expect(html).toContain('>Demo prices</span>');
     expect(html).toContain('>Schematic map, not an official floor plan</span>');
   });
+
+  it('has a Hide Bix switch that is off by default', () => {
+    const html = render(<Footer />);
+    expect(html).toContain('role="switch"');
+    expect(html).toContain('Hide Bix');
+    expect(html).not.toContain('checked');
+  });
 });

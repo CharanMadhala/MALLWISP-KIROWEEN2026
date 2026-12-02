@@ -32,7 +32,9 @@ The older master-plan description (blue body, turquoise wings, pale belly, "nine
 
 ## 4. Hard rules
 
-Never redesign, recolour, distort or re-proportion Bix. Never create alternative mascots or unrelated baby-bat designs. Never build Bix from code primitives (that would redesign him). Never copy protected characters. Do not invent expressions or animations that conflict with the personality. Use Bix to serve a user need (guidance, feedback, delight), not as decoration on every screen. Keep the approved reference authoritative; if a new pose is needed, verify it matches the approved design before use.
+Never redesign, recolour, distort or re-proportion Bix. Never create alternative mascots or unrelated baby-bat designs. Never build Bix from code primitives (that would redesign him). Never copy protected characters. Do not invent expressions or animations that conflict with the personality. Never cover or block a control, and never replace text instructions. Keep the approved reference authoritative; if a new pose is needed, verify it matches the approved design before use.
+
+**Relaxed by decision 0026 (the owner asked for a more alive Bix):** Bix may appear as a site-wide companion that reacts to the state of the app (section 6A), not only in fixed spots, and he is no longer limited to "a user need only": a small idle presence is allowed. The companion always uses the approved sprites (section 5) and the night rule in the manifest.
 
 ## 5. Approved pose and expression catalogue (v1)
 
@@ -77,6 +79,16 @@ Bix does **not** appear on every screen, never blocks controls, and never replac
 
 Bix's map position is the last confirmed position, never a live guess.
 
+## 6A. Site-wide companion (decision 0026)
+
+- **What:** one companion sprite, fixed to a free corner or edge spot of the viewport, that follows app state: welcome and resume wave; thinking while AI work, matching or location resolving runs; confused on no match, ambiguous location or error; pointing for navigation turn guidance; flying for planning and floor transitions; resting when paused and in empty states; celebrating on route ready, purchase and completion. A short bubble (about ten words) appears on a state change only.
+- **Never in the way:** the companion takes no pointer events, picks a spot that overlaps no control, sticky or fixed bar or map canvas, re-checks on scroll, resize and layout change, and hides itself when no free spot exists. It is smaller on phones and uses corner spots only.
+- **Once only:** if a screen already shows its own Bix sprite, the companion is not rendered.
+- **Night rule:** a pose with `nightApproved` in the manifest may sit on a dark background; any other pose sits on a light tile whenever the background under it is dark.
+- **Motion:** JavaScript-driven motion (float, bob, tilt, glide to another free spot, looking around) is allowed strictly where it enhances the look, never delays an action, and is static under `prefers-reduced-motion`. Still no wing flapping and no rigging (section 10).
+- **Hide Bix:** a "Hide Bix" switch in the footer and in the navigation "More actions" sheet hides the companion and in-screen sprites. It persists in `localStorage['mallwisp.bix.v1']`, survives Start over, and the map position marker stays (it is functional).
+- **On hold:** a real 3D model (section 11) and a Rive or Lottie rig need owner-supplied assets and approval. A 2.5D three.js card preview of the same sprites exists on a dev page only.
+
 ## 7. Placement, size and composition
 
 - Sticker treatment: thick white outline plus a hard ink offset shadow, echoing the press base. No soft glow.
@@ -106,7 +118,7 @@ How it works and the rules:
 - If a cutout fails review, fix the config and re-run that pose; fall back to the `Bix_4` style only with owner approval.
 ## 10. Animation (Initial Mode)
 
-CSS transforms only: float, bob, tilt, squash on arrival, glide along a path, hop between map nodes. The art is not rigged, so wings do not flap. Honour reduced motion by replacing motion with static poses. Never delay functional actions. Animation technology beyond CSS (Rive, other runtimes) is not selected and needs approval.
+CSS transforms and the Web Animations API only: float, bob, tilt, squash on arrival, glide along a path, hop between map nodes. The art is not rigged, so wings do not flap. Honour reduced motion by replacing motion with static poses. Never delay functional actions. JavaScript-scheduled motion (Web Animations API) is allowed for the companion (section 6A). Animation technology beyond that (Rive, other runtimes) is not selected and needs approval.
 
 ## 11. 3D option
 
