@@ -38,3 +38,19 @@
   color: var(--night-text);
   border-color: var(--night-line);
 }
+
+/* Appear: a small scale-in on the press easing and colour timing. No opacity change, so contrast is never lowered mid-way. */
+@media (prefers-reduced-motion: no-preference) {
+  .badge {
+    animation: badge-in var(--dur-base) var(--ease) 1;
+  }
+}
+
+@keyframes badge-in {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: none;
+  }
+}

@@ -1,0 +1,27 @@
+/* Glow-free lift scene inside the navigation panel. Static final state unless motion is allowed. */
+.lift { display: flex; align-items: center; gap: var(--s-md); padding: 10px 14px; border: 2px solid var(--night-line); border-radius: 12px; background: var(--night); color: var(--night-text); pointer-events: none; }
+.shaft { position: relative; flex: 0 0 auto; width: 96px; height: 72px; overflow: hidden; border: 2px solid var(--night-line); border-radius: 8px; background: var(--night-raised); }
+.bix { position: absolute; inset-inline: 0; bottom: 4px; display: grid; place-items: center; }
+.door { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--night-base); border: 2px solid var(--night-line); transition: transform var(--dur-base) var(--ease); }
+.left { left: 0; transform: translateX(-100%); }
+.right { right: 0; transform: translateX(100%); }
+.labels { position: relative; margin: 0; display: grid; font: 600 1rem/1.3 var(--font-body); }
+.from { grid-area: 1 / 1; visibility: hidden; color: var(--night-text-muted); }
+.to { grid-area: 1 / 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .door { transition: none; }
+  .left { animation: door-left var(--motion-lift) var(--ease) both; }
+  .right { animation: door-right var(--motion-lift) var(--ease) both; }
+  .up .bix { animation: ride-up var(--motion-lift) var(--ease) both; }
+  .down .bix { animation: ride-down var(--motion-lift) var(--ease) both; }
+  .from { visibility: visible; animation: label-out var(--motion-lift) linear both; }
+  .to { animation: label-in var(--motion-lift) linear both; }
+}
+
+@keyframes door-left { 0%, 85%, 100% { transform: translateX(-100%); } 20%, 60% { transform: translateX(0); } }
+@keyframes door-right { 0%, 85%, 100% { transform: translateX(100%); } 20%, 60% { transform: translateX(0); } }
+@keyframes ride-up { 0%, 20% { transform: translateY(0); } 60% { transform: translateY(-24px); } 100% { transform: translateY(0); } }
+@keyframes ride-down { 0%, 20% { transform: translateY(-24px); } 60% { transform: translateY(0); } 100% { transform: translateY(0); } }
+@keyframes label-out { 0%, 40% { opacity: 1; } 55%, 100% { opacity: 0; } }
+@keyframes label-in { 0%, 40% { opacity: 0; } 60%, 100% { opacity: 1; } }

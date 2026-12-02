@@ -20,7 +20,11 @@ import {
 } from '../../domain/navigation';
 import type { NavProgress, NavResult, NavView } from '../../domain/navigation';
 import { planFromChoices } from '../../domain/route-plan';
+import { LazyScene } from '../../ui/motion/LazyScene';
+import { useTimedFlag } from '../../ui/motion/useTimedFlag';
 import { ConfirmDialog } from '../../ui/ConfirmDialog/ConfirmDialog';
+import { useBixCue } from '../bix/bix-cue-store';
+import { RESUMED_CUE_MS, navigationCue } from '../bix/screen-cues';
 import { getAssistantSessionId } from '../assistant/http-service';
 import { listOptionsPage } from '../location/list-options';
 import { buildLocationData } from '../location/location-data';
@@ -32,12 +36,15 @@ import { initialState, reduce } from '../location/location-state';
 import type { MapMarker, Point, RendererStatus } from './map/types';
 import { loadTripData, stopsForTrip } from '../route-summary/trip-data';
 import type { TripData } from '../route-summary/trip-data';
+import { LIFT_HOLD_MS, transitionModel } from './floor-transition/transition';
+import type { FloorTransitionModel } from './floor-transition/transition';
 import { FacilitySheet, MoreSheet, NextSheet, RelocateSheet } from './ActionSheets';
 import { DEFAULT_SHOWN, FACILITY_FILTERS } from './model';
 import type { PanelModel, StopChoice } from './model';
 import { NavigationView } from './NavigationView';
 
 const NavMap = lazy(() => import('./NavMap'));
+const FloorTransition = lazy(() => import('./floor-transition/FloorTransition'));
 /** The "recalculating" state stays up at least this long so it is visible even though the engine is fast. */
 const RECALC_MS = 250;
 const MAX_TAP_LABEL_M = 15;
@@ -88,6 +95,9 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
   const [search, setSearch] = useState('');
   const [svc] = useState<LocationService>(() => service ?? createService());
   const [reduced] = useState(prefersReducedMotion);
+  const [lift, setLift] = useState<FloorTransitionModel | undefined>(undefined);
+  const [liftOn, showLift] = useTimedFlag(LIFT_HOLD_MS);
+  const [resumedOn, markResumed] = useTimedFlag(RESUMED_CUE_MS);
   const [loc, dispatch] = useReducer(reduce, undefined, () => initialState('LGF'));
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const counter = useRef(0);
@@ -288,8 +298,20 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
 
   function reached() {
     if (navigation === null || graph === undefined) return;
+    const changing = view?.current;
     const result = confirmCheckpoint(graph, navigation, pref, navigation.confirmedCheckpoints);
-    apply(result);
+    // The lift scene starts after the confirmation has been applied, so it never delays the action.
+    if (apply(result) && panel?.floorChange !== undefined && changing !== undefined) {
+      setLift(
+        transitionModel({
+          fromName: floorName(changing.fromFloorId),
+          toName: floorName(changing.floorId),
+          fromOrder: graph.floors.get(changing.fromFloorId)?.order ?? 0,
+          toOrder: graph.floors.get(changing.floorId)?.order ?? 0,
+        }),
+      );
+      showLift();
+    }
     setPanelTab('next');
   }
 
@@ -332,7 +354,10 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
     closeSheets();
     recalc(() => {
       const ok = apply(relocate(graph, navigation, pref, target.nodeId, manualOrder === null), () => `Route recalculated from ${target.name}.`);
-      if (ok && resumeAfter) sessionStore.getState().setPaused(false);
+      if (ok && resumeAfter) {
+        sessionStore.getState().setPaused(false);
+        markResumed();
+      }
       return ok;
     });
     setResumeAfter(false);
@@ -395,6 +420,8 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
       </Suspense>
     );
 
+  useBixCue(navigationCue({ floorPending: confirm === 'floor', transitioning: liftOn, resumed: resumedOn, instructionKind: view?.current?.kind }));
+
   const lastLandmark = view === undefined || graph === undefined ? '' : describeNode(graph, view.positionNodeId);
 
   return (
@@ -408,6 +435,13 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
         notice={notice}
         panelTab={panelTab}
         map={map}
+        transition={
+          liftOn && lift !== undefined ? (
+            <LazyScene fallback={null}>
+              <FloorTransition {...lift} />
+            </LazyScene>
+          ) : null
+        }
         mapUnavailable={mapStatus === 'unavailable'}
         shownFilters={shown}
         filtersOpen={filtersOpen}
@@ -589,6 +623,7 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
         onConfirm={() => {
           setConfirm('none');
           sessionStore.getState().setPaused(false);
+          markResumed();
         }}
         onCancel={() => {
           setConfirm('none');

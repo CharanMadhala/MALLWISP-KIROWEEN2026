@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 
+import { useTimedFlag } from '../../ui/motion/useTimedFlag';
+import { useBixCue } from '../bix/bix-cue-store';
+import { PURCHASED_CUE_MS, storeCue } from '../bix/screen-cues';
 import { navigateWithoutPause } from '../../app/navigation-state';
 import { sessionStore, useSession } from '../../app/session-store';
 import { addFacilityStop, changeNext, continueAfterArrival, facilityOptions, setPurchased, setStoreDone, storePosition } from '../../domain/navigation';
@@ -29,6 +32,8 @@ export function StoreScreen() {
   const [sheet, setSheet] = useState<Sheet>('none');
   const [facilityMessage, setFacilityMessage] = useState<string | undefined>(undefined);
   const [message, setMessage] = useState<string | undefined>(undefined);
+  const [justBought, markBought] = useTimedFlag(PURCHASED_CUE_MS);
+  useBixCue(storeCue(justBought));
 
   useEffect(() => {
     let current = true;
@@ -112,8 +117,10 @@ export function StoreScreen() {
         last={last}
         canChooseOther={navigation.order.length > 1}
         message={message}
+        celebrating={justBought}
         onToggleItem={(itemId, bought) => {
           save(setPurchased(navigation, itemId, bought));
+          if (bought) markBought();
         }}
         onDone={() => {
           save(setStoreDone(navigation, storeId, true));

@@ -4,6 +4,7 @@ import { navigateWithoutPause } from '../../app/navigation-state';
 import type { Preference } from '../../app/session-schema';
 import { sessionStore, useSession } from '../../app/session-store';
 import { useBixCue } from '../bix/bix-cue-store';
+import { emptyCue } from '../bix/screen-cues';
 import { planFromChoices } from '../../domain/route-plan';
 import { useIsPhone } from '../../ui/useIsPhone';
 import { canRemoveStop, routedStopCount } from './remove-guard';
@@ -83,7 +84,10 @@ export function RouteSummaryScreen() {
   }, [trip, navigate]);
 
   useBixCue(
-    recalculating ? 'route-planning' : trip?.result === undefined ? undefined : trip.result.ok ? 'route-ready' : 'no-route',
+    emptyCue(
+      trip !== undefined && trip.stops.length === 0,
+      recalculating ? 'route-planning' : trip?.result === undefined ? undefined : trip.result.ok ? 'route-ready' : 'no-route',
+    ),
   );
 
   const itemName = (id: string) => items.find((item) => item.id === id)?.name;

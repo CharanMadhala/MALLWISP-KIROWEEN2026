@@ -28,6 +28,8 @@ export interface NavigationViewProps {
   panelTab: 'next' | 'steps';
   /** The lazy map, or null while it loads or when no map is wanted. */
   map: ReactNode;
+  /** The lazy lift scene shown for a moment after a floor change is confirmed, or null. */
+  transition?: ReactNode;
   mapUnavailable: boolean;
   shownFilters: readonly string[];
   filtersOpen: boolean;
@@ -125,6 +127,7 @@ function PanelBody(props: NavigationViewProps & { panel: PanelModel }) {
         </div>
       ) : (
         <div role="tabpanel" id="nav-panel-next" aria-labelledby="nav-panel-tab-next" className={styles.next}>
+          {props.transition ?? null}
           {props.rerouting ? (
             <div className={styles.rerouting} data-testid="rerouting">
               <Loader label="Rerouting" />
@@ -156,7 +159,9 @@ function PanelBody(props: NavigationViewProps & { panel: PanelModel }) {
                 {panel.nextStopLabel !== undefined ? <Badge variant="accent">{panel.nextStopLabel}</Badge> : null}
               </div>
               <div className={styles.instrRow}>
-                <BixSprite pose={panel.pose} size={panel.pose === 'flying' ? 64 : 64} decorative />
+                <span key={panel.stepIndex} className={styles.hop} data-testid="bix-hop">
+                  <BixSprite pose={panel.pose} size={64} decorative />
+                </span>
                 <p className={styles.instr} data-testid="instruction">
                   {panel.instruction}
                 </p>

@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import type { ReactNode } from 'react';
 
 import { Badge } from '../../ui/Badge/Badge';
@@ -9,10 +10,13 @@ import { Checkbox } from '../../ui/Checkbox/Checkbox';
 import { Icon } from '../../ui/Icon/Icon';
 import { ArrowLeftRight, ArrowRight, Check, Coffee, Flag, Pause, RefreshCw, TriangleAlert } from '../../ui/icons';
 import { Eyebrow } from '../../ui/layout/Eyebrow';
+import { LazyScene } from '../../ui/motion/LazyScene';
 import { Loader } from '../../ui/Loader/Loader';
 import { Notice } from '../../ui/Notice/Notice';
 import { StoreSticker } from '../../ui/StoreSticker/StoreSticker';
 import styles from './StoreScreen.module.css';
+
+const Celebration = lazy(() => import('../completion/Celebration'));
 
 export interface StoreItemRow {
   itemId: string;
@@ -37,6 +41,8 @@ export interface StoreViewProps {
   /** Another stop remains that could be visited in a different order. */
   canChooseOther: boolean;
   message: string | undefined;
+  /** An item was just marked bought: small sparkles around Bix for a moment. */
+  celebrating?: boolean;
   onToggleItem: (itemId: string, bought: boolean) => void;
   onDone: () => void;
   onNext: () => void;
@@ -138,7 +144,14 @@ export function StoreView(props: StoreViewProps): ReactNode {
 
           <aside className={styles.col} aria-label="What next">
             <div className={styles.bixRow}>
-              <BixSprite pose={happy ? 'celebrating' : 'friendly-wave'} size={110} decorative />
+              <span className={styles.bixWrap}>
+                <BixSprite pose={happy ? 'celebrating' : 'friendly-wave'} size={110} decorative />
+                {props.celebrating === true ? (
+                  <LazyScene fallback={null}>
+                    <Celebration size="sm" />
+                  </LazyScene>
+                ) : null}
+              </span>
               <Bubble>{happy ? 'Got it! Your list is up to date.' : 'Here we are! Take your time.'}</Bubble>
             </div>
             <Card variant="paper">
