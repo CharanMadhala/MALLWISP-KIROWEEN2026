@@ -107,6 +107,8 @@ docs/             roadmap, decisions, architecture, API, data, setup, deployment
 
 **Icons.** [Lucide](https://lucide.dev) through `lucide-react` 1.84.0, ISC licence.
 
+**Comparison sprites.** Five building sprites in `src/assets/stickers/kenney/` are rendered from the City Kit (Commercial) by [Kenney](https://kenney.nl), CC0 1.0 (credit optional, given here; licence file kept beside them). They appear only on the dev comparison page `stickers.html`, not in the app.
+
 **Main libraries** (licences read from the installed packages):
 
 | Package | Licence |

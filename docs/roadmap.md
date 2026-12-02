@@ -130,7 +130,7 @@ Start only after Initial Mode is complete and the whole app is verified. Separat
 
 - [ ] **F-01 Visual polish and animation.** Rich transitions, floor-transition animation, planning animation, micro-interactions. Also the place for any further design changes after the lock (decision 0009): collect them, show options in the previews, get approval, record a decision. Status: In progress. Bix companion A built, B preview, C and D on hold (spec `.kiro/specs/f1-bix-companion/`, decision 0026, `docs/testing/f1-bix-verification.md`).
 - [ ] **F-02 Original costume characters for Welcome.** Original illustrations (not stock). Status: Proposed.
-- [ ] **F-03 Storefront stickers and loading backdrop.** Store sticker set in the approved style; Archist-style backdrop. Status: Proposed.
+- [ ] **F-03 Storefront stickers and loading backdrop.** Store sticker set in the approved style; Archist-style backdrop. Status: In progress (sticker part). Sticker options compared, style proposed: detailed storefront by default with the badge at 48px, wired into planning, route, arrival, store and completion (sprint F3, decision 0027, report docs/testing/f3-stickers-verification.md). Loading backdrop not started, so F-03 stays open.
 - [ ] **F-04 Product imagery.** Replace category illustrations with licensed or original art. Status: Proposed.
 - [ ] **F-05 Optional 3D Bix spike.** Pass criteria in `bix.md`. Status: Deferred.
 - [ ] **F-06 Hackathon submission assets.** Video, write-up, Kiro evidence (specs, steering, hooks, decisions, tests, `design/`). Status: Proposed.
