@@ -25,13 +25,13 @@ Roadmap: I-15, I-16a. Mode: Initial. Approval: blanket owner approval in the aut
   - [x] 6.1 Add `test-seam.ts` guarded by `import.meta.env.MODE === 'gallery'` with the `no-connectors` patch; unit test.
   - [x] 6.2 Rewrite the disconnected-route spec to use the seam; add the control check that the journey connects without it; confirm the spec fails with the seam disabled.
   - [x] 6.3 `npm run build` then `grep -R mallwisp-test-seam dist`: expect no match; record.
-- [ ] 7. README
-  - [ ] 7.1 Write `README.md` with setup, scripts, layout, honest testing and browser notes, credits and licences (Plinth by Uiverse Design with the original creator as in the design pack, fonts, Lucide ISC, axe MPL-2.0, main libraries), Bix art rights note, licence pending.
-  - [ ] 7.2 Check: `git ls-files LICENSE` empty; the reference mall is not named.
-- [ ] 8. Local deployment readiness (I-16a)
-  - [ ] 8.1 Run Netlify CLI offline build and serve; check headers, CSP, SPA redirect and function bundling; save logs in `.agents/s10-logs/netlify-*.log`.
-  - [ ] 8.2 Real-browser run against the served build; fix real CSP violations in `netlify.toml` with a decision note.
-  - [ ] 8.3 Write `docs/setup/deployment-readiness.md` (env vars from `.env.example` and `src/server`, checklist, I-16b owner steps). Skipped steps are recorded with the reason.
+- [x] 7. README
+  - [x] 7.1 Write `README.md` with setup, scripts, layout, honest testing and browser notes, credits and licences (Plinth by Uiverse Design with the original creator as in the design pack, fonts, Lucide ISC, axe MPL-2.0, main libraries), Bix art rights note, licence pending.
+  - [x] 7.2 Check: `git ls-files LICENSE` empty; the reference mall is not named.
+- [x] 8. Local deployment readiness (I-16a)
+  - [x] 8.1 Run Netlify CLI offline build and serve; check headers, CSP, SPA redirect and function bundling; save logs in `.agents/s10-logs/netlify-*.log`.
+  - [x] 8.2 Real-browser run against the served build; fix real CSP violations in `netlify.toml` with a decision note.
+  - [x] 8.3 Write `docs/deployment/local-readiness.md` (env vars from `.env.example` and `src/server`, checklist, I-16b owner steps). Skipped steps are recorded with the reason.
 - [ ] 9. Update affected documentation
   - [ ] 9.1 Decision 0025; `docs/testing/s10-verification.md` with real counts, "Owner checks left" and "Open items"; `docs/setup/getting-started.md`; `docs/kiro-setup-overview.txt` if affected.
 - [ ] 10. Validate sprint and update roadmap

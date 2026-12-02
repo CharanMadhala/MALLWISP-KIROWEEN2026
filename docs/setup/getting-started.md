@@ -1,5 +1,7 @@
 # Getting started
 
+The project overview, scripts table, credits and licence status are in the [README](../../README.md). Environment variables, the local Netlify checks and the owner's deployment steps are in [docs/deployment/local-readiness.md](../deployment/local-readiness.md). This guide holds the developer details.
+
 Audience: a developer who has just cloned the repository. Scope: sprints S0a (I-02a, scaffold and tooling), S0b (I-02b, tokens, fonts, shared UI and app shell) and S0c (I-02c, router, journey state, persistence, Start over), plus the engine and data sprints S1 (dataset, I-03), S2 (routing) and S4a (AI layer). The app is a router inside the app shell (S0c). Every screen is real (Welcome, Assistant, Editable list, Discovery, Planning, Start location, Route summary, Navigation with its in-journey controls, Store arrival and Completion, built in S4 to S8). `src/app/placeholders/` is now only a fallback for a route with no screen.
 
 ## 1. Prerequisites
@@ -21,11 +23,13 @@ The output must start with `v24.`. `.npmrc` sets `engine-strict=true`, so `npm c
 npm ci
 ```
 
-One-time browser install for the end-to-end tests (Chromium only; the Playwright config uses no other browser):
+One-time browser install for the end-to-end tests:
 
 ```bash
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 ```
+
+Chromium runs the default suite (projects `mobile`, `desktop` and `tablet`). Firefox and WebKit are used only by the opt-in `npm run test:e2e:cross`. They need system libraries; add `--with-deps` where root access and a supported distribution exist. The S10 sandbox could not launch them (missing GTK, NSS and a newer glibc), so no cross-browser pass is claimed from there.
 
 `npm ci` does not download browsers. Run the browser install again only on a new machine or after a Playwright upgrade.
 
@@ -162,8 +166,8 @@ Notes:
 `netlify.toml` sets the build command (`npm run ci:build`), publish directory (`dist`), `NODE_VERSION`, the single-page-app redirect (`/*` to `/index.html`, status 200) and security headers (a strict Content-Security-Policy with no `unsafe-eval`, `X-Content-Type-Options`, `Referrer-Policy`, and frame protection through `X-Frame-Options` and CSP `frame-ancestors`). It contains no secret or site identifier. Comments in the file list which later sprints may need to widen the CSP.
 
 - **Nothing has been deployed.** No Netlify site was linked or changed, and no Netlify command was run. Deployment needs the owner's explicit approval (`deployment.md`).
-- **Headers are not verified locally.** `vite preview` does not apply the headers in `netlify.toml`. Header delivery is verified during deployment readiness (roadmap task I-16).
-- **Functions directory.** `netlify.toml` points `[functions] directory` at `netlify/functions`, which S4a created with three wrappers (`extract.mts`, `location.mts`, `health.mts`). They have not been built or run by Netlify; the first deploy preview (I-16) confirms that. `netlify.toml` was not changed, so no `/api` alias exists yet and the functions answer at `/.netlify/functions/<name>`.
+- **Headers.** `vite preview` does not apply the headers in `netlify.toml`. In S10 (I-16a) they were verified against `netlify serve --offline`, the CLI's local emulation, and a browser journey showed no CSP violation. Delivery on a real Netlify site is still unverified (I-16b). Details: `docs/deployment/local-readiness.md`.
+- **Functions directory.** `netlify.toml` points `[functions] directory` at `netlify/functions`, which S4a created with three wrappers (`extract.mts`, `location.mts`, `health.mts`). `netlify build --offline` bundled them and `netlify serve --offline` ran them with the scripted provider (S10). Netlify's real platform has not run them; the first deploy preview (I-16b) confirms that. `netlify.toml` was not changed, so no `/api` alias exists yet and the functions answer at `/.netlify/functions/<name>`.
 
 ## 8. Dependencies
 
@@ -230,4 +234,4 @@ Added by S0d (owner approved; `sharp` only, no AI background-removal library):
 
 ## 9. Deferred
 
-- No `LICENSE` file and no `README.md` yet. The licence decision and the README (with Plinth/Uiverse attribution) are deferred; the licence is listed under open decisions in `docs/roadmap.md`.
+- No `LICENSE` file. The licence decision is deferred; the README says it is pending, and it is listed under open decisions in `docs/roadmap.md`. The README (with the Plinth and Uiverse attribution) exists since S10.
