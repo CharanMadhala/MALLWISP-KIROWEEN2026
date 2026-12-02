@@ -133,7 +133,7 @@ Start only after Initial Mode is complete and the whole app is verified. Separat
 - [ ] **F-03 Storefront stickers and loading backdrop.** Store sticker set in the approved style; Archist-style backdrop. Status: In progress (sticker part). Sticker options compared, style proposed: detailed storefront by default with the badge at 48px, wired into planning, route, arrival, store and completion (sprint F3, decision 0027, report docs/testing/f3-stickers-verification.md). Loading backdrop not started, so F-03 stays open.
 - [ ] **F-04 Product imagery.** Replace category illustrations with licensed or original art. Status: Proposed.
 - [ ] **F-05 Optional 3D Bix spike.** Pass criteria in `bix.md`. Status: Deferred.
-- [ ] **F-06 Hackathon submission assets.** Video, write-up, Kiro evidence (specs, steering, hooks, decisions, tests, `design/`). Status: Proposed.
+- [ ] **F-06 Hackathon submission assets.** Video, write-up, Kiro evidence (specs, steering, hooks, decisions, tests, `design/`). Status: In progress (draft only). A draft write-up (`docs/submission/write-up-draft.md`, with a video script outline) and a Kiro evidence index (`docs/submission/kiro-evidence-index.md`) exist and are marked DRAFT. The video and the final write-up are owner steps. Stays unticked.
 
 ## Deferred
 
