@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createHttpAssistantService } from './http-service';
+import { createHttpAssistantService, createRandomId } from './http-service';
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
@@ -119,5 +119,16 @@ describe('http assistant service', () => {
     const odd = { ok: true, data: { result: { items: [{ name: 'Car', category: 'x.y', brands: [], budgetRupees: 5e9, attributes: {}, clarifications: [] }], unsupported: [] } } };
     const outcome = await service(() => Promise.resolve(jsonResponse(odd))).extract('a');
     expect(outcome.ok && outcome.items[0]?.budgetRupees).toBeUndefined();
+  });
+});
+
+describe('createRandomId', () => {
+  it('uses randomUUID when the context is secure', () => {
+    expect(createRandomId({ randomUUID: () => 'abc-123', getRandomValues: ((a: Uint8Array) => a) as Crypto['getRandomValues'] })).toBe('abc-123');
+  });
+  it('falls back to getRandomValues on plain HTTP, where randomUUID is missing', () => {
+    const id = createRandomId({ getRandomValues: globalThis.crypto.getRandomValues.bind(globalThis.crypto) });
+    expect(id).toMatch(/^[A-Za-z0-9_-]{8,64}$/);
+    expect(id).not.toBe(createRandomId({ getRandomValues: globalThis.crypto.getRandomValues.bind(globalThis.crypto) }));
   });
 });

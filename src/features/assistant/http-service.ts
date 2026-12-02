@@ -86,16 +86,23 @@ export function createHttpAssistantService(options: HttpServiceOptions): Assista
 
 const SESSION_ID_KEY = 'mallwisp.assistant-session';
 
+/** A random id. crypto.randomUUID exists only in secure contexts (HTTPS or localhost), so on plain HTTP, such as a phone reaching a dev server over the LAN, fall back to getRandomValues, which works everywhere. */
+export function createRandomId(cryptoApi: Pick<Crypto, 'getRandomValues'> & { randomUUID?: () => string } = globalThis.crypto): string {
+  if (typeof cryptoApi.randomUUID === 'function') return cryptoApi.randomUUID();
+  const bytes = cryptoApi.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 /** A random id for the server's per-session AI budget. Kept in sessionStorage so it is stable per tab and never persisted. */
 export function getAssistantSessionId(): string {
   try {
     const existing = globalThis.sessionStorage.getItem(SESSION_ID_KEY);
     if (existing !== null && /^[A-Za-z0-9_-]{8,64}$/.test(existing)) return existing;
-    const created = globalThis.crypto.randomUUID();
+    const created = createRandomId();
     globalThis.sessionStorage.setItem(SESSION_ID_KEY, created);
     return created;
   } catch {
-    return globalThis.crypto.randomUUID();
+    return createRandomId();
   }
 }
 
