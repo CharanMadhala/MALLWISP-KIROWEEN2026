@@ -23,7 +23,7 @@ export default function RouteMiniMap({ data, route, startNodeId, reducedMotion }
       data={data}
       activeFloor={floor}
       onActiveFloorChange={setFloor}
-      floorMode="stacked"
+      floorMode="active-only"
       route={route}
       markers={markers}
       selectedStoreIds={route.stopIds}

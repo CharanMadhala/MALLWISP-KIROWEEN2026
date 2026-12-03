@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { navigateWithoutPause } from '../../app/navigation-state';
 import { sessionStore, useSession } from '../../app/session-store';
-import { MAX_ITEMS, UNKNOWN_CATEGORY, isUnmatched, nextItemId } from '../../domain/shopping/types';
+import { MAX_ITEMS, isUnmatched, nextItemId } from '../../domain/shopping/types';
+import { AddItemSheet } from '../add-item/AddItemSheet';
+import type { WizardResult } from '../add-item/wizard-model';
 import type { ShoppingItem } from '../../domain/shopping/types';
 import { useIsPhone } from '../../ui/useIsPhone';
 import { useBixCue } from '../bix/bix-cue-store';
@@ -25,6 +27,7 @@ export function ListScreen() {
   const [selectedId, setSelectedId] = useState<string | undefined>(undefined);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [invalid, setInvalid] = useState(false);
+  const [wizardOpen, setWizardOpen] = useState(false);
 
   function select(id: string) {
     setSelectedId(id);
@@ -51,30 +54,34 @@ export function ListScreen() {
     setSheetOpen(false);
   }
 
+  /** S12: "Add item" opens the step-by-step pop-up; the new item is selected once it is added. */
   function add() {
+    if (sessionStore.getState().shoppingList.length >= MAX_ITEMS) return;
+    setWizardOpen(true);
+  }
+  function addFromWizard(result: WizardResult): string | undefined {
     const session = sessionStore.getState();
-    if (session.shoppingList.length >= MAX_ITEMS) return;
     const item: ShoppingItem = {
       id: nextItemId(session.shoppingList),
-      name: 'New item',
-      category: UNKNOWN_CATEGORY,
-      brands: [],
+      name: result.name,
+      category: result.category,
+      brands: result.brands,
+      ...(result.budgetRupees !== undefined ? { budgetRupees: result.budgetRupees } : {}),
       attributes: {},
       flagged: false,
       source: 'manual',
     };
-    session.addItem(item);
+    if (!session.addItem(item)) return `Your list can have up to ${String(MAX_ITEMS)} items. Remove one first.`;
     setSelectedId(item.id);
     setInvalid(false);
-    setSheetOpen(true);
-  }
-
-  function confirm() {
+    return undefined;
+  }  function confirm() {
     if (invalid || !sessionStore.getState().confirmList()) return;
     navigateWithoutPause(() => void navigate('/discover'));
   }
 
   return (
+    <>
     <ListView
       items={items}
       selectedId={selectedId}
@@ -95,5 +102,13 @@ export function ListScreen() {
       }}
       onConfirm={confirm}
     />
+    <AddItemSheet
+      open={wizardOpen}
+      onAdd={addFromWizard}
+      onClose={() => {
+        setWizardOpen(false);
+      }}
+    />
+    </>
   );
 }

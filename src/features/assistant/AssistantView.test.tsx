@@ -30,7 +30,7 @@ function view(overrides: Partial<AssistantViewProps> = {}) {
       onSkip={noop}
       onContinue={noop}
       onManualOpenChange={noop}
-      onManualAdd={() => ({ ok: true })}
+      onManualAdd={() => undefined}
       onManualContinue={noop}
       {...overrides}
     />,
@@ -118,14 +118,19 @@ describe('AssistantView', () => {
     expect(html).toContain('Continue to my list');
   });
 
-  it('manual entry: the switch opens the fields and shows what is on the list', () => {
+  it('manual entry: the switch offers the step-by-step pop-up and shows what is on the list (S12)', () => {
     const closed = view();
-    expect(closed).not.toContain('manual-name');
+    expect(closed).not.toContain('Add another item');
     const open = view({ manualOpen: true, listNames: ['Running shoes'] });
-    expect(open).toContain('id="manual-name"');
-    expect(open).toContain('id="manual-budget"');
-    expect(open).toContain('On your list so far');
-    expect(open).toContain('Running shoes');
+    expect(open).toContain('Add another item');
+    expect(open).toContain('On your list: Running shoes');
+    expect(open).toContain('Continue to my list');
+  });
+
+  it('shows the AI-limits note with a More details link (S12)', () => {
+    const html = view();
+    expect(html).toContain('The AI in this demo is limited and can be slow');
+    expect(html).toContain('More details');
   });
 
   it('long text shows the character count', () => {

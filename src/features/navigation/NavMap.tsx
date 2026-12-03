@@ -25,7 +25,7 @@ export default function NavMap(props: NavMapProps) {
       data={props.data}
       activeFloor={props.floor}
       onActiveFloorChange={props.onFloor}
-      floorMode="stacked"
+      floorMode="active-only"
       focus={props.focus}
       {...(props.route === undefined ? {} : { route: props.route })}
       markers={props.markers}

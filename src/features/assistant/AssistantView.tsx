@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { DEMO_PROMPT } from '../../domain/shopping/demo';
 import { MAX_DRAFT_LENGTH, isUnmatched } from '../../domain/shopping/types';
@@ -16,12 +17,13 @@ import { Row } from '../../ui/layout/Row';
 import { Stack } from '../../ui/layout/Stack';
 import { Loader } from '../../ui/Loader/Loader';
 import { Notice } from '../../ui/Notice/Notice';
+import { Sheet } from '../../ui/Sheet/Sheet';
 import { Switch } from '../../ui/Switch/Switch';
 import type { AssistantSnapshot } from './assistant-controller';
 import { failureMessage } from './assistant-service';
 import { ClarificationCard } from './ClarificationCard';
 import { ManualEntry } from './ManualEntry';
-import type { ManualAddResult } from './ManualEntry';
+import type { WizardResult } from '../add-item/wizard-model';
 import styles from './AssistantScreen.module.css';
 
 const EXAMPLES: readonly { label: string; text: string }[] = [
@@ -42,7 +44,7 @@ export interface AssistantViewProps {
   onSkip: () => void;
   onContinue: () => void;
   onManualOpenChange: (open: boolean) => void;
-  onManualAdd: (name: string, budgetText: string) => ManualAddResult;
+  onManualAdd: (result: WizardResult) => string | undefined;
   onManualContinue: () => void;
 }
 
@@ -55,9 +57,38 @@ function bixFor(snapshot: AssistantSnapshot, draft: string): { pose: 'friendly-w
   return { pose: 'friendly-wave', bubble: "I'll pick out each item, your budget and any brands you like." };
 }
 
-/** Screen 2 without any state of its own, so every state can be rendered and tested. */
+/** S12: what the AI note's "More details" link explains. */
+function AiLimitsDetails({ onClose }: { onClose: () => void }) {
+  return (
+    <Stack size="sm">
+      <h2 className="title">About the AI in this demo</h2>
+      <p className="body-sm">
+        Bix uses a small, free AI model to split your sentence into shopping items. It runs on a free plan, so it can be slow
+        (up to about 10 seconds), it may ask a short question about an item, and it sometimes cannot answer at all.
+      </p>
+      <ul className="body-sm">
+        <li>
+          <b>Use demo list</b> fills a ready list straight away, with no AI.
+        </li>
+        <li>
+          <b>Add items one by one</b> lets you pick a category, brands and a price range from what the demo mall sells.
+        </li>
+        <li>If the AI does not answer, your text is kept and you can try again or switch to one of the options above.</li>
+        <li>The AI only reads your list. Stores, prices and routes always come from the mall data, never from the AI.</li>
+      </ul>
+      <div>
+        <Button variant="primary" onClick={onClose}>
+          Got it
+        </Button>
+      </div>
+    </Stack>
+  );
+}
+
+/** Screen 2 without any state of its own (apart from the details sheet), so every state can be rendered and tested. */
 export function AssistantView(props: AssistantViewProps): ReactNode {
   const { snapshot, draft, manualOpen } = props;
+  const [aiInfoOpen, setAiInfoOpen] = useState(false);
   const busy = snapshot.phase === 'loading';
   const editable = snapshot.phase === 'idle' || snapshot.phase === 'failed';
   const tooLong = draft.length > MAX_DRAFT_LENGTH;
@@ -73,6 +104,19 @@ export function AssistantView(props: AssistantViewProps): ReactNode {
 
   return (
     <>
+      <Sheet
+        open={aiInfoOpen}
+        label="About the AI in this demo"
+        onClose={() => {
+          setAiInfoOpen(false);
+        }}
+      >
+        <AiLimitsDetails
+          onClose={() => {
+            setAiInfoOpen(false);
+          }}
+        />
+      </Sheet>
       <Stack size="sm">
         <Eyebrow>Shopping assistant</Eyebrow>
         <h1 className="h1" tabIndex={-1}>
@@ -84,7 +128,7 @@ export function AssistantView(props: AssistantViewProps): ReactNode {
         <Stack>
           {(snapshot.phase === 'clarifying' || busy) && snapshot.question !== undefined ? (
             <ClarificationCard
-              key={`-`}
+              key={`${snapshot.question.itemId}-${String(snapshot.question.round)}`}
               question={snapshot.question}
               busy={busy}
               failure={snapshot.failure}
@@ -112,6 +156,21 @@ export function AssistantView(props: AssistantViewProps): ReactNode {
           ) : null}
           <Card>
             <Stack>
+              <div className={styles.aiNote}>
+                <Icon icon={TriangleAlert} />
+                <span>
+                  The AI in this demo is limited and can be slow. For the smoothest run, use the demo list or add items one by one.{' '}
+                  <button
+                    type="button"
+                    className={styles.linkButton}
+                    onClick={() => {
+                      setAiInfoOpen(true);
+                    }}
+                  >
+                    More details
+                  </button>
+                </span>
+              </div>
               <Field label="Your shopping list" htmlFor="assistant-prompt" hint={hint}>
                 <Textarea
                   value={draft}

@@ -2,13 +2,12 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useNavigate } from 'react-router';
 import { navigateWithoutPause } from '../../app/navigation-state';
 import { sessionStore, useSession } from '../../app/session-store';
-import { parseBudget } from '../../domain/shopping/normalise';
-import { MAX_ITEMS, MAX_NAME_LENGTH, UNKNOWN_CATEGORY, nextItemId } from '../../domain/shopping/types';
+import { MAX_ITEMS, nextItemId } from '../../domain/shopping/types';
 import type { ShoppingItem } from '../../domain/shopping/types';
 import { createAssistantController } from './assistant-controller';
 import { AssistantView } from './AssistantView';
 import { createBrowserAssistantService } from './http-service';
-import type { ManualAddResult } from './ManualEntry';
+import type { WizardResult } from '../add-item/wizard-model';
 
 /** Navigation state read by the list screen to explain that demo answers were used. */
 export interface ListNavigationState {
@@ -39,29 +38,21 @@ export function AssistantScreen() {
   );
   const snapshot = useSyncExternalStore(controller.subscribe, controller.getSnapshot, controller.getSnapshot);
 
-  function addManual(name: string, budgetText: string): ManualAddResult {
-    const trimmed = name.trim();
-    if (trimmed === '') return { ok: false, nameError: 'Enter an item name' };
-    if (trimmed.length > MAX_NAME_LENGTH) return { ok: false, nameError: 'Use a shorter name' };
-    const budget = parseBudget(budgetText);
-    if (!budget.ok) return { ok: false, budgetError: 'Enter a number, like 4,000' };
+  function addManual(result: WizardResult): string | undefined {
     const session = sessionStore.getState();
     const item: ShoppingItem = {
       id: nextItemId(session.shoppingList),
-      name: trimmed,
-      category: UNKNOWN_CATEGORY,
-      brands: [],
-      ...(budget.value !== undefined ? { budgetRupees: budget.value } : {}),
+      name: result.name,
+      category: result.category,
+      brands: result.brands,
+      ...(result.budgetRupees !== undefined ? { budgetRupees: result.budgetRupees } : {}),
       attributes: {},
       flagged: false,
       source: 'manual',
     };
-    if (!session.addItem(item)) {
-      return { ok: false, formError: `Your list can have up to ${String(MAX_ITEMS)} items. Remove one on the next screen first.` };
-    }
-    return { ok: true };
+    if (!session.addItem(item)) return `Your list can have up to ${String(MAX_ITEMS)} items. Remove one on the next screen first.`;
+    return undefined;
   }
-
   function continueManual() {
     sessionStore.getState().completeStep('assistant');
     navigateWithoutPause(() => void navigate('/list'));

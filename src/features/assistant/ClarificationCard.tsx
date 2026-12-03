@@ -29,10 +29,6 @@ export function ClarificationCard({ question, busy, failure, onAnswer, onSkip }:
   const headingRef = useRef<HTMLParagraphElement>(null);
   const label = `Question ${String(question.round)} of ${String(MAX_CLARIFICATION_ROUNDS)}`;
 
-  // A new question starts with an empty box, so the shopper can see the screen moved on.
-  useEffect(() => {
-    setAnswer('');
-  }, [question.itemId, question.round]);
 
   // Move focus to the question when it appears, so keyboard and screen reader users notice it.
   useEffect(() => {

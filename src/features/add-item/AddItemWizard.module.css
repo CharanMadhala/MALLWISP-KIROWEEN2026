@@ -1,0 +1,34 @@
+.wizard { display: flex; flex-direction: column; gap: var(--s-sm); }
+.row { display: flex; flex-wrap: wrap; gap: var(--s-sm); align-items: center; }
+.grid { display: grid; grid-template-columns: 1fr; gap: var(--s-sm); }
+@media (min-width: 561px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+/* One option: a flat outlined card button (the sheet is the only raised surface, so options do not press). */
+.option {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  padding: var(--s-sm) var(--s-md);
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  cursor: pointer;
+  transition: background-color var(--dur-colour, 180ms) var(--ease);
+}
+.option b { font-size: 1rem; }
+.option span { font-size: 0.8125rem; color: var(--text-secondary); }
+.option:hover { background: var(--paper); }
+.option:active { background: var(--primary-soft); }
+.option:focus-visible { outline: var(--focus-w) solid var(--focus-ring); outline-offset: 3px; }
+
+.brands { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-xs) var(--s-md); max-height: 40vh; overflow: auto; }
+.added { display: inline-flex; align-items: center; gap: var(--s-xs); font-weight: 600; }
+
+.progress { display: flex; gap: 6px; margin: 0; }
+.progress span { flex: 1 1 0; height: 6px; border-radius: 6px; border: 1px solid var(--ink); background: var(--canvas); }
+.progress span.on { background: var(--primary); }
+
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
