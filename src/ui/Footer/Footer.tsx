@@ -11,7 +11,7 @@ export function Footer() {
         <Badge>Prototype data, not affiliated with any real mall or brand</Badge>
         <Badge>Demo prices</Badge>
         <Badge>Schematic map, not an official floor plan</Badge>
-        <Badge>Product photos are openly licensed; credits in each product's details</Badge>
+        {/* A photo-credit badge returns only when approved product photos ship (roadmap I-19, decision 0029). */}
       </div>
       <HideBixSwitch />
     </footer>
