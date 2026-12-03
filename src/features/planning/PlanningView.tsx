@@ -16,6 +16,7 @@ import type { PlannerRun, PlannerStatus } from './planner';
 import styles from './PlanningScreen.module.css';
 import { segmentStates } from './scene/stage-progress';
 import { ARRANGING_STAGE, STOP_REVEAL_MS, STOP_SLIDE_MS } from './timing';
+import type { SceneVariant } from './scene/PlanningScene';
 
 const PlanningScene = lazy(() => import('./scene/PlanningScene'));
 
@@ -32,6 +33,10 @@ export interface PlanningViewProps {
   onChangeStart: () => void;
   onChangeStores: () => void;
   onRetry: () => void;
+  /** S12: which planning scene to show (owner is choosing between a, b and c). */
+  sceneVariant?: SceneVariant;
+  /** Floors bottom to top and the floors with stops, for scene b. */
+  sceneFloors?: readonly { id: string; name: string }[];
 }
 
 function stageClass(index: number, stage: number, planner: PlannerStatus): string {
@@ -89,17 +94,18 @@ export function PlanningView(props: PlanningViewProps): ReactNode {
         </>
       ) : null}
 
-      {props.status === 'loading' ? (
-        <div className={styles.row}>
-          <Loader label="Loading the mall map" />
-          <span>Bix is opening the mall map…</span>
-        </div>
-      ) : null}
-
-      {props.status === 'ready' ? (
+      {/* S12: the loading state uses the same layout as the ready state, so nothing pops in or jumps when the data arrives. */}
+      {props.status !== 'error' ? (
         <>
           <p className={styles.status} aria-live="polite">
-            {detail}
+            {props.status === 'loading' ? (
+              <span className={styles.row}>
+                <Loader label="Loading the mall map" />
+                <span>Bix is opening the mall map…</span>
+              </span>
+            ) : (
+              detail
+            )}
           </p>
           <div className={styles.scene}>
             <div className={styles.col}>
@@ -139,7 +145,14 @@ export function PlanningView(props: PlanningViewProps): ReactNode {
                   ))}
                 </ol>
               ) : (
-                <p className={styles.waiting}>{planner === 'failed' ? 'No order could be made.' : 'Bix is working out the best order.'}</p>
+                <ol className={styles.order} aria-hidden="true">
+                  {[0, 1, 2].map((n) => (
+                    <li key={n} className={styles.ghost}>
+                      <span className={styles.num} />
+                      <span className={styles.ghostLine} />
+                    </li>
+                  ))}
+                </ol>
               )}
               <LazyScene
                 fallback={
@@ -149,8 +162,14 @@ export function PlanningView(props: PlanningViewProps): ReactNode {
                   </div>
                 }
               >
-                <PlanningScene stage={stage} planner={planner} stores={stops.map((stop) => ({ storeId: stop.storeId, name: stop.storeName, group: props.groups[stop.storeId] }))} />
-                <span className={styles.waiting}>Stops slide into place as Bix orders them.</span>
+                <PlanningScene
+                  stage={stage}
+                  planner={planner}
+                  variant={props.sceneVariant ?? 'a'}
+                  floors={props.sceneFloors ?? []}
+                  stopFloors={stops.map((stop) => stop.floor)}
+                  stores={stops.map((stop) => ({ storeId: stop.storeId, name: stop.storeName, group: props.groups[stop.storeId] }))}
+                />
               </LazyScene>
             </div>
           </div>
@@ -170,6 +189,7 @@ export function PlanningView(props: PlanningViewProps): ReactNode {
               </div>
             </>
           ) : null}
+          <div className={styles.actions}>
           {planner === 'done' ? (
             <div className={styles.row}>
               <Button variant="primary" size="lg" trailingIcon={<Icon icon={ArrowRight} />} onClick={props.onSeeRoute}>
@@ -177,13 +197,14 @@ export function PlanningView(props: PlanningViewProps): ReactNode {
               </Button>
             </div>
           ) : null}
-          {planner === 'running' ? (
+          {planner === 'running' && props.status === 'ready' ? (
             <div className={styles.row}>
               <Button variant="ghost" size="sm" onClick={props.onSkip}>
                 Skip animation
               </Button>
             </div>
           ) : null}
+          </div>
         </>
       ) : null}
     </NightScope>

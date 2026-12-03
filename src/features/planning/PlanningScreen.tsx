@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { navigateWithoutPause } from '../../app/navigation-state';
 import { sessionStore, useSession } from '../../app/session-store';
 import { loadTripData, stopsForTrip } from '../route-summary/trip-data';
@@ -8,6 +8,24 @@ import { PlanningView } from './PlanningView';
 import { runPlanner } from './planner';
 import type { PlannerRun } from './planner';
 import { usePlanner } from './usePlanner';
+import type { SceneVariant } from './scene/PlanningScene';
+
+const SCENE_KEY = 'mallwisp.planning-scene';
+
+/** S12: ?scene=a|b|c picks the planning scene while the owner compares them; the pick is kept for this tab. */
+function sceneFromUrl(search: string): SceneVariant {
+  const asked = new URLSearchParams(search).get('scene');
+  try {
+    if (asked === 'a' || asked === 'b' || asked === 'c') {
+      globalThis.sessionStorage.setItem(SCENE_KEY, asked);
+      return asked;
+    }
+    const kept = globalThis.sessionStorage.getItem(SCENE_KEY);
+    return kept === 'b' || kept === 'c' ? kept : 'a';
+  } catch {
+    return asked === 'b' || asked === 'c' ? asked : 'a';
+  }
+}
 
 interface RunProps {
   run: PlannerRun;
@@ -17,11 +35,13 @@ interface RunProps {
   onChangeStores: () => void;
   onSeeRoute: () => void;
   onRetry: () => void;
+  scene: SceneVariant;
 }
 
-function PlanningRun({ run, data, groups, onChangeStart, onChangeStores, onSeeRoute, onRetry }: RunProps) {
+function PlanningRun({ run, data, groups, onChangeStart, onChangeStores, onSeeRoute, onRetry, scene }: RunProps) {
   const { stage, status, skip } = usePlanner(run);
   const floorNames = useMemo(() => Object.fromEntries([...data.graph.floors.values()].map((floor) => [floor.id, floor.name])), [data]);
+  const sceneFloors = useMemo(() => [...data.graph.floors.values()].map((floor) => ({ id: floor.id, name: floor.name })), [data]);
   return (
     <PlanningView
       status="ready"
@@ -35,6 +55,8 @@ function PlanningRun({ run, data, groups, onChangeStart, onChangeStores, onSeeRo
       onChangeStart={onChangeStart}
       onChangeStores={onChangeStores}
       onRetry={onRetry}
+      sceneVariant={scene}
+      sceneFloors={sceneFloors}
     />
   );
 }
@@ -42,6 +64,8 @@ function PlanningRun({ run, data, groups, onChangeStart, onChangeStores, onSeeRo
 /** Screen 5: plans the route from the session, shows the real stages, and opens Screen 8 on "See my route". */
 export function PlanningScreen() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [scene] = useState(() => sceneFromUrl(location.search));
   const items = useSession((state) => state.shoppingList);
   const chosen = useSession((state) => state.chosenProducts);
   const start = useSession((state) => state.start);
@@ -99,13 +123,14 @@ export function PlanningScreen() {
         onChangeStart={goStart}
         onChangeStores={() => undefined}
         onRetry={retry}
+        sceneVariant={scene}
       />
     );
   }
 
   return (
     <PlanningRun
-      key={`${String(attempt)}:${start?.nodeId ?? ''}:${preference}:${Object.values(chosen).join(',')}`}
+      key={`${String(attempt)}:${start?.nodeId ?? ''}:${preference}:${Object.values(chosen).flat().join(',')}`}
       run={planned.run}
       data={data}
       groups={planned.groups}
@@ -118,6 +143,7 @@ export function PlanningScreen() {
         navigateWithoutPause(() => void navigate('/route'));
       }}
       onRetry={retry}
+      scene={scene}
     />
   );
 }

@@ -1,4 +1,4 @@
-.plan { display: flex; flex-direction: column; gap: var(--s-lg); min-height: 62vh; justify-content: center; }
+.plan { display: flex; flex-direction: column; gap: var(--s-lg); min-height: 62vh; justify-content: flex-start; }
 .col { display: flex; flex-direction: column; gap: var(--s-md); min-width: 0; }
 .scene { display: grid; gap: var(--s-lg); grid-template-columns: 1fr; }
 @media (min-width: 821px) { .scene { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
@@ -31,3 +31,8 @@
 @media (prefers-reduced-motion: reduce) {
   .order li { transition: none; }
 }
+
+/* S12: placeholder rows while the stops are worked out, the same size as real stops, so nothing jumps. */
+.order li.ghost { opacity: 0.5; transform: none; min-height: 52px; }
+.ghostLine { flex: 1 1 auto; height: 12px; border-radius: 6px; background: var(--night-raised); }
+.actions { min-height: 60px; display: flex; align-items: center; }
