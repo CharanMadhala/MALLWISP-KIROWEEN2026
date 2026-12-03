@@ -39,16 +39,19 @@ export function buildMatches(
 
 /**
  * Orders matches without changing the input. The comparator is total (the product id is the last tie-break),
- * so the order never changes between renders. The group always orders first; the sort orders inside a group.
+ * so the order never changes between renders. Under best and brand the group orders first; the sort orders inside a group.
  *  best:  preferred brand, then more matched attributes, then lower price.
- *  price: lower price.
+ *  price: lowest price first across all groups (the badge still shows exact, other brand or over budget).
  *  brand: brand name A to Z, then lower price.
  */
 export function orderMatches(item: ShoppingItem, matches: readonly ProductMatch[], sort: SortKey): ProductMatch[] {
   const preferred = (match: ProductMatch): number => (isPreferredBrand(item, match.product) ? 0 : 1);
   return [...matches].sort((a, b) => {
-    const group = groupRank(a) - groupRank(b);
-    if (group !== 0) return group;
+    // Price is a strict low-to-high order across every group, so the shown prices never jump (S12).
+    if (sort !== 'price') {
+      const group = groupRank(a) - groupRank(b);
+      if (group !== 0) return group;
+    }
     if (sort === 'best') {
       const brand = preferred(a) - preferred(b);
       if (brand !== 0) return brand;

@@ -138,14 +138,21 @@ describe('demo list ordering (real catalogue)', () => {
     expect(reversed.map((m) => m.product.id)).toEqual(ordered.map((m) => m.product.id));
   });
 
-  it('keeps the group order under the price and brand sorts', () => {
-    for (const sort of ['price', 'brand'] as const) {
-      const list = matchesForItem(shoes, catalogue, sort);
-      const ranks = list.map((m) => (m.badge === 'exact' ? 0 : m.badge === 'over-budget' ? 2 : 1));
-      expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+  it('keeps the group order under the brand sort', () => {
+    const list = matchesForItem(shoes, catalogue, 'brand');
+    const ranks = list.map((m) => (m.badge === 'exact' ? 0 : m.badge === 'over-budget' ? 2 : 1));
+    expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+  });
+
+  it('sorts strictly from the lowest to the highest price under the price sort, for every demo item (S12)', () => {
+    for (const target of [shoes, shirt, gift]) {
+      const prices = matchesForItem(target, catalogue, 'price').map((m) => m.product.priceInr);
+      expect(prices.length).toBeGreaterThan(2);
+      expect(prices).toEqual([...prices].sort((a, b) => a - b));
     }
-    const byPrice = matchesForItem(shoes, catalogue, 'price').filter((m) => m.badge === 'exact');
-    expect(byPrice.map((m) => m.product.priceInr)).toEqual([...byPrice.map((m) => m.product.priceInr)].sort((a, b) => a - b));
+  });
+
+  it('orders exact matches by brand under the brand sort', () => {
     const byBrand = matchesForItem(shoes, catalogue, 'brand').filter((m) => m.badge === 'exact');
     expect(byBrand.map((m) => m.product.brand)).toEqual([...byBrand.map((m) => m.product.brand)].sort((a, b) => a.localeCompare(b, 'en')));
   });

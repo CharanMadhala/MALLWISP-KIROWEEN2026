@@ -11,7 +11,7 @@ export interface LocationService {
 }
 
 export const LOCATION_ENDPOINT = '/.netlify/functions/location';
-export const LOCATION_TIMEOUT_MS = 8000;
+export const LOCATION_TIMEOUT_MS = 12000;
 
 const envelope = z.union([
   z.object({ ok: z.literal(true), data: z.unknown() }),

@@ -60,6 +60,25 @@ const INITIAL: AssistantSnapshot = {
 };
 
 /**
+ * Keeps what the shopper already said when an answer re-extracts an item (S12): the new answer wins
+ * for any field it sets, and earlier brands, budget, use and attributes stay when it does not.
+ * If the answer moved the item to another category, the old attributes are dropped (their keys may not exist there).
+ */
+export function mergeClarified(before: ShoppingItem, after: ShoppingItem): ShoppingItem {
+  const sameCategory = before.category === after.category;
+  return {
+    ...after,
+    id: before.id,
+    name: after.name.trim() === '' ? before.name : after.name,
+    brands: after.brands.length > 0 ? after.brands : before.brands,
+    ...(after.budgetRupees === undefined && before.budgetRupees !== undefined ? { budgetRupees: before.budgetRupees } : {}),
+    ...(after.useCase === undefined && before.useCase !== undefined ? { useCase: before.useCase } : {}),
+    ...(after.subcategory === undefined && before.subcategory !== undefined && sameCategory ? { subcategory: before.subcategory } : {}),
+    attributes: sameCategory ? { ...before.attributes, ...after.attributes } : after.attributes,
+  };
+}
+
+/**
  * The assistant's state machine, without React. A request counter makes late answers harmless:
  * only the newest request may change the state. `onDone` receives the finished list exactly once per run.
  */
@@ -102,7 +121,7 @@ export function createAssistantController(
     set({ phase: 'clarifying', failure: undefined, question: questionFor(next, items), items });
   }
 
-  function flag(items: readonly ShoppingItem[], itemId: string): ShoppingItem[] {
+  function flagItem(items: readonly ShoppingItem[], itemId: string): ShoppingItem[] {
     return items.map((item) => (item.id === itemId ? { ...item, flagged: true } : item));
   }
 
@@ -121,6 +140,11 @@ export function createAssistantController(
       counter += 1;
       const token = counter;
       queue = [];
+      // The fixed demo sentence is answered on the device: no AI call, no credits, no questions (S12).
+      if (isDemoPrompt(trimmed)) {
+        finish(createDemoItems(), false);
+        return;
+      }
       set({ phase: 'loading', failure: undefined, question: undefined, items: [], unmatchedCount: 0, usedFallback: false });
       const outcome = await service.extract(trimmed);
       if (token !== counter) return;
@@ -154,7 +178,8 @@ export function createAssistantController(
         set({ phase: 'clarifying', failure: outcome.reason });
         return;
       }
-      const replaced = snapshot.items.map((candidate) => (candidate.id === item.id ? outcome.item : candidate));
+      const merged = mergeClarified(item, outcome.item);
+      const replaced = snapshot.items.map((candidate) => (candidate.id === item.id ? merged : candidate));
       const stillUnclear = outcome.questions[0];
       queue = queue.slice(1);
       if (stillUnclear !== undefined && pending.round < MAX_CLARIFICATION_ROUNDS) {
@@ -162,14 +187,14 @@ export function createAssistantController(
         advance(replaced, false);
         return;
       }
-      advance(stillUnclear !== undefined ? flag(replaced, item.id) : replaced, false);
+      advance(stillUnclear !== undefined ? flagItem(replaced, item.id) : replaced, false);
     },
 
     skip() {
       const pending = queue[0];
       if (snapshot.phase !== 'clarifying' || pending === undefined) return;
       queue = queue.slice(1);
-      advance(flag(snapshot.items, pending.itemId), false);
+      advance(flagItem(snapshot.items, pending.itemId), false);
     },
 
     useDemoList() {

@@ -3,8 +3,8 @@ import type { AssistantFailure, AssistantService, ClarifyOutcome, ExtractOutcome
 import { envelopeSchema, mapClarification, mapExtraction } from './map-extraction';
 
 export const EXTRACT_ENDPOINT = '/.netlify/functions/extract';
-/** Matches the server default until the Netlify function timeout is verified (roadmap I-16). */
-export const REQUEST_TIMEOUT_MS = 8000;
+/** Client cut-off: longer than one 8 s provider call, because an own-key failure plus a Gateway answer can take 8 to 10 s (S12). */
+export const REQUEST_TIMEOUT_MS = 12000;
 
 type FetchFn = (input: string, init: RequestInit) => Promise<Response>;
 

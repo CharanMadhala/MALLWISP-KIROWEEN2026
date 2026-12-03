@@ -136,13 +136,40 @@ describe('assistant controller', () => {
     expect(onDone).toHaveBeenCalledTimes(1);
   });
 
-  it('uses the built-in demo items when the AI fails on the demo prompt', async () => {
-    const { controller, onDone } = setup({});
+  it('answers the demo sentence on the device: no AI call and no questions (S12)', async () => {
+    const extract = vi.fn(() => Promise.resolve(extractOk([item('item-1', 'x')], { 'item-1': ['Which colour?'] })));
+    const { controller, onDone } = setup({ extract });
     await controller.understand(DEMO_PROMPT);
+    expect(extract).not.toHaveBeenCalled();
     expect(onDone).toHaveBeenCalledTimes(1);
-    const [items, info] = onDone.mock.calls[0] as [ShoppingItem[], { usedFallback: boolean }];
-    expect(info.usedFallback).toBe(true);
+    const [items] = onDone.mock.calls[0] as [ShoppingItem[], { usedFallback: boolean }];
     expect(items.map((i) => i.name)).toEqual(['Running shoes', 'Formal shirt', 'Birthday gift']);
+  });
+
+  it('keeps earlier details when an answer only adds new ones (S12)', async () => {
+    const shoes = item('item-1', 'Running shoes', { category: 'footwear.running-shoes', brands: ['Nike'], budgetRupees: 4000, attributes: { gender: 'men' } });
+    const answer = item('item-1', 'Running shoes', { category: 'footwear.running-shoes', attributes: { colour: 'black' } });
+    const { controller, onDone } = setup({
+      extract: () => Promise.resolve(extractOk([shoes], { 'item-1': ['Which colour?'] })),
+      clarify: () => Promise.resolve({ ok: true, item: answer, questions: [] } satisfies ClarifyOutcome),
+    });
+    await controller.understand('running shoes');
+    await controller.answer('black');
+    const [items] = onDone.mock.calls[0] as [ShoppingItem[]];
+    expect(items[0]).toMatchObject({ brands: ['Nike'], budgetRupees: 4000, attributes: { gender: 'men', colour: 'black' } });
+  });
+
+  it('moves to the next item question after an answer (S12)', async () => {
+    const a = item('item-1', 'Shoes');
+    const b = item('item-2', 'Gift');
+    const { controller } = setup({
+      extract: () => Promise.resolve(extractOk([a, b], { 'item-1': ['Colour?'], 'item-2': ['Who is it for?'] })),
+      clarify: (target) => Promise.resolve({ ok: true, item: target, questions: [] } satisfies ClarifyOutcome),
+    });
+    await controller.understand('shoes and a gift');
+    expect(controller.getSnapshot().question).toMatchObject({ itemId: 'item-1', round: 1 });
+    await controller.answer('black');
+    expect(controller.getSnapshot()).toMatchObject({ phase: 'clarifying', question: { itemId: 'item-2', text: 'Who is it for?' } });
   });
 
   it('waits for the shopper when some items have no catalogue match', async () => {

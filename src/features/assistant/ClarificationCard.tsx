@@ -5,7 +5,8 @@ import { Card } from '../../ui/Card/Card';
 import { Field } from '../../ui/Field/Field';
 import { Input } from '../../ui/Field/Input';
 import { Icon } from '../../ui/Icon/Icon';
-import { CircleHelp } from '../../ui/icons';
+import { CircleHelp, TriangleAlert } from '../../ui/icons';
+import { Notice } from '../../ui/Notice/Notice';
 import { Row } from '../../ui/layout/Row';
 import { Stack } from '../../ui/layout/Stack';
 import { Loader } from '../../ui/Loader/Loader';
@@ -27,6 +28,11 @@ export function ClarificationCard({ question, busy, failure, onAnswer, onSkip }:
   const [answer, setAnswer] = useState('');
   const headingRef = useRef<HTMLParagraphElement>(null);
   const label = `Question ${String(question.round)} of ${String(MAX_CLARIFICATION_ROUNDS)}`;
+
+  // A new question starts with an empty box, so the shopper can see the screen moved on.
+  useEffect(() => {
+    setAnswer('');
+  }, [question.itemId, question.round]);
 
   // Move focus to the question when it appears, so keyboard and screen reader users notice it.
   useEffect(() => {
@@ -62,9 +68,9 @@ export function ClarificationCard({ question, busy, failure, onAnswer, onSkip }:
           />
         </Field>
         {failure !== undefined ? (
-          <p className="body-sm" role="alert">
-            {failureMessage(failure)}
-          </p>
+            <Notice variant="error" icon={<Icon icon={TriangleAlert} />} title="That answer didn't go through">
+              {`${failureMessage(failure)} You can also skip this question.`}
+            </Notice>
         ) : null}
         <Row>
           <Button
