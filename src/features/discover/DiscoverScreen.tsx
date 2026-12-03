@@ -20,6 +20,7 @@ import {
 } from './discovery-state';
 import type { DiscoveryState } from './discovery-state';
 import { DiscoverView } from './DiscoverView';
+import { useProductPhotos } from './product-photos';
 import { useBixCue } from '../bix/bix-cue-store';
 import { emptyCue } from '../bix/screen-cues';
 
@@ -30,6 +31,11 @@ function preselectedItem(state: unknown, items: readonly { id: string }[]): stri
   return typeof id === 'string' && items.some((item) => item.id === id) ? id : undefined;
 }
 
+/** True when Screen 8's Switch store opened Discovery and expects to go straight back (S11). */
+function isReturnToRoute(state: unknown): boolean {
+  return typeof state === 'object' && state !== null && 'returnTo' in state && state.returnTo === 'route';
+}
+
 /** Screen 4: connects the session list and choices to the view. Only chosen products reach routing. */
 export function DiscoverScreen() {
   const navigate = useNavigate();
@@ -37,10 +43,14 @@ export function DiscoverScreen() {
   const items = useSession((state) => state.shoppingList);
   const chosen = useSession((state) => state.chosenProducts);
   const phone = useIsPhone();
+  const photos = useProductPhotos();
   const [catalogue, setCatalogue] = useState<Catalogue | undefined>(undefined);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<DiscoveryState>(() => initialState(preselectedItem(location.state, items) ?? items[0]?.id));
+  const switchItemId = isReturnToRoute(location.state) ? preselectedItem(location.state, items) : undefined;
+  const returnMode = switchItemId !== undefined;
+  const shownItems = useMemo(() => (switchItemId === undefined ? items : items.filter((entry) => entry.id === switchItemId)), [items, switchItemId]);
   const [announcement, setAnnouncement] = useState('');
   const [staleChoiceRemoved, setStaleChoiceRemoved] = useState(false);
 
@@ -122,6 +132,13 @@ export function DiscoverScreen() {
   }
 
   function continueToStart() {
+    if (returnMode) {
+      // Back to route: the start is kept, so the start point and planning screens are skipped.
+      const back = sessionStore.getState().returnToRoute();
+      if (back) navigateWithoutPause(() => void navigate('/route'));
+      else if (sessionStore.getState().completedSteps.includes('discover')) navigateWithoutPause(() => void navigate('/start'));
+      return;
+    }
     if (!sessionStore.getState().continueFromDiscovery()) return;
     navigateWithoutPause(() => void navigate('/start'));
   }
@@ -129,7 +146,9 @@ export function DiscoverScreen() {
   return (
     <DiscoverView
       status={status}
-      items={items}
+      items={shownItems}
+      returnMode={returnMode}
+      photos={photos}
       selectedItemId={item?.id}
       sort={state.sort}
       matches={matches}

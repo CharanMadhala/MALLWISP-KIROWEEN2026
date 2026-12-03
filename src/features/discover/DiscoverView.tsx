@@ -20,6 +20,7 @@ import { CompareView } from './CompareView';
 import { categoryTitle, iconFor } from './format';
 import { MAX_COMPARE } from './discovery-state';
 import { ProductTile } from './ProductTile';
+import type { ProductPhotos } from './product-photos';
 import styles from './DiscoverScreen.module.css';
 
 export interface DiscoverViewProps {
@@ -42,6 +43,10 @@ export interface DiscoverViewProps {
   stopCount: number;
   unroutedNames: readonly string[];
   phone: boolean;
+  /** Opened from Screen 8's Switch store (S11): one item only, and the main action returns to the route. */
+  returnMode?: boolean;
+  /** Approved product photos by product id (S11); missing ones show the placeholder. */
+  photos?: ProductPhotos;
   /** Spoken to assistive technology after an action. */
   announcement: string;
   staleChoiceRemoved: boolean;
@@ -129,7 +134,9 @@ export function DiscoverView(props: DiscoverViewProps): ReactNode {
           Matches for your list
         </h1>
         <p className="lede">
-          Compare options, then choose the stores you actually want to visit. Only chosen stores go on your route.
+          {props.returnMode === true
+            ? 'Pick another store for this item. Your start point is kept and you go straight back to your route.'
+            : 'Compare options, then choose the stores you actually want to visit. Only chosen stores go on your route.'}
         </p>
       </div>
 
@@ -247,6 +254,7 @@ export function DiscoverView(props: DiscoverViewProps): ReactNode {
                         chosen={chosen[item.id] === match.product.id}
                         comparing={props.compare.includes(match.product.id)}
                         sameStoreAs={props.sharedByStore[match.product.storeId] ?? []}
+                        photo={props.photos?.[match.product.id]}
                         onToggleCompare={() => {
                           props.onToggleCompare(match.product.id);
                         }}
@@ -295,15 +303,17 @@ export function DiscoverView(props: DiscoverViewProps): ReactNode {
           </Badge>
         </div>
         <div className={styles.btns}>
-          <Button
-            variant="ghost"
-            className={styles.iconish}
-            aria-label="Back"
-            leadingIcon={<Icon icon={ArrowLeft} />}
-            onClick={props.onBack}
-          >
-            <span className={styles.lbl}>Back</span>
-          </Button>
+          {props.returnMode === true ? null : (
+            <Button
+              variant="ghost"
+              className={styles.iconish}
+              aria-label="Back"
+              leadingIcon={<Icon icon={ArrowLeft} />}
+              onClick={props.onBack}
+            >
+              <span className={styles.lbl}>Back</span>
+            </Button>
+          )}
           <Button
             className={styles.iconish}
             aria-label={canCompare ? 'Compare' : `Compare (pick 2 to ${String(MAX_COMPARE)} products first)`}
@@ -313,14 +323,20 @@ export function DiscoverView(props: DiscoverViewProps): ReactNode {
           >
             <span className={styles.lbl}>Compare</span>
           </Button>
-          <Button
-            variant="primary"
-            blocked={!hasChoice || status !== 'ready'}
-            trailingIcon={<Icon icon={ArrowRight} />}
-            onClick={props.onContinue}
-          >
-            <span>Continue<span className={styles.lbl}> to start point</span></span>
-          </Button>
+          {props.returnMode === true ? (
+            <Button variant="primary" blocked={!hasChoice || status !== 'ready'} leadingIcon={<Icon icon={ArrowLeft} />} onClick={props.onContinue}>
+              Back to route
+            </Button>
+          ) : (
+            <Button
+              variant="primary"
+              blocked={!hasChoice || status !== 'ready'}
+              trailingIcon={<Icon icon={ArrowRight} />}
+              onClick={props.onContinue}
+            >
+              <span>Continue<span className={styles.lbl}> to start point</span></span>
+            </Button>
+          )}
         </div>
         <p className={styles.note} role="status">
           {!hasChoice

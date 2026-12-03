@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MallWisp · 9 Navigation layout option (with 10 in-journey controls)</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/mallwisp.css" />
+<style>
+  .actions { display: grid; gap: 8px; }
+  .action { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: .8em 1em; border: 2px solid var(--ink); border-radius: 12px; background: var(--canvas); font: 600 1rem/1.2 var(--font-body); cursor: pointer; min-height: 48px; }
+  .action:hover { background: var(--paper); }
+  .action:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+  .action small { display: block; font-weight: 400; color: var(--mute); font-size: .8125rem; margin-top: 2px; }
+  .overlay { position: absolute; inset: 0; background: rgba(11, 8, 22, .82); display: grid; place-items: center; padding: var(--s-lg); z-index: 3; }
+</style>
+<!-- S11 phone layout options (owner choice pending). Query: ?opt=P (panel pinned) or S (panel above, scrolls), &bp=560 or 820. -->
+<style>
+  @media (max-width: 820px) {
+    .bp-820 .navwrap .panel { order: -1; margin-top: 0; }
+    .bp-820 .navwrap .map { min-height: 50vh; }
+    .bp-820.opt-P .navwrap .panel { position: sticky; top: 0; z-index: 6; background: var(--canvas); padding-block: 6px; }
+  }
+  @media (max-width: 560px) {
+    .bp-560 .navwrap .panel { order: -1; margin-top: 0; }
+    .bp-560 .navwrap .map { min-height: 50vh; }
+    .bp-560.opt-P .navwrap .panel { position: sticky; top: 0; z-index: 6; background: var(--canvas); padding-block: 6px; }
+  }
+</style>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var opt = q.get('opt') === 'S' ? 'S' : 'P';
+    var bp = q.get('bp') === '560' ? '560' : '820';
+    document.documentElement.classList.add('opt-' + opt, 'bp-' + bp);
+    // S11: 'I''ve completed this instruction' was removed from the app (decision 0029).
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('button').forEach(function (b) { if (/completed this instruction/.test(b.textContent || '')) b.remove(); });
+    });
+  })();
+</script>
+</head>
+<body data-step="6" data-states="normal:Navigating,floorchange:Floor change,rerouting:Rerouting,paused:Paused,mapfail:Map unavailable">
+<div class="shell">
+  <div id="app-header"></div>
+  <main class="gutter" style="flex:1 1 auto">
+    <div class="navwrap">
+      <!-- Map (complex area: labelled wireframe) -->
+      <section class="night map" id="mapEl" aria-label="Mall map">
+        <div class="tabs map__floors" role="tablist" aria-label="Floor" data-group="mapfloor">
+          <button class="tab" role="tab" aria-selected="false">LGF</button>
+          <button class="tab" role="tab" aria-selected="false">UGF</button>
+          <button class="tab" role="tab" aria-selected="true" id="tabFF">FF</button>
+          <button class="tab" role="tab" aria-selected="false">SF</button>
+          <button class="tab" role="tab" aria-selected="false">TF</button>
+        </div>
+        <div class="map__chips" id="mapChips" aria-label="Facility filters"><span class="map__chips-title">Show on map</span>
+          <button class="chip" aria-pressed="true"><i data-lucide="arrow-up-down"></i>Lifts</button>
+          <button class="chip" aria-pressed="true"><i data-lucide="trending-up"></i>Escalators</button>
+          <button class="chip" aria-pressed="false"><i data-lucide="footprints"></i>Stairs</button>
+          <button class="chip" aria-pressed="true"><i data-lucide="bath"></i>Washrooms</button>
+          <button class="chip" aria-pressed="false"><i data-lucide="utensils"></i>Food</button>
+          <button class="chip" aria-pressed="false"><i data-lucide="armchair"></i>Seating</button>
+          <button class="chip" aria-pressed="false"><i data-lucide="door-open"></i>Fire exits</button>
+        </div>
+        <div class="map__ctrls">
+          <button class="btn btn--icon btn--sm map__filterbtn" type="button" id="filterBtn" aria-label="Facility filters" aria-expanded="false" aria-controls="mapChips"><span class="btn__face"><i data-lucide="menu"></i></span></button>
+          <button class="btn btn--icon btn--sm" aria-label="Zoom in"><span class="btn__face"><i data-lucide="zoom-in"></i></span></button>
+          <button class="btn btn--icon btn--sm" aria-label="Zoom out"><span class="btn__face"><i data-lucide="zoom-out"></i></span></button>
+          <button class="btn btn--icon btn--sm" aria-label="Re-centre on my position"><span class="btn__face"><i data-lucide="locate-fixed"></i></span></button>
+          <button class="btn btn--icon btn--sm" aria-label="Show or hide other floors"><span class="btn__face"><i data-lucide="layers"></i></span></button>
+        </div>
+        <div class="wf map__wf" data-when="normal floorchange rerouting paused"><div><b>3D mall map · three-quarter view (35–45°)</b>Current floor in full colour, other floors faded · thick cyan route with arrows · selected stores highlighted · Bix sprite at the last confirmed checkpoint · facility markers with labels<small>Built from mall data in task I-05</small></div></div>
+        <div class="wf map__wf" data-when="mapfail"><div><b>Map unavailable on this device</b>The steps list keeps working. A simpler 2D map (SVG fallback) appears here when the 3D map can't run.</div></div>
+        <div class="wf map__side"><div><b>Side view</b>LGF · FF · SF stacked</div></div>
+        <span class="badge map__label">Schematic map</span>
+
+        <div class="overlay" data-when="paused">
+          <div class="card" style="max-width:420px;width:100%"><div class="card__face" style="align-items:center;text-align:center">
+            <div class="bix" style="width:120px;height:110px">Bix<br>resting on a branch</div>
+            <h2 class="h2">Journey paused</h2>
+            <p class="body-sm">Your progress and shopping list are saved. When you're ready, confirm where you are.</p>
+            <button class="btn btn--primary" type="button" id="resumeBtn"><span class="btn__face"><i data-lucide="play"></i>Resume journey</span></button>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- Instruction panel -->
+      <aside class="panel" aria-label="Instructions">
+        <div class="card" id="panelCard"><div class="card__face">
+          <div class="tabs" role="tablist" aria-label="View" data-group="panelview" style="align-self:flex-start">
+            <button class="tab" role="tab" aria-selected="true" data-panel="pInstr"><i data-lucide="navigation"></i>Next step</button>
+            <button class="tab" role="tab" aria-selected="false" data-panel="pSteps"><i data-lucide="list"></i>Steps list</button>
+          </div>
+
+          <div id="pInstr" data-tabgroup="panelview" class="stack-sm" style="gap:.75rem">
+            <div class="notice notice--info" data-when="rerouting"><span class="loader" role="status" aria-label="Rerouting"><span></span><span></span><span></span></span><p>Recalculating the rest of your route…</p></div>
+            <div class="row"><span class="badge" id="floorBadge"><i data-lucide="layers"></i>Lower Ground</span><span class="badge badge--accent" id="nextStop">Next: Nike · FF</span></div>
+            <div class="row" style="align-items:flex-start;flex-wrap:nowrap">
+              <div class="bix" style="width:58px;height:64px;font-size:.625rem">Bix<br>pointing</div>
+              <p class="instr" id="instr">Walk 30 m to the central atrium escalators</p>
+            </div>
+            <div class="row"><span class="badge" id="dist"><i data-lucide="footprints"></i>30 m to checkpoint</span><span class="badge" id="conn"><i data-lucide="trending-up"></i>Next: escalator to FF</span></div>
+            <p class="body-sm" id="followNote" hidden>Noted. Tap "I've reached the checkpoint" when you're actually there.</p>
+            <button class="btn btn--block" type="button" id="doneInstr"><span class="btn__face"><i data-lucide="check"></i>I've completed this instruction</span></button>
+            <button class="btn btn--primary btn--block btn--lg" type="button" id="reached"><span class="btn__face"><i data-lucide="flag"></i>I've reached the checkpoint</span></button>
+            <button class="btn btn--ghost btn--block" type="button" data-sheet-open="moreSheet"><span class="btn__face"><i data-lucide="ellipsis"></i>More actions</span></button>
+          </div>
+
+          <div id="pSteps" data-tabgroup="panelview" hidden>
+            <ol class="steps" id="stepsList"></ol>
+          </div>
+
+          <div class="card__meta"><span><b style="color:var(--ink)">3 stops left</b> · 420 m · 9 min</span><button class="btn btn--ghost btn--sm" type="button" onclick="mwSetState('paused')"><span class="btn__face"><i data-lucide="pause"></i>Pause</span></button></div>
+        </div></div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<!-- Screen 10: in-journey controls -->
+<dialog class="sheet" id="moreSheet" aria-label="More actions"><div class="sheet__face">
+  <span class="sheet__grab" aria-hidden="true"></span>
+  <h2 class="h2">More actions</h2>
+  <div class="actions">
+    <button class="action" type="button" data-sheet-close onclick="openSheet('elseSheet')"><i data-lucide="map-pin-off"></i><span>I'm somewhere else<small>Tell Bix where you are; the route is recalculated</small></span></button>
+    <button class="action" type="button" data-sheet-close onclick="skipStop()"><i data-lucide="skip-forward"></i><span>Skip destination<small>Remove the next store from your route</small></span></button>
+    <button class="action" type="button" data-sheet-close onclick="openSheet('nextSheet')"><i data-lucide="arrow-left-right"></i><span>Change next destination<small>Pick a different store to visit next</small></span></button>
+    <button class="action" type="button" data-sheet-close onclick="openSheet('facilitySheet')"><i data-lucide="coffee"></i><span>Add a facility stop<small>Food, refreshments, washroom or seating</small></span></button>
+    <button class="action" type="button" data-sheet-close onclick="mwSetState('paused')"><i data-lucide="pause"></i><span>Pause journey<small>Keeps your progress and list</small></span></button>
+  </div>
+  <button class="btn btn--ghost" type="button" data-sheet-close><span class="btn__face">Close</span></button>
+</div></dialog>
+
+<dialog class="sheet" id="elseSheet" aria-label="I'm somewhere else"><div class="sheet__face">
+  <span class="sheet__grab" aria-hidden="true"></span>
+  <h2 class="h2">Where are you now?</h2>
+  <label class="field"><span class="field__label">Describe what you can see</span><span class="shell-field"><i data-lucide="map-pin"></i><input class="input" placeholder="e.g. near Puma on the first floor" /></span></label>
+  <div class="row"><button class="chip" type="button">Choose a nearby landmark</button><button class="chip" type="button">Tap the map</button></div>
+  <div class="row"><button class="btn btn--primary" type="button" data-sheet-close onclick="reroute()"><span class="btn__face">Find me and reroute</span></button><button class="btn btn--ghost" type="button" data-sheet-close><span class="btn__face">Cancel</span></button></div>
+</div></dialog>
+
+<dialog class="sheet" id="nextSheet" aria-label="Change next destination"><div class="sheet__face">
+  <span class="sheet__grab" aria-hidden="true"></span>
+  <h2 class="h2">Visit which store next?</h2>
+  <fieldset class="radio-group"><legend class="sr-only">Next store</legend>
+    <label class="radio"><input class="radio__input" type="radio" name="nx" checked /><span class="radio__disc"></span>Nike · First Floor</label>
+    <label class="radio"><input class="radio__input" type="radio" name="nx" /><span class="radio__disc"></span>Van Heusen · First Floor</label>
+    <label class="radio"><input class="radio__input" type="radio" name="nx" /><span class="radio__disc"></span>Gift Gallery · Second Floor</label>
+  </fieldset>
+  <div class="row"><button class="btn btn--primary" type="button" data-sheet-close onclick="reroute()"><span class="btn__face">Update route</span></button><button class="btn btn--ghost" type="button" data-sheet-close><span class="btn__face">Cancel</span></button></div>
+</div></dialog>
+
+<dialog class="sheet" id="facilitySheet" aria-label="Add a facility stop"><div class="sheet__face">
+  <span class="sheet__grab" aria-hidden="true"></span>
+  <h2 class="h2">Add a stop on the way</h2>
+  <p class="body-sm">Bix adds it where it adds the least walking.</p>
+  <div class="row"><button class="chip" aria-pressed="true"><i data-lucide="coffee"></i>Refreshments</button><button class="chip" aria-pressed="false"><i data-lucide="utensils"></i>Food</button><button class="chip" aria-pressed="false"><i data-lucide="bath"></i>Washroom</button><button class="chip" aria-pressed="false"><i data-lucide="armchair"></i>Seating</button></div>
+  <div class="row"><button class="btn btn--primary" type="button" data-sheet-close onclick="reroute()"><span class="btn__face">Add stop</span></button><button class="btn btn--ghost" type="button" data-sheet-close><span class="btn__face">Cancel</span></button></div>
+</div></dialog>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/app.js"></script>
+<script>
+  const STEPS = [
+    { t: "Walk 30 m to the central atrium escalators", floor: "Lower Ground", d: "30 m to checkpoint", next: "Next: escalator to FF", stop: "Next: Nike · FF" },
+    { t: "Take the escalator up to the First Floor", floor: "Lower Ground → First Floor", d: "1 floor", next: "Confirm the floor when you arrive", stop: "Next: Nike · FF", conn: "First Floor" },
+    { t: "Turn left and walk 90 m. Nike is on your right", floor: "First Floor", d: "90 m to Nike", next: "Destination", stop: "Next: Nike · FF", dest: "nike" },
+    { t: "Walk 60 m across the bridge. Van Heusen is ahead", floor: "First Floor", d: "60 m to Van Heusen", next: "Destination", stop: "Next: Van Heusen · FF", dest: "vanheusen" },
+    { t: "Walk 50 m back to the atrium escalators", floor: "First Floor", d: "50 m to checkpoint", next: "Next: escalator to SF", stop: "Next: Gift Gallery · SF" },
+    { t: "Take the escalator up to the Second Floor", floor: "First Floor → Second Floor", d: "1 floor", next: "Confirm the floor when you arrive", stop: "Next: Gift Gallery · SF", conn: "Second Floor" },
+    { t: "Turn right and walk 70 m. Gift Gallery is on your left", floor: "Second Floor", d: "70 m to Gift Gallery", next: "Destination", stop: "Next: Gift Gallery · SF", dest: "gift" },
+  ];
+  let i = Math.min(Number(new URLSearchParams(location.search).get("i") || 0), STEPS.length - 1);
+  const $ = (id) => document.getElementById(id);
+
+  function paint() {
+    const s = STEPS[i];
+    $("instr").textContent = s.t;
+    $("floorBadge").lastChild.textContent = s.floor;
+    $("dist").lastChild.textContent = s.d;
+    $("conn").lastChild.textContent = s.next;
+    $("nextStop").textContent = s.stop;
+    $("followNote").hidden = true;
+    $("stepsList").innerHTML = STEPS.map((x, n) => `<li class="${n < i ? "is-done" : n === i ? "is-current" : ""}"><span>${x.t}</span><span class="meta">${x.floor.split(" → ").pop()}</span></li>`).join("");
+  }
+  $("doneInstr").onclick = () => { $("followNote").hidden = false; };
+  $("reached").onclick = () => {
+    const s = STEPS[i];
+    if (s.conn) {
+      mwSetState("floorchange");
+      mwConfirm({ title: `Are you on the ${s.conn} now?`, message: "Confirm the floor change so Bix can show the next part of your route.", ok: `Yes, I'm on the ${s.conn}`, cancel: "Not yet", onOk: () => { i++; mwSetState("normal"); paint(); } });
+      return;
+    }
+    if (s.dest) { location.href = mwCarry(`11-store.html?s=${s.dest}&i=${i + 1}`); return; }
+    i++; paint();
+  };
+  window.openSheet = (id) => setTimeout(() => $(id).showModal(), 60);
+  window.reroute = () => { mwSetState("rerouting"); setTimeout(() => { mwSetState("normal"); paint(); }, 1200); };
+  window.skipStop = () => mwConfirm({ title: "Skip this store?", message: "It will be removed from your route and the rest is recalculated.", ok: "Skip store", onOk: reroute });
+  $("resumeBtn").onclick = () => mwConfirm({ title: "Are you still here?", message: `Bix last saw you at: "${STEPS[i].t.split(".")[0]}" (${STEPS[i].floor.split(" → ").pop()}).`, ok: "Yes, I'm still here", cancel: "I've moved", onOk: () => mwSetState("normal") });
+  $("filterBtn").onclick = () => { const open = $("mapEl").classList.toggle("is-filters-open"); $("filterBtn").setAttribute("aria-expanded", String(open)); };
+  paint();
+</script>
+</body>
+</html>

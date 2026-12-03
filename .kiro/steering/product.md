@@ -105,7 +105,7 @@ Success means: the full journey works on the demo scenario; extraction is functi
 | F7 | Comparison and destination selection | 4 | Compare alternatives; choose real destinations |
 | F8 | Start-location resolution | 7 | Resolve natural-language location to a known landmark and confirm it |
 | F9 | Route generation and optimisation | 5, 8 | Multi-stop, multi-floor route with preferences |
-| F10 | Route review and editing | 8 | Reorder, remove, switch store, change transition preference |
+| F10 | Route review and editing | 8 | Reorder, remove, switch store (Discovery for that item, then straight back to the route with the start kept; decision 0029), change transition preference |
 | F11 | Interactive three-quarter map | 9 | Floor layout, route, facilities, confirmed position |
 | F12 | Checkpoint navigation | 9 | Instruction by instruction guidance with confirmed progress |
 | F13 | In-journey controls | 9 (10) | Position correction, skip, change next, facility stop, pause, resume |
@@ -256,16 +256,16 @@ These are controls within navigation, not pages.
 
 | # | Control | Behaviour |
 |---|---|---|
-| 1 | I've completed this instruction | Confirms the user followed the displayed instruction |
+| 1 | ~~I've completed this instruction~~ | Removed by the owner (S11, decision 0029): it did not move the journey on. The ID is kept so the numbers below stay stable |
 | 2 | I've reached the checkpoint | Confirms physical arrival at the next landmark or destination |
 | 3 | I'm somewhere else | User describes surroundings, selects a nearby landmark, or taps an approximate position on the floor map (no QR). The system resolves the position, asks for confirmation, recalculates the remaining route |
 | 4 | Skip destination | Removes the destination and recalculates |
 | 5 | Change next destination | Choose a different next store |
-| 6 | Add facility stop | Insert refreshments, food, washroom or seating as an intermediate stop where it adds the least walking |
+| 6 | Add facility stop | Insert refreshments, food, washroom or seating as the very next stop (owner choice, S11, decision 0029), choosing the instance that adds the least walking there; the other stops keep their order and the map moves to the new stop |
 | 7 | Pause journey | Preserves completed and remaining destinations, route progress and the shopping checklist |
 | 8 | Resume journey | Always asks the user to confirm their current location (one tap for "I'm still at {last landmark}", or correct it), then recalculates the remaining route if the position changed |
 
-Actions 1 and 2 are distinct. Following an instruction does not prove the user reached the destination, so a checkpoint stays unconfirmed until action 2.
+Action 2 is the only control that moves the journey forward; a checkpoint stays unconfirmed until the shopper says they reached it (action 1 was removed in S11, decision 0029).
 
 ### Screen 11: Store arrival and shopping checklist [Approved]
 
@@ -318,7 +318,7 @@ Errors use simple language and give a clear next action.
 | Route disconnected | Report that a valid route cannot be generated |
 | User changes destination | Recalculate the remaining route |
 | User skips a store | Remove it and recalculate |
-| User adds a facility stop | Insert it into the remaining route |
+| User adds a facility stop | Insert it as the next stop of the remaining route (decision 0029) |
 | User changes transition preference | Recalculate affected segments |
 | User pauses | Preserve shopping and navigation progress |
 | User resumes elsewhere | Confirm location, then reroute |

@@ -40,6 +40,21 @@ describe('session v4: start and route inputs', () => {
     expect(store.getState().start?.nodeId).toBe('LGF-N076');
   });
 
+  it('returnToRoute after Switch store restores discover, start and planning with the same start', () => {
+    const { store } = atRoute();
+    store.getState().chooseProduct('item-1', 'PR-SHOE-0002');
+    expect(store.getState().completedSteps).toEqual(['welcome', 'assistant', 'list']);
+    expect(store.getState().returnToRoute()).toBe(true);
+    expect(store.getState().completedSteps).toEqual(['welcome', 'assistant', 'list', 'discover', 'start', 'planning']);
+    expect(store.getState().start).toEqual(START);
+  });
+
+  it('returnToRoute without a stored start completes discover only and returns false', () => {
+    const { store } = atDiscoverDone();
+    expect(store.getState().returnToRoute()).toBe(false);
+    expect(store.getState().completedSteps).toEqual(['welcome', 'assistant', 'list', 'discover']);
+  });
+
   it('setStart without a finished discovery stores it but cannot complete the step', () => {
     const store = createSessionStore(createMemoryStorage());
     store.getState().setStart(START);

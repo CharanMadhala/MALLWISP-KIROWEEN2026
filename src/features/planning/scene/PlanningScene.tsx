@@ -1,4 +1,6 @@
+import type { CSSProperties } from 'react';
 import { BixSprite } from '../../../ui/BixSprite/BixSprite';
+import { LANE_SCROLL_S } from '../timing';
 import { StoreSticker } from '../../../ui/StoreSticker/StoreSticker';
 import { STAGES } from '../planner';
 import type { PlannerStatus } from '../planner';
@@ -20,7 +22,7 @@ export default function PlanningScene({ stage, planner, stores }: PlanningSceneP
   const step = glideStep(stage, planner, STAGES.length);
   const tiles = laneLoop(stores);
   return (
-    <div className={styles.scene} data-testid="planning-scene" data-step={step} aria-hidden="true">
+    <div className={styles.scene} data-testid="planning-scene" data-step={step} aria-hidden="true" style={{ '--lane-s': `${String(LANE_SCROLL_S)}s` } as CSSProperties}>
       {tiles.length > 0 ? (
         <div className={styles.lane}>
           <div className={styles.track}>

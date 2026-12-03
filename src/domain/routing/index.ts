@@ -3,6 +3,7 @@ export { ROUTING_CONFIG } from './config';
 export type { ConnectorCost, RoutingConfig } from './config';
 export { minutesRoundedUp, roundDistanceM } from './format';
 export { insertFacilityStop, planRoute, rerouteFrom } from './plan-route';
+export type { FacilityPosition } from './plan-route';
 export { shortestPaths } from './shortest-path';
 export type { SearchOptions, SearchResult } from './shortest-path';
 export type {

@@ -10,6 +10,8 @@ export const POSE_NAMES = [
   'celebrating',
   'pointing',
   'resting',
+  // Brand asset (S11, I-18): Bix's face for the logo tile. Not an expression; kept out of BIX_MANIFEST.
+  'face',
 ] as const;
 
 export type PoseName = (typeof POSE_NAMES)[number];
@@ -53,6 +55,8 @@ export const poseSchema = z.object({
   edgeClean: z.number().int().min(0).max(4).default(0),
   /** Pose is meant to be shown on night (Welcome and Planning only, owner decision 1 December 2026). */
   nightCandidate: z.boolean().default(false),
+  /** pose sprites go to BIX_MANIFEST; rand assets (the logo face) go to brand-mark.ts only. */
+  role: z.enum(['pose', 'brand']).default('pose'),
   sizes: z.array(sizeSchema).min(1),
   alt: z.string().min(1),
   meaning: z.string().min(1),

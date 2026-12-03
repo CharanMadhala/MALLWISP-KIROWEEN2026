@@ -6,7 +6,8 @@ import { Footer } from './Footer';
 describe('Footer', () => {
   it('renders a footer landmark with the brand and no link', () => {
     const html = render(<Footer />);
-    expect(html).toMatch(/^<footer class="ftr"/);
+    // React 19 hoists an image preload <link> for the approved Bix face ahead of the element.
+    expect(html).toMatch(/^(<link rel="preload"[^>]*\/>)?<footer class="ftr"/);
     expect(html).toContain('MallWisp');
     expect(html).not.toContain('<a ');
   });

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
+import { BRAND_FACE } from './brand-mark';
 import { BIX_MANIFEST } from './manifest';
 
 const dir = dirname(fileURLToPath(import.meta.url));
@@ -25,7 +26,8 @@ describe('Bix manifest', () => {
   });
 
   it('matches the files on disk exactly, with correct sizes under 100 KB', () => {
-    const listed = BIX_MANIFEST.flatMap((e) => e.files.map((f) => f.file));
+    // The logo face (S11) is a brand asset listed in brand-mark.ts, not a pose.
+    const listed = [...BIX_MANIFEST.flatMap((e) => e.files.map((f) => f.file)), ...BRAND_FACE.files.map((f) => f.file)];
     expect([...listed].sort()).toEqual([...webpFiles].sort());
     for (const e of BIX_MANIFEST) {
       for (const f of e.files) {

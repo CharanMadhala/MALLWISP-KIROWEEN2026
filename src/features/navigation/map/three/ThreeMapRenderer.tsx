@@ -126,6 +126,7 @@ export default function ThreeMapRenderer({
   reducedMotion,
   onStatusChange,
   onFloorPoint,
+  focus,
   command,
   onFrameProbe,
   perf,
@@ -173,6 +174,7 @@ export default function ThreeMapRenderer({
         resetToken={cameraResetToken}
         reducedMotion={reducedMotion}
         command={command}
+        focus={focus}
         view={view}
       />
       {geometries.map((g) => {

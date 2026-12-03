@@ -172,7 +172,8 @@ export function RouteSummaryScreen() {
       }}
       onSwitchStore={(storeId) => {
         const itemId = trip?.stops.find((stop) => stop.storeId === storeId)?.itemIds[0];
-        void navigate('/discover', { state: { itemId } });
+        // S11: Discovery shows only this item and "Back to route" returns here with the start kept.
+        void navigate('/discover', { state: { itemId, returnTo: 'route' } });
       }}
       onChangeStart={() => {
         navigateWithoutPause(() => void navigate('/start'));

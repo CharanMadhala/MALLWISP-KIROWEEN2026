@@ -28,7 +28,6 @@ export interface PanelModel {
   distanceLabel: string | undefined;
   thenLabel: string | undefined;
   pose: 'pointing' | 'flying';
-  acknowledged: boolean;
   stepIndex: number;
   /** The step ends at a floor change that must be confirmed. */
   floorChange: { toFloorName: string } | undefined;

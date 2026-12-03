@@ -61,7 +61,7 @@ describe('runPlanner', () => {
     expect(statusAt(bad, 1)).toBe('failed');
   });
 
-  it('shows each stage for at least 600 ms', () => {
-    expect(MIN_STAGE_MS).toBe(600);
+  it('shows each stage for at least 1200 ms (S11: about twice as slow)', () => {
+    expect(MIN_STAGE_MS).toBe(1200);
   });
 });

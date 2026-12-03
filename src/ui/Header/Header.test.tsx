@@ -6,7 +6,8 @@ import { Header } from './Header';
 describe('Header', () => {
   it('renders a header landmark with the brand link named "MallWisp home"', () => {
     const html = render(<Header variant="light" step={0} />);
-    expect(html).toMatch(/^<header class="hdr"/);
+    // React 19 hoists an image preload <link> for the approved Bix face ahead of the element.
+    expect(html).toMatch(/^(<link rel="preload"[^>]*\/>)?<header class="hdr"/);
     expect(html).toContain('href="/"');
     expect(html).toContain('MallWisp</span></span><span class="srOnly"> home</span>');
   });

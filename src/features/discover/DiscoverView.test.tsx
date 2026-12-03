@@ -59,6 +59,14 @@ function tagOf(html: string, text: string): string {
 }
 
 describe('DiscoverView', () => {
+  it('return mode (Switch store): Back to route replaces Back and Continue', () => {
+    const html = view({ returnMode: true, items: [shoes], chosen: { 'item-1': shoeMatches[0]?.product.id ?? '' } });
+    expect(html).toContain('Back to route');
+    expect(html).not.toContain('to start point');
+    expect(html).not.toContain('aria-label="Back"');
+    expect(html).toContain('Your start point is kept');
+  });
+
   it('normal: shows tabs, sort, the first tiles with badges, demo price and the honesty line', () => {
     const html = view();
     expect(html).toContain('Matches for your list');

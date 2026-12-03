@@ -13,7 +13,8 @@
 .step4 { left: calc(100% - 64px); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .track { animation: lane-scroll 18s linear infinite; }
+  /* Lane speed comes from timing.ts (LANE_SCROLL_S). */
+  .track { animation: lane-scroll var(--lane-s, 36s) linear infinite; }
   .glide { animation: glide-bob 1.6s ease-in-out infinite alternate; }
 }
 

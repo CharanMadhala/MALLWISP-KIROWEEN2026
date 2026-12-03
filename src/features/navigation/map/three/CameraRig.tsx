@@ -14,8 +14,13 @@ interface CameraRigProps {
   resetToken: number;
   reducedMotion: boolean;
   command?: CameraCommand | undefined;
+  /** A plan point (x east, y south, metres) to ease to when its token changes. */
+  focus?: { token: number; x: number; y: number } | undefined;
   view: ViewState;
 }
+
+/** How close the camera comes when it eases to a focus point, as a share of the default distance. */
+const FOCUS_DISTANCE = 0.6;
 
 const FOV_DEG = 40;
 const ELEVATION_RAD = (ELEVATION_DEG * Math.PI) / 180;
@@ -163,7 +168,7 @@ function stepCamera(c: Controller, camera: PerspectiveCamera, view: ViewState, d
 }
 
 /** Three-quarter camera at 40 degrees with pan, zoom and rotate limits. No OrbitControls and no drei. */
-export function CameraRig({ extent, floorY, resetToken, reducedMotion, command, view }: CameraRigProps) {
+export function CameraRig({ extent, floorY, resetToken, reducedMotion, command, focus, view }: CameraRigProps) {
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
   const dom = useThree((s) => s.gl.domElement);
   const size = useThree((s) => s.size);
@@ -209,6 +214,16 @@ export function CameraRig({ extent, floorY, resetToken, reducedMotion, command, 
     else if (command.type === 'rotate-left') setGoal(c, { ...g, yaw: g.yaw - ROTATE_STEP }, true);
     else setGoal(c, { ...g, yaw: g.yaw + ROTATE_STEP }, true);
   }, [c, command]);
+
+  // Focus point (S11): an added stop. The floor is switched by the parent; this eases the target to the point.
+  const lastFocus = useRef(-1);
+  useEffect(() => {
+    if (focus === undefined || focus.token === lastFocus.current) return;
+    lastFocus.current = focus.token;
+    setGoal(c, { ...c.goal, x: focus.x, z: focus.y, floorY, distance: defaultDistance(fit, aspect) * FOCUS_DISTANCE }, true);
+    // floorY, fit and aspect are read at the moment of the focus on purpose; only a new token moves the camera.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [c, focus]);
 
   useEffect(() => attachPointerControls(dom, c), [dom, c]);
 

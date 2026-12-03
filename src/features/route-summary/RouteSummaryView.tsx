@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import type { ReactNode } from 'react';
 import type { ConnectorView, FloorSectionView, RoutePlanError, RouteViewModel, StopView } from '../../domain/route-plan';
 import { Badge } from '../../ui/Badge/Badge';
@@ -14,6 +15,7 @@ import { StoreSticker } from '../../ui/StoreSticker/StoreSticker';
 import { Tile } from '../../ui/Tile/Tile';
 import type { Preference } from '../../app/session-schema';
 import styles from './RouteSummaryScreen.module.css';
+import { useRevealOnScroll } from './reveal-on-scroll';
 
 export const PREFERENCE_OPTIONS: { value: Preference; label: string }[] = [
   { value: 'escalator', label: 'Escalators' },
@@ -63,7 +65,7 @@ export interface RouteSummaryViewProps {
 
 function Connector({ connector }: { connector: ConnectorView }) {
   return (
-    <span className={styles.transfer}>
+    <span className={styles.transfer} data-reveal>
       <Icon icon={connector.direction === 'up' ? TrendingUp : TrendingDown} />
       {connector.text}
     </span>
@@ -83,11 +85,11 @@ function StopCard(props: {
   const { stop } = props;
   return (
     <>
-      <span className={styles.walk}>
+      <span className={styles.walk} data-reveal>
         <Icon icon={Footprints} />
         {stop.addedDistanceM === 0 ? 'Right next to the last point' : `Walk ${String(stop.addedDistanceM)} m`}
       </span>
-      <article className={styles.stop} data-store-id={stop.storeId} aria-label={`Stop ${String(stop.order)}: ${stop.storeName}`}>
+      <article className={styles.stop} data-reveal data-store-id={stop.storeId} aria-label={`Stop ${String(stop.order)}: ${stop.storeName}`}>
         <Card>
           <div className={styles.stopRow}>
             <span className={styles.num}>{stop.order}</span>
@@ -126,14 +128,14 @@ function FloorCard(props: { section: FloorSectionView; props: RouteSummaryViewPr
   const label = hasStart ? (section.stopCount > 0 ? `Start · ${String(section.stopCount)} ${section.stopCount === 1 ? 'stop' : 'stops'}` : 'Start') : `${String(section.stopCount)} ${section.stopCount === 1 ? 'stop' : 'stops'}`;
   return (
     <section className={styles.floor} data-floor={section.floorId} aria-label={section.floorName}>
-      <div className={styles.floorHead}>
+      <div className={styles.floorHead} data-reveal>
         <b>{section.floorName}</b>
         <span>{label}</span>
       </div>
       <div className={styles.floorBody}>
         {section.entries.map((entry) =>
           entry.kind === 'start' ? (
-            <div key="start" className={styles.start}>
+            <div key="start" className={styles.start} data-reveal>
               <Card variant="accent">
                 <div className={styles.stopRow}>
                   <Icon icon={LocateFixed} />
@@ -168,8 +170,10 @@ function FloorCard(props: { section: FloorSectionView; props: RouteSummaryViewPr
 
 function Timeline(props: RouteSummaryViewProps & { view: RouteViewModel }) {
   const { view } = props;
+  const track = useRef<HTMLDivElement>(null);
+  useRevealOnScroll(track, view);
   return (
-    <div className={styles.track}>
+    <div className={styles.track} ref={track}>
       {view.sections.map((section, index) => {
         const empty = section.entries.length === 0;
         return (

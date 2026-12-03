@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MallWisp · Navigation on phones: instructions above the map (S11 options)</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/mallwisp.css" />
+<style>
+  body { background: var(--canvas); }
+  .wrap { max-width: none; padding: var(--s-lg); display: flex; flex-direction: column; gap: var(--s-lg); }
+  .row { display: flex; gap: var(--s-xl); overflow-x: auto; padding-bottom: var(--s-md); align-items: flex-start; }
+  figure { margin: 0; display: flex; flex-direction: column; gap: var(--s-xs); flex: 0 0 auto; }
+  figcaption { font: 600 0.9375rem/1.3 var(--font-body); max-width: 420px; }
+  figcaption small { display: block; font-weight: 400; color: var(--mute); }
+  iframe { border: 2px solid var(--ink); border-radius: 18px; background: #fff; }
+  .phone { width: 390px; height: 844px; }
+  .tablet { width: 768px; height: 1024px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="stack-sm">
+    <span class="eyebrow">S11 · owner choice</span>
+    <h1 class="h2" style="margin:0">Navigation on phones: instructions first, map below</h1>
+    <p class="body-md" style="margin:0; max-width:70ch">Pick two things. <b>P or S:</b> P keeps the instruction card pinned at the top while you scroll the map; S puts the card above the map and it scrolls away with the page. <b>560 or 820:</b> the width up to which the card goes first. With 820 tablets also get the card first; with 560 tablets keep today's layout (map first). Scroll inside each frame to feel the difference. Mock data from the locked preview.</p>
+  </header>
+
+  <h2 class="title" style="margin:0">Phone (390 px)</h2>
+  <div class="row">
+    <figure>
+      <iframe class="phone" src="09-navigate-order.html?opt=P&amp;bp=820" title="Option P on a phone"></iframe>
+      <figcaption>Option P: pinned card<small>The card stays at the top; the map scrolls under it.</small></figcaption>
+    </figure>
+    <figure>
+      <iframe class="phone" src="09-navigate-order.html?opt=S&amp;bp=820" title="Option S on a phone"></iframe>
+      <figcaption>Option S: card above the map<small>The card scrolls away with the page.</small></figcaption>
+    </figure>
+    <figure>
+      <iframe class="phone" src="09-navigate.html" title="Today on a phone"></iframe>
+      <figcaption>Today (for comparison)<small>Map first, card below.</small></figcaption>
+    </figure>
+  </div>
+
+  <h2 class="title" style="margin:0">Tablet (768 px): the breakpoint choice</h2>
+  <div class="row">
+    <figure>
+      <iframe class="tablet" src="09-navigate-order.html?opt=P&amp;bp=820" title="Breakpoint 820 on a tablet"></iframe>
+      <figcaption>Up to 820 px<small>Tablets also show the card first (shown with option P).</small></figcaption>
+    </figure>
+    <figure>
+      <iframe class="tablet" src="09-navigate-order.html?opt=P&amp;bp=560" title="Breakpoint 560 on a tablet"></iframe>
+      <figcaption>Up to 560 px<small>Tablets keep the map first, as today.</small></figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

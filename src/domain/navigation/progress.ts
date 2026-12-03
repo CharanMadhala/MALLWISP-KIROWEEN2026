@@ -229,7 +229,10 @@ export function changeNext(graph: Graph, progress: NavProgress, preference: Pref
   return replan(graph, progress, preference, { order: [stopId, ...progress.order.filter((id) => id !== stopId)] }, at.nodeId);
 }
 
-/** Adds the facility instance that adds the least time, at the cheapest place in the route (cheapest insertion). */
+/**
+ * Adds a facility stop as the very next stop (S11, owner choice), choosing the instance that adds the least time there.
+ * The other stops keep their order.
+ */
 export function addFacilityStop(
   graph: Graph,
   progress: NavProgress,
@@ -240,7 +243,7 @@ export function addFacilityStop(
   if (open.length >= MAX_FACILITY_STOPS) return { ok: false, message: `You can add up to ${String(MAX_FACILITY_STOPS)} extra stops. Reach or skip one first.` };
   const at = position(graph, progress, preference);
   if (!at.ok) return at;
-  const inserted = insertFacilityStop(graph, request(at.nodeId, preference, progress.order), facilityType);
+  const inserted = insertFacilityStop(graph, request(at.nodeId, preference, progress.order), facilityType, { position: 'next' });
   if (!inserted.ok) return { ok: false, message: describeError(inserted.error) };
   if (progress.order.includes(inserted.facilityId)) return { ok: false, message: 'That stop is already on your route.' };
   const next = replan(

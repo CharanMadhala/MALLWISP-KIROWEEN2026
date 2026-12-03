@@ -30,7 +30,7 @@ test.describe('Screens 9 and 10 keyboard', () => {
       expect(ring).not.toBe('none');
     }
     const joined = [...seen].join(' || ');
-    expect(joined).toContain("I've completed this instruction");
+    expect(joined).not.toContain("I've completed this instruction");
     expect(joined).toContain("I've reached the checkpoint");
     expect(joined).toContain('More actions');
     expect(joined).toContain('Pause');

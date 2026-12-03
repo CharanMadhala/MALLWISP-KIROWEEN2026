@@ -47,6 +47,11 @@ export interface SessionState {
   pruneChoices: (validProductIds: ReadonlySet<string>) => void;
   /** Marks discovery complete when at least one product is chosen. Returns whether it did. */
   continueFromDiscovery: () => boolean;
+  /**
+   * "Back to route" after Switch store (S11): completes discovery and, when a start is stored, restores the start and
+   * planning steps so `/route` opens directly. Returns false (nothing restored past discovery) when there is no start.
+   */
+  returnToRoute: () => boolean;
   /** Stores the start and completes `start`. Planning and later steps are cleared. */
   setStart: (start: Start) => void;
   /** Forgets the start and clears `start` and later steps. */
@@ -177,6 +182,12 @@ export function createSessionStore(storage: StorageLike): SessionStore {
       if (Object.keys(get().chosenProducts).length === 0) return false;
       set((state) => ({ completedSteps: completeJourneyStep(state.completedSteps, 'discover') }));
       return get().completedSteps.includes('discover');
+    },
+    returnToRoute: () => {
+      if (!get().continueFromDiscovery() || get().start === null) return false;
+      // The start is still the confirmed one, so the start and planning steps are restored without visiting them again.
+      set((state) => ({ completedSteps: completeJourneyStep(completeJourneyStep(state.completedSteps, 'start'), 'planning') }));
+      return get().completedSteps.includes('planning');
     },
     setStart: (start) => {
       set((state) => ({ start, completedSteps: truncateFrom(state.completedSteps, 'planning') }));

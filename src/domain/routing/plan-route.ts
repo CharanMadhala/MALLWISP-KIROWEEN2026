@@ -171,11 +171,18 @@ export function rerouteFrom(
   return planRoute(graph, { ...previousRequest, startNodeId: newStartNodeId, stopIds: remainingStopIds });
 }
 
-/** Inserts the cheapest instance of a facility type at the cheapest position. */
+/** Where a facility stop may go: anywhere (cheapest insertion, the default) or as the very next stop (S11). */
+export type FacilityPosition = 'cheapest' | 'next';
+
+/**
+ * Inserts the cheapest instance of a facility type. With position: 'cheapest' it goes at the cheapest position;
+ * with 'next' it becomes the first stop and the instance that adds the least time there is chosen.
+ */
 export function insertFacilityStop(
   graph: Graph,
   request: RouteRequest,
   facilityType: string,
+  placement: { position?: FacilityPosition } = {},
 ): InsertFacilityResult {
   const instances = graph.placesByFacilityType.get(facilityType) ?? [];
   if (instances.length === 0) return fail({ code: 'no_facility', facilityType });
@@ -191,7 +198,8 @@ export function insertFacilityStop(
   const fromFacility = facilityRanks.map((f) => shortestPaths(graph, f, waypoints, options));
 
   let best: { added: number; position: number; index: number } | null = null;
-  for (let position = 0; position < waypoints.length; position += 1) {
+  const lastPosition = placement.position === 'next' ? 1 : waypoints.length;
+  for (let position = 0; position < lastPosition; position += 1) {
     const a = waypoints[position];
     const b = waypoints[position + 1];
     for (let index = 0; index < instances.length; index += 1) {

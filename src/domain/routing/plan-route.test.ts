@@ -263,6 +263,17 @@ describe('insertFacilityStop', () => {
     expect(result.route.totalCostMs).toBe(29167 + 29167);
   });
 
+  it("with position 'next' the facility becomes the first stop even when the end is cheaper (S11)", () => {
+    const graph = miniGraph();
+    const req = request({ startNodeId: 'UGF-N005', stopIds: ['ST-UGF-001', 'ST-UGF-002'] });
+    const result = insertFacilityStop(graph, req, 'washroom', { position: 'next' });
+    if (!result.ok) throw new Error('expected insertion');
+    expect(result.position).toBe(0);
+    expect(result.route.stopIds[0]).toBe(result.facilityId);
+    expect([...result.route.stopIds.slice(1)].sort()).toEqual(['ST-UGF-001', 'ST-UGF-002']);
+    expect(result.addedCostMs).toBeGreaterThanOrEqual(0);
+  });
+
   it('reports no_facility for an unknown type', () => {
     const result = insertFacilityStop(miniGraph(), request({ startNodeId: 'UGF-N005', stopIds: [] }), 'sauna');
     expect(result).toEqual({ ok: false, error: { code: 'no_facility', facilityType: 'sauna' } });

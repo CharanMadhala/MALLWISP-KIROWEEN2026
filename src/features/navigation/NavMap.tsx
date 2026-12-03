@@ -1,6 +1,6 @@
 import type { Route } from '../../domain/routing';
 import { MapView } from './map/MapView';
-import type { MapData, MapMarker, Point, RendererStatus } from './map/types';
+import type { MapData, MapFocus, MapMarker, Point, RendererStatus } from './map/types';
 
 interface NavMapProps {
   data: MapData;
@@ -9,6 +9,8 @@ interface NavMapProps {
   selectedStoreIds: string[];
   floor: string;
   onFloor: (floor: string) => void;
+  /** Eases the camera to a point (S11: an added stop). */
+  focus?: MapFocus | undefined;
   hiddenFacilityKinds: readonly string[];
   /** Set while the shopper taps the map to say where they are. */
   onFloorPoint: ((floor: string, point: Point) => void) | undefined;
@@ -24,6 +26,7 @@ export default function NavMap(props: NavMapProps) {
       activeFloor={props.floor}
       onActiveFloorChange={props.onFloor}
       floorMode="stacked"
+      focus={props.focus}
       {...(props.route === undefined ? {} : { route: props.route })}
       markers={props.markers}
       selectedStoreIds={props.selectedStoreIds}

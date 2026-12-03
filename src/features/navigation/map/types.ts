@@ -76,6 +76,13 @@ export interface MapMarker {
   label?: string;
 }
 
+/** A camera target: a plan point in metres. A new token moves the camera again to the same point. */
+export interface MapFocus {
+  token: number;
+  x: number;
+  y: number;
+}
+
 export interface MapRendererProps {
   data: MapData;
   activeFloor: FloorId;
@@ -91,6 +98,8 @@ export interface MapRendererProps {
   onStatusChange: (status: RendererStatus) => void;
   /** Facility marker kinds to hide on the active floor. Entrances are never hidden. */
   hiddenFacilityKinds?: readonly string[] | undefined;
+  /** Change 	oken to ease the camera to a plan point in metres on the active floor (S11: an added stop). */
+  focus?: MapFocus | undefined;
   /** When set, a tap or click on the active floor reports the plan point in metres (x east, y south). */
   onFloorPoint?: ((floor: FloorId, point: Point) => void) | undefined;
 }

@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { StopView } from '../../domain/route-plan';
 import { BixSprite } from '../../ui/BixSprite/BixSprite';
 import { Button } from '../../ui/Button/Button';
@@ -15,6 +15,7 @@ import { STAGES, STAGE_TITLES } from './planner';
 import type { PlannerRun, PlannerStatus } from './planner';
 import styles from './PlanningScreen.module.css';
 import { segmentStates } from './scene/stage-progress';
+import { ARRANGING_STAGE, STOP_REVEAL_MS, STOP_SLIDE_MS } from './timing';
 
 const PlanningScene = lazy(() => import('./scene/PlanningScene'));
 
@@ -61,7 +62,9 @@ export function PlanningView(props: PlanningViewProps): ReactNode {
       : planner === 'done' && run.ok
         ? `${String(run.plan.view.totals.stops)} ${run.plan.view.totals.stops === 1 ? 'stop' : 'stops'} · ${String(run.plan.view.totals.distanceM)} m · about ${String(run.plan.view.totals.minutes)} ${run.plan.view.totals.minutes === 1 ? 'minute' : 'minutes'}`
         : (run?.outcomes[stage - 1]?.detail ?? 'Matching your chosen stores to the mall map');
-  const arranged = stage >= 2 || planner === 'done';
+  // The stops slide in one by one while "Arranging destinations" runs; after that (or after Skip) they are all in place.
+  const arranged = stage >= ARRANGING_STAGE || planner === 'done';
+  const staggered = stage === ARRANGING_STAGE && planner === 'running';
 
   return (
     <NightScope className={styles.plan}>
@@ -119,7 +122,11 @@ export function PlanningView(props: PlanningViewProps): ReactNode {
               {stops.length > 0 ? (
                 <ol className={styles.order}>
                   {stops.map((stop, index) => (
-                    <li key={stop.storeId} className={arranged ? styles.in : undefined}>
+                    <li
+                      key={stop.storeId}
+                      className={arranged ? styles.in : undefined}
+                      style={{ '--slide-ms': `${String(STOP_SLIDE_MS)}ms`, '--slide-delay': staggered ? `${String(index * STOP_REVEAL_MS)}ms` : '0ms' } as CSSProperties}
+                    >
                       <span className={styles.num}>{stop.order}</span>
                       <StoreSticker storeId={stop.storeId} name={stop.storeName} group={props.groups[stop.storeId]} size="sm" />
                       <div>

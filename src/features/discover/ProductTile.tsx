@@ -7,6 +7,8 @@ import { Icon } from '../../ui/Icon/Icon';
 import { Check, GitCompare, MapPin } from '../../ui/icons';
 import { attributeLabel, GRADE_LABEL } from './format';
 import styles from './DiscoverScreen.module.css';
+import { PhotoCredit, ProductPhoto } from './ProductPhoto';
+import type { ProductPhotoEntry } from './product-photos';
 
 interface ProductTileProps {
   match: ProductMatch;
@@ -17,22 +19,21 @@ interface ProductTileProps {
   sameStoreAs: readonly string[];
   onToggleCompare: () => void;
   onChoose: () => void;
+  /** The approved photo for this product, if any (S11). */
+  photo?: ProductPhotoEntry | undefined;
 }
 
 /**
  * One minimal product tile (decision 0005). The tile is a static card, so the compare toggle and the Choose
  * button are the only press surfaces and no press component sits inside another.
  */
-export function ProductTile({ match, itemName, chosen, comparing, sameStoreAs, onToggleCompare, onChoose }: ProductTileProps) {
+export function ProductTile({ match, itemName, chosen, comparing, sameStoreAs, onToggleCompare, onChoose, photo }: ProductTileProps) {
   const { product, store } = match;
   const attributes = Object.entries(product.attributes);
   return (
     <article className={styles.tile} data-product-id={product.id}>
       <Card selected={chosen}>
-        <div className={styles.picture} aria-hidden="true">
-          <b>Picture</b>
-          <small>{product.brand}</small>
-        </div>
+        <ProductPhoto photo={photo} brand={product.brand} />
         <h3 className={styles.name}>{product.name}</h3>
         <div className={styles.line}>
           <span className={styles.price}>{formatRupees(product.priceInr)}</span>
@@ -61,6 +62,7 @@ export function ProductTile({ match, itemName, chosen, comparing, sameStoreAs, o
             </p>
           ) : null}
           <p>{match.reason}</p>
+          <PhotoCredit photo={photo} />
         </details>
         <div className={styles.acts}>
           <Button

@@ -6,7 +6,7 @@ import { Button } from '../../ui/Button/Button';
 import { Card } from '../../ui/Card/Card';
 import { Chip } from '../../ui/Chip/Chip';
 import { Icon } from '../../ui/Icon/Icon';
-import { ArrowLeft, Check, Ellipsis, Flag, Footprints, Layers, List, Menu, Navigation, Pause, Play, RefreshCw, TriangleAlert } from '../../ui/icons';
+import { ArrowLeft, Ellipsis, Flag, Footprints, Layers, List, Menu, Navigation, Pause, Play, RefreshCw, TriangleAlert } from '../../ui/icons';
 import { NightScope } from '../../ui/layout/NightScope';
 import { Loader } from '../../ui/Loader/Loader';
 import { Notice } from '../../ui/Notice/Notice';
@@ -37,7 +37,6 @@ export interface NavigationViewProps {
   onPanelTab: (tab: 'next' | 'steps') => void;
   onToggleFilter: (id: string) => void;
   onToggleFilters: () => void;
-  onCompleted: () => void;
   onReached: () => void;
   onMore: () => void;
   onPause: () => void;
@@ -175,14 +174,6 @@ function PanelBody(props: NavigationViewProps & { panel: PanelModel }) {
                 ) : null}
                 {panel.thenLabel !== undefined ? <Badge>{panel.thenLabel}</Badge> : null}
               </div>
-              {panel.acknowledged ? (
-                <p className="body-sm" role="status">
-                  Noted. Tap "I've reached the checkpoint" when you're actually there.
-                </p>
-              ) : null}
-              <Button block leadingIcon={<Icon icon={Check} />} blocked={props.rerouting || panel.acknowledged} onClick={props.onCompleted}>
-                I've completed this instruction
-              </Button>
               <Button variant="primary" block size="lg" leadingIcon={<Icon icon={Flag} />} blocked={props.rerouting} onClick={props.onReached}>
                 I've reached the checkpoint
               </Button>
@@ -242,7 +233,16 @@ export function NavigationView(props: NavigationViewProps): ReactNode {
         </div>
       ) : null}
       {status === 'ready' && panel !== undefined ? (
-        <div className={styles.navwrap}>
+        <div className={props.paused ? `${styles.navwrap} ${styles.isPaused}` : styles.navwrap}>
+          {/* The instructions come first in reading order (S11, option S); CSS keeps the map on the left on laptops. */}
+          <aside className={styles.panel} aria-label="Instructions">
+            <Card>
+              <div className={styles.panelBody}>
+                <PanelBody {...props} panel={panel} />
+              </div>
+            </Card>
+            <p className={styles.honesty}>Schematic map, not an official floor plan. MallWisp does not track you: your position is the last checkpoint you confirmed.</p>
+          </aside>
           <section className={styles.mapCol} aria-label="Map">
             <NightScope className={styles.mapBox}>
               {props.mapUnavailable ? (
@@ -276,14 +276,6 @@ export function NavigationView(props: NavigationViewProps): ReactNode {
             </NightScope>
             {props.mapUnavailable ? null : <Filters {...props} />}
           </section>
-          <aside className={styles.panel} aria-label="Instructions">
-            <Card>
-              <div className={styles.panelBody}>
-                <PanelBody {...props} panel={panel} />
-              </div>
-            </Card>
-            <p className={styles.honesty}>Schematic map, not an official floor plan. MallWisp does not track you: your position is the last checkpoint you confirmed.</p>
-          </aside>
         </div>
       ) : null}
     </>

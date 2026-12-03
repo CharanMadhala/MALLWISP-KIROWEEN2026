@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { cutoutConfig } from './config.ts';
 import { renderContactSheet } from './contact-sheet.ts';
-import { collectEntries, readExistingApproved, renderManifest } from './manifest.ts';
+import { collectBrand, collectEntries, readExistingApproved, renderBrandMark, renderManifest } from './manifest.ts';
 import { measureSources, runCutout } from './run.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -28,8 +28,11 @@ try {
     const manifestPath = join(outDir, 'manifest.ts');
     const entries = collectEntries(cutoutConfig, outDir, readExistingApproved(manifestPath));
     writeFileSync(manifestPath, renderManifest(entries));
+    const brandPath = join(outDir, 'brand-mark.ts');
+    const brand = collectBrand(cutoutConfig, outDir, readExistingApproved(brandPath));
+    writeFileSync(brandPath, renderBrandMark(brand[0]));
     const sheetPath = join(root, 'design', 'previews', 'bix-cutouts.html');
-    writeFileSync(sheetPath, renderContactSheet(entries, '../../src/assets/bix'));
+    writeFileSync(sheetPath, renderContactSheet([...entries, ...brand], '../../src/assets/bix'));
     console.log(`bix:cutout: done (${results.length} pose${results.length === 1 ? '' : 's'}). Sources unchanged.`);
     console.log('bix:cutout: wrote src/assets/bix/manifest.ts and design/previews/bix-cutouts.html');
   }

@@ -4,7 +4,8 @@ import type { Graph } from '../../domain/routing';
 
 export const STAGES = ['Finding your stores', 'Arranging destinations', 'Planning floor changes', 'Preparing checkpoints'] as const;
 export const STAGE_TITLES = ['Finding your stores…', 'Arranging your destinations…', 'Planning floor changes…', 'Preparing checkpoints…'] as const;
-export const MIN_STAGE_MS = 600;
+/** Kept for existing callers; the value lives in `timing.ts`. */
+export { STAGE_MS as MIN_STAGE_MS } from './timing';
 
 export interface StageOutcome {
   /** Short line shown under the title once the stage has finished. */

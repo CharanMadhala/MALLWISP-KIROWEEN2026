@@ -9,7 +9,6 @@ import {
   addFacilityStop,
   changeNext,
   confirmCheckpoint,
-  confirmInstruction,
   continueAfterArrival,
   deriveView,
   describeNode,
@@ -33,7 +32,7 @@ import { resolveText } from '../location/location-flow';
 import { createHttpLocationService } from '../location/location-service';
 import type { LocationService } from '../location/location-service';
 import { initialState, reduce } from '../location/location-state';
-import type { MapMarker, Point, RendererStatus } from './map/types';
+import type { MapFocus, MapMarker, Point, RendererStatus } from './map/types';
 import { loadTripData, stopsForTrip } from '../route-summary/trip-data';
 import type { TripData } from '../route-summary/trip-data';
 import { LIFT_HOLD_MS, transitionModel } from './floor-transition/transition';
@@ -80,6 +79,8 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [floorChoice, setFloorChoice] = useState<string | undefined>(undefined);
+  // S11: after a facility stop is added the map shows its floor and eases to it.
+  const [focus, setFocus] = useState<MapFocus | undefined>(undefined);
   const [panelTab, setPanelTab] = useState<'next' | 'steps'>('next');
   const [shown, setShown] = useState<readonly string[]>(DEFAULT_SHOWN);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -232,7 +233,6 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
                 : undefined,
       thenLabel: nextConnector !== undefined && nextConnector.index !== current?.index ? `Next: ${nextConnector.text}` : next !== undefined && next.legIndex === current?.legIndex ? `Then: ${next.text}` : undefined,
       pose: current?.kind === 'connector' ? 'flying' : 'pointing',
-      acknowledged: view.instructionAcknowledged,
       stepIndex: confirmed,
       floorChange: current?.confirmFloorChange === true ? { toFloorName: floorName(current.floorId) } : undefined,
       steps: view.steps.map((step) => ({
@@ -412,6 +412,7 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
           selectedStoreIds={navigation.order.filter((id) => !navigation.facilityStopIds.includes(id))}
           floor={floorChoice ?? view.positionFloorId}
           onFloor={setFloorChoice}
+          focus={focus}
           hiddenFacilityKinds={hiddenKinds}
           onFloorPoint={tapping ? onFloorPoint : undefined}
           reducedMotion={reduced}
@@ -452,11 +453,6 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
         }}
         onToggleFilters={() => {
           setFiltersOpen((open) => !open);
-        }}
-        onCompleted={() => {
-          if (navigation === null) return;
-          sessionStore.getState().setNavigation(confirmInstruction(navigation, navigation.confirmedCheckpoints));
-          setNotice(undefined);
         }}
         onReached={onReachedClick}
         onMore={() => {
@@ -539,7 +535,12 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
           closeSheets();
           recalc(() => {
             sessionStore.getState().setNavigation(result.progress);
-            setNotice({ tone: 'info', text: `Added ${placeName(result.facilityId)}. It adds about ${String(result.addedMinutes)} ${plural(result.addedMinutes, 'minute', 'minutes')} of walking.` });
+            const place = graph.places.get(result.facilityId);
+            if (place !== undefined) {
+              setFloorChoice(place.floor);
+              setFocus((previous) => ({ token: (previous?.token ?? 0) + 1, x: place.x, y: place.y }));
+            }
+            setNotice({ tone: 'info', text: `Added ${placeName(result.facilityId)} as your next stop. It adds about ${String(result.addedMinutes)} ${plural(result.addedMinutes, 'minute', 'minutes')} of walking.` });
             return true;
           });
         }}

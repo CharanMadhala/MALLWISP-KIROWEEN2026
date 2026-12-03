@@ -41,3 +41,13 @@
     font-size: 1.0625rem;
   }
 }
+/* S11: the approved Bix face fills the same primary face tile. */
+.mark > .face {
+  padding: 1px;
+  overflow: hidden;
+}
+.face img {
+  width: 30px;
+  height: auto;
+  display: block;
+}

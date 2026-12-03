@@ -17,7 +17,6 @@ const panel: PanelModel = {
   distanceLabel: '30 m to checkpoint',
   thenLabel: 'Next: Take the escalator up to First Floor',
   pose: 'pointing',
-  acknowledged: false,
   stepIndex: 0,
   floorChange: undefined,
   steps: [
@@ -49,7 +48,6 @@ function view(extra: Partial<NavigationViewProps> = {}) {
       onPanelTab={noop}
       onToggleFilter={noop}
       onToggleFilters={noop}
-      onCompleted={noop}
       onReached={noop}
       onMore={noop}
       onPause={noop}
@@ -65,10 +63,10 @@ function view(extra: Partial<NavigationViewProps> = {}) {
 }
 
 describe('NavigationView', () => {
-  it('shows the instruction, the two distinct confirm buttons and the stop totals', () => {
+  it('shows the instruction, the one forward button (S11) and the stop totals', () => {
     const html = view();
     expect(html).toContain('Walk 30 m towards the central atrium');
-    expect(html).toContain("I&#x27;ve completed this instruction");
+    expect(html).not.toContain('completed this instruction');
     expect(html).toContain("I&#x27;ve reached the checkpoint");
     expect(html).toContain('3 stops left');
     expect(html).toContain('420 m · 9 min');
@@ -88,10 +86,6 @@ describe('NavigationView', () => {
     expect(html).toContain('aria-label="Steps"');
     expect(html).toContain('aria-current="step"');
     expect(html).toContain('(done)');
-  });
-
-  it('shows the acknowledgement after an instruction was completed, without moving on', () => {
-    expect(view({ panel: { ...panel, acknowledged: true } })).toContain('Noted.');
   });
 
   it('shows the rerouting state and a notice', () => {

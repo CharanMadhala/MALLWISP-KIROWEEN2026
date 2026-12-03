@@ -198,7 +198,9 @@ describe('route changes', () => {
     const added = addFacilityStop(graph, begin(), 'escalator', 'washroom');
     if (!added.ok) throw new Error(added.message);
     expect(added.progress.order).toHaveLength(STOPS.length + 1);
-    expect(added.progress.order).toContain(added.facilityId);
+    // S11: the facility becomes the very next stop and the other stops keep their order.
+    expect(added.progress.order[0]).toBe(added.facilityId);
+    expect(added.progress.order.slice(1)).toEqual(begin().order);
     expect(added.progress.facilityStopIds).toEqual([added.facilityId]);
     expect(added.addedMinutes).toBeGreaterThanOrEqual(1);
     expect(deriveView(graph, added.progress, 'escalator').ok).toBe(true);

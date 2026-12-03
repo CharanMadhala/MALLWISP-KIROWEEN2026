@@ -97,5 +97,25 @@ export const cutoutConfig = parseConfig({
       alt: 'Bix resting asleep on a tree branch',
       meaning: 'Idle, waiting',
     },
+    {
+      // S11 (I-18): the logo face, cropped from the approved friendly-wave render. Hand and speech bubble erased.
+      pose: 'face',
+      role: 'brand',
+      source: 'Bix_2.jpeg',
+      edgeClean: 2,
+      crop: { x: 325, y: 215, w: 850, h: 750 },
+      erase: [
+        // the waving hand and arm left of the head
+        { shape: 'rect', x: 325, y: 650, w: 160, h: 315 },
+        { shape: 'ellipse', x: 380, y: 860, w: 240, h: 200 },
+        // speech bubble (same shapes as friendly-wave)
+        { shape: 'ellipse', x: 1094, y: 330, w: 470, h: 385 },
+        { shape: 'rect', x: 1140, y: 300, w: 60, h: 260 },
+      ],
+      neutral: { maxSpread: 22, minLuma: 110 },
+      sizes: [64, 128],
+      alt: "Bix's face",
+      meaning: 'Brand mark',
+    },
   ],
 });

@@ -24,3 +24,6 @@ raw_references/website_design/
 raw_references/image_references/anime_styled_component_websites/
 raw_references/image_references/welcome screen/
 raw_references/mall_layout/
+
+# S11 product photo picker: Openverse response cache and review PNGs (dev only)
+scripts/product-photos/.cache/

@@ -4,7 +4,6 @@ import { blockWebGl } from './map-support';
 import { advance, expect, heading, onStoreScreen, reachCheckpoint, reachNavigation, readSession, test } from './trip-support';
 
 const reachedButton = (page: Page) => page.getByRole('button', { name: "I've reached the checkpoint" });
-const completedButton = (page: Page) => page.getByRole('button', { name: "I've completed this instruction" });
 const moreButton = (page: Page) => page.getByRole('button', { name: 'More actions' });
 const instruction = (page: Page) => page.getByTestId('instruction');
 const nav = async (page: Page) => (await readSession(page))?.navigation ?? null;
@@ -44,13 +43,11 @@ test.describe('Screen 9 navigation', () => {
     expect(typeof before).toBe('string');
   });
 
-  test('completing an instruction does not move the position, reaching the checkpoint does (FR2)', async ({ page }) => {
+  test('the checkpoint button is the only forward button (S11) and reaching the checkpoint moves on (FR2)', async ({ page }) => {
     await reachNavigation(page);
-    const first = await instruction(page).innerText();
-    await completedButton(page).click();
-    await expect(page.getByText('Noted. Tap')).toBeVisible();
-    await expect(instruction(page)).toHaveText(first);
-    expect(await nav(page)).toMatchObject({ confirmedCheckpoints: 0, instructionsDone: 1 });
+    await expect(instruction(page)).toBeVisible();
+    await expect(page.getByRole('button', { name: "I've completed this instruction" })).toHaveCount(0);
+    expect(await nav(page)).toMatchObject({ confirmedCheckpoints: 0 });
     const anchor = (await nav(page))?.anchorNodeId;
     await reachCheckpoint(page);
     // Either the position moved along the leg, or the checkpoint was the destination and the stop is now reached.
@@ -146,7 +143,7 @@ test.describe('Screen 10 in-journey controls', () => {
     expect(after?.order.slice(1)).toEqual(before?.order.slice(0, -1));
   });
 
-  test('add a facility stop inserts the cheapest instance and shows the added time', async ({ page }) => {
+  test('add a facility stop makes it the next stop, moves the map to it and shows the added time (S11)', async ({ page }) => {
     await reachNavigation(page);
     const before = await nav(page);
     await moreButton(page).click();
@@ -154,11 +151,12 @@ test.describe('Screen 10 in-journey controls', () => {
     const sheet = page.getByRole('dialog', { name: 'Add a facility stop' });
     await sheet.getByRole('button', { name: 'Washroom' }).click();
     await sheet.getByRole('button', { name: 'Add stop' }).click();
-    await expect(page.getByText(/^Added .* about \d+ minutes? of walking/)).toBeVisible();
+    await expect(page.getByText(/^Added .* as your next stop\. It adds about \d+ minutes? of walking/)).toBeVisible();
     const after = await nav(page);
     expect(after?.order.length).toBe((before?.order.length ?? 0) + 1);
     expect(after?.facilityStopIds).toHaveLength(1);
-    expect(after?.order).toContain(after?.facilityStopIds[0]);
+    expect(after?.order[0]).toBe(after?.facilityStopIds[0]);
+    expect(after?.order.slice(1)).toEqual(before?.order);
   });
 
   test("I'm somewhere else resolves a pillar, asks to confirm and recalculates from the new node", async ({ page }) => {

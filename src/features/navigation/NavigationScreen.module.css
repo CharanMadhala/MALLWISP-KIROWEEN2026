@@ -22,7 +22,7 @@
   .chipsOpen { display: flex; }
 }
 
-.panel { flex: 0 0 360px; min-width: 0; display: flex; flex-direction: column; gap: var(--s-sm); }
+.panel { flex: 0 0 360px; min-width: 0; display: flex; flex-direction: column; gap: var(--s-sm); order: 1; }
 .panelBody { display: flex; flex-direction: column; gap: var(--s-sm); min-width: 0; }
 .next { display: flex; flex-direction: column; gap: 0.75rem; }
 .badges { display: flex; align-items: center; gap: var(--s-xs); flex-wrap: wrap; }
@@ -60,7 +60,10 @@
   .mapCol { margin-inline: calc(-1 * var(--gutter)); }
   .mapBox { border-radius: 0; border-width: 0 0 2px; }
   .filters { padding-inline: var(--gutter); }
-  .panel { flex: 1 1 auto; }
+  /* S11 (owner choice, option S up to 820px): the instruction card comes first and scrolls with the page; the map follows. */
+  .panel { flex: 1 1 auto; order: 0; }
+  /* While paused the map shows the Resume card, so it comes first. */
+  .isPaused .panel { order: 1; }
 }
 
 .honesty { margin: 0; font-size: 0.8125rem; color: var(--mute); }

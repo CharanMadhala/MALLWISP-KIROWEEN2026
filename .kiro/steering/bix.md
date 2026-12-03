@@ -72,7 +72,7 @@ Never redesign, recolour, distort or re-proportion Bix. Never create alternative
 | 9 Navigation | Map sprite at the last confirmed node; pointing in the instruction panel for turn guidance (can use his hands to show direction) |
 | 10 Pause | Resting |
 | 11 Store arrival | Welcome wave or celebrating on purchase |
-| 12 Completion | Celebrating |
+| 12 Completion | Flying glide into the lilac tile, then celebrating with sparkles and a gentle bob (S11, decision 0029) |
 | Empty states and errors | Confused or thinking, with a plain next action |
 
 Bix does **not** appear on every screen, never blocks controls, and never replaces text instructions.
@@ -111,6 +111,7 @@ How it works and the rules:
 - **No upscaling:** a size above the native crop width is skipped and reported. Exports: flying-wave 512 and 1024; friendly-wave 512 only (native 978 px); the sheet poses at 256 (thinking has only its native 243) and at native width.
 - **Format and budget:** WebP with alpha, each under 100 KB (quality search 90 down to 60; the script fails if nothing fits).
 - **Naming:** `bix-{pose}-{width}.webp` in `src/assets/bix/`, pose names are the action in kebab-case: `friendly-wave`, `flying-wave`, `thinking`, `flying`, `confused`, `celebrating`, `pointing`, `resting`.
+- **Brand face (S11, decision 0029):** a `face` crop of `Bix_2` (`role: 'brand'` in the config) is exported as `bix-face-64.webp` and `-128.webp` and listed in the generated `src/assets/bix/brand-mark.ts`, not in `BIX_MANIFEST`. `BrandMark` shows it only after the owner sets `approved: true`.
 - **Manifest:** `src/assets/bix/manifest.ts` is generated (alt text, meaning, files, `approved`, `nightCandidate`, `nightApproved`). Only the approval flags are edited by hand, after owner approval. Review sheet: `design/previews/bix-cutouts.html`.
 - **Backgrounds (owner decision, 1 December 2026):** all eight poses are approved on **white and soft lilac only**. Only the four poses used on the midnight screens (friendly-wave and flying-wave on Welcome, flying and thinking in the Planning scene) are also approved on **night**. Do not place any other pose on a night surface.
 - **Use sprites through `BixSprite`** (`src/ui/BixSprite`): it shows the approved sprite, or a labelled placeholder when the pose is not approved for the given `surface` (`light` by default, `night`).
