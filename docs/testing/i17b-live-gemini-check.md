@@ -44,3 +44,13 @@ Before the fix (same day): extraction 0 of 4 from Gemini; location 1 of 1.
 - About 30 minutes after the results above, the owner's key returned 401 `ACCOUNT_STATE_INVALID` ("The bound service account is deleted or disabled") for every model, on the live site and directly. The owner and teammate changed nothing. The key was confirmed absent from every file, commit, build output and the live bundle.
 - Added the Netlify AI Gateway as the fallback with the Gemini REST format (decision 0033). Checked on a throwaway draft deploy (200 in about 0.8 s), then unit-tested (1194 tests pass in `ci:build`).
 - Live results after the deploy are recorded below.
+
+### Live results through the Gateway (deploy `2ac3b86`)
+
+| Input | Time | Provider | Result |
+|---|---|---|---|
+| Demo prompt + "I also need a black belt." | 2.7 s | gateway (own key 401, then Gateway) | Running shoes, formal shirt, birthday gift; "black belt" listed as unsupported (no belt category in the demo catalogue) |
+| Demo prompt + "Also some sunglasses for my dad." | 2.8 s | gateway | Same three items; "sunglasses" unsupported |
+| Brass Ganesha idol and formal leather shoes | 2.3 s | gateway | `decor.idols`, `footwear.formal-shoes` |
+
+`attempts=2` in each case: one fast 401 from the own key, then one Gateway call.
