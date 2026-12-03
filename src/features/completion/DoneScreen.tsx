@@ -48,10 +48,16 @@ export function DoneScreen() {
     if (data === undefined || navigation === null) return undefined;
     const products = new Map(data.catalogue.products.map((product) => [product.id, product]));
     const row = (itemId: string, name: string): ListRow => {
-      const product = products.get(chosen[itemId] ?? '');
-      const store = product === undefined ? undefined : data.catalogue.stores.get(product.storeId);
+      // S12: an item can have several chosen stores. A bought item names the store where it was ticked.
+      const stores = (chosen[itemId] ?? [])
+        .map((id) => products.get(id))
+        .map((product) => (product === undefined ? undefined : data.catalogue.stores.get(product.storeId)))
+        .filter((store): store is NonNullable<typeof store> => store !== undefined);
+      const boughtAt = navigation.purchasedAt[itemId];
+      const store = stores.find((candidate) => candidate.id === boughtAt) ?? stores[0];
+      const names = boughtAt !== undefined && store !== undefined ? [store.name] : [...new Set(stores.map((s) => s.name))];
       const sticker = store === undefined ? undefined : { storeId: store.id, name: store.name, group: data.mall.map.stores[store.id]?.group };
-      return { itemId, label: store === undefined ? name : `${name} · ${store.name}`, floor: store?.floor ?? '', sticker };
+      return { itemId, label: names.length === 0 ? name : `${name} · ${names.join(' or ')}`, floor: store?.floor ?? '', sticker };
     };
     const bought = items.filter((item) => navigation.purchasedItemIds.includes(item.id)).map((item) => row(item.id, item.name));
     const remaining = items.filter((item) => !navigation.purchasedItemIds.includes(item.id)).map((item) => row(item.id, item.name));

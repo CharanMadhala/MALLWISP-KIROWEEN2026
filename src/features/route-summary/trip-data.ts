@@ -25,7 +25,7 @@ export async function loadTripData(): Promise<TripData> {
 export function stopsForTrip(
   data: TripData,
   items: readonly ShoppingItem[],
-  chosen: Readonly<Record<string, string>>,
+  chosen: Readonly<Record<string, readonly string[]>>,
 ): { stops: ChosenStop[]; groups: Record<string, string | undefined> } {
   const { stops } = stopsFromChoices(items, chosen, data.catalogue);
   const groups = Object.fromEntries(stops.map((stop) => [stop.storeId, data.mall.map.stores[stop.storeId]?.group]));

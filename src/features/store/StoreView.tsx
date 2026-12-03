@@ -24,6 +24,8 @@ export interface StoreItemRow {
   /** Product and demo price, for example "Nike Revolution 7 · ₹3,695 demo price". */
   detail: string;
   bought: boolean;
+  /** S12: the store where this item was already bought, when that is another store. The row cannot be ticked here. */
+  boughtElsewhere?: string;
 }
 
 export interface StoreViewProps {
@@ -112,13 +114,14 @@ export function StoreView(props: StoreViewProps): ReactNode {
                       <Checkbox
                         label={row.name}
                         checked={row.bought}
+                        disabled={row.boughtElsewhere !== undefined}
                         aria-describedby={`detail-${row.itemId}`}
                         onChange={(event) => {
                           props.onToggleItem(row.itemId, event.target.checked);
                         }}
                       />
                       <span id={`detail-${row.itemId}`} className={styles.detail}>
-                        {row.detail}
+                        {row.boughtElsewhere !== undefined ? `Already bought at ${row.boughtElsewhere}, skip it` : row.detail}
                       </span>
                     </li>
                   ))}

@@ -33,7 +33,7 @@ async function openWithProgress(page: Page, count: number, path: string, extra: 
     [
       SESSION_KEY,
       JSON.stringify({
-        schemaVersion: 6,
+        schemaVersion: 7,
         completedSteps: STEPS.slice(0, count),
         selectedStoreId: null,
         paused: false,
@@ -119,7 +119,7 @@ test('the journey runs from / to /done through the real screens and Start a new 
   // Moving forward from the store screen never asks to pause.
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(await readSession(page)).toMatchObject({
-    schemaVersion: 6,
+    schemaVersion: 7,
     completedSteps: STEPS,
     paused: false,
     assistantDraft: '',
@@ -253,6 +253,7 @@ test.describe('leaving navigation', () => {
       facilityStopIds: [],
       arrivedStopId: 'ST-FF-001',
       purchasedItemIds: [],
+      purchasedAt: {},
       doneStoreIds: [],
       walkedM: 0,
       walkedMs: 0,

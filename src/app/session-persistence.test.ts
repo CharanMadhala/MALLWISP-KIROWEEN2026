@@ -16,7 +16,7 @@ const session = {
   paused: true,
   shoppingList: [],
   assistantDraft: 'running shoes',
-  chosenProducts: { 'item-1': 'PR-SHOE-0001' },
+  chosenProducts: { 'item-1': ['PR-SHOE-0001'] },
   start: null,
   preference: 'escalator' as const,
   manualOrder: null,
@@ -46,8 +46,8 @@ describe('session persistence', () => {
   it('round trips a session under the mallwisp.session key with a version', () => {
     const storage = createMemoryStorage();
     saveSession(storage, session);
-    expect(JSON.parse(storage.getItem(SESSION_KEY) ?? 'null')).toEqual({ ...session, schemaVersion: 6 });
-    expect(loadSession(storage)).toEqual({ status: 'restored', session: { ...session, schemaVersion: 6 } });
+    expect(JSON.parse(storage.getItem(SESSION_KEY) ?? 'null')).toEqual({ ...session, schemaVersion: 7 });
+    expect(loadSession(storage)).toEqual({ status: 'restored', session: { ...session, schemaVersion: 7 } });
   });
 
   it('discards invalid JSON and removes the key', () => {
@@ -68,7 +68,7 @@ describe('session persistence', () => {
     const storage = createMemoryStorage();
     storage.setItem(
       SESSION_KEY,
-      JSON.stringify({ schemaVersion: 6, completedSteps: ['route'], selectedStoreId: null, paused: false, shoppingList: [], assistantDraft: '', chosenProducts: {}, start: null, preference: 'escalator', manualOrder: null, removedStoreIds: [], navigation: null }),
+      JSON.stringify({ schemaVersion: 7, completedSteps: ['route'], selectedStoreId: null, paused: false, shoppingList: [], assistantDraft: '', chosenProducts: {}, start: null, preference: 'escalator', manualOrder: null, removedStoreIds: [], navigation: null }),
     );
     expect(loadSession(storage).status).toBe('discarded');
   });

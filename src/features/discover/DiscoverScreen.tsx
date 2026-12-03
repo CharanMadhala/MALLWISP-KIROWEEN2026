@@ -4,6 +4,7 @@ import { navigateWithoutPause } from '../../app/navigation-state';
 import { sessionStore, useSession } from '../../app/session-store';
 import { matchesForItem, stopsFromChoices } from '../../domain/discovery';
 import type { Catalogue, SortKey } from '../../domain/discovery';
+import { ConfirmDialog } from '../../ui/ConfirmDialog/ConfirmDialog';
 import { useIsPhone } from '../../ui/useIsPhone';
 import { loadCatalogue } from './catalogue';
 import {
@@ -60,9 +61,10 @@ export function DiscoverScreen() {
       (loaded) => {
         if (!current) return;
         const known = new Set(loaded.products.map((product) => product.id));
-        const before = Object.keys(sessionStore.getState().chosenProducts).length;
+        const count = () => Object.values(sessionStore.getState().chosenProducts).reduce((n, ids) => n + ids.length, 0);
+        const before = count();
         sessionStore.getState().pruneChoices(known);
-        if (Object.keys(sessionStore.getState().chosenProducts).length < before) setStaleChoiceRemoved(true);
+        if (count() < before) setStaleChoiceRemoved(true);
         setCatalogue(loaded);
         setFailed(false);
       },
@@ -114,12 +116,13 @@ export function DiscoverScreen() {
 
   function choose(itemId: string, productId: string) {
     const product = catalogue?.products.find((candidate) => candidate.id === productId);
-    if (sessionStore.getState().chosenProducts[itemId] === productId) {
-      sessionStore.getState().clearChoice(itemId);
+    if (sessionStore.getState().chosenProducts[itemId]?.includes(productId) === true) {
+      sessionStore.getState().clearChoice(itemId, productId);
       setAnnouncement('Choice removed');
       return;
     }
-    sessionStore.getState().chooseProduct(itemId, productId);
+    // Switch store (S11) replaces the item's store; otherwise a choice is added to the others (S12).
+    sessionStore.getState().chooseProduct(itemId, productId, { replace: returnMode });
     setAnnouncement(product === undefined ? 'Chosen' : `Chosen: ${product.name}`);
   }
 
@@ -131,7 +134,20 @@ export function DiscoverScreen() {
     );
   }
 
+  /** S12: names of items with no chosen store, while the "continue anyway" warning is open. */
+  const [missingNames, setMissingNames] = useState<string[] | undefined>(undefined);
+
   function continueToStart() {
+    // Items the shopper skipped on purpose are not asked about again.
+    const missing = unrouted.filter((entry) => !state.skipped.includes(entry.id));
+    if (!returnMode && missing.length > 0 && stops.length > 0) {
+      setMissingNames(missing.map((entry) => entry.name));
+      return;
+    }
+    proceed();
+  }
+
+  function proceed() {
     if (returnMode) {
       // Back to route: the start is kept, so the start point and planning screens are skipped.
       const back = sessionStore.getState().returnToRoute();
@@ -144,6 +160,7 @@ export function DiscoverScreen() {
   }
 
   return (
+    <>
     <DiscoverView
       status={status}
       items={shownItems}
@@ -196,5 +213,20 @@ export function DiscoverScreen() {
         setAttempt((count) => count + 1);
       }}
     />
+    <ConfirmDialog
+      open={missingNames !== undefined}
+      title={missingNames?.length === 1 ? 'One item has no store' : 'Some items have no store'}
+      message={`You haven't selected any store or product for ${(missingNames ?? []).join(', ')}. Are you sure you want to continue? ${missingNames?.length === 1 ? 'This item is' : 'These items are'} left out of your route.`}
+      confirmLabel="Yes, continue"
+      cancelLabel="Cancel"
+      onConfirm={() => {
+        setMissingNames(undefined);
+        proceed();
+      }}
+      onCancel={() => {
+        setMissingNames(undefined);
+      }}
+    />
+    </>
   );
 }

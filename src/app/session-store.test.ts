@@ -21,7 +21,7 @@ describe('Session_Store', () => {
     storage.setItem(
       SESSION_KEY,
       JSON.stringify({
-        schemaVersion: 6,
+        schemaVersion: 7,
         completedSteps: ['welcome', 'assistant'],
         selectedStoreId: 'a',
         paused: true,
@@ -63,7 +63,7 @@ describe('Session_Store', () => {
     store.getState().setSelectedStoreId('shop-1');
     store.getState().setPaused(true);
     expect(stored(storage)).toEqual({
-      schemaVersion: 6,
+      schemaVersion: 7,
       completedSteps: ['welcome'],
       selectedStoreId: 'shop-1',
       paused: true,

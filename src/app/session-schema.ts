@@ -13,7 +13,7 @@ import { isValidStoreId } from './route-table';
 // Zod 4 compiles parsers with `new Function`, which a strict CSP (no unsafe-eval) reports as a violation.
 z.config({ jitless: true });
 
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 /** One shopping item as stored. Stored data is untrusted, so every field is bounded. */
 export const ShoppingItemSchema = z.strictObject({
@@ -30,9 +30,19 @@ export const ShoppingItemSchema = z.strictObject({
   source: z.enum(['ai', 'demo', 'manual']),
 });
 
-/** Chosen products by item id. Product ids are catalogue ids such as PR-SHOE-0001. */
+/** Most products one item can have chosen at once (each can be a different store). */
+export const MAX_CHOICES_PER_ITEM = 8;
+
+/** Chosen products by item id (S12: several per item). Product ids are catalogue ids such as PR-SHOE-0001. */
 export const ChosenProductsSchema = z
-  .record(z.string().regex(/^item-\d{1,4}$/), z.string().regex(/^PR-[A-Z0-9]+-\d{4}$/))
+  .record(
+    z.string().regex(/^item-\d{1,4}$/),
+    z
+      .array(z.string().regex(/^PR-[A-Z0-9]+-\d{4}$/))
+      .min(1)
+      .max(MAX_CHOICES_PER_ITEM)
+      .refine((ids) => new Set(ids).size === ids.length),
+  )
   .refine((chosen) => Object.keys(chosen).length <= MAX_ITEMS);
 
 /** The confirmed start: a graph node and the label shown to the shopper. Re-validated against the data on use. */
@@ -60,6 +70,8 @@ export const NavigationSchema = z
     facilityStopIds: z.array(PlaceIdSchema).max(20),
     arrivedStopId: PlaceIdSchema.nullable(),
     purchasedItemIds: z.array(z.string().regex(/^item-\d{1,4}$/)).max(MAX_ITEMS),
+    /** Where each bought item was ticked (S12), so later stores can say it is already bought. */
+    purchasedAt: z.record(z.string().regex(/^item-\d{1,4}$/), PlaceIdSchema),
     doneStoreIds: z.array(PlaceIdSchema).max(14),
     walkedM: z.number().min(0).max(100_000),
     walkedMs: z.number().int().min(0).max(100_000_000),
@@ -103,7 +115,7 @@ export interface Session {
   paused: boolean;
   shoppingList: ShoppingItem[];
   assistantDraft: string;
-  chosenProducts: Record<string, string>;
+  chosenProducts: Record<string, string[]>;
   start: Start | null;
   preference: Preference;
   manualOrder: string[] | null;

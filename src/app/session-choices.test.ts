@@ -21,11 +21,16 @@ describe('chosen products in the session store', () => {
     expect(store.getState().completedSteps).not.toContain('discover');
   });
 
-  it('chooses one product per item, and a second choice replaces the first', () => {
+  it('adds a second product for an item, ignores a repeat, and replace keeps only the new one (S12)', () => {
     const { store } = confirmedStore();
     store.getState().chooseProduct('item-1', 'PR-SHOE-0001');
     store.getState().chooseProduct('item-1', 'PR-SHOE-0002');
-    expect(store.getState().chosenProducts).toEqual({ 'item-1': 'PR-SHOE-0002' });
+    store.getState().chooseProduct('item-1', 'PR-SHOE-0002');
+    expect(store.getState().chosenProducts).toEqual({ 'item-1': ['PR-SHOE-0001', 'PR-SHOE-0002'] });
+    store.getState().clearChoice('item-1', 'PR-SHOE-0001');
+    expect(store.getState().chosenProducts).toEqual({ 'item-1': ['PR-SHOE-0002'] });
+    store.getState().chooseProduct('item-1', 'PR-SHOE-0003', { replace: true });
+    expect(store.getState().chosenProducts).toEqual({ 'item-1': ['PR-SHOE-0003'] });
   });
 
   it('ignores a choice for an item that is not on the list', () => {
@@ -71,7 +76,7 @@ describe('chosen products in the session store', () => {
     store.getState().chooseProduct('item-2', 'PR-SHIRT-0099');
     store.getState().continueFromDiscovery();
     store.getState().pruneChoices(new Set(['PR-SHOE-0001']));
-    expect(store.getState().chosenProducts).toEqual({ 'item-1': 'PR-SHOE-0001' });
+    expect(store.getState().chosenProducts).toEqual({ 'item-1': ['PR-SHOE-0001'] });
     expect(store.getState().completedSteps).not.toContain('discover');
   });
 
@@ -101,8 +106,8 @@ describe('chosen products in the session store', () => {
     store.getState().chooseProduct('item-1', 'PR-SHOE-0001');
     const loaded = loadSession(storage);
     expect(loaded.status).toBe('restored');
-    if (loaded.status === 'restored') expect(loaded.session.chosenProducts).toEqual({ 'item-1': 'PR-SHOE-0001' });
-    expect(createSessionStore(storage).getState().chosenProducts).toEqual({ 'item-1': 'PR-SHOE-0001' });
+    if (loaded.status === 'restored') expect(loaded.session.chosenProducts).toEqual({ 'item-1': ['PR-SHOE-0001'] });
+    expect(createSessionStore(storage).getState().chosenProducts).toEqual({ 'item-1': ['PR-SHOE-0001'] });
   });
 
   it('discards a stored version 2 session with the notice', () => {

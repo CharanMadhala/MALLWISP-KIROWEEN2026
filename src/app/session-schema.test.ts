@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { emptySession, parseSession } from './session-schema';
 
 const valid = {
-  schemaVersion: 6,
+  schemaVersion: 7,
   completedSteps: ['welcome', 'assistant'],
   selectedStoreId: 'store_1',
   paused: false,
@@ -27,6 +27,7 @@ const goodNav = {
   facilityStopIds: ['LM-FF-WC-01'],
   arrivedStopId: null,
   purchasedItemIds: [],
+  purchasedAt: {},
   doneStoreIds: [],
   walkedM: 0,
   walkedMs: 0,
@@ -136,7 +137,7 @@ describe('Session_Schema shopping list', () => {
     expect(parseSession({ ...valid, chosenProducts })).toBeUndefined();
   });
   it('accepts valid chosen products and rejects a missing field', () => {
-    expect(parseSession({ ...valid, chosenProducts: { 'item-1': 'PR-SHOE-0001' } })).toBeDefined();
+    expect(parseSession({ ...valid, chosenProducts: { 'item-1': ['PR-SHOE-0001'] } })).toBeDefined();
     const withoutChosen = Object.fromEntries(Object.entries(valid).filter(([key]) => key !== 'chosenProducts'));
     expect(parseSession(withoutChosen)).toBeUndefined();
   });

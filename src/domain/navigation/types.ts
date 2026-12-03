@@ -24,6 +24,8 @@ export interface NavProgress {
   arrivedStopId: string | null;
   /** Shopping list item ids the shopper ticked as bought (S8). Independent of the store being done. */
   purchasedItemIds: string[];
+  /** The store where each bought item was ticked (S12). Other stores show it as already bought. */
+  purchasedAt: Record<string, string>;
   /** Store ids the shopper marked "Store visit complete" (S8). Independent of purchases. */
   doneStoreIds: string[];
   /** Walking so far, from route data: metres and milliseconds added at each arrival and each re-plan (S8). */

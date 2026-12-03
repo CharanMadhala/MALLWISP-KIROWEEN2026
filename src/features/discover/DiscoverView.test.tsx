@@ -60,7 +60,7 @@ function tagOf(html: string, text: string): string {
 
 describe('DiscoverView', () => {
   it('return mode (Switch store): Back to route replaces Back and Continue', () => {
-    const html = view({ returnMode: true, items: [shoes], chosen: { 'item-1': shoeMatches[0]?.product.id ?? '' } });
+    const html = view({ returnMode: true, items: [shoes], chosen: { 'item-1': [shoeMatches[0]?.product.id ?? ''] } });
     expect(html).toContain('Back to route');
     expect(html).not.toContain('to start point');
     expect(html).not.toContain('aria-label="Back"');
@@ -96,7 +96,7 @@ describe('DiscoverView', () => {
 
   it('chosen: the tile says Chosen with a check and the bar counts it', () => {
     const first = shoeMatches[0];
-    const html = view({ chosen: { 'item-1': first?.product.id ?? '' }, stopCount: 1 });
+    const html = view({ chosen: { 'item-1': [first?.product.id ?? ''] }, stopCount: 1 });
     expect(html).toContain('Chosen');
     expect(html).toContain('Press to remove the choice');
     expect(html).toContain('1 of 3 chosen · 1 store');
@@ -104,7 +104,7 @@ describe('DiscoverView', () => {
   });
 
   it('lists the items that will not be routed when some are chosen', () => {
-    const html = view({ chosen: { 'item-1': 'x' }, stopCount: 1, unroutedNames: ['Formal shirt', 'Birthday gift'] });
+    const html = view({ chosen: { 'item-1': ['x'] }, stopCount: 1, unroutedNames: ['Formal shirt', 'Birthday gift'] });
     expect(html).toContain('These items will not be routed: Formal shirt, Birthday gift');
   });
 
@@ -112,7 +112,7 @@ describe('DiscoverView', () => {
     const html = view();
     expect(html).toContain('Choose at least one store to continue');
     expect(tagOf(html, 'Continue')).toContain('aria-disabled="true"');
-    const chosen = view({ chosen: { 'item-1': 'x' }, stopCount: 1 });
+    const chosen = view({ chosen: { 'item-1': ['x'] }, stopCount: 1 });
     expect(tagOf(chosen, 'Continue')).not.toContain('aria-disabled');
   });
 
@@ -205,7 +205,7 @@ describe('DiscoverView', () => {
   });
 
   it('marks the chosen item in the tabs with a name that says so', () => {
-    const html = view({ chosen: { 'item-2': 'x' } });
+    const html = view({ chosen: { 'item-2': ['x'] } });
     expect(html).toContain('aria-label="Formal shirt, chosen"');
   });
 });

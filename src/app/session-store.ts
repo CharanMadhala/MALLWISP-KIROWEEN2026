@@ -6,7 +6,7 @@ import { completeStep as completeJourneyStep, truncateFrom } from './journey';
 import type { CompletedSteps, JourneyStepId } from './journey';
 import { clearSession, getDefaultStorage, loadSession, saveSession } from './session-persistence';
 import type { StorageLike } from './session-persistence';
-import { emptySession } from './session-schema';
+import { emptySession, MAX_CHOICES_PER_ITEM } from './session-schema';
 import type { NavigationProgress, Preference, Start } from './session-schema';
 
 export interface SessionState {
@@ -15,8 +15,8 @@ export interface SessionState {
   paused: boolean;
   shoppingList: readonly ShoppingItem[];
   assistantDraft: string;
-  /** The product chosen for each item, by item id. At most one per item. */
-  chosenProducts: Readonly<Record<string, string>>;
+  /** The products chosen for each item, by item id (S12: several per item, each can be another store). */
+  chosenProducts: Readonly<Record<string, readonly string[]>>;
   /** The confirmed start, or null. Node and store ids are re-validated against the data on use. */
   start: Start | null;
   preference: Preference;
@@ -39,10 +39,13 @@ export interface SessionState {
   removeItem: (id: string) => void;
   /** Marks the list confirmed. Does nothing for an empty list. Returns whether it was confirmed. */
   confirmList: () => boolean;
-  /** Chooses a product for a listed item, replacing any earlier choice. Discovery and later steps are cleared. */
-  chooseProduct: (itemId: string, productId: string) => void;
-  /** Removes the choice for an item. Discovery and later steps are cleared. */
-  clearChoice: (itemId: string) => void;
+  /**
+   * Adds a product to a listed item's choices (S12). With `replace`, it becomes the item's only choice (Switch store).
+   * Discovery and later steps are cleared.
+   */
+  chooseProduct: (itemId: string, productId: string, options?: { replace?: boolean }) => void;
+  /** Removes one product from an item's choices, or all of them when `productId` is omitted. */
+  clearChoice: (itemId: string, productId?: string) => void;
   /** Drops choices whose product is not in `validProductIds` or whose item is not on the list. */
   pruneChoices: (validProductIds: ReadonlySet<string>) => void;
   /** Marks discovery complete when at least one product is chosen. Returns whether it did. */
@@ -73,7 +76,7 @@ export interface SessionState {
 
 export type SessionStore = StoreApi<SessionState>;
 /** Shared empty value, so a list edit with no choices keeps the same reference. */
-const NO_CHOICES: Readonly<Record<string, string>> = Object.freeze({});
+const NO_CHOICES: Readonly<Record<string, readonly string[]>> = Object.freeze({});
 const NO_STORES: readonly string[] = Object.freeze([]);
 const MAX_REMOVED = 20;
 
@@ -149,18 +152,27 @@ export function createSessionStore(storage: StorageLike): SessionStore {
       set((state) => ({ completedSteps: completeJourneyStep(state.completedSteps, 'list') }));
       return get().completedSteps.includes('list');
     },
-    chooseProduct: (itemId, productId) => {
+    chooseProduct: (itemId, productId, options) => {
       if (!get().shoppingList.some((item) => item.id === itemId)) return;
+      const current = get().chosenProducts[itemId] ?? [];
+      if (options?.replace !== true && (current.includes(productId) || current.length >= MAX_CHOICES_PER_ITEM)) return;
+      const next = options?.replace === true ? [productId] : [...current, productId];
       set((state) => ({
-        chosenProducts: { ...state.chosenProducts, [itemId]: productId },
+        chosenProducts: { ...state.chosenProducts, [itemId]: next },
         completedSteps: truncateFrom(state.completedSteps, 'discover'),
         ...CLEARED_ROUTE_INPUTS,
       }));
     },
-    clearChoice: (itemId) => {
-      if (get().chosenProducts[itemId] === undefined) return;
+    clearChoice: (itemId, productId) => {
+      const current = get().chosenProducts[itemId];
+      if (current === undefined || (productId !== undefined && !current.includes(productId))) return;
+      const left = productId === undefined ? [] : current.filter((id) => id !== productId);
       set((state) => ({
-        chosenProducts: Object.fromEntries(Object.entries(state.chosenProducts).filter(([id]) => id !== itemId)),
+        chosenProducts: Object.fromEntries(
+          Object.entries(state.chosenProducts)
+            .map(([id, ids]): [string, readonly string[]] => [id, id === itemId ? left : ids])
+            .filter(([, ids]) => ids.length > 0),
+        ),
         completedSteps: truncateFrom(state.completedSteps, 'discover'),
         ...CLEARED_ROUTE_INPUTS,
       }));
@@ -168,10 +180,15 @@ export function createSessionStore(storage: StorageLike): SessionStore {
     pruneChoices: (validProductIds) => {
       const { chosenProducts, shoppingList } = get();
       const itemIds = new Set(shoppingList.map((item) => item.id));
-      const kept = Object.entries(chosenProducts).filter(
-        ([itemId, productId]) => itemIds.has(itemId) && validProductIds.has(productId),
-      );
-      if (kept.length === Object.keys(chosenProducts).length) return;
+      let dropped = false;
+      const kept = Object.entries(chosenProducts)
+        .map(([itemId, ids]): [string, readonly string[]] => {
+          const valid = itemIds.has(itemId) ? ids.filter((id) => validProductIds.has(id)) : [];
+          if (valid.length !== ids.length) dropped = true;
+          return [itemId, valid];
+        })
+        .filter(([, ids]) => ids.length > 0);
+      if (!dropped) return;
       set((state) => ({
         chosenProducts: Object.fromEntries(kept),
         completedSteps: truncateFrom(state.completedSteps, 'discover'),
@@ -274,7 +291,7 @@ export function createSessionStore(storage: StorageLike): SessionStore {
         paused: state.paused,
         shoppingList: [...state.shoppingList],
         assistantDraft: state.assistantDraft,
-        chosenProducts: { ...state.chosenProducts },
+        chosenProducts: Object.fromEntries(Object.entries(state.chosenProducts).map(([id, ids]) => [id, [...ids]])),
         start: state.start,
         preference: state.preference,
         manualOrder: state.manualOrder === null ? null : [...state.manualOrder],

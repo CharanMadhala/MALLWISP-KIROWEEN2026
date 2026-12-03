@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ConfirmDialog } from '../../ui/ConfirmDialog/ConfirmDialog';
 import { Navigate, useNavigate, useParams } from 'react-router';
 
 import { useTimedFlag } from '../../ui/motion/useTimedFlag';
@@ -32,6 +33,8 @@ export function StoreScreen() {
   const [sheet, setSheet] = useState<Sheet>('none');
   const [facilityMessage, setFacilityMessage] = useState<string | undefined>(undefined);
   const [message, setMessage] = useState<string | undefined>(undefined);
+  /** S12: names of this store's items that are not ticked, while the leave confirmation is open. */
+  const [unticked, setUnticked] = useState<string[] | undefined>(undefined);
   const [justBought, markBought] = useTimedFlag(PURCHASED_CUE_MS);
   useBixCue(storeCue(justBought));
 
@@ -64,11 +67,13 @@ export function StoreScreen() {
       const item = items.find((candidate) => candidate.id === itemId);
       const product = data.catalogue.products.find((candidate) => candidate.id === stop.productIds[index]);
       if (item === undefined || product === undefined) return;
+      const boughtAt = navigation.purchasedItemIds.includes(itemId) ? (navigation.purchasedAt[itemId] ?? storeId) : undefined;
       rows.push({
         itemId,
         name: item.name,
         detail: `${product.name} · ${formatRupees(product.priceInr)} demo price`,
         bought: navigation.purchasedItemIds.includes(itemId),
+        ...(boughtAt !== undefined && boughtAt !== storeId ? { boughtElsewhere: data.graph.places.get(boughtAt)?.name ?? 'another store' } : {}),
       });
     });
     const position = storePosition(data.graph, navigation, storeId);
@@ -103,6 +108,15 @@ export function StoreScreen() {
     void navigate('/navigate');
   };
   const last = navigation.order.length === 0;
+  const goNext = () => {
+    if (last) {
+      save(continueAfterArrival(navigation));
+      sessionStore.getState().completeStep('navigate');
+      navigateWithoutPause(() => void navigate('/done'));
+    } else {
+      leaveForNavigation(navigation);
+    }
+  };
 
   return (
     <>
@@ -119,21 +133,22 @@ export function StoreScreen() {
         message={message}
         celebrating={justBought}
         onToggleItem={(itemId, bought) => {
-          save(setPurchased(navigation, itemId, bought));
+          save(setPurchased(navigation, itemId, bought, storeId));
           if (bought) markBought();
         }}
         onDone={() => {
           save(setStoreDone(navigation, storeId, true));
         }}
         onNext={() => {
-          if (last) {
-            save(continueAfterArrival(navigation));
-            sessionStore.getState().completeStep('navigate');
-            navigateWithoutPause(() => void navigate('/done'));
-          } else {
-            leaveForNavigation(navigation);
+          // S12: confirm before leaving when an item for this store is not ticked (and not bought elsewhere).
+          const open = (model?.rows ?? []).filter((row) => !row.bought);
+          if (open.length > 0) {
+            setUnticked(open.map((row) => row.name));
+            return;
           }
+          goNext();
         }}
+
         onChooseOther={() => {
           setSheet('next');
         }}
@@ -149,6 +164,20 @@ export function StoreScreen() {
         onRetry={() => {
           setFailed(false);
           setAttempt((n) => n + 1);
+        }}
+      />
+      <ConfirmDialog
+        open={unticked !== undefined}
+        title={unticked?.length === 1 ? 'One item is not ticked' : 'Some items are not ticked'}
+        message={`You haven't ticked ${(unticked ?? []).join(', ')} as bought at this store. If you bought ${unticked?.length === 1 ? 'it' : 'them'}, go back and tick ${unticked?.length === 1 ? 'it' : 'them'}. Otherwise continue: ${unticked?.length === 1 ? 'it stays' : 'they stay'} on your list as not bought.`}
+        confirmLabel={last ? 'Finish anyway' : 'Continue anyway'}
+        cancelLabel="Go back and tick"
+        onConfirm={() => {
+          setUnticked(undefined);
+          goNext();
+        }}
+        onCancel={() => {
+          setUnticked(undefined);
         }}
       />
       <NextSheet

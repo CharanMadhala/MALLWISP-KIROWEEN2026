@@ -10,7 +10,7 @@ import styles from './DiscoverScreen.module.css';
 interface CompareViewProps {
   matches: readonly ProductMatch[];
   itemName: string;
-  chosenProductId: string | undefined;
+  chosenProductIds: readonly string[];
   onChoose: (productId: string) => void;
   onClose: () => void;
 }
@@ -29,7 +29,7 @@ function differs(values: readonly (string | undefined)[]): boolean {
 }
 
 /** Side-by-side comparison. A row where the products differ says so in text as well as with a tint. */
-export function CompareView({ matches, itemName, chosenProductId, onChoose, onClose }: CompareViewProps) {
+export function CompareView({ matches, itemName, chosenProductIds, onChoose, onClose }: CompareViewProps) {
   const keys = attributeKeys(matches);
   const rows: { label: string; values: (string | undefined)[] }[] = [
     { label: 'Price', values: matches.map((m) => formatRupees(m.product.priceInr)) },
@@ -82,7 +82,7 @@ export function CompareView({ matches, itemName, chosenProductId, onChoose, onCl
             <tr>
               <td />
               {matches.map((match) => {
-                const chosen = chosenProductId === match.product.id;
+                const chosen = chosenProductIds.includes(match.product.id);
                 return (
                   <td key={match.product.id}>
                     <Button

@@ -165,6 +165,16 @@ describe('demo list ordering (real catalogue)', () => {
     expect(list.map((m) => m.product.id)).toEqual(['PR-TEST-0001', 'PR-TEST-0002']);
   });
 
+  it('routes an item to each of its chosen stores and keeps one row per store (S12)', () => {
+    const products = catalogue.products.filter((p) => p.category === 'footwear.running-shoes');
+    const [a, b] = [products[0], products.find((p) => p.storeId !== products[0]?.storeId)];
+    if (a === undefined || b === undefined) throw new Error('need two shoe stores');
+    const { stops, unrouted } = stopsFromChoices([shoes], { [shoes.id]: [a.id, b.id] }, catalogue);
+    expect(unrouted).toEqual([]);
+    expect(stops.map((s) => s.storeId)).toEqual([a.storeId, b.storeId]);
+    expect(stops.every((s) => s.itemIds.length === 1 && s.itemIds[0] === shoes.id)).toBe(true);
+  });
+
   it('changes the order when the brand preference changes', () => {
     const adidasFirst = matchesForItem(item({ ...shoes, brands: ['Puma'] }), catalogue, 'best');
     expect(adidasFirst[0]?.product.brand).toBe('Puma');
@@ -224,7 +234,7 @@ describe('stopsFromChoices', () => {
   const list = [item({ id: 'item-1', name: 'Shoes' }), item({ id: 'item-2', name: 'Shirt' }), item({ id: 'item-3', name: 'Gift' })];
 
   it('merges items chosen from the same store into one stop, in order of first appearance', () => {
-    const { stops, unrouted } = stopsFromChoices(list, { 'item-1': 'PR-TEST-0001', 'item-2': 'PR-TEST-0002', 'item-3': 'PR-TEST-0003' }, small);
+    const { stops, unrouted } = stopsFromChoices(list, { 'item-1': ['PR-TEST-0001'], 'item-2': ['PR-TEST-0002'], 'item-3': ['PR-TEST-0003'] }, small);
     expect(stops.map((s) => s.storeId)).toEqual(['ST-FF-001', 'ST-FF-002']);
     expect(stops[0]?.itemIds).toEqual(['item-1', 'item-2']);
     expect(stops[0]?.productIds).toEqual(['PR-TEST-0001', 'PR-TEST-0002']);
@@ -232,13 +242,13 @@ describe('stopsFromChoices', () => {
   });
 
   it('lists unchosen items and ignores stale ids', () => {
-    const { stops, unrouted } = stopsFromChoices(list, { 'item-1': 'PR-TEST-0001', 'item-2': 'PR-GONE-0001', 'item-9': 'PR-TEST-0003' }, small);
+    const { stops, unrouted } = stopsFromChoices(list, { 'item-1': ['PR-TEST-0001'], 'item-2': ['PR-GONE-0001'], 'item-9': ['PR-TEST-0003'] }, small);
     expect(stops).toHaveLength(1);
     expect(unrouted.map((i) => i.id)).toEqual(['item-2', 'item-3']);
   });
 
   it('names the other items that share a store', () => {
-    const chosen = { 'item-1': 'PR-TEST-0001', 'item-2': 'PR-TEST-0002' };
+    const chosen = { 'item-1': ['PR-TEST-0001'], 'item-2': ['PR-TEST-0002'] };
     expect(sharedStoreItemNames(list, chosen, small, 'item-1')).toEqual(['Shirt']);
     expect(sharedStoreItemNames(list, chosen, small, 'item-3')).toEqual([]);
   });

@@ -14,6 +14,7 @@ const progress: NavigationProgress = {
   facilityStopIds: [],
   arrivedStopId: null,
   purchasedItemIds: [],
+  purchasedAt: {},
   doneStoreIds: [],
   walkedM: 0,
   walkedMs: 0,
@@ -25,7 +26,7 @@ describe('navigation progress in the session', () => {
     const storage = createMemoryStorage();
     const store = createSessionStore(storage);
     store.getState().setNavigation(progress);
-    expect(JSON.parse(storage.getItem(SESSION_KEY) ?? '{}')).toMatchObject({ schemaVersion: 6, navigation: progress });
+    expect(JSON.parse(storage.getItem(SESSION_KEY) ?? '{}')).toMatchObject({ schemaVersion: 7, navigation: progress });
     expect(createSessionStore(storage).getState().navigation).toEqual(progress);
   });
 

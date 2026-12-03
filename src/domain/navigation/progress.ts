@@ -130,6 +130,7 @@ export function startNavigation(graph: Graph, startNodeId: string, orderedStopId
     facilityStopIds: [],
     arrivedStopId: null,
     purchasedItemIds: [],
+    purchasedAt: {},
     doneStoreIds: [],
     walkedM: 0,
     walkedMs: 0,
@@ -316,10 +317,27 @@ export function describeNode(graph: Graph, nodeId: string): string {
 }
 
 /** Ticks or unticks an item as bought. Reaching a store never does this on its own. */
-export function setPurchased(progress: NavProgress, itemId: string, bought: boolean): NavProgress {
+/**
+ * Ticks or unticks an item as bought. `storeId` records where it was bought (S12), so the item's other chosen stores
+ * show "Already bought". Unticking is only possible at the store where it was ticked (or when no store was recorded).
+ */
+export function setPurchased(progress: NavProgress, itemId: string, bought: boolean, storeId?: string): NavProgress {
   const has = progress.purchasedItemIds.includes(itemId);
   if (bought === has) return progress;
-  return { ...progress, purchasedItemIds: bought ? [...progress.purchasedItemIds, itemId] : progress.purchasedItemIds.filter((id) => id !== itemId) };
+  if (bought) {
+    return {
+      ...progress,
+      purchasedItemIds: [...progress.purchasedItemIds, itemId],
+      purchasedAt: storeId === undefined ? progress.purchasedAt : { ...progress.purchasedAt, [itemId]: storeId },
+    };
+  }
+  const where = progress.purchasedAt[itemId];
+  if (where !== undefined && storeId !== undefined && where !== storeId) return progress;
+  return {
+    ...progress,
+    purchasedItemIds: progress.purchasedItemIds.filter((id) => id !== itemId),
+    purchasedAt: Object.fromEntries(Object.entries(progress.purchasedAt).filter(([id]) => id !== itemId)),
+  };
 }
 
 /** Marks or unmarks "Store visit complete". Independent of the purchases. */

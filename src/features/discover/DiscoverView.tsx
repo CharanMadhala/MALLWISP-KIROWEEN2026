@@ -35,8 +35,8 @@ export interface DiscoverViewProps {
   visibleCount: number;
   compare: readonly string[];
   compareOpen: boolean;
-  /** Chosen product id by item id. */
-  chosen: Readonly<Record<string, string>>;
+  /** Chosen product ids by item id (S12: several per item). */
+  chosen: Readonly<Record<string, readonly string[]>>;
   skipped: readonly string[];
   /** Names of other items chosen from a store, by store id (for the "Same store as" note). */
   sharedByStore: Readonly<Record<string, readonly string[]>>;
@@ -87,7 +87,7 @@ function requirementLine(item: ShoppingItem): string {
 export function DiscoverView(props: DiscoverViewProps): ReactNode {
   const { items, status, chosen, phone } = props;
   const item = items.find((candidate) => candidate.id === props.selectedItemId) ?? items[0];
-  const chosenCount = items.filter((candidate) => chosen[candidate.id] !== undefined).length;
+  const chosenCount = items.filter((candidate) => (chosen[candidate.id]?.length ?? 0) > 0).length;
   const hasChoice = chosenCount > 0;
   const comparing = props.matches.filter((match) => props.compare.includes(match.product.id));
   const canCompare = props.compare.length >= 2;
@@ -97,7 +97,7 @@ export function DiscoverView(props: DiscoverViewProps): ReactNode {
 
   const tabs = items.map((entry) => {
     const Glyph = iconFor(entry.category);
-    const isChosen = chosen[entry.id] !== undefined;
+    const isChosen = (chosen[entry.id]?.length ?? 0) > 0;
     const none = (props.matchCounts[entry.id] ?? 0) === 0;
     const hint = isChosen ? 'chosen' : none ? 'no match' : '';
     return {
@@ -118,7 +118,7 @@ export function DiscoverView(props: DiscoverViewProps): ReactNode {
       <CompareView
         matches={comparing}
         itemName={item.name}
-        chosenProductId={chosen[item.id]}
+        chosenProductIds={chosen[item.id] ?? []}
         onChoose={(productId) => {
           props.onChoose(item.id, productId);
         }}
@@ -136,7 +136,7 @@ export function DiscoverView(props: DiscoverViewProps): ReactNode {
         <p className="lede">
           {props.returnMode === true
             ? 'Pick another store for this item. Your start point is kept and you go straight back to your route.'
-            : 'Compare options, then choose the stores you actually want to visit. Only chosen stores go on your route.'}
+            : 'Compare options, then choose the stores you want to visit. You can choose more than one store per item; only chosen stores go on your route.'}
         </p>
       </div>
 
@@ -251,7 +251,7 @@ export function DiscoverView(props: DiscoverViewProps): ReactNode {
                       <ProductTile
                         match={match}
                         itemName={item.name}
-                        chosen={chosen[item.id] === match.product.id}
+                        chosen={chosen[item.id]?.includes(match.product.id) ?? false}
                         comparing={props.compare.includes(match.product.id)}
                         sameStoreAs={props.sharedByStore[match.product.storeId] ?? []}
                         photo={props.photos?.[match.product.id]}
