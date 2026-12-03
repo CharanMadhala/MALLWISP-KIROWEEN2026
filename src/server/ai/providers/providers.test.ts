@@ -42,7 +42,7 @@ const cases: Case[] = [
   },
   {
     name: 'gateway',
-    success: openAiBody('{"ok":1}'),
+    success: geminiBody('{"ok":1}'),
     make: (steps) => {
       const fake = createFakeFetch(steps);
       return { fake, provider: createGatewayProvider({ apiKey: 'KEY-GATEWAY', baseUrl: 'https://gw.example/v1/', model: 'm1', fetchImpl: fake.fetchImpl }) };
@@ -96,7 +96,7 @@ describe.each(cases)('$name provider (fake fetch)', ({ make, success, name }) =>
   });
 
   it('reports an empty string as invalid_output', async () => {
-    const empty = name === 'gemini' ? geminiBody('') : openAiBody('');
+    const empty = name === 'local' ? openAiBody('') : geminiBody('');
     expect(await make([jsonResponse(empty)]).provider.complete(request)).toMatchObject({ error: { code: 'invalid_output' } });
   });
 
@@ -137,13 +137,20 @@ describe('provider specifics', () => {
     expect(await p2.complete(request)).toMatchObject({ error: { code: 'blocked' } });
   });
 
-  it('gateway and local use the OpenAI chat completions path', async () => {
-    const gw = cases[1]?.make([jsonResponse(openAiBody('{}'))]);
+  it('gateway uses the Gemini REST path on the Gateway URL with the Gemini schema (decision 0033)', async () => {
+    const gw = cases[1]?.make([jsonResponse(geminiBody('{}'))]);
+    await gw?.provider.complete({ ...request, jsonSchema: { type: 'object', properties: { a: { type: 'string', maxLength: 3 } } } });
+    const call = gw?.fake.calls[0];
+    expect(call?.url).toBe('https://gw.example/v1/v1beta/models/m1:generateContent');
+    expect(call?.init.headers).toMatchObject({ 'x-goog-api-key': 'KEY-GATEWAY' });
+    expect(JSON.stringify(call?.init.headers)).not.toContain('authorization');
+    const sent = call?.init.body;
+    expect(typeof sent === 'string' ? sent : '').not.toContain('maxLength');
+  });
+
+  it('local uses the OpenAI chat completions path', async () => {
     const lo = cases[2]?.make([jsonResponse(openAiBody('{}'))]);
-    await gw?.provider.complete(request);
     await lo?.provider.complete(request);
-    expect(gw?.fake.calls[0]?.url).toBe('https://gw.example/v1/chat/completions');
-    expect(gw?.fake.calls[0]?.init.headers).toMatchObject({ authorization: 'Bearer KEY-GATEWAY' });
     expect(lo?.fake.calls[0]?.url).toBe('http://localhost:11434/v1/chat/completions');
     expect(JSON.stringify(lo?.fake.calls[0]?.init.headers)).not.toContain('authorization');
   });

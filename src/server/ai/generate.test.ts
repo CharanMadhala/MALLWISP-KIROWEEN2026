@@ -4,7 +4,7 @@ import type { AiEnv } from './env';
 import { generateStructured } from './generate';
 import { buildChain } from './providers';
 import { buildExtractionSchema } from './schemas';
-import { createFakeFetch, geminiBody, instantSleep, jsonResponse, openAiBody, testPrompt } from './test-support/fake-fetch';
+import { createFakeFetch, geminiBody, instantSleep, jsonResponse, testPrompt } from './test-support/fake-fetch';
 import { loadTaxonomyFixture } from './test-support/fixtures';
 import type { AiErrorCode, AiProvider } from './types';
 
@@ -195,11 +195,22 @@ describe('end to end through fake fetch and the real chain', () => {
     const environment = env({ provider: 'gemini', model: 'm', geminiKey: 'k', gatewayKey: 'gk', gatewayUrl: 'https://gw.example/v1', gatewayModel: 'gw-model' });
     // One fake serves both providers: route by URL.
     const routed = createFakeFetch([
-      (url) => (url.includes('googleapis') ? new Response('x', { status: 500 }) : jsonResponse(openAiBody(validAnswer))),
+      (url) => (url.includes('googleapis') ? new Response('x', { status: 500 }) : jsonResponse(geminiBody(validAnswer))),
     ], true);
     const result = await generateStructured(schema, prompt, { ...opts, chain: buildChain(environment, routed.fetchImpl) });
     expect(result).toMatchObject({ ok: true, meta: { provider: 'gateway', fallbackUsed: true } });
     expect(routed.calls.filter((c) => c.url.includes('googleapis'))).toHaveLength(3);
+  });
+
+  it('Gemini key disabled (401), Gateway answers on its first try (decision 0033)', async () => {
+    const environment = env({ provider: 'gemini', model: 'm', geminiKey: 'k', gatewayKey: 'gk', gatewayUrl: 'https://gw.example/.netlify/ai', gatewayModel: 'gw-model' });
+    const routed = createFakeFetch([
+      (url) => (url.includes('googleapis') ? new Response('no', { status: 401 }) : jsonResponse(geminiBody(validAnswer))),
+    ], true);
+    const result = await generateStructured(schema, prompt, { ...opts, chain: buildChain(environment, routed.fetchImpl) });
+    expect(result).toMatchObject({ ok: true, meta: { provider: 'gateway', model: 'gw-model', fallbackUsed: true } });
+    expect(routed.calls.filter((c) => c.url.includes('googleapis'))).toHaveLength(1);
+    expect(routed.calls.at(-1)?.url).toBe('https://gw.example/.netlify/ai/v1beta/models/gw-model:generateContent');
   });
 
   it('every live provider fails, scripted answers the recorded input, fallbackUsed is true', async () => {

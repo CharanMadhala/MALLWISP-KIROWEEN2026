@@ -38,3 +38,9 @@ Before the fix (same day): extraction 0 of 4 from Gemini; location 1 of 1.
 - Case 3 took 8.4 s, above the 8 s client cut-off in the browser. Some slow answers will reach the shopper as the manual-edit path. Not changed in this check.
 - About 30 Gemini requests were used in total, all on the free tier.
 - Firefox, WebKit and real devices were not part of this check.
+
+## Own key disabled, Gateway fallback (same day, later)
+
+- About 30 minutes after the results above, the owner's key returned 401 `ACCOUNT_STATE_INVALID` ("The bound service account is deleted or disabled") for every model, on the live site and directly. The owner and teammate changed nothing. The key was confirmed absent from every file, commit, build output and the live bundle.
+- Added the Netlify AI Gateway as the fallback with the Gemini REST format (decision 0033). Checked on a throwaway draft deploy (200 in about 0.8 s), then unit-tested (1194 tests pass in `ci:build`).
+- Live results after the deploy are recorded below.
