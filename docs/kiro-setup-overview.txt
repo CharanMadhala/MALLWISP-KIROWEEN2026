@@ -203,7 +203,7 @@ Not created on purpose: session-reminder hook and lint-on-every-save hook (redun
 - docs/decisions/0001-final-review-decisions.md: record of every decision from the final review (C1-C6, H1-H11, M1-M11).
 - docs/decisions/0002-web-architect-auto-mode.md: web-architect switched from manual to auto, with full and change modes.
 - .gitignore (project root): keeps secrets, build output and third-party reference folders out of Git.
-- raw_references/TEMP-publishing-explained.md: temporary plain-English guide to publishing (delete when done).
+- LICENSE (MIT) and THIRD_PARTY_NOTICES.md (project root): licence and third-party material (Plinth, Bix AI renders, fonts, icons, brands). Added 3 Dec 2026, decision 0031.
 - raw_references/locked_decisions/00-09: frozen snapshot of the planning decisions (history, not live).
 - raw_references/project_idea.md: original master plan (history, not live).
 - Netlify power (netlify-deployment): used only through the deployment-workflow skill when you ask.

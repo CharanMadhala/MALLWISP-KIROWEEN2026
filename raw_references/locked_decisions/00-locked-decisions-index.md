@@ -14,7 +14,7 @@ Status: locked in the planning session of 29 November 2026. These files were the
 
 | Topic | `project_idea.md` said | Locked decision |
 |---|---|---|
-| Demo mall | Nexus Shantiniketan | **Hollow Moon Mall**, a fictional mall. Nexus is a layout reference only and is never named in the UI. |
+| Demo mall | A real Bengaluru mall | **Hollow Moon Mall**, a fictional mall. The real mall is a layout reference only and is never named in the UI. |
 | Floors | Not fixed | **Five floors**: LGF, UGF, FF, SF, TF (TF = food court + theatre). |
 | QR checkpoints | Simulated or demo picker | **Out of scope entirely.** Manual confirmations only. No QR scanning, no simulated scan button. |
 | Brand names | Prototype data | Real brand names as plain text only, no logos, labelled "prototype data, not affiliated". Nike and Adidas stores are added. |

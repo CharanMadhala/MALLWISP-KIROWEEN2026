@@ -4,13 +4,13 @@ Feeds `mall-data.md` (blueprint) and `dataset-engineering.md` (rules). No JSON d
 
 ## 1. Identity
 
-- Name: **Hollow Moon Mall**. Fictional. Layout inspired by the Nexus Shantiniketan floor plans (`raw_references/mall_layout/...Knowledge Base.md`), which is a reference and never appears in the interface.
+- Name: **Hollow Moon Mall**. Fictional. Layout inspired by the floor plans of a real Bengaluru mall (`raw_references/mall_layout/...Knowledge Base.md`), which is a reference and never appears in the interface.
 - Real brand names are used as plain text only, with no logos. Every store and price carries the label "Prototype data, not affiliated with any real mall or brand".
 - Nike and Adidas stores are added to support the demo scenario.
 
 ## 2. Floors (five)
 
-| Code | Display name | Character (from the Nexus reference) |
+| Code | Display name | Character (from the layout reference) |
 |---|---|---|
 | LGF | Lower Ground | Hypermarket, electronics, small food outlets, west entrance lobby, parking link |
 | UGF | Upper Ground | Main entrance, anchor fashion stores, beauty, jewellery, cafes |

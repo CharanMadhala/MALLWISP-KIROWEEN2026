@@ -149,8 +149,8 @@ Start only after Initial Mode is complete and the whole app is verified. Separat
 - Local AI model for development (I-06 spec).
 - ~~Background-removal library licence (I-14 spec).~~ Resolved: `sharp` only, no AI library (decision 0018).
 - Netlify function timeout, credit quota, rate-limit availability and India latency (I-16b).
-- **Licence (deferred):** whether to use MIT or another licence, the copyright holder and year, and whether the hackathon rules allow it. The owner will look into it later. No `LICENSE` file is created until then (affects I-02a and any publishing step).
-- Hackathon publishing rules: public repo, `.kiro` inclusion (owner; see `raw_references/TEMP-publishing-explained.md`). The licence part is tracked in the item above.
+- ~~Licence (deferred).~~ Resolved 3 Dec 2026: MIT, "Copyright (c) 2026 Charan and mads026 (MallWisp team)"; Plinth-derived styles excluded in `THIRD_PARTY_NOTICES.md` (decision 0031).
+- Hackathon publishing rules: checked against https://kiroween.devpost.com/rules on 3 Dec 2026 (decision 0031): repo public, MIT `LICENSE`, `.kiro` committed, `rawfile` branch deleted, reference-mall name removed, Bix originals untracked. Remaining owner items: GitHub About shows the licence; disclose Plinth and AI-generated Bix in the Devpost form.
 - Product imagery source (F-04).
 
 ## How to continue (hand-off)

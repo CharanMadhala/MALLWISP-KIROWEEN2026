@@ -137,7 +137,7 @@ Folders such as `src/features` do not exist yet. `src/domain/routing` and `data/
 - **Icons.** Import only through `src/ui/icons.ts`, which uses deep paths such as `lucide-react/icons/check`. Never import the `lucide-react` root. Use the `Icon` component (2px stroke, 1.1em, hidden from assistive technology unless it has a label).
 - **Add a component.** Create `src/ui/<Name>/<Name>.tsx`, `<Name>.module.css` and `<Name>.test.tsx`. One exported component per file, named export, relative imports, no inline `style`, no `dangerouslySetInnerHTML`. Test it with the `render` helper from `src/ui/render.ts`. Add every state to `src/gallery/Gallery.tsx`.
 - **Gallery.** Run `npm run dev` and open `/gallery.html`, or run `npm run build:gallery`. The default `build` does not contain it.
-- **Attribution.** The structure is based on Plinth by Uiverse. The README and the full attribution stay deferred with the licence decision.
+- **Attribution.** The structure is based on Plinth by Uiverse (purchased pack). Full attribution is in `THIRD_PARTY_NOTICES.md`; the Plinth-derived styles are not covered by the MIT licence.
 - **Deferred components.** Confirm dialog (S0c), action sheet, radio card, steps list, sticky action bar, store sticker, Bix placeholder and speech bubble, and map tokens. Each is built by the first sprint that uses it. Real Bix art for the brand mark comes with I-14.
 
 ## 6. Environment variables
@@ -234,4 +234,4 @@ Added by S0d (owner approved; `sharp` only, no AI background-removal library):
 
 ## 9. Deferred
 
-- No `LICENSE` file. The licence decision is deferred; the README says it is pending, and it is listed under open decisions in `docs/roadmap.md`. The README (with the Plinth and Uiverse attribution) exists since S10.
+- `LICENSE` (MIT) and `THIRD_PARTY_NOTICES.md` were added on 3 December 2026 (decision 0031).

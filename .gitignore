@@ -27,3 +27,4 @@ raw_references/mall_layout/
 
 # S11 product photo picker: Openverse response cache and review PNGs (dev only)
 scripts/product-photos/.cache/
+raw_references/image_references/bix/

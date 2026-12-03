@@ -26,7 +26,7 @@ Do not recreate, overwrite or remove existing documents unnecessarily.
 
 ### Existing decisions that must be preserved
 
-MallWisp is an AI-powered shopping assistant and indoor navigation application demonstrated using Nexus Shantiniketan, Bengaluru.
+MallWisp is an AI-powered shopping assistant and indoor navigation application demonstrated using a real Bengaluru mall (layout reference only).
 
 Its core experience includes:
 

@@ -14,7 +14,7 @@
 
 | Category          | Costume Contest                                                            |
 
-| Primary demo mall | Nexus Shantiniketan, Bengaluru                                             |
+| Primary demo mall | a real Bengaluru mall (layout reference only)                                             |
 
 | Team size         | 2 members                                                                  |
 
@@ -158,7 +158,7 @@ These principles apply to every feature and implementation decision.
 
 8\. Users must remain in control of their shopping selections and journey.
 
-9\. The initial application must support Nexus Shantiniketan through a curated demonstration dataset.
+9\. The initial application must support the demo mall through a curated demonstration dataset.
 
 10\. Mall-specific data must be separated from application logic to support future malls.
 
@@ -1069,7 +1069,7 @@ Mall-specific data must be independent of the application logic.
 
 
 
-The application must not be hardcoded exclusively for Nexus Shantiniketan.
+The application must not be hardcoded exclusively for one mall.
 
 
 
@@ -1147,7 +1147,7 @@ Map and routing data must share stable IDs so that a location shown visually cor
 
 
 
-These are illustrative examples, not verified Nexus Shantiniketan coordinates:
+These are illustrative examples, not verified coordinates of the reference mall:
 
 
 
@@ -2755,7 +2755,7 @@ Mandatory precautions:
 
 4\. Do not copy proprietary mall floor plans without permission.
 
-5\. Do not imply official Nexus Shantiniketan partnership or endorsement.
+5\. Do not imply official partnership with the reference mall or endorsement.
 
 6\. Use the mall name only for clear demonstration context.
 

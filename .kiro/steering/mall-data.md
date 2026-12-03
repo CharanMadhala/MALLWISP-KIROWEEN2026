@@ -10,7 +10,7 @@ description: Hollow Moon Mall blueprint: five floors, floor character, ID scheme
 
 ## 1. Identity, provenance and labels
 
-- **Hollow Moon Mall** is fictional. Its layout is inspired by the Nexus Shantiniketan floor plans summarised in the Mall Knowledge Base `.md` (and `.docx` copy) inside `raw_references/mall_layout/`. That mall is a **layout reference only** and is never named in the UI or presented as the demo mall. The plans were revised in Feb 2024, some store names are marked uncertain, and the Terrace plan was not provided, so none of it is treated as fact about Hollow Moon Mall.
+- **Hollow Moon Mall** is fictional. Its layout is inspired by the floor plans of a real Bengaluru mall summarised in the Mall Knowledge Base `.md` (and `.docx` copy) inside `raw_references/mall_layout/`. That mall is a **layout reference only** and is never named in the UI or presented as the demo mall. The plans were revised in Feb 2024, some store names are marked uncertain, and the Terrace plan was not provided, so none of it is treated as fact about Hollow Moon Mall.
 - Real brand names are plain text only, no logos. Nike and Adidas stores are added for the demo scenario.
 - UI labels: "Prototype data, not affiliated with any real mall or brand"; "Demo price"; "Schematic map, not an official floor plan".
 - Provenance field on records: `layout-reference` (derived from the reference layout), `created-demo` (created for this project), `assumed` (needs approval).
@@ -108,7 +108,7 @@ Indicative distribution (to be finalised in the dataset sprint):
 - **SF:** family fashion, ethnic wear, home, kids, accessories, gift and decor, a restaurant.
 - **TF:** food court outlets, theatre lobby, toys and entertainment, microbrewery.
 
-The reference layout's store list (Nexus knowledge base) may seed brand ideas but every record is created for this fictional mall and marked with provenance. The final roster needs owner approval.
+The reference layout's store list (reference-mall knowledge base) may seed brand ideas but every record is created for this fictional mall and marked with provenance. The final roster needs owner approval.
 
 ## 8. Product catalogue plan
 

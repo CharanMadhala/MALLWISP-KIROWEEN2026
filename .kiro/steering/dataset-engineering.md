@@ -58,7 +58,7 @@ A dataset is rich when it provides enough depth, variety and interconnection to 
 
 MallWisp uses curated demonstration data for a fictional mall.
 - Never present invented information as verified real-world fact.
-- Distinguish verified information from illustrative demo data. The Nexus knowledge base is a layout reference, not facts about Hollow Moon Mall.
+- Distinguish verified information from illustrative demo data. The reference-mall knowledge base is a layout reference, not facts about Hollow Moon Mall.
 - Label demonstration prices and fictional catalogue information. Do not claim prices are live or inventory is real-time.
 - Do not invent real-world store locations, floor numbers, coordinates or connections and present them as real.
 - Record the source or provenance of important data (for example `source: "layout-reference"` or `source: "created-demo"`) and mark assumptions explicitly; get approval for significant assumptions.

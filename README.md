@@ -15,9 +15,13 @@ Two things are separate on purpose. An AI layer reads language (shopping text, a
 
 ## Status
 
-All screens of the journey are built (Welcome, Assistant, Editable list, Discovery, Planning, Start location, Route summary, Navigation, Store arrival, Completion). Initial Mode is being closed out; see `docs/roadmap.md` for the task list and `docs/testing/` for verification reports. Nothing has been deployed. Deployment needs the owner's approval; see `docs/deployment/local-readiness.md`.
+All screens of the journey are built (Welcome, Assistant, Editable list, Discovery, Planning, Start location, Route summary, Navigation, Store arrival, Completion). Initial Mode is being closed out; see `docs/roadmap.md` for the task list and `docs/testing/` for verification reports.
+
+**Live site:** https://mallwisp-kiroween.netlify.app (Netlify; every push to `main` deploys). No login is needed. To see the full AI demo with the scripted provider, type exactly: *I need running shoes under ₹4,000, preferably Nike or Adidas, a formal shirt for office and a birthday gift under ₹2,000.* (or press "Use demo list").
 
 ## Setup
+
+The quick start is below. The full developer guide (project layout, environment variables, data scripts, tests, troubleshooting) is in **[`docs/setup/getting-started.md`](docs/setup/getting-started.md)**.
 
 Requirements: **Node 24** (pinned in `.nvmrc`; `.npmrc` sets `engine-strict=true`, so other majors fail on install) and the npm that ships with it.
 
@@ -37,14 +41,15 @@ Notes on the browsers:
 
 ### Private reference folders
 
-Some reference material is third-party or contains real-mall data, so it is never published. These folders are listed in `.gitignore` and are **not** on the main branch:
+Some reference material is third-party, contains real-mall data, or is an original AI render, so it is never published. These folders are listed in `.gitignore` and are **not** in this repository:
 
-- `raw_references/website_design/`
+- `raw_references/website_design/` (the purchased Plinth pack)
 - `raw_references/image_references/anime_styled_component_websites/`
 - `raw_references/image_references/welcome screen/`
+- `raw_references/image_references/bix/` (the original Bix renders)
 - `raw_references/mall_layout/`
 
-The team copy lives only on the branch `rawfile`, at the same paths. To use them, check the folders out of that branch into the same locations (for example `git checkout origin/rawfile -- raw_references/website_design`), then make sure they stay untracked. Never commit them. Most of the app does not need them. The Bix cutout script (`npm run bix:cutout`) reads `raw_references/image_references/bix/`.
+**The app does not need any of them** to install, build, test or run. Everything it uses (sprites, data, styles, fonts) is committed. Team members get the folders privately and place them at the same paths; only `npm run bix:cutout` (rebuilding the Bix sprites) reads `raw_references/image_references/bix/`.
 
 ## Scripts
 
@@ -96,9 +101,9 @@ docs/             roadmap, decisions, architecture, API, data, setup, deployment
 
 ## Credits and licences
 
-**Licence.** The project licence has **not been chosen yet**. There is no `LICENSE` file, so no licence is granted for this code until the owner decides. Styles derived from Plinth (below) stay under the Uiverse Design System Licence and are not covered by any project licence yet.
+**Licence.** MallWisp is open source under the **[MIT licence](LICENSE)**, copyright 2026 Charan and mads026 (MallWisp team). Third-party material keeps its own terms and is listed in **[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)**. In particular, styles derived from Plinth (below) stay under the Uiverse Design System Licence and are **not** covered by MIT.
 
-**Design system.** The visual language is adapted from **Plinth**, a design system by [Uiverse Design](https://design.uiverse.io), used under the Uiverse Design System Licence v1 (copyright 2026 Uiverse). Uiverse design systems are derived from posts in the Uiverse open-source community. The Plinth component snippets we were given credit their original creator as **uiverse-astronaut** ("From Uiverse.io by uiverse-astronaut"), and that credit is kept here. The Plinth pack is not redistributed in this repository. Adapted tokens and structure live in `src/ui/tokens.css` and the matching previews in `design/previews/`.
+**Design system.** The visual language is adapted from **Plinth**, a commercial design system by [Uiverse Design](https://design.uiverse.io) that the team **purchased**, used under the Uiverse Design System Licence v1 (copyright 2026 Uiverse). Uiverse design systems are derived from posts in the Uiverse open-source community. The Plinth component snippets we were given credit their original creator as **uiverse-astronaut** ("From Uiverse.io by uiverse-astronaut"), and that credit is kept here. The Plinth pack is not redistributed in this repository. Adapted tokens and structure live in `src/ui/tokens.css` and the matching previews in `design/previews/`.
 
 **Fonts** (self-hosted through Fontsource, SIL Open Font License 1.1):
 
@@ -125,14 +130,17 @@ docs/             roadmap, decisions, architecture, API, data, setup, deployment
 
 Run `npm ls` for the full tree. Fonts and icons carry their own licences, not the project's.
 
-**Bix.** Bix is an original character. The sprites in `src/assets/bix/` were cut out from AI-generated renders. The rights to publish those renders are **not yet confirmed** by the owner, and they are on the pre-publication checklist. All Bix art is drawn through the `BixSprite` component, so it can be replaced in one place.
+**Bix (AI-assisted art).** Bix, his name, personality, look and poses, was designed by the MallWisp team. The renders were generated by the team with **ChatGPT (OpenAI)** and **Gemini (Google)**; OpenAI's terms assign the output to the user and Google does not claim ownership of generated content. The sprites in `src/assets/bix/` were cut out from those renders by `scripts/bix-cutout/`, with a third-party logo on his tablet removed. The original renders are not published. All Bix art is drawn through the `BixSprite` component, so it can be replaced in one place.
 
-**Mall and brands.** Hollow Moon Mall is fictional. Real brand names are plain text with no logos, and no partnership or endorsement is implied.
+**Mall and brands.** Hollow Moon Mall is fictional; its layout was loosely inspired by a real Bengaluru mall's published plans, which are not named in the app or included here. Real brand names are plain text with no logos, and no partnership or endorsement is implied.
+
+**Built with Kiro.** The `.kiro/` folder holds the steering files, skills, hooks and specs used to build the project; `docs/decisions/` records every decision.
 
 ## More documentation
 
 - `docs/setup/getting-started.md`: developer setup details
-- `docs/deployment/local-readiness.md`: environment variables, local Netlify checks, and the steps the owner must do before a preview deploy
+- `docs/deployment/local-readiness.md`: environment variables and local Netlify checks
+- `THIRD_PARTY_NOTICES.md`: third-party material and licences
 - `docs/roadmap.md`: master task list
 - `docs/decisions/`: decision records
 - `docs/testing/`: verification reports
