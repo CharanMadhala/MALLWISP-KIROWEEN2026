@@ -43,3 +43,10 @@
   .track [data-reveal][data-visible='false'] { opacity: 0; transform: translateY(16px); }
   .track [data-reveal][data-visible='false']:focus-within { opacity: 1; transform: none; }
 }
+
+/* S12: on touch screens (no hover) a short legend explains the stop buttons. */
+.toolLegend { display: none; }
+@media (hover: none) {
+  .toolLegend { display: flex; flex-wrap: wrap; gap: 6px var(--s-md); margin: 0 0 var(--s-sm); font-size: 0.8125rem; color: var(--text-secondary); }
+  .toolLegend span { display: inline-flex; align-items: center; gap: 4px; }
+}

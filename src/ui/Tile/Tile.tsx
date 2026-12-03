@@ -13,12 +13,14 @@ interface TileProps {
   valueSize?: 'default' | 'welcome';
   caption?: string;
   variant?: TileVariant;
+  /** Smaller padding and value, no minimum width: for tight two-column grids such as the trip summary (preview 08-route). */
+  compact?: boolean;
 }
 
-export function Tile({ label, icon, value, valueSize = 'default', caption, variant = 'default' }: TileProps) {
+export function Tile({ label, icon, value, valueSize = 'default', caption, variant = 'default', compact = false }: TileProps) {
   return (
     <div
-      className={cx(styles.tile, variant === 'accent' && styles.accent, variant === 'inverse' && styles.inverse)}
+      className={cx(styles.tile, variant === 'accent' && styles.accent, variant === 'inverse' && styles.inverse, compact && styles.compact)}
     >
       <div className={styles.face}>
         <div className={styles.head}>

@@ -13,6 +13,21 @@ import { Notice } from '../../ui/Notice/Notice';
 import { RadioGroup } from '../../ui/RadioGroup/RadioGroup';
 import { StoreSticker } from '../../ui/StoreSticker/StoreSticker';
 import { Tile } from '../../ui/Tile/Tile';
+import { HoverHint } from '../../ui/HoverHint/HoverHint';
+
+/** What each stop button does (S12): hover bubbles on laptops, the written legend on touch screens. */
+const STOP_TOOL_TEXT = { up: 'Move up one stop', down: 'Move down one stop', switch: 'Switch to another store', remove: 'Remove this stop' } as const;
+
+/** Shown on touch screens, which have no hover, above the stops. */
+function StopToolLegend() {
+  return (
+    <p className={styles.toolLegend}>
+      <span><Icon icon={ChevronUp} /><Icon icon={ChevronDown} /> Move a stop up or down</span>
+      <span><Icon icon={Replace} /> {STOP_TOOL_TEXT.switch}</span>
+      <span><Icon icon={Trash2} /> {STOP_TOOL_TEXT.remove}</span>
+    </p>
+  );
+}
 import type { Preference } from '../../app/session-schema';
 import styles from './RouteSummaryScreen.module.css';
 import { useRevealOnScroll } from './reveal-on-scroll';
@@ -101,18 +116,26 @@ function StopCard(props: {
               <p className="body-sm">{props.items.join(', ')}</p>
             </div>
             <div className={styles.tools}>
-              <Button variant="ghost" size="sm" iconOnly aria-label={`Move ${stop.storeName} up`} disabled={stop.order === 1} onClick={() => { props.onMove(-1); }}>
-                <Icon icon={ChevronUp} />
-              </Button>
-              <Button variant="ghost" size="sm" iconOnly aria-label={`Move ${stop.storeName} down`} disabled={stop.order === props.total} onClick={() => { props.onMove(1); }}>
-                <Icon icon={ChevronDown} />
-              </Button>
-              <Button variant="ghost" size="sm" iconOnly aria-label={`Switch store for ${stop.storeName}`} onClick={props.onSwitch}>
-                <Icon icon={Replace} />
-              </Button>
-              <Button variant="ghost" size="sm" iconOnly aria-label={`Remove ${stop.storeName}`} blocked={!props.canRemove} onClick={props.onRemove}>
-                <Icon icon={Trash2} />
-              </Button>
+              <HoverHint text={STOP_TOOL_TEXT.up}>
+                <Button variant="ghost" size="sm" iconOnly aria-label={`Move ${stop.storeName} up`} disabled={stop.order === 1} onClick={() => { props.onMove(-1); }}>
+                  <Icon icon={ChevronUp} />
+                </Button>
+              </HoverHint>
+              <HoverHint text={STOP_TOOL_TEXT.down}>
+                <Button variant="ghost" size="sm" iconOnly aria-label={`Move ${stop.storeName} down`} disabled={stop.order === props.total} onClick={() => { props.onMove(1); }}>
+                  <Icon icon={ChevronDown} />
+                </Button>
+              </HoverHint>
+              <HoverHint text={STOP_TOOL_TEXT.switch}>
+                <Button variant="ghost" size="sm" iconOnly aria-label={`Switch store for ${stop.storeName}`} onClick={props.onSwitch}>
+                  <Icon icon={Replace} />
+                </Button>
+              </HoverHint>
+              <HoverHint text={STOP_TOOL_TEXT.remove}>
+                <Button variant="ghost" size="sm" iconOnly aria-label={`Remove ${stop.storeName}`} blocked={!props.canRemove} onClick={props.onRemove}>
+                  <Icon icon={Trash2} />
+                </Button>
+              </HoverHint>
             </div>
           </div>
         </Card>
@@ -173,6 +196,8 @@ function Timeline(props: RouteSummaryViewProps & { view: RouteViewModel }) {
   const track = useRef<HTMLDivElement>(null);
   useRevealOnScroll(track, view);
   return (
+    <>
+    <StopToolLegend />
     <div className={styles.track} ref={track}>
       {view.sections.map((section, index) => {
         const empty = section.entries.length === 0;
@@ -184,16 +209,17 @@ function Timeline(props: RouteSummaryViewProps & { view: RouteViewModel }) {
         );
       })}
     </div>
+    </>
   );
 }
 
 function Totals({ view }: { view: RouteViewModel }) {
   return (
     <div className={styles.totals}>
-      <Tile label="Distance" value={`${String(view.totals.distanceM)} m`} />
-      <Tile label="Time" value={`${String(view.totals.minutes)} min`} variant="accent" />
-      <Tile label="Floors" value={view.totals.floors} />
-      <Tile label="Stops" value={view.totals.stops} />
+      <Tile compact label="Distance" value={`${String(view.totals.distanceM)} m`} />
+      <Tile compact label="Time" value={`${String(view.totals.minutes)} min`} variant="accent" />
+      <Tile compact label="Floors" value={view.totals.floors} />
+      <Tile compact label="Stops" value={view.totals.stops} />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import type { Candidate, FloorInput } from '../../domain/location';
 import { Badge } from '../../ui/Badge/Badge';
@@ -83,7 +84,19 @@ export function LocationView(props: LocationViewProps): ReactNode {
   const showList = ready && (state.manual === 'list' || state.phase === 'ai-unavailable' || state.phase === 'needs-detail');
   const chosen = state.chosen;
   const confirming = state.phase === 'confirm' && chosen !== undefined;
-  const bixLine = confirming ? 'Found you! Is this right?' : state.manual === 'tap' ? 'Tap the map where you are.' : 'Tell me what you can see.';
+  const showCandidates = !confirming && state.candidates.length > 0 && (state.phase === 'candidates' || state.phase === 'ai-unavailable');
+  const resultRef = useRef<HTMLDivElement>(null);
+  const candidatesRef = useRef<HTMLFieldSetElement>(null);
+
+  // S12: a found place or a candidate list appears below the form. Bring it into view and focus it, so the shopper
+  // sees the "Yes, this is me" step (smooth scroll unless the shopper asked for reduced motion).
+  useEffect(() => {
+    const target = confirming ? resultRef.current : showCandidates ? candidatesRef.current : null;
+    if (target === null) return;
+    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof target.scrollIntoView === 'function') target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    target.focus({ preventScroll: true });
+  }, [confirming, showCandidates, chosen?.id]);  const bixLine = confirming ? 'Found you! Is this right?' : state.manual === 'tap' ? 'Tap the map where you are.' : 'Tell me what you can see.';
 
   return (
     <>
@@ -190,6 +203,7 @@ export function LocationView(props: LocationViewProps): ReactNode {
             </Card>
 
             {confirming ? (
+              <div ref={resultRef} className={styles.result} tabIndex={-1} aria-label="Your start point was found">
               <Card variant="accent">
                 <Badge variant="ok">
                   <Icon icon={Check} />
@@ -208,10 +222,21 @@ export function LocationView(props: LocationViewProps): ReactNode {
                   </Button>
                 </div>
               </Card>
+              </div>
+            ) : null}
+            {confirming ? (
+              <div className={styles.confirmBar} aria-hidden="true">
+                <span>
+                  <b>{chosen.name}</b> · {floorName(floors, chosen.floor)}
+                </span>
+                <Button variant="primary" size="sm" tabIndex={-1} leadingIcon={<Icon icon={Check} />} onClick={props.onConfirm}>
+                  Yes, this is me
+                </Button>
+              </div>
             ) : null}
 
-            {!confirming && state.candidates.length > 0 && (state.phase === 'candidates' || state.phase === 'ai-unavailable') ? (
-              <fieldset className={styles.candidates}>
+            {showCandidates ? (
+              <fieldset className={styles.candidates} ref={candidatesRef} tabIndex={-1}>
                 <legend>{state.question ?? 'Which of these is closest to you?'}</legend>
                 {state.candidates.map((c) => (
                   <CandidateRadio
@@ -319,7 +344,9 @@ export function LocationView(props: LocationViewProps): ReactNode {
             ) : null}
             <div className={styles.mapBox}>{props.map}</div>
             <div className={styles.bixRow}>
-              <BixSprite pose="pointing" size={64} surface="night" />
+              <span className={styles.bixTile}>
+                <BixSprite pose="pointing" size={64} decorative />
+              </span>
               <p>&ldquo;{bixLine}&rdquo;</p>
             </div>
           </NightScope>

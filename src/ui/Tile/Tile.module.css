@@ -69,3 +69,7 @@
 .inverse .face {
   background: var(--primary);
 }
+
+/* Compact tile (design/previews/08-route.html .totals): fits two per row on a 360px phone. */
+.compact .face { min-width: 0; padding: var(--s-md); gap: 6px; }
+.compact .value { font-size: 1.5rem; overflow-wrap: anywhere; }
