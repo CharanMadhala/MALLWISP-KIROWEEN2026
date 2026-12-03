@@ -22,7 +22,7 @@ const test = base.extend<{ watch: undefined }>({
 
 interface StoredSession {
   completedSteps: string[];
-  chosenProducts: Record<string, string>;
+  chosenProducts: Record<string, string[]>;
 }
 
 async function readSession(page: Page): Promise<StoredSession | null> {
@@ -160,19 +160,33 @@ test.describe('Screen 4: Discovery and selection', () => {
     await expect(compareToggles(page).nth(4)).toHaveAttribute('aria-pressed', 'false');
   });
 
-  test('a second choice replaces the first and a chosen product can be removed', async ({ page }) => {
+  test('several products can be chosen for one item, and each can be removed (S12)', async ({ page }) => {
     await openDiscovery(page);
     await tiles(page).nth(0).getByRole('button', { name: /^Choose / }).click();
     const firstId = await tiles(page).nth(0).getAttribute('data-product-id');
     await tiles(page).nth(1).getByRole('button', { name: /^Choose / }).click();
     const secondId = await tiles(page).nth(1).getAttribute('data-product-id');
-    expect((await readSession(page))?.chosenProducts).toEqual({ 'item-1': secondId });
-    expect(secondId).not.toBe(firstId);
-    await expect(tiles(page).nth(0).getByRole('button', { name: /^Choose / })).toBeVisible();
+    expect((await readSession(page))?.chosenProducts).toEqual({ 'item-1': [firstId, secondId] });
+    await expect(tiles(page).nth(0)).toContainText('Chosen');
     await expect(tiles(page).nth(1)).toContainText('Chosen');
+    await tiles(page).nth(0).getByRole('button', { name: /^Chosen: / }).click();
+    expect((await readSession(page))?.chosenProducts).toEqual({ 'item-1': [secondId] });
     await tiles(page).nth(1).getByRole('button', { name: /^Chosen: / }).click();
     expect((await readSession(page))?.chosenProducts).toEqual({});
     await expect(page.getByText('Choose at least one store to continue')).toBeVisible();
+  });
+
+  test('continuing with an item that has no store asks first (S12)', async ({ page }) => {
+    await openDiscovery(page);
+    await tiles(page).first().getByRole('button', { name: /^Choose / }).click();
+    await page.getByRole('button', { name: /^Continue/ }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toContainText("You haven't selected any store or product for Formal shirt, Birthday gift");
+    await dialog.getByRole('button', { name: 'Cancel' }).click();
+    await expect(page).toHaveURL(/\/discover$/);
+    await page.getByRole('button', { name: /^Continue/ }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Yes, continue' }).click();
+    await expect(page).toHaveURL(/\/start$/);
   });
 
   test('chooses for two items, lists the unrouted one, continues, and the choices survive a reload', async ({ page }) => {

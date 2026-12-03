@@ -33,7 +33,7 @@ export function ProductTile({ match, itemName, chosen, comparing, sameStoreAs, o
   return (
     <article className={styles.tile} data-product-id={product.id}>
       <Card selected={chosen}>
-        <ProductPhoto photo={photo} brand={product.brand} />
+        <ProductPhoto photo={photo} brand={product.brand} category={product.category} colour={product.attributes['colour']} />
         <h3 className={styles.name}>{product.name}</h3>
         <div className={styles.line}>
           <span className={styles.price}>{formatRupees(product.priceInr)}</span>

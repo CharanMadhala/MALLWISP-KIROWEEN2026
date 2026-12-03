@@ -30,6 +30,9 @@ async function openStart(page: Page) {
   await page.getByRole('button', { name: 'Confirm and continue' }).click();
   await page.locator('article[data-product-id]').first().getByRole('button', { name: /^Choose / }).click();
   await page.getByRole('button', { name: /^Continue/ }).click();
+  // S12: items without a store ask first; these flows mean to continue.
+  const continueAnyway = page.getByRole('button', { name: 'Yes, continue' });
+  if (await continueAnyway.waitFor({ state: 'visible', timeout: 1500 }).then(() => true, () => false)) await continueAnyway.click();
   await expect(page).toHaveURL(/\/start$/);
   await expect(heading(page)).toHaveText('Where are you in the mall right now?');
   await expect(page.getByLabel('Describe where you are')).toBeVisible();

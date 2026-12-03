@@ -22,6 +22,9 @@ export async function visitScreens(page: Page, visit: (where: string) => Promise
   await visit('discover');
   await page.locator('article[data-product-id]').first().getByRole('button', { name: /^Choose / }).click();
   await page.getByRole('button', { name: /^Continue/ }).click();
+  // S12: items without a store ask first; these flows mean to continue.
+  const continueAnyway = page.getByRole('button', { name: 'Yes, continue' });
+  if (await continueAnyway.waitFor({ state: 'visible', timeout: 1500 }).then(() => true, () => false)) await continueAnyway.click();
   await expect(page).toHaveURL(/\/start$/);
   await visit('start');
   await page.getByLabel('Describe where you are').fill('I am near the lift');

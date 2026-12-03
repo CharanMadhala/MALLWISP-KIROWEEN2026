@@ -30,7 +30,7 @@ export interface StoredSession {
   preference: 'lift' | 'escalator' | 'stairs';
   manualOrder: string[] | null;
   removedStoreIds: string[];
-  chosenProducts: Record<string, string>;
+  chosenProducts: Record<string, string[]>;
   shoppingList: { id: string; name: string }[];
   paused: boolean;
   navigation: {
@@ -75,6 +75,9 @@ export async function reachPlanning(page: Page) {
     await expect(page.locator('article[data-product-id]').first().getByRole('button', { name: /^Chosen/ })).toBeVisible();
   }
   await page.getByRole('button', { name: /^Continue/ }).click();
+  // S12: items without a store ask first; these flows mean to continue.
+  const continueAnyway = page.getByRole('button', { name: 'Yes, continue' });
+  if (await continueAnyway.waitFor({ state: 'visible', timeout: 1500 }).then(() => true, () => false)) await continueAnyway.click();
   await expect(page).toHaveURL(/\/start$/);
   await page.getByLabel('Describe where you are').fill("I'm in the basement near pillar B12");
   await page.getByRole('button', { name: 'Find me' }).click();

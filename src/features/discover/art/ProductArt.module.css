@@ -1,0 +1,15 @@
+/* Same slot size as the old placeholder (.picture in DiscoverScreen.module.css), so the tile does not move. */
+.art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 104px;
+  padding: 6px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-md);
+  background: var(--paper);
+}
+.art svg { width: 76px; height: 76px; }
+.brand { font: 600 0.6875rem/1.2 var(--font-body); color: var(--text-secondary); }

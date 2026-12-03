@@ -90,6 +90,9 @@ test('the journey runs from / to /done through the real screens and Start a new 
   // Nothing is routed until a product is chosen.
   await page.getByRole('button', { name: /^Choose /i }).first().click();
   await page.getByRole('button', { name: /^Continue/ }).click();
+  // S12: items without a store ask first; these flows mean to continue.
+  const continueAnyway = page.getByRole('button', { name: 'Yes, continue' });
+  if (await continueAnyway.waitFor({ state: 'visible', timeout: 1500 }).then(() => true, () => false)) await continueAnyway.click();
   await expect(page).toHaveURL(/\/start$/);
   await expect(heading(page)).toHaveText('Where are you in the mall right now?');
   await page.getByLabel('Describe where you are').fill("I'm in the basement near pillar B12");
