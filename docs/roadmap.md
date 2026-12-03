@@ -103,7 +103,7 @@ The authoritative list of approved development work. Rules: `.kiro/steering/proj
     - Depends on: I-06, I-07. Status: **Verified** (offline, scripted provider). Sprint: S6. Spec: `s6-location-and-route`. Verification: `docs/testing/s6-verification.md`.
   - [ ] **I-17b Live-provider check.**
     - Outcome: one live-provider extraction, clarification and location check (own Gemini key first, then the AI Gateway) confirms schema conformance and the scripted fallback; no live model call in tests or CI.
-    - Depends on: I-17a. Status: Approved, **not done**. Sprint: to be planned. Notes: needs the owner's key and approval; follow `ai-and-data-integrity.md`.
+    - Depends on: I-17a. Status: **In progress** (3 Dec 2026): own-key extraction and location checked live on the owner's PC (4 of 5 answered by Gemini and valid; the demo prompt fell back to the recorded answer); a schema bug that blocked every Gemini extraction was fixed; Gemini switched on for production with `gemini-3.5-flash-lite`. Not yet checked: clarification, the AI Gateway fallback. Report `docs/testing/i17b-live-gemini-check.md`, decision 0032.
 
 ### Navigation experience (S7, S8)
 

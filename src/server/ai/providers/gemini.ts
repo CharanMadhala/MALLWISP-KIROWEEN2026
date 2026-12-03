@@ -25,6 +25,25 @@ export interface GeminiOptions {
   baseUrl?: string;
 }
 
+/** Size keywords Gemini's structured output cannot serve at our schema's scale (decision 0032). */
+const GEMINI_DROPPED_KEYWORDS = new Set(['$schema', 'maxLength', 'minLength', 'maxItems', 'minItems']);
+
+/**
+ * The response schema sent to Gemini: the full schema minus size limits. Gemini rejects the full
+ * extraction schema with "too many states for serving". Categories, attribute enums, required
+ * fields and `additionalProperties: false` stay. The caller still validates every answer against
+ * the full Zod schema, so the dropped limits are enforced after the call.
+ */
+export function toGeminiSchema(schema: unknown): unknown {
+  if (Array.isArray(schema)) return schema.map(toGeminiSchema);
+  if (schema === null || typeof schema !== 'object') return schema;
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(schema)) {
+    if (!GEMINI_DROPPED_KEYWORDS.has(key)) out[key] = toGeminiSchema(value);
+  }
+  return out;
+}
+
 /** Gemini REST `generateContent`. The key goes only in the `x-goog-api-key` header. */
 export function createGeminiProvider(options: GeminiOptions): AiProvider {
   const base = options.baseUrl ?? GEMINI_BASE_URL;
@@ -36,7 +55,7 @@ export function createGeminiProvider(options: GeminiOptions): AiProvider {
       const body = {
         systemInstruction: { parts: [{ text: request.prompt.system }] },
         contents: [{ role: 'user', parts: [{ text: request.prompt.user }] }],
-        generationConfig: { responseMimeType: 'application/json', responseJsonSchema: request.jsonSchema },
+        generationConfig: { responseMimeType: 'application/json', responseJsonSchema: toGeminiSchema(request.jsonSchema) },
       };
       const sent = await postJson(
         options.fetchImpl,
