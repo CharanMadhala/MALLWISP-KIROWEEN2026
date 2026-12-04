@@ -17,7 +17,7 @@ Two things are separate on purpose. An AI layer reads language (shopping text, a
 
 All screens of the journey are built (Welcome, Assistant, Editable list, Discovery, Planning, Start location, Route summary, Navigation, Store arrival, Completion). Initial Mode is being closed out; see `docs/roadmap.md` for the task list and `docs/testing/` for verification reports.
 
-**Live site:** https://mallwisp-kiroween.netlify.app (Netlify; every push to `main` deploys). No login is needed. To see the full AI demo with the scripted provider, type exactly: *I need running shoes under ₹4,000, preferably Nike or Adidas, a formal shirt for office and a birthday gift under ₹2,000.* (or press "Use demo list"). The "Example trip: 5 stores" chip on the same screen plans a five-floor trip without any AI.
+**Live site:** https://mallwisp-kiroween-2026.netlify.app/ (Netlify; every push to `main` deploys). No login is needed. To see the full AI demo with the scripted provider, type exactly: *I need running shoes under ₹4,000, preferably Nike or Adidas, a formal shirt for office and a birthday gift under ₹2,000.* (or press "Use demo list"). The "Example trip: 5 stores" chip on the same screen plans a five-floor trip without any AI.
 
 ## Setup
 
