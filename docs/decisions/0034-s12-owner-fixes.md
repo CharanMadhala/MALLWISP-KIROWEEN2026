@@ -31,6 +31,10 @@ Date: 4 December 2026. Status: accepted (owner answers in chat, rounds 1 to 3). 
 | Start point AI note | The Describe page note (shared `AiNote`) is shown above "Describe where you are": the AI is used only for typed sentences; the examples, the search and the map do not use it (a unit test checks every example resolves without an AI call) |
 | Bundle budget | The navigation, store and done screens load on demand (route-level `lazy`), so initial JS fell from 203 KB to about 187 KB gzip (budget 200) |
 
+## Merge
+
+Merged to `main` as a fast-forward on 4 December 2026 (one push, one production deploy). The steering files `product.md`, `design-system-screens.md`, `engineering-practices.md` and `mall-data.md` carry short S12 notes that point here. The feature branch is kept until the live site is checked.
+
 ## Consequences
 
 - Visit-only items have no product, so `ChosenStop.productIds` holds `null` for them; code reading products per stop must handle it.

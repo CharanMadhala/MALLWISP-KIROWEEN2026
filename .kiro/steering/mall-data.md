@@ -65,7 +65,7 @@ Each floor has a pillar grid overlaid on the schematic plan: columns A to H west
 | Fire stairs | Four corner cores; landmark type FSTAIR; shown as safety information only and **never** traversable by route logic, whatever the preference |
 | Toilets | Men's and women's near the west on LGF, FF, SF, TF; UGF placement defined in the dataset |
 | Seating | Atrium benches, food court seating, outdoor seating at LGF |
-| Food and refreshments | LGF small outlets; UGF cafes and kiosks; TF food court; SF restaurant |
+| Food and refreshments | LGF small outlets; UGF cafes and kiosks; TF food court; SF restaurant. Meal places carry `restaurant: true` in `stores.json` (ten stores, decision 0034) |
 | Fire exits | Safety information only; never traversable by route logic |
 | Entrances | LGF west lobby; UGF main entrance (south) and east entry; parking links |
 

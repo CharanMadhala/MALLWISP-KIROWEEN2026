@@ -160,6 +160,8 @@ Screen numbers follow the master plan. **Screen 6 does not exist.** Related inte
 
 - **Purpose:** understand the user's requirements.
 - **Inputs:** free text; manual item entry; predefined demo list. (Camera and microphone input are out of scope.)
+- **S12 additions (decision 0034):** the demo sentence is answered on the device, never sent to the AI. "Add items one by one" opens a step-by-step pop-up (category, brands, price) built from the catalogue, plus **Restaurant** and **Pick a store** lists ordered by floor (lowest first). An **Example trip** chip opens a checklist of one store per floor (Giftwala, Skin Ritual, Nike Store, Spice Terrace Restaurant, Game Zone Arcade) that fills the list without the AI. Pressing a selected example chip again clears it. An AI-limits note with "More details" sits above the prompt.
+- **Store items (S12):** a picked store that sells demo products becomes "Items from <store>" (Discovery shows only that store's products); a restaurant or a store with nothing to sell becomes a visit-only stop "Visit: <store>" (no product to choose, ticked as Visited, listed under Visited on completion).
 - **Example (the fixed demo prompt):** "I need running shoes under ₹4,000, preferably Nike or Adidas, a formal shirt for office and a birthday gift under ₹2,000." Expected extraction:
 
 | Item | Extracted requirements |
@@ -189,7 +191,7 @@ Screen numbers follow the master plan. **Screen 6 does not exist.** Related inte
 - **Each result shows:** product or store name; brand; product type and attributes; sample image or visual representation; demonstration price or range (labelled demo); store location and floor; match explanation.
 - **Attribute depth:** matching goes beyond category. A Ganesha idol, for example, distinguishes metal, wooden, marble, handmade clay and resin idols, plus designs, sizes and styles. Clothing supports shirts, trousers, jackets and accessories with relevant attributes.
 - **Ordering:** respects preferences: preferred brand first; price priority orders by price relevance; a requested material or style prioritises matching attributes.
-- **Selection:** several alternatives can be selected for comparison; comparison view shows them side by side; choosing a destination is a separate explicit action; unchosen alternatives are not routed.
+- **Selection:** several alternatives can be selected for comparison; comparison view shows them side by side; choosing a destination is a separate explicit action; unchosen alternatives are not routed. S12 (decision 0034): an item can have up to 8 chosen products, each possibly at another store; once bought at one store, its other stores say "Already bought, skip it". Price sort is strictly lowest first. Continuing with items that have no store asks first (Cancel, "Yes, continue" or "Choose for <first item>"); those tabs carry a yellow dot. Visit-only items count as chosen.
 - **States:** loading, no matches ("no matching demonstration catalogue entry was found", real alternatives only if they exist), approximate matches flagged as approximate, many results, error.
 - **Acceptance:** brand and attribute preferences change ordering; comparison works; only chosen stores go to routing; no fabricated stores or products.
 
@@ -237,9 +239,9 @@ This is the flagship experience and gets the most design and engineering attenti
 
 **A. Main map.** Elevated three-quarter perspective, roughly 35-45 degrees above the floor. It shows: floor layout from above; vertical height of shop walls and partitions; walkable paths; store entrances; selected store markers; a highlighted route; the last confirmed user position; relevant facilities. It must not be a plain top-down map, front elevation or side elevation.
 
-**B. Floor visibility.** The current floor is fully visible and highlighted. Other floors are faded by default (hidden via a toggle, or shown in the side view). Selected stores are highlighted. The route is visually prominent. Users can inspect other floors.
+**B. Floor visibility.** The current floor is fully visible and highlighted. Other floors are not drawn on the map (S12, decision 0034: they were confusing when seen through); the floor tabs and the side view show them. Selected stores are highlighted. The route is visually prominent. Users can inspect other floors.
 
-**C. Facility markers.** Lifts, escalators, stairs, washrooms, food and refreshments, seating areas, fire exits. Users can filter categories to reduce clutter. Fire exits are safety information only, never shortcuts.
+**C. Facility markers.** Lifts, escalators, stairs, washrooms, food and refreshments, seating areas, fire exits. Users can filter categories to reduce clutter. Fire exits are safety information only, never shortcuts. Washrooms, seating and food use original sticker art in the store-sticker style (S12, decision 0034).
 
 **D. Multi-floor side view.** Shows the current floor and floors that contain selected stores; the active floor highlighted; others at reduced opacity; tapping a floor opens its map.
 
@@ -261,7 +263,7 @@ These are controls within navigation, not pages.
 | 3 | I'm somewhere else | User describes surroundings, selects a nearby landmark, or taps an approximate position on the floor map (no QR). The system resolves the position, asks for confirmation, recalculates the remaining route |
 | 4 | Skip destination | Removes the destination and recalculates |
 | 5 | Change next destination | Choose a different next store |
-| 6 | Add facility stop | Insert refreshments, food, washroom or seating as the very next stop (owner choice, S11, decision 0029), choosing the instance that adds the least walking there; the other stops keep their order and the map moves to the new stop |
+| 6 | Add facility stop | Insert refreshments, food, washroom or seating as the very next stop (owner choice, S11, decision 0029), choosing the instance that adds the least walking there; the other stops keep their order and the map moves to the new stop. **Restaurant** (S12, decision 0034): the shopper picks one from a list ordered by floor, each with the minutes it adds; it becomes the next stop |
 | 7 | Pause journey | Preserves completed and remaining destinations, route progress and the shopping checklist |
 | 8 | Resume journey | Always asks the user to confirm their current location (one tap for "I'm still at {last landmark}", or correct it), then recalculates the remaining route if the position changed |
 
@@ -271,7 +273,7 @@ Action 2 is the only control that moves the journey forward; a checkpoint stays 
 
 - **Purpose:** track shopping progress.
 - **At each store:** show destination arrival; show the selected product or shopping requirement; allow marking an item purchased; allow marking the store visit complete; offer next destination, choose another store, pause journey, or add refreshments.
-- **Rule:** reaching a store never auto-marks an item purchased.
+- **Rule:** reaching a store never auto-marks an item purchased. S12 (decision 0034): leaving with an unticked item opens a checklist pop-up (Continue or Finish saves its ticks, Cancel stays); visit-only items read "Visited".
 - **States:** arrived, partially purchased, store complete, nothing purchased.
 - **Acceptance:** purchase and store-complete states are independent and persist across pause and resume.
 

@@ -1,6 +1,6 @@
 # MallWisp: hackathon write-up (DRAFT)
 
-**DRAFT for the owner.** Roadmap F-06. Kiroween 2026, Costume Contest. Every number below is copied from a report in `docs/testing/` and is named with its source. The final write-up and the video are owner steps. Nothing is deployed and no live AI call has been made.
+**DRAFT for the owner.** Roadmap F-06. Kiroween 2026, Costume Contest. Every number below is copied from a report in `docs/testing/` and is named with its source. The final write-up and the video are owner steps. The app is live at https://mallwisp-kiroween.netlify.app; live AI checks are recorded in `docs/testing/i17b-live-gemini-check.md` (decisions 0032 and 0033).
 
 ## 1. What MallWisp is
 
@@ -21,6 +21,8 @@ A mall directory lists stores. It does not know that you want running shoes unde
 5. A deterministic engine plans an ordered multi-floor route. You can reorder, remove stops and prefer lift, escalator or stairs.
 6. Navigation is checkpoint-based: you confirm each instruction and each arrival. There is no tracking, and the app says so.
 7. At each store you tick what you bought. A completion screen summarises the trip.
+
+After owner testing (S12, decision 0034): several products can be chosen per item; items can be added one by one from a catalogue pop-up, including a restaurant or any store by floor; an Example trip fills one store per floor without the AI; a picked restaurant or a store with nothing to buy is a visit-only stop; in navigation the shopper can add a chosen restaurant as the next stop; washrooms, seating, refreshments and restaurants have their own original sticker art.
 
 Dataset (from `docs/testing/s10-verification.md`, `npm run validate:data`, 0 warnings): 53 stores, 13 kiosks, 219 products in 20 categories; 467 nodes, 460 edges, 64 connectors, 91 places, 315 landmarks (212 pillars). All of it is prototype data, labelled in the UI as "Prototype data, not affiliated with any real mall or brand", "Demo price" and "Schematic map, not an official floor plan".
 
@@ -49,12 +51,14 @@ The full list with links is in `docs/submission/kiro-evidence-index.md`.
 - **Steering files:** 16 files in `.kiro/steering/` hold the product, design system, engineering, AI and data, deployment and workflow rules. Steering is the live authority; the planning notes in `raw_references/` are history.
 - **Skills:** five (`product-discovery-and-decision`, `design-reference-to-ui`, `task-implementation`, `mallwisp-validation`, `deployment-workflow`).
 - **Hooks:** two. One confirms task checkboxes and updates the roadmap; one runs `validate:data` when a data file is saved. The steering notes that it may not fire for files Kiro writes itself, so dataset tasks also run validation explicitly.
-- **Native specs:** one per sprint under `.kiro/specs/` (18 folders), each with requirements, design and tasks, and a `Roadmap:` header that traces to `docs/roadmap.md`. Every spec ends with a "Validate sprint and update roadmap" task.
-- **Decisions:** 28 records in `docs/decisions/`, including the design lock (0009), the rule that code copies the previews and never links them (0007), and one record per sprint.
+- **Native specs:** one per sprint under `.kiro/specs/` (19 folders), each with requirements, design and tasks, and a `Roadmap:` header that traces to `docs/roadmap.md`. Every spec ends with a "Validate sprint and update roadmap" task.
+- **Decisions:** 34 records in `docs/decisions/`, including the design lock (0009), the rule that code copies the previews and never links them (0007), and one record per sprint.
 - **Verification reports:** one per sprint in `docs/testing/`, with commands, exit codes and counts, plus mutation checks that revert a change and show a test fail. Two weak tests were found that way in the motion work and strengthened (`f1-motion-verification.md`). Independent reviews were run on sprints; the F-01 motion review approved with five notes that are not yet fixed.
 - **Process:** one bounded sprint at a time, owner approval gates for requirements, design and tasks, nothing marked complete until verified, and honest status lines in the roadmap.
 
-Latest measured state, on the motion branch (`docs/testing/f1-motion-verification.md`): `npm run ci:build` exit 0 with 123 test files and 1162 tests; full end-to-end run 558 passed, 96 skipped, 0 failed across mobile (390), desktop (1280) and tablet (768) projects in Chromium; axe accessibility specs report no serious or critical violations; initial JavaScript 194.8 KB gzip against a 200 KB budget.
+Latest measured state after the S12 owner fixes (decision 0034, 4 December 2026): `npm run ci:build` exit 0 with 132 test files and 1215 tests; full end-to-end run in Chromium on mobile (390) and desktop (1280): 393 passed, 64 skipped, 1 failed (the Route-screen contrast check ran during a fade-in; the test now waits and passes), tablet not rerun; initial JavaScript 186.7 KB gzip against a 200 KB budget (the in-mall screens now load on demand).
+
+Earlier state, on the motion branch (`docs/testing/f1-motion-verification.md`): `npm run ci:build` exit 0 with 123 test files and 1162 tests; full end-to-end run 558 passed, 96 skipped, 0 failed across mobile (390), desktop (1280) and tablet (768) projects in Chromium; axe accessibility specs report no serious or critical violations; initial JavaScript 194.8 KB gzip against a 200 KB budget.
 
 ## 8. Limitations (stated plainly)
 

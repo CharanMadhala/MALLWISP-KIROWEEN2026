@@ -52,7 +52,7 @@ Folders are created when needed. Features own their UI, state and tests; shared 
 
 **Stop ordering.** Precompute pairwise shortest paths between the start and all destinations. With up to 8 destinations, use exact search over orders (Held-Karp dynamic programming or permutation search with pruning; 8! is 40,320 orders and is fast). Manual reordering by the user overrides the optimiser. Several items at one store are one stop.
 
-**Facility stop insertion.** Try inserting the facility at every position in the remaining route and pick the one with the smallest added cost (cheapest insertion). Pick the facility instance (for example which washroom) that minimises the added cost.
+**Facility stop insertion.** Try inserting the facility at every position in the remaining route and pick the one with the smallest added cost (cheapest insertion). Pick the facility instance (for example which washroom) that minimises the added cost. In the app a facility stop is always placed as the very next stop (owner choice, decision 0029); a restaurant the shopper picks is added as the next stop with `addPlaceStop` (decision 0034).
 
 **Rerouting.** Recompute the remaining route from the newly confirmed node with the remaining destinations, keeping the user's manual order if one was set.
 
