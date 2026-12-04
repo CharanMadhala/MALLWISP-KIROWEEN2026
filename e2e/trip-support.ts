@@ -132,13 +132,20 @@ export async function advance(page: Page, onStore?: () => Promise<void>): Promis
   if (/\/done$/.test(page.url())) return false;
   if (onStoreScreen(page)) {
     await onStore?.();
+    // S12: leaving with unticked items asks first; these flows mean to go on.
+    const goOnAnyway = async () => {
+      const anyway = page.getByRole('button', { name: /^(Finish|Continue) anyway$/ });
+      if (await anyway.waitFor({ state: 'visible', timeout: 1500 }).then(() => true, () => false)) await anyway.click();
+    };
     const finish = page.getByRole('button', { name: 'Finish journey' });
     if (await finish.isVisible()) {
       await finish.click();
+      await goOnAnyway();
       await expect(page).toHaveURL(/\/done$/);
       return false;
     }
     await page.getByRole('button', { name: 'Next destination' }).click();
+    await goOnAnyway();
     await expect(page).toHaveURL(/\/navigate$/);
     return true;
   }

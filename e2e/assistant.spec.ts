@@ -109,12 +109,12 @@ test.describe('Screen 1: Welcome', () => {
 });
 
 test.describe('Screen 2: Shopping assistant', () => {
-  test('the demo prompt gives three items through the demo fallback and says so on the list', async ({ page }) => {
+  test('the demo prompt gives three items on the device, with no AI call and no questions (S12)', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Try demo shopping list' }).click();
     await page.getByRole('button', { name: 'Understand my list' }).click();
     await expect(heading(page)).toHaveText('Check your list');
-    await expect(page.getByText('Using demo answers because AI is unavailable.')).toBeVisible();
+    await expect(page.getByText('Using demo answers because AI is unavailable.')).toHaveCount(0);
     const list = page.getByRole('list', { name: 'Items' });
     await expect(list.getByRole('button')).toHaveCount(4); // three items and Add another item
     for (const name of ['Running shoes', 'Formal shirt', 'Birthday gift']) await expect(list).toContainText(name);
@@ -147,17 +147,20 @@ test.describe('Screen 2: Shopping assistant', () => {
     await openAssistant(page);
     await page.getByText('Add items one by one instead').click();
     await expect(page.getByRole('switch', { name: 'Add items one by one instead' })).toBeChecked();
-    await page.getByLabel('Item', { exact: true }).fill('Umbrella');
-    await page.getByLabel('Budget (₹)').fill('abc');
-    await page.getByRole('button', { name: 'Add', exact: true }).click();
-    await expect(page.getByText('Enter a number, like 4,000')).toBeVisible();
-    await page.getByLabel('Budget (₹)').fill('1,200');
-    await page.getByRole('button', { name: 'Add', exact: true }).click();
-    await expect(page.getByText('On your list so far')).toBeVisible();
+    // S12: the step-by-step pop-up opens straight away: what, which kind, brands, budget.
+    const sheet = page.getByRole('dialog', { name: 'Add an item' });
+    await sheet.getByRole('button', { name: /^Footwear/ }).click();
+    await sheet.getByRole('button', { name: /^Running shoes/ }).click();
+    await sheet.getByText('Nike', { exact: true }).click();
+    await sheet.getByRole('button', { name: 'Next' }).click();
+    await sheet.getByRole('button', { name: /^Any price/ }).click();
+    await expect(sheet).toContainText('Added to your list');
+    await sheet.getByRole('button', { name: 'Done' }).click();
+    await expect(page.getByText('On your list: Running shoes')).toBeVisible();
     await page.getByRole('button', { name: 'Continue to my list' }).click();
     await expect(heading(page)).toHaveText('Check your list');
-    await expect(page.getByRole('list', { name: 'Items' })).toContainText('Umbrella');
-    await expect(page.getByRole('list', { name: 'Items' })).toContainText('₹1,200');
+    await expect(page.getByRole('list', { name: 'Items' })).toContainText('Running shoes');
+    await expect(page.getByRole('list', { name: 'Items' })).toContainText('Nike');
   });
 
   test('has no horizontal scroll', async ({ page }) => {
@@ -242,7 +245,12 @@ test.describe('Screen 3: Editable list', () => {
     await expect(page.getByText('Add an item to continue')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Confirm and continue' })).toHaveAttribute('aria-disabled', 'true');
     await page.getByRole('button', { name: 'Add an item' }).click();
-    await expect(page.getByRole('list', { name: 'Items' })).toContainText('New item');
+    const sheet = page.getByRole('dialog', { name: 'Add an item' });
+    await sheet.getByRole('button', { name: /^Gifts/ }).click();
+    await sheet.getByRole('button', { name: 'Any brand' }).click();
+    await sheet.getByRole('button', { name: /^Any price/ }).click();
+    await sheet.getByRole('button', { name: 'Done' }).click();
+    await expect(page.getByRole('list', { name: 'Items' })).toContainText('Birthday');
   });
 
   test('Back returns to the assistant with the text kept', async ({ page }) => {

@@ -109,6 +109,10 @@ test.describe('Screen 9 navigation', () => {
     await expect(page.getByTestId('arrived-badge')).toBeVisible();
     expect((await nav(page))?.reachedStopIds).toEqual([first]);
     await page.getByRole('button', { name: 'Next destination' }).click();
+    // S12: nothing is ticked, so leaving asks first.
+    const ask = page.getByRole('dialog', { name: /not ticked/ });
+    await expect(ask).toBeVisible();
+    await ask.getByRole('button', { name: 'Continue anyway' }).click();
     await expect(page).toHaveURL(/\/navigate$/);
     await expect(page.getByTestId('instruction')).toBeVisible();
     expect((await nav(page))?.arrivedStopId).toBeNull();

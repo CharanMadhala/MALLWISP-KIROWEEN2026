@@ -200,6 +200,8 @@ test.describe('Screen 4: Discovery and selection', () => {
     await page.reload();
     await expect(page.getByText('2 of 3 chosen')).toBeVisible();
     await page.getByRole('button', { name: /^Continue/ }).click();
+    await expect(page.getByRole('dialog')).toContainText('Birthday gift');
+    await page.getByRole('button', { name: 'Yes, continue' }).click();
     await expect(page).toHaveURL(/\/start$/);
     const session = await readSession(page);
     expect(Object.keys(session?.chosenProducts ?? {})).toEqual(['item-1', 'item-2']);
@@ -247,7 +249,7 @@ test.describe('Screen 4: Discovery and selection', () => {
     await tiles(page).first().getByRole('button', { name: /^Choose / }).click();
     await page.getByRole('button', { name: 'Back' }).click();
     await expect(page).toHaveURL(/\/list$/);
-    expect((await readSession(page))?.chosenProducts).toEqual({ 'item-1': expect.any(String) });
+    expect((await readSession(page))?.chosenProducts).toEqual({ 'item-1': [expect.any(String)] });
     const first = page.getByRole('list', { name: 'Items' }).getByRole('button').first();
     await first.click();
     await page.getByLabel('Item name').fill('Trail shoes');
@@ -258,7 +260,7 @@ test.describe('Screen 4: Discovery and selection', () => {
     await openWithList(page, [item(1, 'Running shoes', 'footwear.running-shoes')]);
     await page.evaluate((key) => {
       const session = JSON.parse(localStorage.getItem(key) ?? '{}') as Record<string, unknown>;
-      session.chosenProducts = { 'item-1': 'PR-GONE-9999' };
+      session.chosenProducts = { 'item-1': ['PR-GONE-9999'] };
       localStorage.setItem(key, JSON.stringify(session));
     }, SESSION_KEY);
     await page.reload();

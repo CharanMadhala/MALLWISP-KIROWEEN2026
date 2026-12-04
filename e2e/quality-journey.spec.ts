@@ -15,7 +15,7 @@ test.describe('Full demo journey, unseeded', () => {
     await expect(page).toHaveURL(/\/assistant$/);
     await page.getByRole('button', { name: 'Understand my list' }).click();
     await expect(page).toHaveURL(/\/list$/);
-    await expect(page.getByText('Using demo answers because AI is unavailable.')).toBeVisible();
+    await expect(page.getByText('Using demo answers because AI is unavailable.')).toHaveCount(0);
     const list = page.getByRole('list', { name: 'Items' });
     for (const name of ['Running shoes', 'Formal shirt', 'Birthday gift']) await expect(list).toContainText(name);
     await page.getByRole('button', { name: 'Confirm and continue' }).click();

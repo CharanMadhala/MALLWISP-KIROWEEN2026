@@ -59,8 +59,8 @@ test.describe('F-01 motion never blocks an action', () => {
     await expect(scene).toBeAttached();
     expect(await pointerEvents(page, 'planning-scene')).toBe('none');
     await expect(scene).toHaveAttribute('data-step', /^[0-3]$/);
-    // With motion allowed the store lane really scrolls (the reduced-motion test below sees no animation).
-    expect(await scene.evaluate((element) => getComputedStyle(element.querySelector(':scope > div > div') as Element).animationName)).not.toBe('none');
+    // With motion allowed Bix really bobs (S12 scene a; the reduced-motion test below sees no animation).
+    expect(await scene.evaluate((element) => getComputedStyle(element.querySelector('[data-anim]') as Element).animationName)).not.toBe('none');
     await page.getByRole('button', { name: 'Skip animation' }).click();
     await expect(scene).toHaveAttribute('data-step', '4');
     await expect(page.getByRole('button', { name: 'See my route' })).toBeVisible();
@@ -120,7 +120,7 @@ test.describe('F-01 reduced motion gives static states', () => {
     await expect(page.getByTestId('planning-scene')).toBeAttached();
     await page.waitForTimeout(300);
     const scene = await page.getByTestId('planning-scene').evaluate((element) => {
-      const track = element.querySelector<HTMLElement>(':scope > div > div');
+      const track = element.querySelector<HTMLElement>('[data-anim]');
       return { animation: track === null ? 'none' : getComputedStyle(track).animationName, running: element.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length };
     });
     expect(scene).toEqual({ animation: 'none', running: 0 });

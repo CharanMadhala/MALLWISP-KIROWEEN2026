@@ -50,7 +50,7 @@ export default function PlanningScene({ stage, planner, variant = 'a', floors = 
               <div key={floor.id} className={`${styles.slab} ${hasStop ? styles.slabStop : ''} ${index === level ? styles.slabHere : ''}`}>
                 <span>{floor.id}</span>
                 {index === level ? (
-                  <span className={styles.slabBix}>
+                  <span className={styles.slabBix} data-anim>
                     <BixSprite pose="flying" size={44} surface="night" decorative />
                   </span>
                 ) : null}
@@ -78,7 +78,7 @@ export default function PlanningScene({ stage, planner, variant = 'a', floors = 
   return (
     <div className={styles.scene} data-testid="planning-scene" data-variant="a" data-step={step} aria-hidden="true">
       <div className={styles.beside}>
-        <span className={styles.bob}>
+        <span className={styles.bob} data-anim>
           <BixSprite pose={planner === 'done' ? 'flying-wave' : 'thinking'} size={84} surface="night" decorative />
         </span>
         <span className={styles.bubble}>{bubbleText(stage, planner)}</span>
