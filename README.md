@@ -19,6 +19,8 @@ All screens of the journey are built (Welcome, Assistant, Editable list, Discove
 
 **Live site:** https://mallwisp-kiroween-2026.netlify.app/ (Netlify; every push to `main` deploys). No login is needed. To see the full AI demo with the scripted provider, type exactly: *I need running shoes under ₹4,000, preferably Nike or Adidas, a formal shirt for office and a birthday gift under ₹2,000.* (or press "Use demo list"). The "Example trip: 5 stores" chip on the same screen plans a five-floor trip without any AI.
 
+**Demo video:** [Watch MallWisp on YouTube](https://youtu.be/sXbA5G4YSzY)
+
 ## Setup
 
 The quick start is below. The full developer guide (project layout, environment variables, data scripts, tests, troubleshooting) is in **[`docs/setup/getting-started.md`](docs/setup/getting-started.md)**.
