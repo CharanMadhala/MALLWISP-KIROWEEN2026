@@ -142,6 +142,9 @@ export function LocationScreen({ service }: { service?: LocationService }) {
       search={search}
       tapMessage={tapMessage}
       map={map}
+      onClear={() => {
+        dispatch({ type: 'clear' });
+      }}
       onText={(text) => {
         dispatch({ type: 'edit', text });
       }}

@@ -135,13 +135,13 @@ export function DiscoverScreen() {
   }
 
   /** S12: names of items with no chosen store, while the "continue anyway" warning is open. */
-  const [missingNames, setMissingNames] = useState<string[] | undefined>(undefined);
+  const [missing, setMissing] = useState<{ id: string; name: string }[] | undefined>(undefined);
 
   function continueToStart() {
     // Items the shopper skipped on purpose are not asked about again.
-    const missing = unrouted.filter((entry) => !state.skipped.includes(entry.id));
-    if (!returnMode && missing.length > 0 && stops.length > 0) {
-      setMissingNames(missing.map((entry) => entry.name));
+    const pending = unrouted.filter((entry) => !state.skipped.includes(entry.id));
+    if (!returnMode && pending.length > 0 && stops.length > 0) {
+      setMissing(pending.map((entry) => ({ id: entry.id, name: entry.name })));
       return;
     }
     proceed();
@@ -214,17 +214,25 @@ export function DiscoverScreen() {
       }}
     />
     <ConfirmDialog
-      open={missingNames !== undefined}
-      title={missingNames?.length === 1 ? 'One item has no store' : 'Some items have no store'}
-      message={`You haven't selected any store or product for ${(missingNames ?? []).join(', ')}. Are you sure you want to continue? ${missingNames?.length === 1 ? 'This item is' : 'These items are'} left out of your route.`}
+      open={missing !== undefined}
+      title={missing?.length === 1 ? 'One item has no store' : 'Some items have no store'}
+      message={`You haven't selected any store or product for ${(missing ?? []).map((m) => m.name).join(', ')}. Are you sure you want to continue? ${missing?.length === 1 ? 'This item is' : 'These items are'} left out of your route.`}
+      extraLabel={missing?.[0] === undefined ? undefined : `Choose for ${missing[0].name}`}
+      onExtra={() => {
+        // S12: go to the first item without a store, so the shopper can pick one there.
+        const first = missing?.[0];
+        setMissing(undefined);
+        if (first !== undefined) update(selectItem(state, first.id), `Choose a store for ${first.name}`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }}
       confirmLabel="Yes, continue"
       cancelLabel="Cancel"
       onConfirm={() => {
-        setMissingNames(undefined);
+        setMissing(undefined);
         proceed();
       }}
       onCancel={() => {
-        setMissingNames(undefined);
+        setMissing(undefined);
       }}
     />
     </>

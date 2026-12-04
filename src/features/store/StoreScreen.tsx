@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Checkbox } from '../../ui/Checkbox/Checkbox';
 import { ConfirmDialog } from '../../ui/ConfirmDialog/ConfirmDialog';
 import { Navigate, useNavigate, useParams } from 'react-router';
 
@@ -16,6 +17,7 @@ import { loadTripData, stopsForTrip } from '../route-summary/trip-data';
 import type { TripData } from '../route-summary/trip-data';
 import { StoreView } from './StoreView';
 import type { StoreItemRow } from './StoreView';
+import styles from './StoreScreen.module.css';
 
 type Sheet = 'none' | 'next' | 'facility';
 
@@ -34,7 +36,9 @@ export function StoreScreen() {
   const [facilityMessage, setFacilityMessage] = useState<string | undefined>(undefined);
   const [message, setMessage] = useState<string | undefined>(undefined);
   /** S12: names of this store's items that are not ticked, while the leave confirmation is open. */
-  const [unticked, setUnticked] = useState<string[] | undefined>(undefined);
+  const [unticked, setUnticked] = useState<StoreItemRow[] | undefined>(undefined);
+  /** Items ticked inside the leave pop-up (S12). */
+  const [ticks, setTicks] = useState<string[]>([]);
   const [justBought, markBought] = useTimedFlag(PURCHASED_CUE_MS);
   useBixCue(storeCue(justBought));
 
@@ -108,13 +112,13 @@ export function StoreScreen() {
     void navigate('/navigate');
   };
   const last = navigation.order.length === 0;
-  const goNext = () => {
+  const goNext = (progress: NavProgress = navigation) => {
     if (last) {
-      save(continueAfterArrival(navigation));
+      save(continueAfterArrival(progress));
       sessionStore.getState().completeStep('navigate');
       navigateWithoutPause(() => void navigate('/done'));
     } else {
-      leaveForNavigation(navigation);
+      leaveForNavigation(progress);
     }
   };
 
@@ -143,7 +147,8 @@ export function StoreScreen() {
           // S12: confirm before leaving when an item for this store is not ticked (and not bought elsewhere).
           const open = (model?.rows ?? []).filter((row) => !row.bought);
           if (open.length > 0) {
-            setUnticked(open.map((row) => row.name));
+            setTicks([]);
+            setUnticked(open);
             return;
           }
           goNext();
@@ -169,17 +174,40 @@ export function StoreScreen() {
       <ConfirmDialog
         open={unticked !== undefined}
         title={unticked?.length === 1 ? 'One item is not ticked' : 'Some items are not ticked'}
-        message={`You haven't ticked ${(unticked ?? []).join(', ')} as bought at this store. If you bought ${unticked?.length === 1 ? 'it' : 'them'}, go back and tick ${unticked?.length === 1 ? 'it' : 'them'}. Otherwise continue: ${unticked?.length === 1 ? 'it stays' : 'they stay'} on your list as not bought.`}
-        confirmLabel={last ? 'Finish anyway' : 'Continue anyway'}
-        cancelLabel="Go back and tick"
+        message={`Tick what you bought here. Anything left unticked stays on your list as not bought.`}
+        confirmLabel={last ? 'Finish' : 'Continue'}
+        cancelLabel="Cancel"
         onConfirm={() => {
+          // S12: save the ticks made in the pop-up, then leave with that progress.
+          let next = navigation;
+          for (const id of ticks) next = setPurchased(next, id, true, storeId);
           setUnticked(undefined);
-          goNext();
+          if (ticks.length > 0) markBought();
+          goNext(next);
         }}
         onCancel={() => {
           setUnticked(undefined);
         }}
-      />
+      >
+        <ul className={styles.items} aria-label="Items not ticked yet">
+          {(unticked ?? []).map((row) => (
+            <li key={row.itemId}>
+              <Checkbox
+                label={row.name}
+                checked={ticks.includes(row.itemId)}
+                aria-describedby={`leave-detail-${row.itemId}`}
+                onChange={(event) => {
+                  const on = event.target.checked;
+                  setTicks((current) => (on ? [...current, row.itemId] : current.filter((id) => id !== row.itemId)));
+                }}
+              />
+              <span id={`leave-detail-${row.itemId}`} className={styles.detail}>
+                {row.detail}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </ConfirmDialog>
       <NextSheet
         open={sheet === 'next'}
         stops={stopChoices}

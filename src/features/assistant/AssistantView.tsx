@@ -191,7 +191,8 @@ export function AssistantView(props: AssistantViewProps): ReactNode {
                       pressed={draft === example.text}
                       disabled={!editable}
                       onClick={() => {
-                        props.onDraftChange(example.text);
+                        // S12: pressing the selected chip again clears the text.
+                        props.onDraftChange(draft === example.text ? '' : example.text);
                       }}
                     >
                       {example.label}

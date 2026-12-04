@@ -38,6 +38,8 @@ export function initialState(floor: string, text = ''): LocationState {
 
 export type LocationAction =
   | { type: 'edit'; text: string }
+  /** S12: a selected example chip pressed again: empty text and no result. */
+  | { type: 'clear' }
   | { type: 'resolving' }
   | { type: 'resolved'; resolution: Resolution }
   | { type: 'ai-failed'; message: string; candidates?: readonly Candidate[] }
@@ -89,6 +91,8 @@ export function reduce(state: LocationState, action: LocationAction): LocationSt
     }
     case 'pick':
       return { ...state, phase: 'confirm', chosen: action.candidate, selectedId: action.candidate.id, floor: action.candidate.floor, confidence: 'exact', message: undefined };
+    case 'clear':
+      return { ...state, text: '', phase: 'idle', chosen: undefined, candidates: [], selectedId: undefined, question: undefined, message: undefined, manual: 'none' };
     case 'reject':
       return { ...state, phase: 'idle', chosen: undefined, candidates: [], selectedId: undefined, question: undefined, message: undefined, manual: 'none' };
     case 'manual':

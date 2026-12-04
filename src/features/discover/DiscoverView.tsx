@@ -99,7 +99,9 @@ export function DiscoverView(props: DiscoverViewProps): ReactNode {
     const Glyph = iconFor(entry.category);
     const isChosen = (chosen[entry.id]?.length ?? 0) > 0;
     const none = (props.matchCounts[entry.id] ?? 0) === 0;
-    const hint = isChosen ? 'chosen' : none ? 'no match' : '';
+    // S12: once something is chosen, items still without a store get a small yellow mark (and say so to screen readers).
+    const pending = hasChoice && !isChosen && !none && !props.skipped.includes(entry.id);
+    const hint = isChosen ? 'chosen' : none ? 'no match' : pending ? 'no store yet' : '';
     return {
       id: entry.id,
       ariaLabel: hint === '' ? entry.name : `${entry.name}, ${hint}`,
@@ -108,6 +110,7 @@ export function DiscoverView(props: DiscoverViewProps): ReactNode {
           <Icon icon={isChosen ? Check : Glyph} />
           {entry.name}
           {none && !isChosen ? <span className={styles.tabHint}>no match</span> : null}
+          {pending ? <span className={styles.pendingDot} aria-hidden="true" title="No store yet" /> : null}
         </>
       ),
     };

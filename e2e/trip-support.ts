@@ -134,7 +134,7 @@ export async function advance(page: Page, onStore?: () => Promise<void>): Promis
     await onStore?.();
     // S12: leaving with unticked items asks first; these flows mean to go on.
     const goOnAnyway = async () => {
-      const anyway = page.getByRole('button', { name: /^(Finish|Continue) anyway$/ });
+      const anyway = page.getByRole('dialog', { name: /not ticked/ }).getByRole('button', { name: /^(Finish|Continue)$/ });
       if (await anyway.waitFor({ state: 'visible', timeout: 1500 }).then(() => true, () => false)) await anyway.click();
     };
     const finish = page.getByRole('button', { name: 'Finish journey' });

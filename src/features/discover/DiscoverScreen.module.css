@@ -374,3 +374,6 @@
   color: inherit;
   text-decoration: underline;
 }
+
+/* S12: an item tab with no store yet (shown once something is chosen). Yellow with an ink ring, readable on the ink frame and on the paper tab. */
+.pendingDot { display: inline-block; width: 10px; height: 10px; border-radius: 999px; background: #F2C94C; border: 1.5px solid var(--ink); box-shadow: 0 0 0 1.5px #F2C94C; flex: 0 0 auto; }

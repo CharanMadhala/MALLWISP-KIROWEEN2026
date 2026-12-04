@@ -39,6 +39,8 @@ export interface LocationViewProps {
   /** The lazy map. Rendered inside the night panel. */
   map: ReactNode;
   onText: (text: string) => void;
+  /** S12: pressing the selected example chip again clears the text and any result. */
+  onClear: () => void;
   onFind: () => void;
   onSelect: (id: string) => void;
   onUseSelected: () => void;
@@ -162,8 +164,10 @@ export function LocationView(props: LocationViewProps): ReactNode {
                     <Chip
                       key={example}
                       pressed={state.text === example}
+                      disabled={busy}
                       onClick={() => {
-                        props.onText(example);
+                        if (state.text === example) props.onClear();
+                        else props.onText(example);
                       }}
                     >
                       {example}

@@ -51,6 +51,20 @@ async function readStart(page: Page) {
 }
 
 test.describe('Screen 7 start location', () => {
+  test('pressing a selected example chip again clears the text and the result (S12)', async ({ page }) => {
+    await openStart(page);
+    const chip = page.getByRole('group', { name: 'Examples' }).getByRole('button', { name: "I'm in the basement near pillar B12" });
+    await chip.click();
+    await expect(chip).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByLabel('Describe where you are')).toHaveValue("I'm in the basement near pillar B12");
+    await page.getByRole('button', { name: 'Find me' }).click();
+    await expect(page.getByRole('heading', { name: /Pillar B12/ })).toBeVisible();
+    await chip.click();
+    await expect(chip).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByLabel('Describe where you are')).toHaveValue('');
+    await expect(page.getByRole('heading', { name: /Pillar B12/ })).toHaveCount(0);
+  });
+
   test('a pillar resolves without the assistant, is confirmed and stored (9.1)', async ({ page }) => {
     let aiCalls = 0;
     await page.route('**/.netlify/functions/location', (route) => {

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
-import type { KeyboardEvent, MouseEvent, SyntheticEvent } from 'react';
+import type { KeyboardEvent, MouseEvent, ReactNode, SyntheticEvent } from 'react';
 
 import { Button } from '../Button/Button';
 import styles from './ConfirmDialog.module.css';
@@ -12,6 +12,11 @@ interface ConfirmDialogProps {
   cancelLabel: string;
   onConfirm: () => void;
   onCancel: () => void;
+  /** S12: an optional third action between cancel and confirm, for example "Choose for Formal shirt". */
+  extraLabel?: string;
+  onExtra?: () => void;
+  /** S12: optional content under the message, for example a checklist. */
+  children?: ReactNode;
 }
 
 /**
@@ -26,6 +31,9 @@ export function ConfirmDialog({
   cancelLabel,
   onConfirm,
   onCancel,
+  extraLabel,
+  onExtra,
+  children,
 }: ConfirmDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
@@ -61,7 +69,7 @@ export function ConfirmDialog({
   function handleKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
     // Keep Tab inside the dialog instead of leaving for the browser chrome.
     if (event.key !== 'Tab') return;
-    const buttons = event.currentTarget.querySelectorAll<HTMLElement>('button');
+    const buttons = event.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled])');
     const first = buttons[0];
     const last = buttons[buttons.length - 1];
     if (first === undefined || last === undefined) return;
@@ -92,10 +100,12 @@ export function ConfirmDialog({
           <p className={styles.message} id={messageId}>
             {message}
           </p>
+          {children}
           <div className={styles.actions}>
             <Button variant="ghost" data-dialog-cancel onClick={onCancel}>
               {cancelLabel}
             </Button>
+            {extraLabel !== undefined && onExtra !== undefined ? <Button onClick={onExtra}>{extraLabel}</Button> : null}
             <Button variant="primary" onClick={onConfirm}>
               {confirmLabel}
             </Button>

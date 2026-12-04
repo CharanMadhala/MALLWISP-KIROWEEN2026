@@ -184,6 +184,12 @@ test.describe('Screen 4: Discovery and selection', () => {
     await expect(dialog).toContainText("You haven't selected any store or product for Formal shirt, Birthday gift");
     await dialog.getByRole('button', { name: 'Cancel' }).click();
     await expect(page).toHaveURL(/\/discover$/);
+    // S12: pending items carry a "no store yet" mark, and the pop-up can jump to the first one.
+    await expect(page.getByRole('tab', { name: /Formal shirt.*no store yet/ })).toBeVisible();
+    await page.getByRole('button', { name: /^Continue/ }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Choose for Formal shirt' }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.getByRole('tab', { name: /Formal shirt/ })).toHaveAttribute('aria-selected', 'true');
     await page.getByRole('button', { name: /^Continue/ }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Yes, continue' }).click();
     await expect(page).toHaveURL(/\/start$/);

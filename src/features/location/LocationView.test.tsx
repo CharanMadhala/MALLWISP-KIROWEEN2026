@@ -22,6 +22,7 @@ function view(state: LocationState, extra: Partial<LocationViewProps> = {}) {
       tapMessage={undefined}
       map={<div data-testid="map" />}
       onText={noop}
+      onClear={noop}
       onFind={noop}
       onSelect={noop}
       onUseSelected={noop}

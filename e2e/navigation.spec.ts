@@ -112,10 +112,16 @@ test.describe('Screen 9 navigation', () => {
     // S12: nothing is ticked, so leaving asks first.
     const ask = page.getByRole('dialog', { name: /not ticked/ });
     await expect(ask).toBeVisible();
-    await ask.getByRole('button', { name: 'Continue anyway' }).click();
+    // S12: the pop-up lists the unticked items as a checklist; a tick made here is saved.
+    const boxes = ask.getByRole('checkbox');
+    expect(await boxes.count()).toBeGreaterThan(0);
+    await ask.locator('label').first().click();
+    await expect(boxes.first()).toBeChecked();
+    await ask.getByRole('button', { name: 'Continue', exact: true }).click();
     await expect(page).toHaveURL(/\/navigate$/);
     await expect(page.getByTestId('instruction')).toBeVisible();
     expect((await nav(page))?.arrivedStopId).toBeNull();
+    expect((await nav(page))?.purchasedItemIds.length).toBeGreaterThan(0);
   });
 });
 

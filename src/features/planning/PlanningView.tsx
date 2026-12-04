@@ -16,7 +16,6 @@ import type { PlannerRun, PlannerStatus } from './planner';
 import styles from './PlanningScreen.module.css';
 import { segmentStates } from './scene/stage-progress';
 import { ARRANGING_STAGE, STOP_REVEAL_MS, STOP_SLIDE_MS } from './timing';
-import type { SceneVariant } from './scene/PlanningScene';
 
 const PlanningScene = lazy(() => import('./scene/PlanningScene'));
 
@@ -33,10 +32,6 @@ export interface PlanningViewProps {
   onChangeStart: () => void;
   onChangeStores: () => void;
   onRetry: () => void;
-  /** S12: which planning scene to show (owner is choosing between a, b and c). */
-  sceneVariant?: SceneVariant;
-  /** Floors bottom to top and the floors with stops, for scene b. */
-  sceneFloors?: readonly { id: string; name: string }[];
 }
 
 function stageClass(index: number, stage: number, planner: PlannerStatus): string {
@@ -165,9 +160,6 @@ export function PlanningView(props: PlanningViewProps): ReactNode {
                 <PlanningScene
                   stage={stage}
                   planner={planner}
-                  variant={props.sceneVariant ?? 'a'}
-                  floors={props.sceneFloors ?? []}
-                  stopFloors={stops.map((stop) => stop.floor)}
                   stores={stops.map((stop) => ({ storeId: stop.storeId, name: stop.storeName, group: props.groups[stop.storeId] }))}
                 />
               </LazyScene>
