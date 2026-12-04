@@ -1,5 +1,7 @@
 .srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .row { display: flex; align-items: center; gap: var(--s-sm); flex-wrap: wrap; }
+/* S12: the restaurant list in "Add a stop" scrolls inside the sheet. */
+.restaurants { max-height: 40vh; overflow: auto; padding: 2px; }
 .working { display: flex; align-items: center; gap: var(--s-sm); padding-block: var(--s-lg); }
 .problem { display: flex; flex-direction: column; gap: var(--s-md); padding-block: var(--s-lg); }
 

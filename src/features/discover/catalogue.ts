@@ -21,27 +21,38 @@ const ProductSchema = z.object({
 });
 const ProductsFileSchema = z.object({ products: z.array(ProductSchema).min(1) });
 const StoresFileSchema = z.object({
-  stores: z.array(z.object({ id: z.string().min(1), name: z.string().min(1), floor: z.string().min(1) })).min(1),
+  stores: z
+    .array(z.object({ id: z.string().min(1), name: z.string().min(1), floor: z.string().min(1), restaurant: z.literal(true).optional() }))
+    .min(1),
+});
+const FloorsFileSchema = z.object({
+  floors: z.array(z.object({ id: z.string().min(1), name: z.string().min(1), order: z.number().int() })).min(1),
 });
 
 /** Read from the bundled dataset on demand, so the 120 KB catalogue is a separate chunk. */
-const FILES = import.meta.glob<unknown>('/data/mall/hollow-moon/{products,stores}.json', { import: 'default' });
+const FILES = import.meta.glob<unknown>('/data/mall/hollow-moon/{products,stores,floors}.json', { import: 'default' });
 
-export type CatalogueRead = () => Promise<{ products: unknown; stores: unknown }>;
+export type CatalogueRead = () => Promise<{ products: unknown; stores: unknown; floors?: unknown }>;
 
-/** Reads and validates the two files. Anything malformed rejects, so the screen shows its error state. */
+/** Reads and validates the files. Anything malformed rejects, so the screen shows its error state. Floors are optional. */
 export async function readCatalogue(read: CatalogueRead): Promise<Catalogue> {
   const raw = await read();
   const products = ProductsFileSchema.parse(raw.products);
   const stores = StoresFileSchema.parse(raw.stores);
-  return buildCatalogue(products.products, stores.stores);
+  const floors = raw.floors === undefined ? undefined : FloorsFileSchema.parse(raw.floors).floors;
+  return buildCatalogue(
+    products.products,
+    stores.stores.map((store) => ({ id: store.id, name: store.name, floor: store.floor, ...(store.restaurant === true ? { restaurant: true } : {}) })),
+    floors,
+  );
 }
 
-async function readBundled(): Promise<{ products: unknown; stores: unknown }> {
+async function readBundled(): Promise<{ products: unknown; stores: unknown; floors?: unknown }> {
   const products = FILES['/data/mall/hollow-moon/products.json'];
   const stores = FILES['/data/mall/hollow-moon/stores.json'];
+  const floors = FILES['/data/mall/hollow-moon/floors.json'];
   if (products === undefined || stores === undefined) throw new Error('The demo catalogue files are missing.');
-  return { products: await products(), stores: await stores() };
+  return { products: await products(), stores: await stores(), ...(floors === undefined ? {} : { floors: await floors() }) };
 }
 
 let cached: Promise<Catalogue> | undefined;

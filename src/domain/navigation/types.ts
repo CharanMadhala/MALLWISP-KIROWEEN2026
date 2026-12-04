@@ -75,6 +75,9 @@ export interface NavView {
 
 export type NavResult<T> = ({ ok: true } & T) | { ok: false; message: string };
 
+/** The result of adding a facility or restaurant stop (S12): the new progress, the stop and the minutes it adds. */
+export type FacilityStopResult = NavResult<{ progress: NavProgress; facilityId: string; addedMinutes: number }>;
+
 export interface FacilityOption {
   type: string;
   label: string;

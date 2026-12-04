@@ -7,7 +7,9 @@ import type { Catalogue, CatalogueProduct, CatalogueStore } from './types';
 export function buildCatalogue(
   products: readonly CatalogueProduct[],
   stores: readonly CatalogueStore[],
+  floors?: readonly { id: string; name: string; order: number }[],
 ): Catalogue {
   const byId = new Map<string, CatalogueStore>(stores.map((store) => [store.id, store]));
-  return { products: products.filter((product) => byId.has(product.storeId)), stores: byId };
+  const catalogue: Catalogue = { products: products.filter((product) => byId.has(product.storeId)), stores: byId };
+  return floors === undefined ? catalogue : { ...catalogue, floors: new Map(floors.map((f) => [f.id, { name: f.name, order: f.order }])) };
 }

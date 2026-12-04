@@ -5,6 +5,8 @@ import { navigateWithoutPause } from '../../app/navigation-state';
 import { sessionStore, useSession } from '../../app/session-store';
 import { guideToExit } from '../../domain/navigation';
 import { minutesRoundedUp, roundDistanceM } from '../../domain/routing';
+import { isVisitItem } from '../../domain/shopping/types';
+import type { ShoppingItem } from '../../domain/shopping/types';
 import { loadTripData, stopsForTrip } from '../route-summary/trip-data';
 import type { TripData } from '../route-summary/trip-data';
 import { DoneView } from './DoneView';
@@ -48,6 +50,13 @@ export function DoneScreen() {
     if (data === undefined || navigation === null) return undefined;
     const products = new Map(data.catalogue.products.map((product) => [product.id, product]));
     const row = (itemId: string, name: string): ListRow => {
+      // S12: a visit-only item names its store already; the row only adds the sticker and floor.
+      const visitItem = items.find((item) => item.id === itemId);
+      if (visitItem !== undefined && isVisitItem(visitItem)) {
+        const store = data.catalogue.stores.get(visitItem.storeId);
+        const sticker = store === undefined ? undefined : { storeId: store.id, name: store.name, group: data.mall.map.stores[store.id]?.group };
+        return { itemId, label: name, floor: store?.floor ?? '', sticker };
+      }
       // S12: an item can have several chosen stores. A bought item names the store where it was ticked.
       const stores = (chosen[itemId] ?? [])
         .map((id) => products.get(id))
@@ -59,11 +68,15 @@ export function DoneScreen() {
       const sticker = store === undefined ? undefined : { storeId: store.id, name: store.name, group: data.mall.map.stores[store.id]?.group };
       return { itemId, label: names.length === 0 ? name : `${name} · ${names.join(' or ')}`, floor: store?.floor ?? '', sticker };
     };
-    const bought = items.filter((item) => navigation.purchasedItemIds.includes(item.id)).map((item) => row(item.id, item.name));
-    const remaining = items.filter((item) => !navigation.purchasedItemIds.includes(item.id)).map((item) => row(item.id, item.name));
+    const ticked = (item: ShoppingItem) => navigation.purchasedItemIds.includes(item.id);
+    const bought = items.filter((item) => ticked(item) && !isVisitItem(item)).map((item) => row(item.id, item.name));
+    // S12: ticked visit-only stops are listed under "Visited", not "Bought".
+    const visited = items.filter((item) => ticked(item) && isVisitItem(item)).map((item) => row(item.id, item.name));
+    const remaining = items.filter((item) => !ticked(item)).map((item) => row(item.id, item.name));
     const { stops } = stopsForTrip(data, items, chosen);
     return {
       bought,
+      visited,
       remaining,
       stats: {
         storesVisited: navigation.reachedStopIds.filter((id) => data.graph.places.get(id)?.kind === 'store').length,
@@ -84,6 +97,7 @@ export function DoneScreen() {
     <DoneView
       status={failed && data === undefined ? 'error' : summary === undefined ? 'loading' : 'ready'}
       bought={summary?.bought ?? []}
+      visited={summary?.visited ?? []}
       remaining={summary?.remaining ?? []}
       stats={summary?.stats ?? { storesVisited: 0, storesTotal: 0, bought: 0, distanceM: 0, minutes: 0 }}
       exit={exit}

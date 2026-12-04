@@ -42,10 +42,5 @@
   padding-left: 1.25rem;
 }
 
-/* S12: the AI-limits note above the prompt. */
-.aiNote { display: flex; gap: var(--s-xs); align-items: flex-start; padding: var(--s-sm); border: 1px solid var(--hairline); border-radius: var(--r-sm); background: #FFF4E5; font-size: 0.875rem; color: var(--ink); }
-.aiNote > svg { flex: 0 0 auto; margin-top: 2px; }
-.linkButton { all: unset; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; color: var(--bix-violet); }
-.linkButton:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
 
 .manualActions { display: flex; flex-wrap: wrap; gap: var(--s-sm); }

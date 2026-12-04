@@ -23,11 +23,15 @@ export interface CatalogueStore {
   id: string;
   name: string;
   floor: string;
+  /** S12: a meal place offered in the Restaurant lists. */
+  restaurant?: boolean;
 }
 
 export interface Catalogue {
   products: readonly CatalogueProduct[];
   stores: ReadonlyMap<string, CatalogueStore>;
+  /** S12: floor names and their order (lowest first), for store lists grouped by floor. */
+  floors?: ReadonlyMap<string, { name: string; order: number }>;
 }
 
 export interface ProductMatch {
@@ -49,5 +53,6 @@ export interface ChosenStop {
   storeName: string;
   floor: string;
   itemIds: readonly string[];
-  productIds: readonly string[];
+  /** The chosen product for each item in `itemIds` (same order). `null` for a visit-only item (S12). */
+  productIds: readonly (string | null)[];
 }

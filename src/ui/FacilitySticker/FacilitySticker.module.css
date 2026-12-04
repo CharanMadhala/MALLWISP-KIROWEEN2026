@@ -1,0 +1,3 @@
+/* Hard ink offset shadow like the store stickers: no blur. */
+.sticker { display: inline-block; width: var(--w); flex: 0 0 auto; line-height: 0; filter: drop-shadow(2px 2px 0 var(--ink)); }
+.sticker svg { width: 100%; height: auto; display: block; overflow: visible; }

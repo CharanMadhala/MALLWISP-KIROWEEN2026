@@ -1,6 +1,7 @@
 // Pure helpers for the step-by-step "add an item" pop-up (S12). Everything comes from the catalogue, so the shopper
 // can only pick categories, brands and price bands the demo mall actually has.
-import type { CatalogueProduct } from '../../domain/discovery';
+import type { CatalogueProduct, StorePick } from '../../domain/discovery';
+import { itemForStore } from '../../domain/shopping/types';
 
 export interface WizardGroup {
   id: string;
@@ -20,6 +21,8 @@ export interface WizardResult {
   category: string;
   brands: string[];
   budgetRupees?: number;
+  /** S12: set for a picked store or restaurant. */
+  storeId?: string;
 }
 
 const GROUP_LABELS: Readonly<Record<string, string>> = {
@@ -101,4 +104,13 @@ export function matchCount(products: readonly CatalogueProduct[], category: stri
 
 export function toResult(category: string, brands: readonly string[], maxRupees: number | undefined): WizardResult {
   return { name: categoryName(category), category, brands: [...brands], ...(maxRupees !== undefined ? { budgetRupees: maxRupees } : {}) };
+}
+
+/**
+ * S12: the result for a picked store. A store with products becomes "Items from <store>" (chosen in Discover);
+ * a restaurant or a store without products becomes a visit-only stop.
+ */
+export function storeResult(pick: StorePick): WizardResult {
+  const item = itemForStore('item-0', pick, pick.productCount > 0);
+  return { name: item.name, category: item.category, brands: [], storeId: pick.id };
 }

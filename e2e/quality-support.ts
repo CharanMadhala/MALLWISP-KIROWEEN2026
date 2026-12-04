@@ -39,6 +39,15 @@ export async function visitScreens(page: Page, visit: (where: string) => Promise
   await expect(page).toHaveURL(/\/planning$/);
   await visit('planning');
   await openRoute(page);
+  // The route cards fade in on scroll; checks such as colour contrast read them once the (finite) fades end.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
+        .map((animation) => animation.finished.catch(() => undefined)),
+    ),
+  );
   await visit('route');
   await startButton(page).click();
   await expect(page.getByTestId('instruction')).toBeVisible({ timeout: 20_000 });

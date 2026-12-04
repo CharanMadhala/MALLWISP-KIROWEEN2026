@@ -7,6 +7,8 @@ import { Badge } from '../../ui/Badge/Badge';
 import { HideBixSwitch } from '../../ui/BixSprite/HideBixSwitch';
 import { Button } from '../../ui/Button/Button';
 import { Chip } from '../../ui/Chip/Chip';
+import { FacilitySticker } from '../../ui/FacilitySticker/FacilitySticker';
+import { artForFacilityType } from '../../ui/FacilitySticker/facility-art';
 import { Field } from '../../ui/Field/Field';
 import { Input } from '../../ui/Field/Input';
 import { Icon } from '../../ui/Icon/Icon';
@@ -17,6 +19,7 @@ import { RadioGroup } from '../../ui/RadioGroup/RadioGroup';
 import { Sheet } from '../../ui/Sheet/Sheet';
 import type { LocationState } from '../location/location-state';
 import type { StopChoice } from './model';
+import type { RestaurantChoice } from './restaurant-choices';
 import styles from './NavigationScreen.module.css';
 
 interface MoreSheetProps {
@@ -51,7 +54,7 @@ export function MoreSheet(props: MoreSheetProps) {
         <Action icon={<Icon icon={MapPinOff} />} title="I'm somewhere else" hint="Tell Bix where you are; the route is recalculated" onClick={props.onSomewhereElse} />
         <Action icon={<Icon icon={SkipForward} />} title="Skip destination" hint="Remove the next stop from your route" disabled={!props.canChange} onClick={props.onSkip} />
         <Action icon={<Icon icon={ArrowLeftRight} />} title="Change next destination" hint="Pick a different stop to visit next" disabled={!props.canChange} onClick={props.onChangeNext} />
-        <Action icon={<Icon icon={Coffee} />} title="Add a facility stop" hint="Refreshments, washroom or seating" onClick={props.onFacility} />
+        <Action icon={<Icon icon={Coffee} />} title="Add a facility stop" hint="Refreshments, washroom, seating or a restaurant" onClick={props.onFacility} />
         <Action icon={<Icon icon={Pause} />} title="Pause journey" hint="Keeps your progress and list" onClick={props.onPause} />
       </div>
       <HideBixSwitch />
@@ -102,23 +105,41 @@ export function NextSheet(props: NextSheetProps) {
 interface FacilitySheetProps {
   open: boolean;
   options: readonly FacilityOption[];
+  /** S12: restaurants, lowest floor first. The shopper picks one; it becomes the next stop. */
+  restaurants?: readonly RestaurantChoice[];
   message: string | undefined;
   onClose: () => void;
   onAdd: (type: string) => void;
+  onAddPlace?: (placeId: string) => void;
 }
+
+const RESTAURANT = 'restaurant';
 
 export function FacilitySheet(props: FacilitySheetProps) {
   const [picked, setPicked] = useState<string | undefined>(undefined);
+  const [restaurant, setRestaurant] = useState<string | undefined>(undefined);
   const value = picked ?? props.options[0]?.type ?? '';
+  const restaurants = props.restaurants ?? [];
+  const reachable = restaurants.filter((choice) => choice.minutes !== undefined);
+  const restaurantId = restaurant ?? reachable[0]?.id ?? '';
+  const isRestaurant = value === RESTAURANT;
   return (
     <Sheet open={props.open} label="Add a facility stop" onClose={props.onClose}>
       <h2 className="h2">Add a stop on the way</h2>
-      <p className="body-sm">Bix adds it where it adds the least walking. It does not count towards your 8 stores.</p>
+      <p className="body-sm">
+        {isRestaurant
+          ? 'Pick a restaurant and its floor. It becomes your next stop and does not count towards your 8 stores.'
+          : 'Bix picks the nearest one and makes it your next stop. It does not count towards your 8 stores.'}
+      </p>
       <div className={styles.row} role="group" aria-label="Kind of stop">
         {props.options.map((option) => (
           <Chip
             key={option.type}
             pressed={value === option.type}
+            icon={(() => {
+              const art = artForFacilityType(option.type);
+              return art === undefined ? undefined : <FacilitySticker kind={art} size="xs" />;
+            })()}
             onClick={() => {
               setPicked(option.type);
             }}
@@ -126,7 +147,33 @@ export function FacilitySheet(props: FacilitySheetProps) {
             {option.label}
           </Chip>
         ))}
+        {restaurants.length > 0 ? (
+          <Chip
+            pressed={isRestaurant}
+            icon={<FacilitySticker kind="restaurant" size="xs" />}
+            onClick={() => {
+              setPicked(RESTAURANT);
+            }}
+          >
+            Restaurant
+          </Chip>
+        ) : null}
       </div>
+      {isRestaurant ? (
+        <div className={styles.restaurants}>
+          <RadioGroup
+            legend="Restaurants, lowest floor first"
+            name="restaurant-stop"
+            options={restaurants.map((choice) => ({
+              value: choice.id,
+              label: `${choice.name} · ${choice.floorName}${choice.minutes === undefined ? ' · already on your route or not reachable' : ` · adds about ${String(choice.minutes)} min`}`,
+              disabled: choice.minutes === undefined,
+            }))}
+            value={restaurantId}
+            onChange={setRestaurant}
+          />
+        </div>
+      ) : null}
       {props.message !== undefined ? (
         <Notice variant="warning" icon={<Icon icon={Info} />}>
           {props.message}
@@ -135,9 +182,11 @@ export function FacilitySheet(props: FacilitySheetProps) {
       <div className={styles.row}>
         <Button
           variant="primary"
-          blocked={value === ''}
+          blocked={value === '' || (isRestaurant && restaurantId === '')}
           onClick={() => {
-            props.onAdd(value);
+            if (isRestaurant) {
+              if (restaurantId !== '') props.onAddPlace?.(restaurantId);
+            } else props.onAdd(value);
           }}
         >
           Add stop

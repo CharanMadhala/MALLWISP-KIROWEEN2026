@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createDemoItems } from '../domain/shopping/demo';
+import { itemForStore } from '../domain/shopping/types';
 import { createMemoryStorage, loadSession, SESSION_KEY } from './session-persistence';
 import { createSessionStore } from './session-store';
 
@@ -133,5 +134,20 @@ describe('chosen products in the session store', () => {
     store.getState().chooseProduct('item-1', 'PR-SHOE-0001');
     store.getState().reset();
     expect(store.getState().chosenProducts).toEqual({});
+  });
+});
+
+describe('S12: visit-only items', () => {
+  it('lets discovery continue with only a visit-only item, and keeps its store id through a reload', () => {
+    const storage = createMemoryStorage();
+    const store = createSessionStore(storage);
+    store.getState().setShoppingList([itemForStore('item-1', { id: 'ST-TF-010', name: 'Game Zone Arcade' }, false)]);
+    store.getState().completeStep('welcome');
+    store.getState().completeStep('assistant');
+    expect(store.getState().confirmList()).toBe(true);
+    expect(store.getState().continueFromDiscovery()).toBe(true);
+    const restored = loadSession(storage);
+    expect(restored.status).toBe('restored');
+    if (restored.status === 'restored') expect(restored.session.shoppingList[0]?.storeId).toBe('ST-TF-010');
   });
 });

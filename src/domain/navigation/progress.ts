@@ -259,6 +259,53 @@ export function addFacilityStop(
 }
 
 /**
+ * S12: the extra walking time each place would add as the very next stop, in whole minutes (at least 1).
+ * A place that cannot be reached, is not a place, or is already on the route is left out.
+ */
+export function placeStopMinutes(graph: Graph, progress: NavProgress, preference: Preference, placeIds: readonly string[]): Record<string, number> {
+  const at = position(graph, progress, preference);
+  if (!at.ok) return {};
+  const base = planRoute(graph, request(at.nodeId, preference, progress.order));
+  if (!base.ok) return {};
+  const minutes: Record<string, number> = {};
+  for (const id of placeIds) {
+    if (!graph.places.has(id) || progress.order.includes(id)) continue;
+    const planned = planRoute(graph, request(at.nodeId, preference, [id, ...progress.order]));
+    if (planned.ok) minutes[id] = Math.max(1, minutesRoundedUp(planned.route.totalCostMs - base.route.totalCostMs));
+  }
+  return minutes;
+}
+
+/**
+ * S12: adds one chosen place (a restaurant) as the very next stop. Like a facility stop it is an extra: it does not
+ * open a store checklist and does not count towards the store limit. The other stops keep their order.
+ */
+export function addPlaceStop(
+  graph: Graph,
+  progress: NavProgress,
+  preference: Preference,
+  placeId: string,
+): NavResult<{ progress: NavProgress; facilityId: string; addedMinutes: number }> {
+  if (!graph.places.has(placeId)) return { ok: false, message: 'That place is not in the demo data.' };
+  if (progress.order.includes(placeId)) return { ok: false, message: 'That stop is already on your route.' };
+  const open = progress.order.filter((id) => progress.facilityStopIds.includes(id));
+  if (open.length >= MAX_FACILITY_STOPS) return { ok: false, message: `You can add up to ${String(MAX_FACILITY_STOPS)} extra stops. Reach or skip one first.` };
+  const at = position(graph, progress, preference);
+  if (!at.ok) return at;
+  const added = placeStopMinutes(graph, progress, preference, [placeId])[placeId];
+  if (added === undefined) return { ok: false, message: NOT_REACHABLE };
+  const next = replan(
+    graph,
+    progress,
+    preference,
+    { order: [placeId, ...progress.order], facilityStopIds: progress.facilityStopIds.includes(placeId) ? progress.facilityStopIds : [...progress.facilityStopIds, placeId] },
+    at.nodeId,
+  );
+  if (!next.ok) return next;
+  return { ok: true, progress: next.progress, facilityId: placeId, addedMinutes: added };
+}
+
+/**
  * "I'm somewhere else": plans the remaining stops from a newly confirmed node.
  * With `reoptimise` the stops are re-ordered for the new position; otherwise the shopper's order is kept.
  */

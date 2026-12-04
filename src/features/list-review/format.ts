@@ -1,4 +1,4 @@
-import { UNKNOWN_CATEGORY, UNSUPPORTED_CATEGORY } from '../../domain/shopping/types';
+import { STORE_CATEGORY, UNKNOWN_CATEGORY, UNSUPPORTED_CATEGORY, VISIT_CATEGORY } from '../../domain/shopping/types';
 
 const RUPEES = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
 
@@ -15,6 +15,8 @@ function sentenceCase(text: string): string {
 export function categoryLabel(category: string): string {
   if (category === UNKNOWN_CATEGORY) return 'Added by you';
   if (category === UNSUPPORTED_CATEGORY) return 'Not in the demo catalogue';
+  if (category === STORE_CATEGORY) return 'Products from one store';
+  if (category === VISIT_CATEGORY) return 'Place to visit';
   return category.split('.').map(sentenceCase).join(' · ');
 }
 

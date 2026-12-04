@@ -1,3 +1,4 @@
+import { isVisitItem } from '../shopping/types';
 import type { ShoppingItem } from '../shopping/types';
 import type { Catalogue, ChosenStop } from './types';
 
@@ -19,22 +20,31 @@ export function stopsFromChoices(
   catalogue: Catalogue,
 ): ChosenStops {
   const products = new Map(catalogue.products.map((product) => [product.id, product]));
-  const stops = new Map<string, { storeId: string; storeName: string; floor: string; itemIds: string[]; productIds: string[] }>();
+  const stops = new Map<string, { storeId: string; storeName: string; floor: string; itemIds: string[]; productIds: (string | null)[] }>();
   const unrouted: ShoppingItem[] = [];
+  const stopFor = (store: { id: string; name: string; floor: string }) =>
+    stops.get(store.id) ?? { storeId: store.id, storeName: store.name, floor: store.floor, itemIds: [], productIds: [] };
 
   for (const item of items) {
+    // S12: a visit-only item is a fixed stop at its store, with no product.
+    if (isVisitItem(item)) {
+      const store = catalogue.stores.get(item.storeId);
+      if (store === undefined) {
+        unrouted.push(item);
+        continue;
+      }
+      const stop = stopFor(store);
+      stop.itemIds.push(item.id);
+      stop.productIds.push(null);
+      stops.set(store.id, stop);
+      continue;
+    }
     let routed = false;
     for (const productId of chosen[item.id] ?? []) {
       const product = products.get(productId);
       const store = product === undefined ? undefined : catalogue.stores.get(product.storeId);
       if (product === undefined || store === undefined) continue;
-      const stop = stops.get(store.id) ?? {
-        storeId: store.id,
-        storeName: store.name,
-        floor: store.floor,
-        itemIds: [],
-        productIds: [],
-      };
+      const stop = stopFor(store);
       // Two products of one item at the same store are one row: the first chosen product is shown.
       if (!stop.itemIds.includes(item.id)) {
         stop.itemIds.push(item.id);

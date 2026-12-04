@@ -84,6 +84,7 @@
       "description": "Burgers and fries.",
       "keywords": ["burger","fries","fast food"],
       "facilityType": "refreshments",
+      "restaurant": true,
       "provenance": "created-demo"
     },
     {
@@ -95,6 +96,7 @@
       "description": "Noodles and rice bowls.",
       "keywords": ["noodles","rice","asian"],
       "facilityType": "refreshments",
+      "restaurant": true,
       "provenance": "created-demo"
     },
     {
@@ -106,6 +108,7 @@
       "description": "Chicken wings and rolls.",
       "keywords": ["wings","chicken","rolls"],
       "facilityType": "refreshments",
+      "restaurant": true,
       "provenance": "created-demo"
     },
     {
@@ -117,6 +120,7 @@
       "description": "Smoked meats, sandwiches and salads.",
       "keywords": ["deli","sandwich","salad"],
       "facilityType": "refreshments",
+      "restaurant": true,
       "provenance": "layout-reference"
     },
     {
@@ -513,6 +517,7 @@
       "description": "Sit-down restaurant on the east side.",
       "keywords": ["restaurant","dinner","lunch","family dining"],
       "facilityType": "refreshments",
+      "restaurant": true,
       "provenance": "layout-reference"
     },
     {
@@ -585,6 +590,7 @@
       "description": "Microbrewery with a bar and kitchen.",
       "keywords": ["brewery","beer","bar","dinner"],
       "facilityType": "refreshments",
+      "restaurant": true,
       "provenance": "layout-reference"
     },
     {
@@ -596,6 +602,7 @@
       "description": "Food court burgers.",
       "keywords": ["food court","burger"],
       "facilityType": "refreshments",
+      "restaurant": true,
       "provenance": "created-demo"
     },
     {
@@ -607,6 +614,7 @@
       "description": "Food court noodles and stir fry.",
       "keywords": ["food court","noodles"],
       "facilityType": "refreshments",
+      "restaurant": true,
       "provenance": "created-demo"
     },
     {
@@ -618,6 +626,7 @@
       "description": "Food court South Indian snacks.",
       "keywords": ["food court","dosa","south indian"],
       "facilityType": "refreshments",
+      "restaurant": true,
       "provenance": "created-demo"
     },
     {
@@ -629,6 +638,7 @@
       "description": "Food court pizza.",
       "keywords": ["food court","pizza"],
       "facilityType": "refreshments",
+      "restaurant": true,
       "provenance": "created-demo"
     },
     {

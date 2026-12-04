@@ -74,6 +74,10 @@
             "type": "string",
             "const": "refreshments"
           },
+          "restaurant": {
+            "type": "boolean",
+            "const": true
+          },
           "provenance": {
             "type": "string",
             "enum": ["layout-reference","created-demo","assumed"]

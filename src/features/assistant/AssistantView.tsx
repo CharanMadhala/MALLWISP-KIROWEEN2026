@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import type { ReactNode } from 'react';
 import { DEMO_PROMPT } from '../../domain/shopping/demo';
 import { MAX_DRAFT_LENGTH, isUnmatched } from '../../domain/shopping/types';
@@ -17,6 +17,7 @@ import { Row } from '../../ui/layout/Row';
 import { Stack } from '../../ui/layout/Stack';
 import { Loader } from '../../ui/Loader/Loader';
 import { Notice } from '../../ui/Notice/Notice';
+import { AiNote } from '../../ui/AiNote/AiNote';
 import { Sheet } from '../../ui/Sheet/Sheet';
 import { Switch } from '../../ui/Switch/Switch';
 import type { AssistantSnapshot } from './assistant-controller';
@@ -24,6 +25,9 @@ import { failureMessage } from './assistant-service';
 import { ClarificationCard } from './ClarificationCard';
 import { ManualEntry } from './ManualEntry';
 import type { WizardResult } from '../add-item/wizard-model';
+import type { StorePick } from '../../domain/discovery';
+
+const ExampleTripSheet = lazy(() => import('./ExampleTripSheet'));
 import styles from './AssistantScreen.module.css';
 
 const EXAMPLES: readonly { label: string; text: string }[] = [
@@ -46,6 +50,8 @@ export interface AssistantViewProps {
   onManualOpenChange: (open: boolean) => void;
   onManualAdd: (result: WizardResult) => string | undefined;
   onManualContinue: () => void;
+  /** S12: the stores picked in the Example trip pop-up. */
+  onUseExampleTrip: (picks: readonly StorePick[]) => void;
 }
 
 function bixFor(snapshot: AssistantSnapshot, draft: string): { pose: 'friendly-wave' | 'thinking' | 'confused'; bubble: string } {
@@ -58,10 +64,9 @@ function bixFor(snapshot: AssistantSnapshot, draft: string): { pose: 'friendly-w
 }
 
 /** S12: what the AI note's "More details" link explains. */
-function AiLimitsDetails({ onClose }: { onClose: () => void }) {
+function AiLimitsDetails() {
   return (
-    <Stack size="sm">
-      <h2 className="title">About the AI in this demo</h2>
+    <>
       <p className="body-sm">
         Bix uses a small, free AI model to split your sentence into shopping items. It runs on a free plan, so it can be slow
         (up to about 10 seconds), it may ask a short question about an item, and it sometimes cannot answer at all.
@@ -76,19 +81,14 @@ function AiLimitsDetails({ onClose }: { onClose: () => void }) {
         <li>If the AI does not answer, your text is kept and you can try again or switch to one of the options above.</li>
         <li>The AI only reads your list. Stores, prices and routes always come from the mall data, never from the AI.</li>
       </ul>
-      <div>
-        <Button variant="primary" onClick={onClose}>
-          Got it
-        </Button>
-      </div>
-    </Stack>
+    </>
   );
 }
 
 /** Screen 2 without any state of its own (apart from the details sheet), so every state can be rendered and tested. */
 export function AssistantView(props: AssistantViewProps): ReactNode {
   const { snapshot, draft, manualOpen } = props;
-  const [aiInfoOpen, setAiInfoOpen] = useState(false);
+  const [tripOpen, setTripOpen] = useState(false);
   const busy = snapshot.phase === 'loading';
   const editable = snapshot.phase === 'idle' || snapshot.phase === 'failed';
   const tooLong = draft.length > MAX_DRAFT_LENGTH;
@@ -105,17 +105,25 @@ export function AssistantView(props: AssistantViewProps): ReactNode {
   return (
     <>
       <Sheet
-        open={aiInfoOpen}
-        label="About the AI in this demo"
+        open={tripOpen}
+        label="Example trip"
         onClose={() => {
-          setAiInfoOpen(false);
+          setTripOpen(false);
         }}
       >
-        <AiLimitsDetails
-          onClose={() => {
-            setAiInfoOpen(false);
-          }}
-        />
+        {tripOpen ? (
+          <Suspense fallback={<Loader label="Loading the stores" />}>
+            <ExampleTripSheet
+              onUse={(picks) => {
+                setTripOpen(false);
+                props.onUseExampleTrip(picks);
+              }}
+              onClose={() => {
+                setTripOpen(false);
+              }}
+            />
+          </Suspense>
+        ) : null}
       </Sheet>
       <Stack size="sm">
         <Eyebrow>Shopping assistant</Eyebrow>
@@ -156,21 +164,9 @@ export function AssistantView(props: AssistantViewProps): ReactNode {
           ) : null}
           <Card>
             <Stack>
-              <div className={styles.aiNote}>
-                <Icon icon={TriangleAlert} />
-                <span>
-                  The AI in this demo is limited and can be slow. For the smoothest run, use the demo list or add items one by one.{' '}
-                  <button
-                    type="button"
-                    className={styles.linkButton}
-                    onClick={() => {
-                      setAiInfoOpen(true);
-                    }}
-                  >
-                    More details
-                  </button>
-                </span>
-              </div>
+              <AiNote detailsTitle="About the AI in this demo" details={<AiLimitsDetails />}>
+                The AI in this demo is limited and can be slow. For the smoothest run, use the demo list or add items one by one.
+              </AiNote>
               <Field label="Your shopping list" htmlFor="assistant-prompt" hint={hint}>
                 <Textarea
                   value={draft}
@@ -198,6 +194,16 @@ export function AssistantView(props: AssistantViewProps): ReactNode {
                       {example.label}
                     </Chip>
                   ))}
+                  {/* S12: a ready trip of five stores, one per floor, picked from a pop-up instead of typed. */}
+                  <Chip
+                    pressed={false}
+                    disabled={!editable}
+                    onClick={() => {
+                      setTripOpen(true);
+                    }}
+                  >
+                    Example trip: 5 stores
+                  </Chip>
                 </Row>
               </Stack>
               <Divider />

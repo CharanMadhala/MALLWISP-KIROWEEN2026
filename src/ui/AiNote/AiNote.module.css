@@ -1,0 +1,7 @@
+/* S12: the AI-limits note (Describe and Start point). */
+.aiNote { display: flex; gap: var(--s-xs); align-items: flex-start; padding: var(--s-sm); border: 1px solid var(--hairline); border-radius: var(--r-sm); background: #FFF4E5; font-size: 0.875rem; color: var(--ink); }
+.aiNote > svg { flex: 0 0 auto; margin-top: 2px; }
+.linkButton { all: unset; position: relative; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; color: var(--bix-violet); }
+/* An invisible hit area brings the inline link to a 44 px tap target without changing the line. */
+.linkButton::after { content: ''; position: absolute; inset: -11px -4px; }
+.linkButton:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }

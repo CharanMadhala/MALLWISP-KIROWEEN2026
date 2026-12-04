@@ -4,6 +4,8 @@ import { buildGraph, shortestPaths } from '../routing';
 import type { Graph, GraphData } from '../routing';
 import {
   addFacilityStop,
+  addPlaceStop,
+  placeStopMinutes,
   changeNext,
   confirmCheckpoint,
   confirmInstruction,
@@ -486,5 +488,25 @@ describe('storePosition (stop N of M)', () => {
     const total = storePosition(graph, exit.progress, STOPS[0] ?? '');
     expect(total).toEqual({ index: 1, total: 1 });
     expect(storePosition(graph, exit.progress, exit.exitId).index).toBe(0);
+  });
+});
+
+describe('S12: a chosen restaurant as the next stop', () => {
+  it('adds the place first, as an extra stop, and reports the minutes it adds', () => {
+    const progress = begin();
+    const minutes = placeStopMinutes(graph, progress, 'escalator', ['ST-SF-009', 'ST-TF-004', 'NOPE']);
+    expect(minutes['ST-SF-009']).toBeGreaterThanOrEqual(1);
+    expect(minutes['NOPE']).toBeUndefined();
+    const added = addPlaceStop(graph, progress, 'escalator', 'ST-SF-009');
+    if (!added.ok) throw new Error(added.message);
+    expect(added.progress.order[0]).toBe('ST-SF-009');
+    expect(added.progress.order.slice(1)).toEqual(STOPS);
+    expect(added.progress.facilityStopIds).toContain('ST-SF-009');
+    expect(added.addedMinutes).toBe(minutes['ST-SF-009']);
+  });
+
+  it('refuses a place already on the route or not in the data', () => {
+    expect(addPlaceStop(graph, begin(), 'escalator', 'ST-FF-001').ok).toBe(false);
+    expect(addPlaceStop(graph, begin(), 'escalator', 'ST-XX-999').ok).toBe(false);
   });
 });

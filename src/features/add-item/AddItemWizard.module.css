@@ -25,6 +25,9 @@
 .option:focus-visible { outline: var(--focus-w) solid var(--focus-ring); outline-offset: 3px; }
 
 .brands { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-xs) var(--s-md); max-height: 40vh; overflow: auto; }
+/* S12: store and restaurant lists, grouped by floor (lowest first). The list scrolls inside the sheet. */
+.places { display: flex; flex-direction: column; gap: var(--s-md); max-height: 52vh; overflow: auto; padding-right: 2px; }
+.floorHead { display: flex; align-items: center; gap: var(--s-xs); margin: 0 0 var(--s-xs); font-size: 0.9375rem; }
 .added { display: inline-flex; align-items: center; gap: var(--s-xs); font-weight: 600; }
 
 .progress { display: flex; gap: 6px; margin: 0; }

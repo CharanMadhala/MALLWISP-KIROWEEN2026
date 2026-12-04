@@ -1,4 +1,4 @@
-import { UNKNOWN_CATEGORY, UNSUPPORTED_CATEGORY } from '../shopping/types';
+import { STORE_CATEGORY, UNKNOWN_CATEGORY, UNSUPPORTED_CATEGORY, VISIT_CATEGORY } from '../shopping/types';
 import type { ShoppingItem } from '../shopping/types';
 import type { Catalogue, CatalogueProduct } from './types';
 
@@ -22,10 +22,14 @@ function matchesByName(item: ShoppingItem, product: CatalogueProduct): boolean {
 /**
  * Products that may suit an item. An `unsupported` item has none. A taxonomy category returns every product of
  * that category (grading then separates exact from approximate). A manual `unknown` item matches by name.
+ * S12: a `store` item returns every product of its store; a `visit` item has nothing to choose.
  * The result keeps catalogue order, so it is stable.
  */
 export function candidates(item: ShoppingItem, catalogue: Catalogue): CatalogueProduct[] {
-  if (item.category === UNSUPPORTED_CATEGORY) return [];
+  if (item.category === UNSUPPORTED_CATEGORY || item.category === VISIT_CATEGORY) return [];
+  if (item.category === STORE_CATEGORY) {
+    return item.storeId === undefined ? [] : catalogue.products.filter((product) => product.storeId === item.storeId);
+  }
   if (item.category === UNKNOWN_CATEGORY) {
     return catalogue.products.filter((product) => matchesByName(item, product));
   }

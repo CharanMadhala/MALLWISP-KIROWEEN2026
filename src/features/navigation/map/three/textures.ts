@@ -5,6 +5,11 @@ import type { FacilityKind } from '../geometry';
 import { MAP_COLOURS } from '../map-colours';
 import { FACILITY_ICONS, FACILITY_LABELS } from './facility-icons';
 import type { IconNode } from './facility-icons';
+import { drawFacilityArt } from '../../../../ui/FacilitySticker/facility-art';
+import type { FacilityArtKind } from '../../../../ui/FacilitySticker/facility-art';
+
+/** Map marker kinds drawn with the facility sticker art (S12). */
+const MARKER_ART: Partial<Record<FacilityKind, FacilityArtKind>> = { toilets: 'washroom', seating: 'seating', food: 'refreshments' };
 
 export interface LabelTexture {
   texture: CanvasTexture;
@@ -135,8 +140,15 @@ export function facilityTexture(kind: FacilityKind): LabelTexture {
   if (safety) ctx.setLineDash([16, 10]);
   ctx.stroke();
   ctx.setLineDash([]);
-  const icon = 52 * SCALE;
-  drawIconNode(ctx, FACILITY_ICONS[kind], (w - icon) / 2, 14 * SCALE, icon, colour);
+  // S12: toilets, seating and food use the facility sticker art; lifts, stairs, entrances and fire exits keep the glyph.
+  const art = MARKER_ART[kind];
+  if (art !== undefined) {
+    const artW = 90 * SCALE;
+    drawFacilityArt(ctx, art, (w - artW) / 2, 16 * SCALE, artW);
+  } else {
+    const icon = 52 * SCALE;
+    drawIconNode(ctx, FACILITY_ICONS[kind], (w - icon) / 2, 14 * SCALE, icon, colour);
+  }
   ctx.font = FONT(19, 700);
   ctx.fillStyle = colour;
   ctx.textAlign = 'center';

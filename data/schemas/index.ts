@@ -164,6 +164,8 @@ export const storesSchema = z.strictObject({
       description: z.string().min(1).max(300),
       keywords: z.array(text),
       facilityType: z.literal('refreshments').optional(),
+      /** S12: a meal place, listed under "Restaurant" when adding an item or a navigation stop. */
+      restaurant: z.literal(true).optional(),
       provenance,
     }),
   ),

@@ -1,5 +1,7 @@
 export {
   addFacilityStop,
+  addPlaceStop,
+  placeStopMinutes,
   changeNext,
   confirmCheckpoint,
   confirmInstruction,
@@ -18,4 +20,4 @@ export {
   storePosition,
 } from './progress';
 export { MAX_FACILITY_STOPS } from './types';
-export type { FacilityOption, NavProgress, NavResult, NavStep, NavView } from './types';
+export type { FacilityOption, FacilityStopResult, NavProgress, NavResult, NavStep, NavView } from './types';

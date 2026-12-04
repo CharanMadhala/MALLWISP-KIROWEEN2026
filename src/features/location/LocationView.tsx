@@ -6,6 +6,7 @@ import { BixSprite } from '../../ui/BixSprite/BixSprite';
 import { Button } from '../../ui/Button/Button';
 import { Card } from '../../ui/Card/Card';
 import { Chip } from '../../ui/Chip/Chip';
+import { AiNote } from '../../ui/AiNote/AiNote';
 import { Field } from '../../ui/Field/Field';
 import { Input } from '../../ui/Field/Input';
 import { Icon } from '../../ui/Icon/Icon';
@@ -18,6 +19,29 @@ import { SearchField } from '../../ui/Field/SearchField';
 import { Tabs } from '../../ui/Tabs/Tabs';
 import type { LocationState } from './location-state';
 import styles from './LocationScreen.module.css';
+
+/** S12: what the Start point AI note's "More details" explains. */
+function LocationAiDetails() {
+  return (
+    <>
+      <p className="body-sm">
+        Bix first matches what you type against the mall's pillars, lifts, stores and other landmarks, on your device. Only when a
+        sentence is unclear does a small, free AI model help pick from the closest landmarks. It runs on a free plan, so it can be slow
+        (up to about 10 seconds) and it sometimes cannot answer at all.
+      </p>
+      <ul className="body-sm">
+        <li>
+          <b>The examples</b> are matched on your device, with no AI.
+        </li>
+        <li>
+          <b>Choose a landmark</b> and <b>Tap the map</b> never use the AI.
+        </li>
+        <li>If the AI does not answer, your text is kept and you can try again or use one of the options above.</li>
+        <li>The AI only reads your sentence. Landmarks, floors and routes always come from the mall data, never from the AI.</li>
+      </ul>
+    </>
+  );
+}
 
 export const EXAMPLES = [
   'I\'m in the basement near pillar B12',
@@ -145,6 +169,9 @@ export function LocationView(props: LocationViewProps): ReactNode {
                   if (!busy) props.onFind();
                 }}
               >
+                <AiNote detailsTitle="About the AI on this screen" details={<LocationAiDetails />}>
+                  The AI in this demo is limited and can be slow. It is used only when you type a sentence; the examples, the search and the map work without it.
+                </AiNote>
                 <Field
                   label="Describe where you are"
                   htmlFor="where"

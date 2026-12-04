@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { ProductMatch, SortKey } from '../../domain/discovery';
 import { formatRupees } from '../../domain/discovery';
-import { UNKNOWN_CATEGORY, UNSUPPORTED_CATEGORY } from '../../domain/shopping/types';
+import { isStoreItem, isVisitItem, UNKNOWN_CATEGORY, UNSUPPORTED_CATEGORY } from '../../domain/shopping/types';
 import type { ShoppingItem } from '../../domain/shopping/types';
 import { Badge } from '../../ui/Badge/Badge';
 import { BixSprite } from '../../ui/BixSprite/BixSprite';
@@ -47,6 +47,8 @@ export interface DiscoverViewProps {
   returnMode?: boolean;
   /** Approved product photos by product id (S11); missing ones show the placeholder. */
   photos?: ProductPhotos;
+  /** S12: floor name of the selected visit-only item's store. */
+  visitFloor?: string | undefined;
   /** Spoken to assistive technology after an action. */
   announcement: string;
   staleChoiceRemoved: boolean;
@@ -74,7 +76,7 @@ const PANEL_ID = 'discover-panel';
 const TAB_PREFIX = 'disc';
 
 function requirementLine(item: ShoppingItem): string {
-  const named = item.category === UNKNOWN_CATEGORY || item.category === UNSUPPORTED_CATEGORY;
+  const named = item.category === UNKNOWN_CATEGORY || item.category === UNSUPPORTED_CATEGORY || isStoreItem(item) || isVisitItem(item);
   const parts: string[] = [named ? item.name : categoryTitle(item.category)];
   const brands = brandsLabel(item.brands);
   if (brands !== '') parts.push(brands);
@@ -87,7 +89,9 @@ function requirementLine(item: ShoppingItem): string {
 export function DiscoverView(props: DiscoverViewProps): ReactNode {
   const { items, status, chosen, phone } = props;
   const item = items.find((candidate) => candidate.id === props.selectedItemId) ?? items[0];
-  const chosenCount = items.filter((candidate) => (chosen[candidate.id]?.length ?? 0) > 0).length;
+  // S12: a visit-only item has a fixed stop, so it always counts as chosen.
+  const isChosenItem = (candidate: ShoppingItem) => isVisitItem(candidate) || (chosen[candidate.id]?.length ?? 0) > 0;
+  const chosenCount = items.filter(isChosenItem).length;
   const hasChoice = chosenCount > 0;
   const comparing = props.matches.filter((match) => props.compare.includes(match.product.id));
   const canCompare = props.compare.length >= 2;
@@ -97,8 +101,8 @@ export function DiscoverView(props: DiscoverViewProps): ReactNode {
 
   const tabs = items.map((entry) => {
     const Glyph = iconFor(entry.category);
-    const isChosen = (chosen[entry.id]?.length ?? 0) > 0;
-    const none = (props.matchCounts[entry.id] ?? 0) === 0;
+    const isChosen = isChosenItem(entry);
+    const none = !isVisitItem(entry) && (props.matchCounts[entry.id] ?? 0) === 0;
     // S12: once something is chosen, items still without a store get a small yellow mark (and say so to screen readers).
     const pending = hasChoice && !isChosen && !none && !props.skipped.includes(entry.id);
     const hint = isChosen ? 'chosen' : none ? 'no match' : pending ? 'no store yet' : '';
@@ -213,7 +217,16 @@ export function DiscoverView(props: DiscoverViewProps): ReactNode {
               <b>Looking for:</b> {requirementLine(item)}
             </p>
 
-            {props.matches.length === 0 ? (
+            {isVisitItem(item) ? (
+              <Card variant="accent">
+                <div className={styles.empty}>
+                  <h2 className="title">Nothing to choose here</h2>
+                  <p className="body-sm">
+                    {item.name.replace(/^Visit: /, '')} is already a stop on your route{props.visitFloor === undefined ? '' : `, on the ${props.visitFloor}`}. Remove it from your list if you no longer want to go.
+                  </p>
+                </div>
+              </Card>
+            ) : props.matches.length === 0 ? (
               <Card variant="paper">
                 <div className={styles.empty}>
                   <BixSprite pose="confused" size={110} />

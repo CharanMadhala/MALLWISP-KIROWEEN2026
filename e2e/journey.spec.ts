@@ -121,6 +121,8 @@ test('the journey runs from / to /done through the real screens and Start a new 
   await expect(page).toHaveURL(/\/done$/);
   // Moving forward from the store screen never asks to pause.
   await expect(page.getByRole('dialog')).toHaveCount(0);
+  // The done screen loads on demand (S12) and marks its step once it has rendered.
+  await expect(heading(page)).toContainText(/done|there/);
   expect(await readSession(page)).toMatchObject({
     schemaVersion: 7,
     completedSteps: STEPS,

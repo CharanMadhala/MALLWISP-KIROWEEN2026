@@ -35,6 +35,8 @@ export interface DoneStats {
 export interface DoneViewProps {
   status: 'loading' | 'error' | 'ready';
   bought: readonly ListRow[];
+  /** S12: visit-only stops the shopper ticked as visited. */
+  visited?: readonly ListRow[];
   remaining: readonly ListRow[];
   stats: DoneStats;
   /** `available` offers the exit route, `continue` resumes one, `reached` says an exit was reached. */
@@ -134,6 +136,12 @@ export function DoneView(props: DoneViewProps): ReactNode {
             <Card>
               <h2 className="title">Bought</h2>
               {props.bought.length === 0 ? <p className="body-sm">Nothing was marked as bought.</p> : <Items rows={props.bought} label="Bought items" bought />}
+              {(props.visited?.length ?? 0) > 0 ? (
+                <>
+                  <h2 className="title">Visited</h2>
+                  <Items rows={props.visited ?? []} label="Visited places" bought />
+                </>
+              ) : null}
             </Card>
             <Card variant="paper">
               <h2 className="title">Still on your list</h2>

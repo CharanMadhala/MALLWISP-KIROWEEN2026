@@ -26,6 +26,8 @@ export interface StoreItemRow {
   bought: boolean;
   /** S12: the store where this item was already bought, when that is another store. The row cannot be ticked here. */
   boughtElsewhere?: string;
+  /** S12: a visit-only stop: the tick reads "Visited" instead of "Bought". */
+  visit?: boolean;
 }
 
 export interface StoreViewProps {
@@ -112,7 +114,7 @@ export function StoreView(props: StoreViewProps): ReactNode {
                   {props.items.map((row) => (
                     <li key={row.itemId}>
                       <Checkbox
-                        label={row.name}
+                        label={row.visit === true ? `Visited: ${row.name.replace(/^Visit: /, '')}` : row.name}
                         checked={row.bought}
                         disabled={row.boughtElsewhere !== undefined}
                         aria-describedby={`detail-${row.itemId}`}

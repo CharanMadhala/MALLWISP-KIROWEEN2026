@@ -67,6 +67,7 @@ export function ListScreen() {
       category: result.category,
       brands: result.brands,
       ...(result.budgetRupees !== undefined ? { budgetRupees: result.budgetRupees } : {}),
+      ...(result.storeId !== undefined ? { storeId: result.storeId } : {}),
       attributes: {},
       flagged: false,
       source: 'manual',

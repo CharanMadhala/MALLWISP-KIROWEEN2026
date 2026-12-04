@@ -131,6 +131,8 @@ export const onStoreScreen = (page: Page) => /\/store\/[^/]+$/.test(page.url());
 export async function advance(page: Page, onStore?: () => Promise<void>): Promise<boolean> {
   if (/\/done$/.test(page.url())) return false;
   if (onStoreScreen(page)) {
+    // The store screen loads on demand (S12): wait until one of its two leave buttons is there.
+    await expect(page.getByRole('button', { name: /^(Finish journey|Next destination)$/ })).toBeVisible();
     await onStore?.();
     // S12: leaving with unticked items asks first; these flows mean to go on.
     const goOnAnyway = async () => {

@@ -1,6 +1,6 @@
 import { createStore, useStore } from 'zustand';
 import type { StoreApi } from 'zustand';
-import { MAX_DRAFT_LENGTH, MAX_ITEMS } from '../domain/shopping/types';
+import { isVisitItem, MAX_DRAFT_LENGTH, MAX_ITEMS } from '../domain/shopping/types';
 import type { ShoppingItem } from '../domain/shopping/types';
 import { completeStep as completeJourneyStep, truncateFrom } from './journey';
 import type { CompletedSteps, JourneyStepId } from './journey';
@@ -48,7 +48,7 @@ export interface SessionState {
   clearChoice: (itemId: string, productId?: string) => void;
   /** Drops choices whose product is not in `validProductIds` or whose item is not on the list. */
   pruneChoices: (validProductIds: ReadonlySet<string>) => void;
-  /** Marks discovery complete when at least one product is chosen. Returns whether it did. */
+  /** Marks discovery complete when at least one product is chosen or a visit-only item is on the list. Returns whether it did. */
   continueFromDiscovery: () => boolean;
   /**
    * "Back to route" after Switch store (S11): completes discovery and, when a start is stored, restores the start and
@@ -196,7 +196,8 @@ export function createSessionStore(storage: StorageLike): SessionStore {
       }));
     },
     continueFromDiscovery: () => {
-      if (Object.keys(get().chosenProducts).length === 0) return false;
+      // S12: a visit-only item is a fixed stop, so it counts as a choice.
+      if (Object.keys(get().chosenProducts).length === 0 && !get().shoppingList.some(isVisitItem)) return false;
       set((state) => ({ completedSteps: completeJourneyStep(state.completedSteps, 'discover') }));
       return get().completedSteps.includes('discover');
     },

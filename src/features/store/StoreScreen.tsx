@@ -8,11 +8,13 @@ import { useBixCue } from '../bix/bix-cue-store';
 import { PURCHASED_CUE_MS, storeCue } from '../bix/screen-cues';
 import { navigateWithoutPause } from '../../app/navigation-state';
 import { sessionStore, useSession } from '../../app/session-store';
-import { addFacilityStop, changeNext, continueAfterArrival, facilityOptions, setPurchased, setStoreDone, storePosition } from '../../domain/navigation';
-import type { NavProgress } from '../../domain/navigation';
+import { addFacilityStop, addPlaceStop, changeNext, continueAfterArrival, facilityOptions, setPurchased, setStoreDone, storePosition } from '../../domain/navigation';
+import type { FacilityStopResult, NavProgress } from '../../domain/navigation';
+import { restaurantChoices } from '../navigation/restaurant-choices';
 import { FacilitySheet, NextSheet } from '../navigation/ActionSheets';
 import type { StopChoice } from '../navigation/model';
 import { formatRupees } from '../list-review/format';
+import { isVisitItem } from '../../domain/shopping/types';
 import { loadTripData, stopsForTrip } from '../route-summary/trip-data';
 import type { TripData } from '../route-summary/trip-data';
 import { StoreView } from './StoreView';
@@ -69,8 +71,14 @@ export function StoreScreen() {
     const rows: StoreItemRow[] = [];
     stop?.itemIds.forEach((itemId, index) => {
       const item = items.find((candidate) => candidate.id === itemId);
+      if (item === undefined) return;
+      // S12: a visit-only item has no product; its tick means "Visited".
+      if (isVisitItem(item)) {
+        rows.push({ itemId, name: item.name, detail: 'Tick when you have visited', bought: navigation.purchasedItemIds.includes(itemId), visit: true });
+        return;
+      }
       const product = data.catalogue.products.find((candidate) => candidate.id === stop.productIds[index]);
-      if (item === undefined || product === undefined) return;
+      if (product === undefined) return;
       const boughtAt = navigation.purchasedItemIds.includes(itemId) ? (navigation.purchasedAt[itemId] ?? storeId) : undefined;
       rows.push({
         itemId,
@@ -112,6 +120,14 @@ export function StoreScreen() {
     void navigate('/navigate');
   };
   const last = navigation.order.length === 0;
+  const applyStop = (result: FacilityStopResult) => {
+    if (!result.ok) {
+      setFacilityMessage(result.message);
+      return;
+    }
+    setSheet('none');
+    leaveForNavigation(result.progress);
+  };
   const goNext = (progress: NavProgress = navigation) => {
     if (last) {
       save(continueAfterArrival(progress));
@@ -229,19 +245,18 @@ export function StoreScreen() {
       <FacilitySheet
         open={sheet === 'facility'}
         options={data === undefined ? [] : facilityOptions(data.graph)}
+        restaurants={sheet === 'facility' && data !== undefined ? restaurantChoices(data, navigation, preference) : []}
         message={facilityMessage}
         onClose={() => {
           setSheet('none');
         }}
         onAdd={(type) => {
           if (data === undefined) return;
-          const result = addFacilityStop(data.graph, navigation, preference, type);
-          if (!result.ok) {
-            setFacilityMessage(result.message);
-            return;
-          }
-          setSheet('none');
-          leaveForNavigation(result.progress);
+          applyStop(addFacilityStop(data.graph, navigation, preference, type));
+        }}
+        onAddPlace={(placeId) => {
+          if (data === undefined) return;
+          applyStop(addPlaceStop(data.graph, navigation, preference, placeId));
         }}
       />
     </>

@@ -32,6 +32,7 @@ function view(overrides: Partial<AssistantViewProps> = {}) {
       onManualOpenChange={noop}
       onManualAdd={() => undefined}
       onManualContinue={noop}
+      onUseExampleTrip={noop}
       {...overrides}
     />,
   );

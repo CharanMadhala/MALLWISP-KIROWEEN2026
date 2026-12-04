@@ -2,8 +2,9 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useNavigate } from 'react-router';
 import { navigateWithoutPause } from '../../app/navigation-state';
 import { sessionStore, useSession } from '../../app/session-store';
-import { MAX_ITEMS, nextItemId } from '../../domain/shopping/types';
+import { itemForStore, MAX_ITEMS, nextItemId } from '../../domain/shopping/types';
 import type { ShoppingItem } from '../../domain/shopping/types';
+import type { StorePick } from '../../domain/discovery';
 import { createAssistantController } from './assistant-controller';
 import { AssistantView } from './AssistantView';
 import { createBrowserAssistantService } from './http-service';
@@ -46,12 +47,22 @@ export function AssistantScreen() {
       category: result.category,
       brands: result.brands,
       ...(result.budgetRupees !== undefined ? { budgetRupees: result.budgetRupees } : {}),
+      ...(result.storeId !== undefined ? { storeId: result.storeId } : {}),
       attributes: {},
       flagged: false,
       source: 'manual',
     };
     if (!session.addItem(item)) return `Your list can have up to ${String(MAX_ITEMS)} items. Remove one on the next screen first.`;
     return undefined;
+  }
+  /** S12: the example trip replaces the list with one item per picked store, then opens the list. No AI. */
+  function useExampleTrip(picks: readonly StorePick[]) {
+    const items: ShoppingItem[] = [];
+    for (const pick of picks.slice(0, MAX_ITEMS)) items.push(itemForStore(nextItemId(items), pick, pick.productCount > 0));
+    const session = sessionStore.getState();
+    session.setShoppingList(items);
+    session.completeStep('assistant');
+    navigateWithoutPause(() => void navigate('/list'));
   }
   function continueManual() {
     sessionStore.getState().completeStep('assistant');
@@ -85,6 +96,7 @@ export function AssistantScreen() {
       onManualOpenChange={setManualOpen}
       onManualAdd={addManual}
       onManualContinue={continueManual}
+      onUseExampleTrip={useExampleTrip}
     />
   );
 }

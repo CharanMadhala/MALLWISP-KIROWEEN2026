@@ -7,6 +7,7 @@ import { snapToNode } from '../../domain/location';
 import type { Candidate } from '../../domain/location';
 import {
   addFacilityStop,
+  addPlaceStop,
   changeNext,
   confirmCheckpoint,
   continueAfterArrival,
@@ -41,6 +42,9 @@ import { FacilitySheet, MoreSheet, NextSheet, RelocateSheet } from './ActionShee
 import { DEFAULT_SHOWN, FACILITY_FILTERS } from './model';
 import type { PanelModel, StopChoice } from './model';
 import { NavigationView } from './NavigationView';
+import { restaurantChoices } from './restaurant-choices';
+import { artForFacilityType } from '../../ui/FacilitySticker/facility-art';
+import type { FacilityStopResult } from '../../domain/navigation';
 
 const NavMap = lazy(() => import('./NavMap'));
 const FloorTransition = lazy(() => import('./floor-transition/FloorTransition'));
@@ -252,6 +256,13 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
               storeId: arrivedPlace.id,
               group: data?.mall.map.stores[arrivedPlace.id]?.group,
               facility: navigation.facilityStopIds.includes(arrivedPlace.id),
+              // S12: a facility stop shows its own sticker: restaurant, washroom, seating or refreshments.
+              art:
+                !navigation.facilityStopIds.includes(arrivedPlace.id) || navigation.exiting
+                  ? undefined
+                  : data?.catalogue.stores.get(arrivedPlace.id)?.restaurant === true
+                    ? 'restaurant'
+                    : artForFacilityType(arrivedPlace.facilityType),
               exit: navigation.exiting,
               last: navigation.order.length === 0,
             },
@@ -290,6 +301,26 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
     () => (locationData === undefined ? { options: [], total: 0 } : listOptionsPage(locationData.index, loc.floor, search)),
     [locationData, loc.floor, search],
   );
+
+  /** A facility or restaurant stop was added (or refused): save it, show its floor and say how long it adds. */
+  function applyStop(result: FacilityStopResult) {
+    if (!result.ok) {
+      setFacilityMessage(result.message);
+      return;
+    }
+    const map = graph;
+    closeSheets();
+    recalc(() => {
+      sessionStore.getState().setNavigation(result.progress);
+      const place = map?.places.get(result.facilityId);
+      if (place !== undefined) {
+        setFloorChoice(place.floor);
+        setFocus((previous) => ({ token: (previous?.token ?? 0) + 1, x: place.x, y: place.y }));
+      }
+      setNotice({ tone: 'info', text: `Added ${placeName(result.facilityId)} as your next stop. It adds about ${String(result.addedMinutes)} ${plural(result.addedMinutes, 'minute', 'minutes')} of walking.` });
+      return true;
+    });
+  }
 
   function closeSheets() {
     setSheet('none');
@@ -523,26 +554,16 @@ export function NavigationScreen({ service }: { service?: LocationService }) {
       <FacilitySheet
         open={sheet === 'facility'}
         options={graph === undefined ? [] : facilityOptions(graph)}
+        restaurants={sheet === 'facility' && data !== undefined && navigation !== null ? restaurantChoices(data, navigation, pref) : []}
         message={facilityMessage}
         onClose={closeSheets}
         onAdd={(type) => {
           if (navigation === null || graph === undefined) return;
-          const result = addFacilityStop(graph, navigation, pref, type);
-          if (!result.ok) {
-            setFacilityMessage(result.message);
-            return;
-          }
-          closeSheets();
-          recalc(() => {
-            sessionStore.getState().setNavigation(result.progress);
-            const place = graph.places.get(result.facilityId);
-            if (place !== undefined) {
-              setFloorChoice(place.floor);
-              setFocus((previous) => ({ token: (previous?.token ?? 0) + 1, x: place.x, y: place.y }));
-            }
-            setNotice({ tone: 'info', text: `Added ${placeName(result.facilityId)} as your next stop. It adds about ${String(result.addedMinutes)} ${plural(result.addedMinutes, 'minute', 'minutes')} of walking.` });
-            return true;
-          });
+          applyStop(addFacilityStop(graph, navigation, pref, type));
+        }}
+        onAddPlace={(placeId) => {
+          if (navigation === null || graph === undefined) return;
+          applyStop(addPlaceStop(graph, navigation, pref, placeId));
         }}
       />
       <RelocateSheet

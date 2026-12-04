@@ -4,6 +4,7 @@ import { navigateWithoutPause } from '../../app/navigation-state';
 import { sessionStore, useSession } from '../../app/session-store';
 import { matchesForItem, stopsFromChoices } from '../../domain/discovery';
 import type { Catalogue, SortKey } from '../../domain/discovery';
+import { isVisitItem } from '../../domain/shopping/types';
 import { ConfirmDialog } from '../../ui/ConfirmDialog/ConfirmDialog';
 import { useIsPhone } from '../../ui/useIsPhone';
 import { loadCatalogue } from './catalogue';
@@ -90,7 +91,12 @@ export function DiscoverScreen() {
     [catalogue, item, state.sort],
   );
 
-  useBixCue(emptyCue(items.length === 0, status === 'ready' && item !== undefined && matches.length === 0 ? 'no-match' : undefined));
+  const visitStore = item !== undefined && isVisitItem(item) ? catalogue?.stores.get(item.storeId) : undefined;
+  const visitFloor = visitStore === undefined ? undefined : (catalogue?.floors?.get(visitStore.floor)?.name ?? visitStore.floor);
+
+  useBixCue(
+    emptyCue(items.length === 0, status === 'ready' && item !== undefined && !isVisitItem(item) && matches.length === 0 ? 'no-match' : undefined),
+  );
 
   const { stops, unrouted } = useMemo(
     () => (catalogue === undefined ? { stops: [], unrouted: [] } : stopsFromChoices(items, chosen, catalogue)),
@@ -179,6 +185,7 @@ export function DiscoverScreen() {
       stopCount={stops.length}
       unroutedNames={unrouted.map((entry) => entry.name)}
       phone={phone}
+      visitFloor={visitFloor}
       announcement={announcement}
       staleChoiceRemoved={staleChoiceRemoved}
       onSelectItem={(id) => {

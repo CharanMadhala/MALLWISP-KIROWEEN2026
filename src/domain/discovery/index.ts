@@ -7,6 +7,8 @@ export { buildCatalogue } from './catalogue';
 export { formatRupees } from './explain';
 export { stopsFromChoices, sharedStoreItemNames } from './stops';
 export type { ChosenStops } from './stops';
+export { picksFor, restaurantsByFloor, storesByFloor } from './store-lists';
+export type { FloorStores, StorePick } from './store-lists';
 export type {
   Catalogue,
   CatalogueProduct,

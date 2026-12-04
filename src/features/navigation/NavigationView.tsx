@@ -10,6 +10,7 @@ import { ArrowLeft, Ellipsis, Flag, Footprints, Layers, List, Menu, Navigation, 
 import { NightScope } from '../../ui/layout/NightScope';
 import { Loader } from '../../ui/Loader/Loader';
 import { Notice } from '../../ui/Notice/Notice';
+import { FacilitySticker } from '../../ui/FacilitySticker/FacilitySticker';
 import { StoreSticker } from '../../ui/StoreSticker/StoreSticker';
 import { Tabs } from '../../ui/Tabs/Tabs';
 import { FACILITY_FILTERS } from './model';
@@ -66,6 +67,7 @@ function Filters(props: NavigationViewProps) {
           <Chip
             key={filter.id}
             pressed={props.shownFilters.includes(filter.id)}
+            icon={filter.art === undefined ? undefined : <FacilitySticker kind={filter.art} size="xs" />}
             onClick={() => {
               props.onToggleFilter(filter.id);
             }}
@@ -83,7 +85,11 @@ function Arrived({ panel, onContinue, onFinish }: { panel: PanelModel; onContinu
   if (arrived === undefined) return null;
   return (
     <div className={styles.arrived} data-testid="arrived">
-      <StoreSticker storeId={arrived.storeId} name={arrived.stopName} group={arrived.group} size="md" />
+      {arrived.art !== undefined ? (
+        <FacilitySticker kind={arrived.art} size="md" />
+      ) : (
+        <StoreSticker storeId={arrived.storeId} name={arrived.stopName} group={arrived.group} size="md" />
+      )}
       <h2 className="h2">{arrived.exit ? 'Exit reached' : arrived.facility ? 'Stop reached' : 'Store reached'}</h2>
       <p>
         You've reached <b>{arrived.stopName}</b> · {arrived.floorName}.

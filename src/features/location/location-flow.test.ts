@@ -3,6 +3,7 @@ import { resolveLocation } from '../../domain/location';
 import { resolveText } from './location-flow';
 import { createFakeLocationService } from './location-service';
 import { testIndex } from './test-index';
+import { EXAMPLES } from './LocationView';
 
 const never = createFakeLocationService({ ok: false, reason: 'unavailable' });
 const noop = () => undefined;
@@ -11,6 +12,13 @@ const noop = () => undefined;
 const PROBABLE = 'Voltline Digitl';
 
 describe('resolveText', () => {
+  it.each(EXAMPLES)('S12: the example "%s" resolves with no AI call (the AI note says so)', async (example) => {
+    const service = createFakeLocationService({ ok: false, reason: 'unavailable' });
+    const action = await resolveText(example, testIndex, service, 'a1', noop);
+    expect(service.calls).toHaveLength(0);
+    expect(action.type).toBe('resolved');
+  });
+
   it('resolves a pillar with no AI call (SC-PILLAR-01)', async () => {
     const service = createFakeLocationService({ ok: false, reason: 'unavailable' });
     const action = await resolveText("I'm in the basement near pillar B12", testIndex, service, 'a1', noop);

@@ -28,6 +28,8 @@ export const ShoppingItemSchema = z.strictObject({
   attributes: z.record(z.string().min(1).max(32), z.string().min(1).max(60)),
   flagged: z.boolean(),
   source: z.enum(['ai', 'demo', 'manual']),
+  /** S12: the store of a `store` or `visit` item. Optional, so saved v7 sessions still load. */
+  storeId: z.string().regex(/^(ST-[A-Z]+-\d{3}|KS-[A-Z]+-\d{2})$/).optional(),
 });
 
 /** Most products one item can have chosen at once (each can be a different store). */

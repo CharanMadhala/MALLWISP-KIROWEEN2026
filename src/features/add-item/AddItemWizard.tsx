@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { CatalogueProduct } from '../../domain/discovery';
+import { restaurantsByFloor, storesByFloor } from '../../domain/discovery';
+import type { Catalogue, CatalogueProduct, FloorStores, StorePick } from '../../domain/discovery';
 import { Badge } from '../../ui/Badge/Badge';
 import { Button } from '../../ui/Button/Button';
 import { Card } from '../../ui/Card/Card';
@@ -9,11 +10,13 @@ import { ArrowLeft, ArrowRight, Check, Plus, RefreshCw, TriangleAlert } from '..
 import { Loader } from '../../ui/Loader/Loader';
 import { Notice } from '../../ui/Notice/Notice';
 import { loadCatalogue } from '../discover/catalogue';
-import { brandsFor, categoryName, matchCount, priceBands, toResult, wizardGroups } from './wizard-model';
+import { brandsFor, categoryName, matchCount, priceBands, storeResult, toResult, wizardGroups } from './wizard-model';
 import type { WizardResult } from './wizard-model';
 import styles from './AddItemWizard.module.css';
 
-type Step = 'group' | 'category' | 'brand' | 'price' | 'added';
+type Step = 'group' | 'category' | 'brand' | 'price' | 'place' | 'added';
+/** S12: which store list the 'place' step shows. */
+type PlaceMode = 'restaurant' | 'store';
 
 export interface AddItemWizardProps {
   /** Adds the item. Returns an error message when it could not be added (for example, the list is full). */
@@ -28,7 +31,9 @@ const STEPS: readonly Step[] = ['group', 'category', 'brand', 'price'];
  * Shown inside a Sheet: a bottom sheet on phones and a centred panel on laptops.
  */
 export default function AddItemWizard({ onAdd, onClose }: AddItemWizardProps) {
-  const [products, setProducts] = useState<readonly CatalogueProduct[] | undefined>(undefined);
+  const [catalogue, setCatalogue] = useState<Catalogue | undefined>(undefined);
+  const products: readonly CatalogueProduct[] | undefined = catalogue?.products;
+  const [placeMode, setPlaceMode] = useState<PlaceMode>('store');
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [step, setStep] = useState<Step>('group');
@@ -42,8 +47,8 @@ export default function AddItemWizard({ onAdd, onClose }: AddItemWizardProps) {
   useEffect(() => {
     let current = true;
     loadCatalogue().then(
-      (catalogue) => {
-        if (current) setProducts(catalogue.products);
+      (loaded) => {
+        if (current) setCatalogue(loaded);
       },
       () => {
         if (current) setFailed(true);
@@ -72,7 +77,7 @@ export default function AddItemWizard({ onAdd, onClose }: AddItemWizardProps) {
 
   function back() {
     setError(undefined);
-    if (step === 'category') setStep('group');
+    if (step === 'category' || step === 'place') setStep('group');
     else if (step === 'brand') setStep(group !== undefined && group.categories.length > 1 ? 'category' : 'group');
     else if (step === 'price') setStep('brand');
   }
@@ -89,6 +94,22 @@ export default function AddItemWizard({ onAdd, onClose }: AddItemWizardProps) {
       setStep('category');
     }
   }
+
+  function addStore(pick: StorePick) {
+    const result = storeResult(pick);
+    const problem = onAdd(result);
+    if (problem !== undefined) {
+      setError(problem);
+      return;
+    }
+    setLastAdded(result.name);
+    setStep('added');
+  }
+
+  const placeGroups: FloorStores[] = useMemo(() => {
+    if (catalogue === undefined) return [];
+    return placeMode === 'restaurant' ? restaurantsByFloor(catalogue) : storesByFloor(catalogue);
+  }, [catalogue, placeMode]);
 
   function finish(maxRupees: number | undefined) {
     if (category === undefined) return;
@@ -160,6 +181,49 @@ export default function AddItemWizard({ onAdd, onClose }: AddItemWizardProps) {
                 <b>{g.label}</b>
                 <span>{g.categories.map((c) => c.label).join(', ')}</span>
               </button>
+            ))}
+            {/* S12: a meal place, or any store by name, instead of a product category. */}
+            <button type="button" className={styles.option} onClick={() => { setPlaceMode('restaurant'); setStep('place'); }}>
+              <b>Restaurant</b>
+              <span>Pick a restaurant and its floor</span>
+            </button>
+            <button type="button" className={styles.option} onClick={() => { setPlaceMode('store'); setStep('place'); }}>
+              <b>Pick a store</b>
+              <span>Any store in the mall, by floor</span>
+            </button>
+          </div>
+        </>
+      ) : null}
+
+      {step === 'place' ? (
+        <>
+          <h2 className="title" tabIndex={-1} ref={headingRef}>
+            {placeMode === 'restaurant' ? 'Which restaurant?' : 'Which store?'}
+          </h2>
+          <p className="body-sm">
+            {placeMode === 'restaurant'
+              ? 'A restaurant is added as a stop to visit.'
+              : 'A store that sells demo products lets you pick them on the next screen. Other places are added as a stop to visit.'}
+          </p>
+          <div className={styles.places}>
+            {placeGroups.map((floorGroup) => (
+              <section key={floorGroup.floor} aria-label={floorGroup.floorName}>
+                <h3 className={styles.floorHead}>
+                  <Badge>{floorGroup.floor}</Badge> {floorGroup.floorName}
+                </h3>
+                <div className={styles.grid}>
+                  {floorGroup.stores.map((pick) => (
+                    <button key={pick.id} type="button" className={styles.option} onClick={() => { addStore(pick); }}>
+                      <b>{pick.name}</b>
+                      <span>
+                        {pick.restaurant || pick.productCount === 0
+                          ? `Visit only · ${floorGroup.floor}`
+                          : `${String(pick.productCount)} demo ${pick.productCount === 1 ? 'product' : 'products'} · ${floorGroup.floor}`}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         </>

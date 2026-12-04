@@ -219,7 +219,14 @@ test.describe('keyboard only', () => {
     await expect(page.getByTestId('instruction')).toBeVisible({ timeout: 20_000 });
     for (let guard = 0; guard < 600 && !/\/done$/.test(page.url()); guard += 1) {
       if (/\/store\//.test(page.url())) {
-        await activate(page, /^Store visit complete$/);
+        // The store screen loads on demand (S12): wait for it before tabbing.
+        await expect(page.getByRole('button', { name: /^(Next destination|Finish journey)$/ })).toBeVisible();
+        // S12: leaving with unticked items asks first; this flow means to go on.
+        if (await page.getByRole('dialog', { name: /not ticked/ }).isVisible()) {
+          await activate(page, /^(Continue|Finish)$/);
+          continue;
+        }
+        if (await page.getByRole('button', { name: 'Store visit complete' }).isVisible()) await activate(page, /^Store visit complete$/);
         await activate(page, /^(Next destination|Finish journey)$/);
         continue;
       }
